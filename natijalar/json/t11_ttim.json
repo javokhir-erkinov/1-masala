@@ -1,0 +1,78 @@
+{
+ "ttim_versiya": "0.8.0",
+ "cpu_sonli_s": 142.24516105651855,
+ "nuqtalar": [
+  {
+   "qatlam": 1,
+   "r": 10.0,
+   "r_sonli": 10.735756250000122,
+   "ttim_vs_etalon_nisbiy": 3.391948035636086e-05,
+   "ttim_vs_sonli_nisbiy": 0.005972261524977269,
+   "s_max_m": 0.3535458404539036
+  },
+  {
+   "qatlam": 1,
+   "r": 30.0,
+   "r_sonli": 29.512661029726587,
+   "ttim_vs_etalon_nisbiy": 3.4284335820988875e-05,
+   "ttim_vs_sonli_nisbiy": 0.005978624209345236,
+   "s_max_m": 0.352448782572189
+  },
+  {
+   "qatlam": 1,
+   "r": 100.0,
+   "r_sonli": 102.29788335133344,
+   "ttim_vs_etalon_nisbiy": 3.406677852614734e-05,
+   "ttim_vs_sonli_nisbiy": 0.006044494634004482,
+   "s_max_m": 0.3442171723388325
+  },
+  {
+   "qatlam": 2,
+   "r": 10.0,
+   "r_sonli": 10.735756250000122,
+   "ttim_vs_etalon_nisbiy": 4.797445519903031e-06,
+   "ttim_vs_sonli_nisbiy": 0.0031888674299861194,
+   "s_max_m": 3.2919842117582805
+  },
+  {
+   "qatlam": 2,
+   "r": 30.0,
+   "r_sonli": 29.512661029726587,
+   "ttim_vs_etalon_nisbiy": 6.464000645888354e-06,
+   "ttim_vs_sonli_nisbiy": 0.0020559290110811887,
+   "s_max_m": 2.420692551957529
+  },
+  {
+   "qatlam": 2,
+   "r": 100.0,
+   "r_sonli": 102.29788335133344,
+   "ttim_vs_etalon_nisbiy": 1.0914858657289227e-05,
+   "ttim_vs_sonli_nisbiy": 0.0037352818754744885,
+   "s_max_m": 1.4850725830201712
+  },
+  {
+   "qatlam": 3,
+   "r": 10.0,
+   "r_sonli": 10.735756250000122,
+   "ttim_vs_etalon_nisbiy": 8.360904053758549e-05,
+   "ttim_vs_sonli_nisbiy": 0.008588848078050403,
+   "s_max_m": 0.1343064599634896
+  },
+  {
+   "qatlam": 3,
+   "r": 30.0,
+   "r_sonli": 29.512661029726587,
+   "ttim_vs_etalon_nisbiy": 8.382846089221157e-05,
+   "ttim_vs_sonli_nisbiy": 0.008596181248330913,
+   "s_max_m": 0.1340623320926852
+  },
+  {
+   "qatlam": 3,
+   "r": 100.0,
+   "r_sonli": 102.29788335133344,
+   "ttim_vs_etalon_nisbiy": 8.396668258515606e-05,
+   "ttim_vs_sonli_nisbiy": 0.008669251254890535,
+   "s_max_m": 0.13217208096838678
+  }
+ ]
+}

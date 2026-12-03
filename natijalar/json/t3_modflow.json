@@ -1,0 +1,79 @@
+{
+ "cpu_modflow_s": 376.9142301082611,
+ "cpu_masala1_s": 66.64314937591553,
+ "nqadam": 175,
+ "nuqtalar": [
+  {
+   "qatlam": 1,
+   "r": 10.74,
+   "s_max": 0.353308441113,
+   "masala1_vs_modflow_max": 4.5151757332995146e-10,
+   "modflow_vs_laplas_nisbiy": 0.0021871598682648356,
+   "masala1_vs_laplas_nisbiy": 0.00218715874439348
+  },
+  {
+   "qatlam": 1,
+   "r": 29.51,
+   "s_max": 0.352274461285,
+   "masala1_vs_modflow_max": 4.4618891914538494e-10,
+   "modflow_vs_laplas_nisbiy": 0.0021853230818224905,
+   "masala1_vs_laplas_nisbiy": 0.0021853219546055457
+  },
+  {
+   "qatlam": 1,
+   "r": 102.3,
+   "s_max": 0.343662844092,
+   "masala1_vs_modflow_max": 4.144805054728806e-10,
+   "modflow_vs_laplas_nisbiy": 0.0021928193504027996,
+   "masala1_vs_laplas_nisbiy": 0.0021928182419181305
+  },
+  {
+   "qatlam": 2,
+   "r": 10.74,
+   "s_max": 3.24693860321,
+   "masala1_vs_modflow_max": 3.61236818235966e-09,
+   "modflow_vs_laplas_nisbiy": 0.0071857173591370616,
+   "masala1_vs_laplas_nisbiy": 0.007185716287615033
+  },
+  {
+   "qatlam": 2,
+   "r": 29.51,
+   "s_max": 2.43969716885,
+   "masala1_vs_modflow_max": 3.3831065726630527e-09,
+   "modflow_vs_laplas_nisbiy": 0.007357659122148545,
+   "masala1_vs_laplas_nisbiy": 0.007357657866770352
+  },
+  {
+   "qatlam": 2,
+   "r": 102.3,
+   "s_max": 1.47086608407,
+   "masala1_vs_modflow_max": 2.1062718236208866e-09,
+   "modflow_vs_laplas_nisbiy": 0.0068088164980797915,
+   "masala1_vs_laplas_nisbiy": 0.006808815466826155
+  },
+  {
+   "qatlam": 3,
+   "r": 10.74,
+   "s_max": 0.133860645715,
+   "masala1_vs_modflow_max": 2.7607784114369593e-10,
+   "modflow_vs_laplas_nisbiy": 0.003303166248463527,
+   "masala1_vs_laplas_nisbiy": 0.0033031650540915375
+  },
+  {
+   "qatlam": 3,
+   "r": 29.51,
+   "s_max": 0.133630660411,
+   "masala1_vs_modflow_max": 2.66253616376666e-10,
+   "modflow_vs_laplas_nisbiy": 0.0033039752043273678,
+   "masala1_vs_laplas_nisbiy": 0.0033039740477733915
+  },
+  {
+   "qatlam": 3,
+   "r": 102.3,
+   "s_max": 0.131653247589,
+   "masala1_vs_modflow_max": 2.2392647458513437e-10,
+   "modflow_vs_laplas_nisbiy": 0.0033300202284622564,
+   "masala1_vs_laplas_nisbiy": 0.003330019656935273
+  }
+ ]
+}

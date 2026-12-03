@@ -1,0 +1,1231 @@
+{
+  "asos_parametrlari": {
+    "T_m2_sut": [
+      200.0,
+      100.0,
+      300.0
+    ],
+    "S": [
+      0.0002,
+      0.0001,
+      0.0003
+    ],
+    "b_m": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "Kv_m_sut": [
+      0.002,
+      0.001
+    ],
+    "bq_m": [
+      5.0,
+      8.0
+    ],
+    "Ss_1_m": [
+      0.0001,
+      0.0001
+    ],
+    "M": 20,
+    "Q_m3_sut": 500.0,
+    "t_oxir_sut": 10.0,
+    "qadamlar": 175,
+    "vaqt_osishi": 1.05,
+    "tor_nx_ny": [
+      105,
+      105
+    ],
+    "K_h_a0_etalon_m_sut": 1e-12,
+    "a1_izotrop_holatida_Kh_Kv_ga_teng": true,
+    "nisbiy_farq_maxrajining_pastki_chegarasi_m": 1e-12,
+    "oyna_talimoti": "1-ajratuvchida, quduqdan sharqqa 150 m, radius 50 m; Kv va K_h 20 marta",
+    "qalinlik_talimoti": "ikkala ajratuvchining bq qiymati 20 yoki 30 m qilib o‘zgartirildi"
+  },
+  "asos_a1_modflow_masala1_yakinligi": {
+    "K_h_m_sut": 1e-12,
+    "eng_katta_absolyut_pasayish_farqi_m": 3.61236818235966e-09,
+    "1e_8_m_mezonidan_otdi": true,
+    "modflow_oqimlari_Flow_JA_Face_byudjetidan": true
+  },
+  "a_tasiri": {
+    "asos": {
+      "a_qiymatlari": [
+        1.0,
+        10.0,
+        100.0
+      ],
+      "umumiy_eng_katta_nisbiy_farq": [
+        0.0005341728048706219,
+        0.0054628626150989385,
+        0.05424992875326222
+      ],
+      "a_ortganda_farq_monoton_ortadimi": true
+    },
+    "oyna_20x": {
+      "a_qiymatlari": [
+        1.0,
+        10.0
+      ],
+      "umumiy_eng_katta_nisbiy_farq": [
+        0.0030456709540721094,
+        0.030070232351936663
+      ],
+      "a_ortganda_farq_monoton_ortadimi": true
+    }
+  },
+  "qalinlik_tasiri": [
+    {
+      "a": 1.0,
+      "bq_bir_xil_m": 20.0,
+      "asosdagi_ajratuvchilar_bq_m": [
+        5.0,
+        8.0
+      ],
+      "nisbiy_farq_nisbati_asosga": 4.286582526515282,
+      "bq2_kutilgan_nisbat_8m_asosga": 6.25,
+      "farq_asosdan_kattami": true
+    },
+    {
+      "a": 1.0,
+      "bq_bir_xil_m": 30.0,
+      "asosdagi_ajratuvchilar_bq_m": [
+        5.0,
+        8.0
+      ],
+      "nisbiy_farq_nisbati_asosga": 6.678866446346711,
+      "bq2_kutilgan_nisbat_8m_asosga": 14.0625,
+      "farq_asosdan_kattami": true
+    },
+    {
+      "a": 10.0,
+      "bq_bir_xil_m": 20.0,
+      "asosdagi_ajratuvchilar_bq_m": [
+        5.0,
+        8.0
+      ],
+      "nisbiy_farq_nisbati_asosga": 2.7037945057611577,
+      "bq2_kutilgan_nisbat_8m_asosga": 6.25,
+      "farq_asosdan_kattami": true
+    },
+    {
+      "a": 10.0,
+      "bq_bir_xil_m": 30.0,
+      "asosdagi_ajratuvchilar_bq_m": [
+        5.0,
+        8.0
+      ],
+      "nisbiy_farq_nisbati_asosga": 3.4787014567188375,
+      "bq2_kutilgan_nisbat_8m_asosga": 14.0625,
+      "farq_asosdan_kattami": true
+    }
+  ],
+  "holatlar": [
+    {
+      "holat": "a0_etalon_1e-12",
+      "a": 0.0,
+      "bq_m": [
+        5.0,
+        8.0
+      ],
+      "oyna_bor": false,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 1.2288239277316338e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.02814078949209,
+            "eng_katta_absolyut_farq_m": 4.5151757332995146e-10,
+            "modflow_eng_katta_pasayish_m": 0.353308441113
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 1.0244364621568477e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.02814078949209,
+            "eng_katta_absolyut_farq_m": 4.4618891914538494e-10,
+            "modflow_eng_katta_pasayish_m": 0.352274461285
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 5.8397817913297e-06,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.02814078949209,
+            "eng_katta_absolyut_farq_m": 4.144805054728806e-10,
+            "modflow_eng_katta_pasayish_m": 0.343662844092
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 2.52159507710658e-09,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.001919346919916,
+            "eng_katta_absolyut_farq_m": 3.61236818235966e-09,
+            "modflow_eng_katta_pasayish_m": 3.24693860321
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 4.756005373807397e-09,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.001734680210758,
+            "eng_katta_absolyut_farq_m": 3.3831065726630527e-09,
+            "modflow_eng_katta_pasayish_m": 2.43969716885
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 1.231009584929201e-08,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.002316842011378,
+            "eng_katta_absolyut_farq_m": 2.1062718236208866e-09,
+            "modflow_eng_katta_pasayish_m": 1.47086608407
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 3.6560902009983804e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.1640703387337,
+            "eng_katta_absolyut_farq_m": 2.7607784114369593e-10,
+            "modflow_eng_katta_pasayish_m": 0.133860645715
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 3.22788290536756e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.1640703387337,
+            "eng_katta_absolyut_farq_m": 2.66253616376666e-10,
+            "modflow_eng_katta_pasayish_m": 0.133630660411
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 2.0721878344845e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.1640703387337,
+            "eng_katta_absolyut_farq_m": 2.2392647458513437e-10,
+            "modflow_eng_katta_pasayish_m": 0.131653247589
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          1.2288239277316338e-05,
+          1.231009584929201e-08,
+          3.6560902009983804e-05
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 473.23703860109373,
+          "masala1_m3_sut": 473.23703857901086,
+          "absolyut_farq_m3_sut": 2.2082872419559862e-08,
+          "nisbiy_farq": 4.6663449008212996e-11
+        }
+      }
+    },
+    {
+      "holat": "asos",
+      "a": 1.0,
+      "bq_m": [
+        5.0,
+        8.0
+      ],
+      "oyna_bor": false,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0005341728048706219,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.0228042326557,
+            "eng_katta_absolyut_farq_m": 3.750618448378207e-05,
+            "modflow_eng_katta_pasayish_m": 0.35327093529
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.00025278517080864983,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.06702982180382,
+            "eng_katta_absolyut_farq_m": 3.071441931051799e-05,
+            "modflow_eng_katta_pasayish_m": 0.352243747227
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 8.982464441872732e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.378582838596,
+            "eng_katta_absolyut_farq_m": 2.211353187803189e-05,
+            "modflow_eng_katta_pasayish_m": 0.343640730905
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 5.288684606814335e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 8.226677483417,
+            "eng_katta_absolyut_farq_m": 0.0001716771381103932,
+            "modflow_eng_katta_pasayish_m": 3.24676692505
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 5.06414749537937e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 9.070112687499,
+            "eng_katta_absolyut_farq_m": 0.00012353461598957338,
+            "modflow_eng_katta_pasayish_m": 2.4395736331
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 4.508900704789736e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 6.631690102243404e-05,
+            "modflow_eng_katta_pasayish_m": 1.47079976616
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0005304674537339949,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.110416303529,
+            "eng_katta_absolyut_farq_m": 1.7424622785949806e-05,
+            "modflow_eng_katta_pasayish_m": 0.133843221221
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.00029681097316714984,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.1561641962239,
+            "eng_katta_absolyut_farq_m": 1.3863044598799723e-05,
+            "modflow_eng_katta_pasayish_m": 0.13361679749
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.00011452474779324011,
+            "eng_katta_nisbiy_farq_vaqti_sut": 1.111224426538,
+            "eng_katta_absolyut_farq_m": 9.442316151603292e-06,
+            "modflow_eng_katta_pasayish_m": 0.131643805377
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.0005341728048706219,
+          5.288684606814335e-05,
+          0.0005304674537339949
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 473.23703852138436,
+          "masala1_m3_sut": 473.23703857901086,
+          "absolyut_farq_m3_sut": 5.7626493799034506e-08,
+          "nisbiy_farq": 1.2177088669789424e-10
+        }
+      }
+    },
+    {
+      "holat": "asos",
+      "a": 10.0,
+      "bq_m": [
+        5.0,
+        8.0
+      ],
+      "oyna_bor": false,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0054628626150989385,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.0240423769871,
+            "eng_katta_absolyut_farq_m": 0.00036705158748373545,
+            "modflow_eng_katta_pasayish_m": 0.352941389887
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0025370062635583597,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.06702982180382,
+            "eng_katta_absolyut_farq_m": 0.0003068164593105216,
+            "modflow_eng_katta_pasayish_m": 0.351967645187
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0008993069066797543,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.378582838596,
+            "eng_katta_absolyut_farq_m": 0.00022101521987805128,
+            "modflow_eng_katta_pasayish_m": 0.343441829217
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0005129231158818793,
+            "eng_katta_nisbiy_farq_vaqti_sut": 8.638109290286,
+            "eng_katta_absolyut_farq_m": 0.0016644308581104106,
+            "modflow_eng_katta_pasayish_m": 3.24527417133
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0005054959915415014,
+            "eng_katta_nisbiy_farq_vaqti_sut": 9.070112687499,
+            "eng_katta_absolyut_farq_m": 0.001232549385989934,
+            "modflow_eng_katta_pasayish_m": 2.43846461833
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.00045096345682203606,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.0006630078610225798,
+            "modflow_eng_katta_pasayish_m": 1.4702030752
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.005042619793008001,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.09996874512189,
+            "eng_katta_absolyut_farq_m": 0.00016353839078595,
+            "modflow_eng_katta_pasayish_m": 0.133697107453
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.002756430912200762,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.1561641962239,
+            "eng_katta_absolyut_farq_m": 0.00013786495759879336,
+            "modflow_eng_katta_pasayish_m": 0.133492795577
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0011468470780589145,
+            "eng_katta_nisbiy_farq_vaqti_sut": 1.111224426538,
+            "eng_katta_absolyut_farq_m": 9.439411015157995e-05,
+            "modflow_eng_katta_pasayish_m": 0.131558853583
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.0054628626150989385,
+          0.0005129231158818793,
+          0.005042619793008001
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 473.2370385920726,
+          "masala1_m3_sut": 473.23703857901086,
+          "absolyut_farq_m3_sut": 1.306176500293077e-08,
+          "nisbiy_farq": 2.7600893289736626e-11
+        }
+      }
+    },
+    {
+      "holat": "asos",
+      "a": 100.0,
+      "bq_m": [
+        5.0,
+        8.0
+      ],
+      "oyna_bor": false,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.05424992875326222,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.01744371565801,
+            "eng_katta_absolyut_farq_m": 0.003215392506483783,
+            "modflow_eng_katta_pasayish_m": 0.350093048968
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.026112959280326115,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.06061592723052,
+            "eng_katta_absolyut_farq_m": 0.0029443528753105297,
+            "modflow_eng_katta_pasayish_m": 0.349330108771
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.009104706134268357,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.378582838596,
+            "eng_katta_absolyut_farq_m": 0.0021978874418780436,
+            "modflow_eng_katta_pasayish_m": 0.341464956995
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.004407546843746095,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.014248234228110501,
+            "modflow_eng_katta_pasayish_m": 3.23269036796
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.004786955069551269,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.011623081555989678,
+            "modflow_eng_katta_pasayish_m": 2.42807408616
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.004505709880508828,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.006597569111022494,
+            "modflow_eng_katta_pasayish_m": 1.46426851395
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.04623397471096384,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.07790413029805,
+            "eng_katta_absolyut_farq_m": 0.0013256261377859457,
+            "modflow_eng_katta_pasayish_m": 0.132535019706
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.02773426057791472,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.172371788369,
+            "eng_katta_absolyut_farq_m": 0.0012437616625987913,
+            "modflow_eng_katta_pasayish_m": 0.132386898872
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.011619107933034035,
+            "eng_katta_nisbiy_farq_vaqti_sut": 1.111224426538,
+            "eng_katta_absolyut_farq_m": 0.0009363549751515987,
+            "modflow_eng_katta_pasayish_m": 0.130716892718
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.05424992875326222,
+          0.004786955069551269,
+          0.04623397471096384
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 473.23703857614686,
+          "masala1_m3_sut": 473.23703857901086,
+          "absolyut_farq_m3_sut": 2.863998815882951e-09,
+          "nisbiy_farq": 6.051932926678805e-12
+        }
+      }
+    },
+    {
+      "holat": "qalin_20m",
+      "a": 1.0,
+      "bq_m": [
+        20.0,
+        20.0
+      ],
+      "oyna_bor": false,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0022897758114980653,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.3111137737246,
+            "eng_katta_absolyut_farq_m": 0.00010252849973266254,
+            "modflow_eng_katta_pasayish_m": 0.117205765957
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0015699771449873892,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.3111137737246,
+            "eng_katta_absolyut_farq_m": 8.163991409869398e-05,
+            "modflow_eng_katta_pasayish_m": 0.116948521202
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0007208147656784348,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.3111137737246,
+            "eng_katta_absolyut_farq_m": 5.07774950359724e-05,
+            "modflow_eng_katta_pasayish_m": 0.114561750308
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.00015511941385314888,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.0005359265014073245,
+            "modflow_eng_katta_pasayish_m": 3.45492861335
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.00015119437950290605,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.0004000730210371728,
+            "modflow_eng_katta_pasayish_m": 2.64608395069
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.00013352889874526294,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.0002221318318127441,
+            "modflow_eng_katta_pasayish_m": 1.66354874413
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0015274123799778076,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.4175883415842,
+            "eng_katta_absolyut_farq_m": 2.2545946118598947e-05,
+            "modflow_eng_katta_pasayish_m": 0.0337227124947
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0011065748479027922,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.4175883415842,
+            "eng_katta_absolyut_farq_m": 1.7573046847838003e-05,
+            "modflow_eng_katta_pasayish_m": 0.0336509660036
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0005550402886017672,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.4175883415842,
+            "eng_katta_absolyut_farq_m": 1.0670354166672502e-05,
+            "modflow_eng_katta_pasayish_m": 0.0329929595475
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.0022897758114980653,
+          0.00015511941385314888,
+          0.0015274123799778076
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 487.11660938749145,
+          "masala1_m3_sut": 487.11660938794773,
+          "absolyut_farq_m3_sut": 4.5628212319570594e-10,
+          "nisbiy_farq": 9.366999901100533e-13
+        }
+      }
+    },
+    {
+      "holat": "qalin_20m",
+      "a": 10.0,
+      "bq_m": [
+        20.0,
+        20.0
+      ],
+      "oyna_bor": false,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.01477045792443254,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.2962055628819,
+            "eng_katta_absolyut_farq_m": 0.0008366125687326587,
+            "modflow_eng_katta_pasayish_m": 0.116471681888
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.009766876649783677,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.7891597783632,
+            "eng_katta_absolyut_farq_m": 0.0007567788350986981,
+            "modflow_eng_katta_pasayish_m": 0.116273382281
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.004897327803744226,
+            "eng_katta_nisbiy_farq_vaqti_sut": 3.76767437084,
+            "eng_katta_absolyut_farq_m": 0.000506918974035972,
+            "modflow_eng_katta_pasayish_m": 0.114105608829
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0013539501025080219,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.004672200641407276,
+            "modflow_eng_katta_pasayish_m": 3.45079233921
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0014504479732437416,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.0038330277810372237,
+            "modflow_eng_katta_pasayish_m": 2.64265099593
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0013359101671927666,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.0022196831318128663,
+            "modflow_eng_katta_pasayish_m": 1.66155119283
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.010114232888762762,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.4175883415842,
+            "eng_katta_absolyut_farq_m": 0.0001865925233185961,
+            "modflow_eng_katta_pasayish_m": 0.0335586659175
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.006633823317707252,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.4175883415842,
+            "eng_katta_absolyut_farq_m": 0.0001659380930478377,
+            "modflow_eng_katta_pasayish_m": 0.0335026009574
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.003285001677839398,
+            "eng_katta_nisbiy_farq_vaqti_sut": 6.76776066042,
+            "eng_katta_absolyut_farq_m": 0.00010666886096667022,
+            "modflow_eng_katta_pasayish_m": 0.0328969610407
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.01477045792443254,
+          0.0014504479732437416,
+          0.010114232888762762
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 487.11660940321434,
+          "masala1_m3_sut": 487.11660938794773,
+          "absolyut_farq_m3_sut": 1.526660753370379e-08,
+          "nisbiy_farq": 3.134076572015787e-11
+        }
+      }
+    },
+    {
+      "holat": "qalin_30m",
+      "a": 1.0,
+      "bq_m": [
+        30.0,
+        30.0
+      ],
+      "oyna_bor": false,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.003567668823001306,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.7156090851076,
+            "eng_katta_absolyut_farq_m": 8.06984864657398e-05,
+            "modflow_eng_katta_pasayish_m": 0.0484190130579
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0026546678311629014,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.7156090851076,
+            "eng_katta_absolyut_farq_m": 6.420971766910727e-05,
+            "modflow_eng_katta_pasayish_m": 0.0482961253928
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0014561878726488395,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.7156090851076,
+            "eng_katta_absolyut_farq_m": 3.722174459146882e-05,
+            "modflow_eng_katta_pasayish_m": 0.047130874017
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.00017412348323733194,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.0006033084419514445,
+            "modflow_eng_katta_pasayish_m": 3.46483099657
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.000170136763272406,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.00045186640331884576,
+            "modflow_eng_katta_pasayish_m": 2.6559010212
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.00014800066918987877,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.0002475452533594602,
+            "modflow_eng_katta_pasayish_m": 1.67259550051
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.002471724487947815,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.82871569998,
+            "eng_katta_absolyut_farq_m": 8.308641766547296e-06,
+            "modflow_eng_katta_pasayish_m": 0.0072585760848
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0019354308838639446,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.82871569998,
+            "eng_katta_absolyut_farq_m": 6.402356704155766e-06,
+            "modflow_eng_katta_pasayish_m": 0.00723938490457
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0012316940941007617,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.82871569998,
+            "eng_katta_absolyut_farq_m": 3.641555282560792e-06,
+            "modflow_eng_katta_pasayish_m": 0.00706299365428
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.003567668823001306,
+          0.00017412348323733194,
+          0.002471724487947815
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 488.15172523063364,
+          "masala1_m3_sut": 488.1517252124926,
+          "absolyut_farq_m3_sut": 1.814106553865713e-08,
+          "nisbiy_farq": 3.7162760266976725e-11
+        }
+      }
+    },
+    {
+      "holat": "qalin_30m",
+      "a": 10.0,
+      "bq_m": [
+        30.0,
+        30.0
+      ],
+      "oyna_bor": false,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.019003668136999555,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.7891597783632,
+            "eng_katta_absolyut_farq_m": 0.0006170648752657423,
+            "modflow_eng_katta_pasayish_m": 0.0478826466691
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.014136308812468787,
+            "eng_katta_nisbiy_farq_vaqti_sut": 1.811299284491,
+            "eng_katta_absolyut_farq_m": 0.0005654950247691096,
+            "modflow_eng_katta_pasayish_m": 0.0477948400857
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.007980085682074317,
+            "eng_katta_nisbiy_farq_vaqti_sut": 7.834837667351,
+            "eng_katta_absolyut_farq_m": 0.0003712314206914674,
+            "modflow_eng_katta_pasayish_m": 0.0467968643409
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0014863066136725379,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.005143053771951234,
+            "modflow_eng_katta_pasayish_m": 3.46029125124
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.001608364388762626,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.00426552287331905,
+            "modflow_eng_katta_pasayish_m": 2.65208736473
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0014807558158034173,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 0.002473409553359396,
+            "modflow_eng_katta_pasayish_m": 1.67036963621
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.013586679640779465,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.82871569998,
+            "eng_katta_absolyut_farq_m": 6.576658391654715e-05,
+            "modflow_eng_katta_pasayish_m": 0.00720111814265
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.009924825975751757,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.82871569998,
+            "eng_katta_absolyut_farq_m": 5.8837950564155986e-05,
+            "modflow_eng_katta_pasayish_m": 0.00718694931071
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.005182109244938511,
+            "eng_katta_nisbiy_farq_vaqti_sut": 10.0,
+            "eng_katta_absolyut_farq_m": 3.6431284752560904e-05,
+            "modflow_eng_katta_pasayish_m": 0.00703020392481
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.019003668136999555,
+          0.001608364388762626,
+          0.013586679640779465
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 488.15172521179056,
+          "masala1_m3_sut": 488.1517252124926,
+          "absolyut_farq_m3_sut": 7.02016222930979e-10,
+          "nisbiy_farq": 1.4381107075395477e-12
+        }
+      }
+    },
+    {
+      "holat": "oyna_20x",
+      "a": 1.0,
+      "bq_m": [
+        5.0,
+        8.0
+      ],
+      "oyna_bor": true,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.002711554139703801,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.01324361032452,
+            "eng_katta_absolyut_farq_m": 4.5239616859038545e-05,
+            "modflow_eng_katta_pasayish_m": 0.396943538791
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.002747613468707673,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.01324361032452,
+            "eng_katta_absolyut_farq_m": 3.9622358770807775e-05,
+            "modflow_eng_katta_pasayish_m": 0.400243520009
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0030456709540721094,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.01651979329465,
+            "eng_katta_absolyut_farq_m": 6.590993056909689e-05,
+            "modflow_eng_katta_pasayish_m": 0.422245035739
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 5.9621753169001664e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 7.106246626139,
+            "eng_katta_absolyut_farq_m": 0.00018904723726675954,
+            "modflow_eng_katta_pasayish_m": 3.1738618776
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 6.130271448978272e-05,
+            "eng_katta_nisbiy_farq_vaqti_sut": 6.76776066042,
+            "eng_katta_absolyut_farq_m": 0.00014431293014149915,
+            "modflow_eng_katta_pasayish_m": 2.35815658128
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0002401943159732667,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.05209562198305,
+            "eng_katta_absolyut_farq_m": 0.00014297067462920587,
+            "modflow_eng_katta_pasayish_m": 1.32854409875
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0005634459411406962,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.1486345366907,
+            "eng_katta_absolyut_farq_m": 1.7081496931192763e-05,
+            "modflow_eng_katta_pasayish_m": 0.12965956764
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.00033820030359937517,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.1486345366907,
+            "eng_katta_absolyut_farq_m": 1.3465223579783858e-05,
+            "modflow_eng_katta_pasayish_m": 0.129384388641
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0001403188865534037,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.4175883415842,
+            "eng_katta_absolyut_farq_m": 8.68960444036504e-06,
+            "modflow_eng_katta_pasayish_m": 0.127265258546
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.0030456709540721094,
+          0.0002401943159732667,
+          0.0005634459411406962
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 473.2146212485648,
+          "masala1_m3_sut": 473.2146198709835,
+          "absolyut_farq_m3_sut": 1.3775813272332016e-06,
+          "nisbiy_farq": 2.911113193414202e-09
+        }
+      },
+      "oyna": {
+        "modflow_1_qatlam_markaz_pasayishi_m": 0.425782265396,
+        "modflow_1_qatlam_quduq_tomon_chekka_pasayishi_m": 0.422245035739,
+        "masala1_1_qatlam_markaz_pasayishi_m": 0.4258081515380551,
+        "masala1_1_qatlam_quduq_tomon_chekka_pasayishi_m": 0.42229059945263986,
+        "modflow_chekka_markazdan_kattami": false,
+        "masala1_chekka_markazdan_kattami": false,
+        "koordinatalar_m": {
+          "markaz": [
+            22110.433486253285,
+            21960.433486253285
+          ],
+          "quduq_tomon_chekka": [
+            22060.433486253285,
+            21960.433486253285
+          ]
+        },
+        "gorizontal_oqim": {
+          "chekka_halqa_max_abs_yuz_oqimi_m3_sut": 0.00038406122440558043,
+          "markaz_max_abs_yuz_oqimi_m3_sut": 0.00023164562282981162,
+          "oyna_chegarasidan_jami_abs_oqim_m3_sut": 0.011782926663334341
+        }
+      }
+    },
+    {
+      "holat": "oyna_20x",
+      "a": 10.0,
+      "bq_m": [
+        5.0,
+        8.0
+      ],
+      "oyna_bor": true,
+      "taqqoslash": {
+        "nuqtalar": [
+          {
+            "qatlam": 1,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.02633696290270427,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.009952717893806,
+            "eng_katta_absolyut_farq_m": 0.00044223987185898483,
+            "modflow_eng_katta_pasayish_m": 0.396546538536
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.02668077301031394,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.009952717893806,
+            "eng_katta_absolyut_farq_m": 0.0003933603867707913,
+            "modflow_eng_katta_pasayish_m": 0.399889781981
+          },
+          {
+            "qatlam": 1,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.030070232351936663,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.01324361032452,
+            "eng_katta_absolyut_farq_m": 0.0005363005832677188,
+            "modflow_eng_katta_pasayish_m": 0.421845278535
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.0005783266381066108,
+            "eng_katta_nisbiy_farq_vaqti_sut": 7.106246626139,
+            "eng_katta_absolyut_farq_m": 0.0018330948172664563,
+            "modflow_eng_katta_pasayish_m": 3.17221783002
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0006096530333734706,
+            "eng_katta_nisbiy_farq_vaqti_sut": 6.44539307402,
+            "eng_katta_absolyut_farq_m": 0.0014343276401413974,
+            "modflow_eng_katta_pasayish_m": 2.35686656657
+          },
+          {
+            "qatlam": 2,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0021520286288253827,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.0470701677559,
+            "eng_katta_absolyut_farq_m": 0.0012949824405825705,
+            "modflow_eng_katta_pasayish_m": 1.32738094481
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 10.0,
+            "r_haqiqiy_m": 10.735756250000122,
+            "eng_katta_nisbiy_farq": 0.005168973939816816,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.110416303529,
+            "eng_katta_absolyut_farq_m": 0.0001600770419311892,
+            "modflow_eng_katta_pasayish_m": 0.129516572095
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 30.0,
+            "r_haqiqiy_m": 29.512661029726587,
+            "eng_katta_nisbiy_farq": 0.0030486319323132583,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.255606807083,
+            "eng_katta_absolyut_farq_m": 0.00013385844857977114,
+            "modflow_eng_katta_pasayish_m": 0.129263995416
+          },
+          {
+            "qatlam": 3,
+            "r_nominal_m": 100.0,
+            "r_haqiqiy_m": 102.29788335133344,
+            "eng_katta_nisbiy_farq": 0.0013099796025814688,
+            "eng_katta_nisbiy_farq_vaqti_sut": 0.4175883415842,
+            "eng_katta_absolyut_farq_m": 8.699375144036181e-05,
+            "modflow_eng_katta_pasayish_m": 0.127186954399
+          }
+        ],
+        "qatlamlar_boyicha_eng_katta_nisbiy_farq": [
+          0.030070232351936663,
+          0.0021520286288253827,
+          0.005168973939816816
+        ],
+        "oqim": {
+          "vaqt_sut": 10.0,
+          "modflow_m3_sut": 473.21463134634416,
+          "masala1_m3_sut": 473.2146198709835,
+          "absolyut_farq_m3_sut": 1.1475360679469304e-05,
+          "nisbiy_farq": 2.424980108248286e-08
+        }
+      },
+      "oyna": {
+        "modflow_1_qatlam_markaz_pasayishi_m": 0.425546548047,
+        "modflow_1_qatlam_quduq_tomon_chekka_pasayishi_m": 0.421845278535,
+        "masala1_1_qatlam_markaz_pasayishi_m": 0.4258081515380551,
+        "masala1_1_qatlam_quduq_tomon_chekka_pasayishi_m": 0.42229059945263986,
+        "modflow_chekka_markazdan_kattami": false,
+        "masala1_chekka_markazdan_kattami": false,
+        "koordinatalar_m": {
+          "markaz": [
+            22110.433486253285,
+            21960.433486253285
+          ],
+          "quduq_tomon_chekka": [
+            22060.433486253285,
+            21960.433486253285
+          ]
+        },
+        "gorizontal_oqim": {
+          "chekka_halqa_max_abs_yuz_oqimi_m3_sut": 0.0038165657927273083,
+          "markaz_max_abs_yuz_oqimi_m3_sut": 0.002307835129795222,
+          "oyna_chegarasidan_jami_abs_oqim_m3_sut": 0.11572202621253776
+        }
+      }
+    }
+  ]
+}

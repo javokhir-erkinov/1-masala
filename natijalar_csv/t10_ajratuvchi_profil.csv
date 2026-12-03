@@ -1,0 +1,581 @@
+﻿panel,element,nom,x,y,z,x_nom,y_nom
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",3.2577673891864833e-10,0.03125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",2.5559216965120868e-09,0.09375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",1.6905680411127832e-08,0.15625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",1.0840959419056162e-07,0.21875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",6.733347710508042e-07,0.28125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",4.033135613923378e-06,0.34375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",2.3176867578911242e-05,0.40625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",0.00012699555166051368,0.46875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",0.0006586000170258899,0.53125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",0.0032035542163662,0.59375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",0.014453802262885063,0.65625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",0.05965112406029505,0.71875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",0.22123367234213376,0.78125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",0.7207362660998093,0.84375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",2.002526272456107,0.90625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=5$ sut
+($t/t_{c,1}=0{,}006$)",4.5719100587767905,0.96875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.0013529329693504621,0.03125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.004695470290123183,0.09375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.010503630049282009,0.15625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.02147360673946963,0.21875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.04213301753317822,0.28125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.07999661589366625,0.34375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.1470139821527816,0.40625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.26112629663526477,0.46875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.4474641283265157,0.53125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",0.7383794715431726,0.59375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",1.1712714997654565,0.65625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",1.7833070638710051,0.71875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",2.602931407917662,0.78125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",3.6395545988004887,0.84375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",4.874514962589814,0.90625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=30$ sut
+($t/t_{c,1}=0{,}033$)",6.25734414456379,0.96875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",0.10779043058599669,0.03125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",0.3128588380123425,0.09375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",0.5310138838869634,0.15625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",0.7703040995254966,0.21875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",1.038253774154363,0.28125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",1.3416259830048567,0.34375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",1.6861723497766583,0.40625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",2.076377950706952,0.46875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",2.515216057999579,0.53125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",3.003932576978496,0.59375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",3.5418830416491733,0.65625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",4.126445120671415,0.71875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",4.7530263532991714,0.78125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",5.415180367324053,0.84375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",6.104835727693223,0.90625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=120$ sut
+($t/t_{c,1}=0{,}133$)",6.812630886967408,0.96875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",0.25182861665734535,0.03125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",0.6811371015075558,0.09375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",1.1117827579973465,0.15625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",1.5444493465521312,0.21875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",1.9797510556544786,0.28125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",2.418210174639464,0.34375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",2.860238070523808,0.40625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",3.306120179057851,0.46875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",3.7560055727323167,0.53125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",4.2099014996403294,0.59375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",4.667673103146187,0.65625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",5.129048340098102,0.71875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",5.5936279220350364,0.78125,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",6.06089991674124,0.84375,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",6.5302584736557705,0.90625,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+a,chiziq,"$t=365$ sut
+($t/t_{c,1}=0{,}406$)",7.0010259826322585,0.96875,,"$u_1(\zeta,0)-u_1(\zeta,t)$, m",$\zeta/b'_1$
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.02,0.010963459897894457,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.04240000000000001,0.010963459897894457,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.06748800000000002,0.010963459897895215,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.09558656000000003,0.010963459897895973,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.12705694720000005,0.010963459897896731,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.16230378086400007,0.010963459897895215,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.2017802345676801,0.010963459897894457,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.24599386271580173,0.010963459897895215,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.29551312624169795,0.010963459897894457,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.35097470139070175,0.010963459897893699,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.413091665557586,0.010963459897894457,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.4826626654244963,0.010963459897894457,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.5605821852754359,0.01096345989789294,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.6478520475084882,0.010963459897892184,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.7455942932095069,0.010963459897891424,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.8550656083946477,0.010963459897892184,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),0.9776734814020056,0.010963459897891424,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),1.1149942991702464,0.010963459897889152,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),1.268793615070676,0.010963459897890668,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),1.4410488488791573,0.010963459897890668,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),1.6339747107446563,0.010963459897891424,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),1.850051676034015,0.010963459897892184,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),2.0920578771580973,0.010963459897893699,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),2.3631048224170694,0.01096345989790052,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),2.666677401107118,0.010963459897924775,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),3.0066786892399726,0.010963459898044524,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),3.3874801319487697,0.0109634598985834,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),3.8139777477826224,0.010963459900926864,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),4.291655077516538,0.010963459910694837,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),4.826653686818522,0.010963459949684116,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),5.0,0.010963459966074727,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),5.194147870763255,0.010963459990609105,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),5.411593486018101,0.010963460028535033,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),5.655132575103528,0.010963460089221826,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),5.9278963548792065,0.010963460189956701,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),6.233391788227967,0.010963460363658063,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),6.575546673578578,0.010963460674998564,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),6.958760145171262,0.010963461254827203,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),7.387959233355069,0.010963462374941932,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),7.868662212120933,0.01096346461275516,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),8.4070495483387,0.010963469216730271,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),9.010043364902598,0.01096347891888854,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),9.685396439454166,0.01096349973281273,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),10.441791882951922,0.010963544886905463,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),11.288954779669407,0.010963643271250021,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),12.23777722399299,0.010963857122474868,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),13.300458361635405,0.01096431787396644,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),14.49066123579491,0.010965296049612334,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),15.823688454853555,0.010967331444376213,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),17.31667894019924,0.010971463210082676,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),18.988828283786404,0.010979613025482043,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),20.861635548604028,0.010995181575380382,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),22.861635548604028,0.011021928221299125,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),24.861635548604028,0.01106173409547864,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),26.861635548604028,0.011117549232485544,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),28.861635548604028,0.011192196503848208,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),30.0,0.011241284984014327,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),31.274968185563488,0.011305200967646365,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),32.7029325533946,0.011388833216913858,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),34.302252645365435,0.011498627369696047,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),36.09349114837278,0.01164297688872163,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),38.09349114837278,0.01183196387753848,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),40.09349114837278,0.012049487173968221,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),42.09349114837278,0.012295852092384697,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),44.09349114837278,0.012570979836434617,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),46.09349114837278,0.012874447861173999,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),48.09349114837278,0.013205534411711142,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),50.09349114837278,0.013563264489159035,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),52.09349114837278,0.013946455146788897,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),54.09349114837278,0.01435375860274007,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),56.09349114837278,0.014783702151596573,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),58.09349114837278,0.015234724260695505,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),60.09349114837278,0.01570520655288798,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),62.09349114837278,0.016193501615036895,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),64.09349114837278,0.016697956742388366,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),66.09349114837278,0.01721693384541898,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),68.09349114837278,0.017748825818767577,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),70.09349114837278,0.018292069711941774,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),72.09349114837278,0.018845157056598512,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),74.09349114837278,0.019406641702971683,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),76.09349114837278,0.01997514550335912,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),78.09349114837278,0.020549362158485567,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),80.09349114837278,0.02112805951565709,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),82.09349114837278,0.021710080578913372,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),84.09349114837278,0.022294343462106098,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),86.09349114837278,0.0228798404875018,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),88.09349114837278,0.023465636605708367,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),90.09349114837278,0.024050867287967324,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),92.09349114837278,0.0246347360194045,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),94.09349114837278,0.025216511501712374,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),96.09349114837278,0.025795524655935275,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),98.09349114837278,0.026371165500430987,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),100.09349114837278,0.026942879965558858,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),102.09349114837278,0.02751016669496039,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),104.09349114837278,0.028072573873326595,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),106.09349114837278,0.028629696112083516,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),108.09349114837278,0.02918117141730363,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),110.09349114837278,0.029726678258087606,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),112.09349114837278,0.030265932748781473,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),114.09349114837278,0.030798685954218852,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),116.09349114837278,0.031324721323815086,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),118.09349114837278,0.03184385225761541,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),120.0,0.03233230337633358,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),122.0,0.032837515436178064,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),124.0,0.03333542479132727,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),126.0,0.033825942014626284,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),128.0,0.03430899749517948,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),130.0,0.03478453976035553,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),132.0,0.035252533910804684,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),134.0,0.03571296016315122,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),136.0,0.036165812494983435,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),138.0,0.03661109738659434,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),140.0,0.037048832654089286,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),142.0,0.03747904636848413,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),144.0,0.037901775855554355,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),146.0,0.03831706677140497,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),148.0,0.03872497224886198,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),150.0,0.0391255521100508,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),152.0,0.03951887214071121,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),154.0,0.03990500342200903,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),156.0,0.040284021715874585,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),158.0,0.04065600690007386,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),160.0,0.0410210424494782,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),162.0,0.041379214960174215,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),164.0,0.041730613713312624,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),166.0,0.042075330275722536,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),168.0,0.04241345813459778,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),170.0,0.04274509236366233,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),172.0,0.043070329318456974,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),174.0,0.04338926635850612,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),176.0,0.04370200159431836,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),178.0,0.04400863365728204,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),180.0,0.044309261490686064,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),182.0,0.04460398416021993,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),184.0,0.04489290068239143,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),186.0,0.045176109869472236,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),188.0,0.045453710189632,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),190.0,0.045725799641037006,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),192.0,0.045992475638830306,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),194.0,0.04625383491389281,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),196.0,0.0465099734224547,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),198.0,0.046760986265661206,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),200.0,0.04700696761826294,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),202.0,0.04724801066569853,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),204.0,0.04748420754880272,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),206.0,0.047715649315578805,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),208.0,0.04794242587938167,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),210.0,0.04816462598296767,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),212.0,0.04838233716792805,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),214.0,0.048595645749010145,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),216.0,0.04880463679292158,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),218.0,0.049009394101199935,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),220.0,0.04921000019679165,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),222.0,0.04940653631400664,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),224.0,0.0495990823915425,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),226.0,0.04978771706827199,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),228.0,0.04997251768155972,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),230.0,0.05015356026786018,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),232.0,0.050330919565356,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),234.0,0.050504669018462206,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),236.0,0.050674880783991134,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),238.0,0.05084162573881865,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),240.0,0.05100497348888287,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),242.0,0.0511649923793766,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),244.0,0.05132174950600454,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),246.0,0.051475310727183414,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),248.0,0.051625740677067516,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),250.0,0.05177310277930777,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),252.0,0.051917459261439945,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),254.0,0.052058871169831496,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),256.0,0.05219739838509592,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),258.0,0.05233309963791271,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),260.0,0.052466032525177675,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),262.0,0.05259625352644283,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),264.0,0.05272381802058438,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),266.0,0.0528487803026178,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),268.0,0.052971193600677306,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),270.0,0.053091110093072685,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),272.0,0.05320858092540675,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),274.0,0.05332365622769733,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),276.0,0.053436385131515184,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),278.0,0.05354681578706732,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),280.0,0.05365499538023338,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),282.0,0.05376097014950953,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),284.0,0.053864785402855275,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),286.0,0.05396648553442219,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),288.0,0.0540661140411612,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),290.0,0.05416371353924129,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),292.0,0.05425932578035675,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),294.0,0.054352991667825944,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),296.0,0.05444475127253024,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),298.0,0.05453464384864674,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),300.0,0.0546227078491999,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),302.0,0.05470898094139102,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),304.0,0.05479350002174139,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),306.0,0.05487630123100265,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),308.0,0.05495741996886712,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),310.0,0.05503689090844394,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),312.0,0.055114748010518425,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),314.0,0.055191024537590845,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),316.0,0.05526575306769397,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),318.0,0.05533896550797257,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),320.0,0.05541069310804914,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),322.0,0.05548096647315181,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),324.0,0.055549815577032854,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),326.0,0.05561726977465241,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),328.0,0.055683357814632475,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),330.0,0.055748107851513094,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),332.0,0.05581154745775545,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),334.0,0.055873703635553135,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),336.0,0.05593460282841761,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),338.0,0.05599427093254007,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),340.0,0.0560527333079555,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),342.0,0.05611001478949447,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),344.0,0.05616613969751067,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),346.0,0.056221131848428745,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),348.0,0.05627501456507313,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),350.0,0.05632781068680288,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),352.0,0.05637954257945012,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),354.0,0.05643023214505926,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),356.0,0.05647990083145487,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),358.0,0.056528569641580664,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),360.0,0.056576259142708904,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),362.0,0.05662298947542467,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),364.0,0.05666878036244194,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{+}_1$ (yuqori chegara),365.0,0.0566914433832532,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.02,0.4954607671911954,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.04240000000000001,0.5805567860450105,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.06748800000000002,0.6282354791599635,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.09558656000000003,0.6643795331006357,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.12705694720000005,0.6946417643614199,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.16230378086400007,0.7210197382278455,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.2017802345676801,0.7443138364330082,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.24599386271580173,0.7647716972452959,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.29551312624169795,0.7823284717138435,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.35097470139070175,0.7967317425251277,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.413091665557586,0.8076278261912686,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.4826626654244963,0.8146313869567545,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.5605821852754359,0.8173844026753647,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.6478520475084882,0.8156058546891912,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.7455942932095069,0.8091318886720368,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.8550656083946477,0.7979452783066673,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),0.9776734814020056,0.782192495509507,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),1.1149942991702464,0.7621867630461425,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),1.268793615070676,0.7383962872378292,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),1.4410488488791573,0.7114183461817202,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),1.6339747107446563,0.6819417227983122,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),1.850051676034015,0.6507016717349332,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),2.0920578771580973,0.6184327373215255,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),2.3631048224170694,0.5858249632229474,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),2.666677401107118,0.5534882538906072,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),3.0066786892399726,0.5219280435513622,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),3.3874801319487697,0.49153340852579125,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),3.8139777477826224,0.4625768193961418,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),4.291655077516538,0.43522328363726465,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),4.826653686818522,0.4095458815678019,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),5.0,0.401703020116773,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),5.194147870763255,0.39346234906799393,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),5.411593486018101,0.38484615554479623,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),5.655132575103528,0.3758819941663952,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),5.9278963548792065,0.3666020945235933,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),6.233391788227967,0.3570425713220963,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),6.575546673578578,0.3472424892349041,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),6.958760145171262,0.33724284956517103,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),7.387959233355069,0.3270855730861604,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),7.868662212120933,0.31681255127191393,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),8.4070495483387,0.30646482664496755,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),9.010043364902598,0.2960819440421608,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),9.685396439454166,0.28570149163946024,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),10.441791882951922,0.275358827475942,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),11.288954779669407,0.26508696747449034,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),12.23777722399299,0.25491659679263723,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),13.300458361635405,0.24487615863879378,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),14.49066123579491,0.2349919732909685,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),15.823688454853555,0.22528834440093834,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),17.31667894019924,0.2157876190322918,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),18.988828283786404,0.2065101813129623,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),20.861635548604028,0.1974743756121355,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),22.861635548604028,0.18905631265747236,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),24.861635548604028,0.18163650925255903,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),26.861635548604028,0.17503801866823135,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),28.861635548604028,0.1691240347099737,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),30.0,0.1659578956785943,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),31.274968185563488,0.16263655132817195,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),32.7029325533946,0.1591674296328055,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),34.302252645365435,0.15555989826016078,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),36.09349114837278,0.1518251723964238,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),38.09349114837278,0.14798713300155478,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),40.09349114837278,0.1444401565787094,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),42.09349114837278,0.1411499455007788,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),44.09349114837278,0.13808750800637312,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),46.09349114837278,0.1352281624801867,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),48.09349114837278,0.13255075868519536,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),50.09349114837278,0.13003706259709627,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),52.09349114837278,0.12767126601209725,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),54.09349114837278,0.1254395923098146,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),56.09349114837278,0.1233299770316694,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),58.09349114837278,0.12133180719056023,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),60.09349114837278,0.11943570706693701,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),62.09349114837278,0.11763336108261152,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),64.09349114837278,0.11591736646018982,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),66.09349114837278,0.11428110997086188,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),68.09349114837278,0.11271866428567288,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),70.09349114837278,0.11122470037491931,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),72.09349114837278,0.10979441311847153,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),74.09349114837278,0.1084234578488713,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),76.09349114837278,0.10710789598715904,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),78.09349114837278,0.10584414827708884,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),80.09349114837278,0.10462895439772334,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),82.09349114837278,0.103459337953542,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),84.09349114837278,0.10233257601692533,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),86.09349114837278,0.10124617253995628,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),88.09349114837278,0.10019783506746269,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),90.09349114837278,0.09918545427706589,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),92.09349114837278,0.09820708594870894,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),94.09349114837278,0.09726093502919639,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),96.09349114837278,0.09634534150938937,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),98.09349114837278,0.09545876787468956,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),100.09349114837278,0.09459978792544273,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),102.09349114837278,0.09376707679365306,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),104.09349114837278,0.09295940200753193,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),106.09349114837278,0.09217561547638903,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),108.09349114837278,0.09141464628616783,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),110.09349114837278,0.09067549421073864,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),112.09349114837278,0.08995722385695028,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),114.09349114837278,0.08925895937211294,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),116.09349114837278,0.08857987965177964,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),118.09349114837278,0.0879192139936284,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),120.0,0.08730553518196264,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),122.0,0.08667880137493018,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),124.0,0.08606846257285534,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),126.0,0.08547391200706746,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),128.0,0.0848945769138542,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),130.0,0.08432991603486016,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),132.0,0.08377941732986982,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),134.0,0.08324259588166835,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),136.0,0.08271899197491621,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),138.0,0.08220816933296153,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),140.0,0.0817097134981005,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),142.0,0.08122323034241996,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),144.0,0.08074834469753872,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),146.0,0.08028469909273667,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),148.0,0.07983195259207984,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),150.0,0.0793897797219203,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),152.0,0.07895786948112649,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),154.0,0.07853592442694396,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),156.0,0.07812365983020603,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),158.0,0.07772080289407729,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),160.0,0.07732709203109872,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),162.0,0.07694227619373198,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),164.0,0.07656611425406823,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),166.0,0.07619837442873101,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),168.0,0.07583883374529743,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),170.0,0.07548727754698158,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),172.0,0.0751434990325178,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),174.0,0.07480729882846086,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),176.0,0.07447848459136631,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),178.0,0.07415687063754414,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),180.0,0.07384227759819699,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),182.0,0.07353453209805405,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),184.0,0.0732334664556265,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),186.0,0.0729389184034729,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),188.0,0.07265073082696973,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),190.0,0.07236875152012734,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),192.0,0.07209283295724807,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),194.0,0.0718228320791915,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),196.0,0.0715586100931686,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),198.0,0.07130003228506705,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),200.0,0.07104696784340112,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),202.0,0.07079928969398679,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),204.0,0.0705568743446285,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),206.0,0.07031960173903978,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),208.0,0.07008735511935583,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),210.0,0.06986002089661004,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),212.0,0.06963748852864039,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),214.0,0.06941965040484055,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),216.0,0.06920640173735212,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),218.0,0.0689976404581849,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),220.0,0.0687932671218842,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),222.0,0.06859318481335626,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),224.0,0.06839729906051578,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),226.0,0.06820551775140302,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),228.0,0.06801775105549003,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),230.0,0.06783391134888613,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),232.0,0.06765391314320027,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),234.0,0.06747767301780301,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),236.0,0.06730510955528113,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),238.0,0.06713614327988655,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),240.0,0.06697069659875449,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),242.0,0.0668086937457747,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),244.0,0.06665006072789008,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),246.0,0.06649472527372154,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),248.0,0.06634261678434958,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),250.0,0.06619366628613307,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),252.0,0.0660478063854445,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),254.0,0.06590497122522872,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),256.0,0.06576509644321694,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),258.0,0.0656281191317915,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),260.0,0.065493977799343,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),262.0,0.06536261233305785,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),264.0,0.0652339639630668,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),266.0,0.06510797522785841,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),268.0,0.06498458994092478,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),270.0,0.06486375315855222,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),272.0,0.06474541114867861,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),274.0,0.06462951136082362,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),276.0,0.06451600239698602,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),278.0,0.06440483398346639,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),280.0,0.06429595694361334,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),282.0,0.06418932317138418,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),284.0,0.064084885605749,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),286.0,0.06398259820585092,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),288.0,0.06388241592691202,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),290.0,0.06378429469685103,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),292.0,0.06368819139357014,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),294.0,0.06359406382290292,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),296.0,0.06350187069717056,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),298.0,0.06341157161435074,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),300.0,0.06332312703781061,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),302.0,0.06323649827658945,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),304.0,0.06315164746622069,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),306.0,0.06306853755005401,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),308.0,0.06298713226107527,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),310.0,0.06290739610419792,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),312.0,0.06282929433901473,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),314.0,0.0627527929629836,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),316.0,0.0626778586950392,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),318.0,0.06260445895962864,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),320.0,0.06253256187112052,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),322.0,0.06246213621862277,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),324.0,0.06239315145116735,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),326.0,0.062325577663232254,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),328.0,0.06225938558064891,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),330.0,0.06219454654682598,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),332.0,0.062131032509292555,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),334.0,0.06206881600658411,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),336.0,0.062007870155431424,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),338.0,0.06194816863822326,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),340.0,0.06188968569080468,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),342.0,0.06183239609051421,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),344.0,0.06177627514453358,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),346.0,0.061721298678478816,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),348.0,0.06166744302526846,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),350.0,0.061614685014233526,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),352.0,0.06156300196048051,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),354.0,0.06151237165449592,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),356.0,0.061462772351980756,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),358.0,0.06141418276391088,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),360.0,0.06136658204682817,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),362.0,0.0613199497933427,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),364.0,0.061274266022844213,,"$t$, sut","pastga oqim, mm/sut"
+b,chiziq,$q^{-}_1$ (pastki chegara),365.0,0.06125165878722631,,"$t$, sut","pastga oqim, mm/sut"

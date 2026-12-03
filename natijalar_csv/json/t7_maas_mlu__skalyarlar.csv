@@ -1,0 +1,15 @@
+﻿kalit,qiymat
+maas.r,10.694352432086362
+maas.max_farq_etalon,0.09261302224820023
+maas.nqadam,217
+maas.balans,5.042298614853689e-14
+maas.t,0.0001;0.001;0.01;0.1;1.0;5.0
+mlu.nqadam,120
+mlu.nuqtalar.5.01.r_tor,4.70513441015629
+mlu.nuqtalar.5.01.sonli,0.31480434052275097
+mlu.nuqtalar.5.01.etalon_r_tor,0.31493471775705123
+mlu.nuqtalar.15.85.r_tor,15.588396211280838
+mlu.nuqtalar.15.85.sonli,0.051734092660526684
+mlu.nuqtalar.15.85.etalon_r_tor,0.05187517803255891
+mlu.manba.5.01,0.29826
+mlu.manba.15.85,0.05

@@ -1,0 +1,13 @@
+1-rasm: uch qatlamli tizim sxemasi <- natijalar/sxemalar/rasm1_sxema_uz.png (t0_sxema.py)
+2-rasm: Dalem tajribasi <- natijalar/grafiklar/t4_dalem.png (t4_dalem.py)
+3-rasm: filtratsiya koeffitsiyentlari maydonlari <- natijalar/2D/t10_K_maydonlar.png (t10_maydonlar_profil.py)
+4-rasm: qalin gilli ajratuvchilar: pasayish va suv manbalari <- natijalar/grafiklar/t6_qalin_ajratuvchi.png (t6_qalin_ajratuvchi.py)
+5-rasm: bir yildan keyingi pasayish xaritalari <- natijalar/2D/t10_pasayish_xarita.png (t10_maydonlar_profil.py)
+6-rasm: 1-ajratuvchi ichidagi profil va oqimlar <- natijalar/grafiklar/t10_ajratuvchi_profil.png (t10_maydonlar_profil.py)
+7-rasm: bosimsiz qatlam sathining kechikishi <- natijalar/grafiklar/t12_sath_kechikishi.png (t12_sath_kechikishi.py)
+jadval: jadval_2.csv
+jadval: jadval_3.csv
+jadval: jadval_4.csv
+jadval: jadval_6.csv
+jadval: jadval_tekshiruv.csv
+jadval: jadvallar.md

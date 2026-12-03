@@ -1,0 +1,542 @@
+{
+ "variantlar": {
+  "asos": {
+   "variant": "asos",
+   "parametrlar_va_qadamlar": {
+    "E0_m_sut": 0.0015,
+    "z_yer_m": 20.0,
+    "tau0_sut": 0.02,
+    "tau_osish": 1.12,
+    "tau_max_sut": 2.0,
+    "vaqt_oxiri_sut": 365.0,
+    "K1_linza_nisbat": 0.25,
+    "quduqlar_Q_m3_sut": [
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 30,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 50,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 12,
+      "i": 40,
+      "Q": 600.0
+     },
+     {
+      "qatlam": 2,
+      "j": 28,
+      "i": 40,
+      "Q": 1000.0
+     }
+    ],
+    "quduq_sarfi_jami_m3_sut": 3200.0,
+    "qadamlar_soni": 215,
+    "eng_katta_qadam_sut": 2.0,
+    "boshlangich_h_quduqsiz_statsionar": true,
+    "t6_asos_parametrlariga_moslik": {
+     "bosimsiz": true,
+     "E0_variantga_mos": true,
+     "Delta": true,
+     "nE": true,
+     "z_yer_variantga_mos": true,
+     "W": true,
+     "Kv": true,
+     "bq": true,
+     "Ss": true,
+     "M": true,
+     "boshlangich_statsionar_quduqsiz": true
+    }
+   },
+   "max_iteratsiya": 3,
+   "ortacha_iteratsiya": 2.8883720930232557,
+   "yaqinlashmagan_qadamlar": 0,
+   "eng_katta_balans_qoldigi": 3.1269766688713936e-12,
+   "bir_qadam_eng_katta_abs_h_farqi": 8.354991365422393e-09,
+   "eng_katta_chiziqlashtirilgan_qoldiq_normasi": 8.693325516416598e-10,
+   "1_qatlam_min_qalinlik": 16.0,
+   "b_min_ishlagan": false,
+   "relaksatsiya_0.7_natijasi": null
+  },
+  "buglanish_0.0075": {
+   "variant": "buglanish_0.0075",
+   "parametrlar_va_qadamlar": {
+    "E0_m_sut": 0.0075,
+    "z_yer_m": 20.0,
+    "tau0_sut": 0.02,
+    "tau_osish": 1.12,
+    "tau_max_sut": 2.0,
+    "vaqt_oxiri_sut": 365.0,
+    "K1_linza_nisbat": 0.25,
+    "quduqlar_Q_m3_sut": [
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 30,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 50,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 12,
+      "i": 40,
+      "Q": 600.0
+     },
+     {
+      "qatlam": 2,
+      "j": 28,
+      "i": 40,
+      "Q": 1000.0
+     }
+    ],
+    "quduq_sarfi_jami_m3_sut": 3200.0,
+    "qadamlar_soni": 215,
+    "eng_katta_qadam_sut": 2.0,
+    "boshlangich_h_quduqsiz_statsionar": true,
+    "t6_asos_parametrlariga_moslik": {
+     "bosimsiz": true,
+     "E0_variantga_mos": true,
+     "Delta": true,
+     "nE": true,
+     "z_yer_variantga_mos": true,
+     "W": true,
+     "Kv": true,
+     "bq": true,
+     "Ss": true,
+     "M": true,
+     "boshlangich_statsionar_quduqsiz": true
+    }
+   },
+   "max_iteratsiya": 3,
+   "ortacha_iteratsiya": 2.883720930232558,
+   "yaqinlashmagan_qadamlar": 0,
+   "eng_katta_balans_qoldigi": 1.9413503588594204e-12,
+   "bir_qadam_eng_katta_abs_h_farqi": 9.501665232392043e-09,
+   "eng_katta_chiziqlashtirilgan_qoldiq_normasi": 8.021710944711244e-10,
+   "1_qatlam_min_qalinlik": 16.0,
+   "b_min_ishlagan": false,
+   "relaksatsiya_0.7_natijasi": null
+  },
+  "buglanish_0.015": {
+   "variant": "buglanish_0.015",
+   "parametrlar_va_qadamlar": {
+    "E0_m_sut": 0.015,
+    "z_yer_m": 20.0,
+    "tau0_sut": 0.02,
+    "tau_osish": 1.12,
+    "tau_max_sut": 2.0,
+    "vaqt_oxiri_sut": 365.0,
+    "K1_linza_nisbat": 0.25,
+    "quduqlar_Q_m3_sut": [
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 30,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 50,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 12,
+      "i": 40,
+      "Q": 600.0
+     },
+     {
+      "qatlam": 2,
+      "j": 28,
+      "i": 40,
+      "Q": 1000.0
+     }
+    ],
+    "quduq_sarfi_jami_m3_sut": 3200.0,
+    "qadamlar_soni": 215,
+    "eng_katta_qadam_sut": 2.0,
+    "boshlangich_h_quduqsiz_statsionar": true,
+    "t6_asos_parametrlariga_moslik": {
+     "bosimsiz": true,
+     "E0_variantga_mos": true,
+     "Delta": true,
+     "nE": true,
+     "z_yer_variantga_mos": true,
+     "W": true,
+     "Kv": true,
+     "bq": true,
+     "Ss": true,
+     "M": true,
+     "boshlangich_statsionar_quduqsiz": true
+    }
+   },
+   "max_iteratsiya": 3,
+   "ortacha_iteratsiya": 2.883720930232558,
+   "yaqinlashmagan_qadamlar": 0,
+   "eng_katta_balans_qoldigi": 2.000258003158682e-12,
+   "bir_qadam_eng_katta_abs_h_farqi": 7.642629640258747e-09,
+   "eng_katta_chiziqlashtirilgan_qoldiq_normasi": 7.942388488750071e-10,
+   "1_qatlam_min_qalinlik": 16.0,
+   "b_min_ishlagan": false,
+   "relaksatsiya_0.7_natijasi": null
+  },
+  "yer_sathi_18.5m_delta_3": {
+   "variant": "yer_sathi_18.5m_delta_3",
+   "parametrlar_va_qadamlar": {
+    "E0_m_sut": 0.0015,
+    "z_yer_m": 18.5,
+    "tau0_sut": 0.02,
+    "tau_osish": 1.12,
+    "tau_max_sut": 2.0,
+    "vaqt_oxiri_sut": 365.0,
+    "K1_linza_nisbat": 0.25,
+    "quduqlar_Q_m3_sut": [
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 30,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 50,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 12,
+      "i": 40,
+      "Q": 600.0
+     },
+     {
+      "qatlam": 2,
+      "j": 28,
+      "i": 40,
+      "Q": 1000.0
+     }
+    ],
+    "quduq_sarfi_jami_m3_sut": 3200.0,
+    "qadamlar_soni": 215,
+    "eng_katta_qadam_sut": 2.0,
+    "boshlangich_h_quduqsiz_statsionar": true,
+    "t6_asos_parametrlariga_moslik": {
+     "bosimsiz": true,
+     "E0_variantga_mos": true,
+     "Delta": true,
+     "nE": true,
+     "z_yer_variantga_mos": true,
+     "W": true,
+     "Kv": true,
+     "bq": true,
+     "Ss": true,
+     "M": true,
+     "boshlangich_statsionar_quduqsiz": true
+    }
+   },
+   "max_iteratsiya": 3,
+   "ortacha_iteratsiya": 2.883720930232558,
+   "yaqinlashmagan_qadamlar": 0,
+   "eng_katta_balans_qoldigi": 1.891005037742909e-12,
+   "bir_qadam_eng_katta_abs_h_farqi": 8.109452664939454e-09,
+   "eng_katta_chiziqlashtirilgan_qoldiq_normasi": 8.053425299598181e-10,
+   "1_qatlam_min_qalinlik": 16.0,
+   "b_min_ishlagan": false,
+   "relaksatsiya_0.7_natijasi": null
+  },
+  "tau_10": {
+   "variant": "tau_10",
+   "parametrlar_va_qadamlar": {
+    "E0_m_sut": 0.0015,
+    "z_yer_m": 20.0,
+    "tau0_sut": 0.02,
+    "tau_osish": 1.12,
+    "tau_max_sut": 10.0,
+    "vaqt_oxiri_sut": 365.0,
+    "K1_linza_nisbat": 0.25,
+    "quduqlar_Q_m3_sut": [
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 30,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 50,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 12,
+      "i": 40,
+      "Q": 600.0
+     },
+     {
+      "qatlam": 2,
+      "j": 28,
+      "i": 40,
+      "Q": 1000.0
+     }
+    ],
+    "quduq_sarfi_jami_m3_sut": 3200.0,
+    "qadamlar_soni": 84,
+    "eng_katta_qadam_sut": 10.000000000000028,
+    "boshlangich_h_quduqsiz_statsionar": true,
+    "t6_asos_parametrlariga_moslik": {
+     "bosimsiz": true,
+     "E0_variantga_mos": true,
+     "Delta": true,
+     "nE": true,
+     "z_yer_variantga_mos": true,
+     "W": true,
+     "Kv": true,
+     "bq": true,
+     "Ss": true,
+     "M": true,
+     "boshlangich_statsionar_quduqsiz": true
+    }
+   },
+   "max_iteratsiya": 4,
+   "ortacha_iteratsiya": 3.142857142857143,
+   "yaqinlashmagan_qadamlar": 0,
+   "eng_katta_balans_qoldigi": 9.481995614853575e-12,
+   "bir_qadam_eng_katta_abs_h_farqi": 8.354991365422393e-09,
+   "eng_katta_chiziqlashtirilgan_qoldiq_normasi": 8.693325516416598e-10,
+   "1_qatlam_min_qalinlik": 16.0,
+   "b_min_ishlagan": false,
+   "relaksatsiya_0.7_natijasi": null
+  },
+  "tau_30": {
+   "variant": "tau_30",
+   "parametrlar_va_qadamlar": {
+    "E0_m_sut": 0.0015,
+    "z_yer_m": 20.0,
+    "tau0_sut": 0.02,
+    "tau_osish": 1.12,
+    "tau_max_sut": 30.0,
+    "vaqt_oxiri_sut": 365.0,
+    "K1_linza_nisbat": 0.25,
+    "quduqlar_Q_m3_sut": [
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 30,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 50,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 12,
+      "i": 40,
+      "Q": 600.0
+     },
+     {
+      "qatlam": 2,
+      "j": 28,
+      "i": 40,
+      "Q": 1000.0
+     }
+    ],
+    "quduq_sarfi_jami_m3_sut": 3200.0,
+    "qadamlar_soni": 69,
+    "eng_katta_qadam_sut": 30.0,
+    "boshlangich_h_quduqsiz_statsionar": true,
+    "t6_asos_parametrlariga_moslik": {
+     "bosimsiz": true,
+     "E0_variantga_mos": true,
+     "Delta": true,
+     "nE": true,
+     "z_yer_variantga_mos": true,
+     "W": true,
+     "Kv": true,
+     "bq": true,
+     "Ss": true,
+     "M": true,
+     "boshlangich_statsionar_quduqsiz": true
+    }
+   },
+   "max_iteratsiya": 4,
+   "ortacha_iteratsiya": 2.9855072463768115,
+   "yaqinlashmagan_qadamlar": 0,
+   "eng_katta_balans_qoldigi": 9.481995614853575e-12,
+   "bir_qadam_eng_katta_abs_h_farqi": 8.354991365422393e-09,
+   "eng_katta_chiziqlashtirilgan_qoldiq_normasi": 8.693325516416598e-10,
+   "1_qatlam_min_qalinlik": 16.0,
+   "b_min_ishlagan": false,
+   "relaksatsiya_0.7_natijasi": null
+  },
+  "K1_linza_0.025": {
+   "variant": "K1_linza_0.025",
+   "parametrlar_va_qadamlar": {
+    "E0_m_sut": 0.0015,
+    "z_yer_m": 20.0,
+    "tau0_sut": 0.02,
+    "tau_osish": 1.12,
+    "tau_max_sut": 2.0,
+    "vaqt_oxiri_sut": 365.0,
+    "K1_linza_nisbat": 0.025,
+    "quduqlar_Q_m3_sut": [
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 30,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 50,
+      "Q": 800.0
+     },
+     {
+      "qatlam": 1,
+      "j": 12,
+      "i": 40,
+      "Q": 600.0
+     },
+     {
+      "qatlam": 2,
+      "j": 28,
+      "i": 40,
+      "Q": 1000.0
+     }
+    ],
+    "quduq_sarfi_jami_m3_sut": 3200.0,
+    "qadamlar_soni": 215,
+    "eng_katta_qadam_sut": 2.0,
+    "boshlangich_h_quduqsiz_statsionar": true,
+    "t6_asos_parametrlariga_moslik": {
+     "bosimsiz": true,
+     "E0_variantga_mos": true,
+     "Delta": true,
+     "nE": true,
+     "z_yer_variantga_mos": true,
+     "W": true,
+     "Kv": true,
+     "bq": true,
+     "Ss": true,
+     "M": true,
+     "boshlangich_statsionar_quduqsiz": true
+    }
+   },
+   "max_iteratsiya": 3,
+   "ortacha_iteratsiya": 2.8883720930232557,
+   "yaqinlashmagan_qadamlar": 0,
+   "eng_katta_balans_qoldigi": 3.027018626122504e-12,
+   "bir_qadam_eng_katta_abs_h_farqi": 8.116302296912181e-09,
+   "eng_katta_chiziqlashtirilgan_qoldiq_normasi": 8.649780072397087e-10,
+   "1_qatlam_min_qalinlik": 16.0,
+   "b_min_ishlagan": false,
+   "relaksatsiya_0.7_natijasi": null
+  },
+  "quduqlar_2x": {
+   "variant": "quduqlar_2x",
+   "parametrlar_va_qadamlar": {
+    "E0_m_sut": 0.0015,
+    "z_yer_m": 20.0,
+    "tau0_sut": 0.02,
+    "tau_osish": 1.12,
+    "tau_max_sut": 2.0,
+    "vaqt_oxiri_sut": 365.0,
+    "K1_linza_nisbat": 0.25,
+    "quduqlar_Q_m3_sut": [
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 30,
+      "Q": 1600.0
+     },
+     {
+      "qatlam": 1,
+      "j": 20,
+      "i": 50,
+      "Q": 1600.0
+     },
+     {
+      "qatlam": 1,
+      "j": 12,
+      "i": 40,
+      "Q": 1200.0
+     },
+     {
+      "qatlam": 2,
+      "j": 28,
+      "i": 40,
+      "Q": 2000.0
+     }
+    ],
+    "quduq_sarfi_jami_m3_sut": 6400.0,
+    "qadamlar_soni": 215,
+    "eng_katta_qadam_sut": 2.0,
+    "boshlangich_h_quduqsiz_statsionar": true,
+    "t6_asos_parametrlariga_moslik": {
+     "bosimsiz": true,
+     "E0_variantga_mos": true,
+     "Delta": true,
+     "nE": true,
+     "z_yer_variantga_mos": true,
+     "W": true,
+     "Kv": true,
+     "bq": true,
+     "Ss": true,
+     "M": true,
+     "boshlangich_statsionar_quduqsiz": true
+    }
+   },
+   "max_iteratsiya": 3,
+   "ortacha_iteratsiya": 2.8930232558139535,
+   "yaqinlashmagan_qadamlar": 0,
+   "eng_katta_balans_qoldigi": 3.295592172915816e-12,
+   "bir_qadam_eng_katta_abs_h_farqi": 8.583679544926781e-09,
+   "eng_katta_chiziqlashtirilgan_qoldiq_normasi": 8.698215936202598e-10,
+   "1_qatlam_min_qalinlik": 16.0,
+   "b_min_ishlagan": false,
+   "relaksatsiya_0.7_natijasi": null
+  }
+ },
+ "asos_solishtirish": {
+  "t6_bosimsiz_Delta_nE_W_bq_Ss_M_bilan_mos": true,
+  "variantlar_parametrlari_va_haqiqiy_qadamlar_tekshirildi": true,
+  "tau_10_qadamlar_soni_va_eng_katta_qadam_asosdan_farqli": true,
+  "tau_30_haqiqiy_eng_katta_qadam_30_sut": true,
+  "har_variant_qadamlar_soni": {
+   "asos": 215,
+   "buglanish_0.0075": 215,
+   "buglanish_0.015": 215,
+   "yer_sathi_18.5m_delta_3": 215,
+   "tau_10": 84,
+   "tau_30": 69,
+   "K1_linza_0.025": 215,
+   "quduqlar_2x": 215
+  },
+  "har_variant_eng_katta_qadam_sut": {
+   "asos": 2.0,
+   "buglanish_0.0075": 2.0,
+   "buglanish_0.015": 2.0,
+   "yer_sathi_18.5m_delta_3": 2.0,
+   "tau_10": 10.000000000000028,
+   "tau_30": 30.0,
+   "K1_linza_0.025": 2.0,
+   "quduqlar_2x": 2.0
+  }
+ }
+}

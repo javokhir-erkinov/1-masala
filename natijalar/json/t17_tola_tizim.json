@@ -1,0 +1,564 @@
+{
+ "bitta_qadam_bosqichlari": [
+  {
+   "bosqich": "a quduqsiz, chegarasiz, birjinsli, bosimli",
+   "max_S_minus_Ap": 5.684341886080802e-14,
+   "max_bS_minus_bp": 5.684341886080802e-14,
+   "eng_katta_S_joyi": {
+    "qatlam": 1,
+    "j": 0,
+    "i": 0,
+    "joy": "chegara"
+   },
+   "eng_katta_S_ustun_joyi": {
+    "qatlam": 1,
+    "j": 0,
+    "i": 0,
+    "joy": "chegara"
+   }
+  },
+  {
+   "bosqich": "b chegara qo‘shildi",
+   "max_S_minus_Ap": 1.734723475976807e-18,
+   "max_bS_minus_bp": 3.637978807091713e-12,
+   "eng_katta_S_joyi": {
+    "qatlam": 0,
+    "j": 5,
+    "i": 0,
+    "joy": "chegara"
+   },
+   "eng_katta_S_ustun_joyi": {
+    "qatlam": 0,
+    "j": 0,
+    "i": 0,
+    "joy": "chegara"
+   }
+  },
+  {
+   "bosqich": "c quduq qo‘shildi",
+   "max_S_minus_Ap": 1.734723475976807e-18,
+   "max_bS_minus_bp": 1.8189894035458565e-12,
+   "eng_katta_S_joyi": {
+    "qatlam": 0,
+    "j": 5,
+    "i": 0,
+    "joy": "chegara"
+   },
+   "eng_katta_S_ustun_joyi": {
+    "qatlam": 0,
+    "j": 0,
+    "i": 0,
+    "joy": "chegara"
+   }
+  },
+  {
+   "bosqich": "d K(x,y)",
+   "max_S_minus_Ap": 2.2737367544323206e-13,
+   "max_bS_minus_bp": 3.637978807091713e-12,
+   "eng_katta_S_joyi": {
+    "qatlam": 0,
+    "j": 0,
+    "i": 2,
+    "joy": "chegara"
+   },
+   "eng_katta_S_ustun_joyi": {
+    "qatlam": 0,
+    "j": 0,
+    "i": 2,
+    "joy": "chegara"
+   }
+  },
+  {
+   "bosqich": "e bosimsiz va bug‘lanish",
+   "max_S_minus_Ap": 2.2737367544323206e-13,
+   "max_bS_minus_bp": 3.637978807091713e-12,
+   "eng_katta_S_joyi": {
+    "qatlam": 0,
+    "j": 0,
+    "i": 1,
+    "joy": "chegara"
+   },
+   "eng_katta_S_ustun_joyi": {
+    "qatlam": 0,
+    "j": 0,
+    "i": 1,
+    "joy": "chegara"
+   }
+  }
+ ],
+ "maksimumlar": [
+  5.684341886080802e-14,
+  1.734723475976807e-18,
+  1.734723475976807e-18,
+  2.2737367544323206e-13,
+  2.2737367544323206e-13
+ ],
+ "20_qadam": {
+  "bosimli": {
+   "qadamlar": [
+    {
+     "qadam": 1,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 2,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 3,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 4,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 5,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 6,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 7,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 8,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 9,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 10,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 11,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 12,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 13,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 14,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 15,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 16,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 17,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 18,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 19,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 20,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    }
+   ],
+   "20_qadam_eng_katta_napor_farqi": 1.0658141036401503e-14
+  },
+  "bosimsiz_buglanish": {
+   "qadamlar": [
+    {
+     "qadam": 1,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 2,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 3,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 4,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 5,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 6,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 7,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 8,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 9,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 10,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 11,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 12,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 13,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 14,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 15,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 16,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 17,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 18,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 19,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 20,
+     "eng_katta_napor_farqi": 1.0658141036401503e-14,
+     "tola_pikar_iteratsiya": 1
+    }
+   ],
+   "20_qadam_eng_katta_napor_farqi": 1.0658141036401503e-14
+  }
+ },
+ "20_qadam_alohida": {
+  "bosimli": {
+   "birinchi_qadam_boshlangich_u_farqi_m": 0.0,
+   "qadamlar": [
+    {
+     "qadam": 1,
+     "eng_katta_suvli_napor_farqi_m": 2.1316282072803006e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 7.172928917498211e-12,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 2,
+     "eng_katta_suvli_napor_farqi_m": 3.552713678800501e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.1574741165532032e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 3,
+     "eng_katta_suvli_napor_farqi_m": 4.618527782440651e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.6854073692229576e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 4,
+     "eng_katta_suvli_napor_farqi_m": 4.973799150320701e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.9490187241899548e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 5,
+     "eng_katta_suvli_napor_farqi_m": 5.3290705182007514e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.3888446776254568e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 6,
+     "eng_katta_suvli_napor_farqi_m": 5.684341886080802e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.4769519768597092e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 7,
+     "eng_katta_suvli_napor_farqi_m": 6.039613253960852e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.1248780512905796e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 8,
+     "eng_katta_suvli_napor_farqi_m": 6.394884621840902e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.84421367066534e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 9,
+     "eng_katta_suvli_napor_farqi_m": 7.105427357601002e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.77386993982509e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 10,
+     "eng_katta_suvli_napor_farqi_m": 7.460698725481052e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.8612666963235824e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 11,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.1248780512905796e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 12,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.9490187241899548e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 13,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.9490187241899548e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 14,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.9490187241899548e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 15,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.3010926497590845e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 16,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.3010926497590845e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 17,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.3010926497590845e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 18,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.3010926497590845e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 19,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.3010926497590845e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 20,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.3010926497590845e-11,
+     "tola_pikar_iteratsiya": 1
+    }
+   ],
+   "20_qadam_eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+   "20_qadam_eng_katta_ajratuvchi_tuguni_farqi_m": 2.4769519768597092e-11
+  },
+  "bosimsiz_buglanish": {
+   "birinchi_qadam_boshlangich_u_farqi_m": 0.0,
+   "qadamlar": [
+    {
+     "qadam": 1,
+     "eng_katta_suvli_napor_farqi_m": 2.4868995751603507e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 7.855049943827908e-12,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 2,
+     "eng_katta_suvli_napor_farqi_m": 4.263256414560601e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.0729195309977513e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 3,
+     "eng_katta_suvli_napor_farqi_m": 5.3290705182007514e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.6004975122996257e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 4,
+     "eng_katta_suvli_napor_farqi_m": 6.039613253960852e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 1.7763568394002505e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 5,
+     "eng_katta_suvli_napor_farqi_m": 6.750155989720952e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.1280754936015e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 6,
+     "eng_katta_suvli_napor_farqi_m": 7.105427357601002e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.1280754936015e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 7,
+     "eng_katta_suvli_napor_farqi_m": 7.460698725481052e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 8,
+     "eng_katta_suvli_napor_farqi_m": 7.460698725481052e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 9,
+     "eng_katta_suvli_napor_farqi_m": 7.460698725481052e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 10,
+     "eng_katta_suvli_napor_farqi_m": 7.460698725481052e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 11,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 12,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 13,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 14,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 15,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 16,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 17,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 18,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 19,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    },
+    {
+     "qadam": 20,
+     "eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+     "eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11,
+     "tola_pikar_iteratsiya": 1
+    }
+   ],
+   "20_qadam_eng_katta_suvli_napor_farqi_m": 7.815970093361102e-14,
+   "20_qadam_eng_katta_ajratuvchi_tuguni_farqi_m": 2.304290092070005e-11
+  }
+ }
+}

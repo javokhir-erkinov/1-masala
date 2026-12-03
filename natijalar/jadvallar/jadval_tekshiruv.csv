@@ -1,0 +1,21 @@
+﻿Tekshiruv,Ko'rsatkich,Qiymat,Skript
+"sonli yechim va Laplas etaloni, 1-qatlam (vaqt qadami o'sishi 1.05)",eng katta nisbiy farq,0.22%,tajribalar/t1_etalon.py
+"sonli yechim va Laplas etaloni, 2-qatlam (vaqt qadami o'sishi 1.05)",eng katta nisbiy farq,0.73%,tajribalar/t1_etalon.py
+"sonli yechim va Laplas etaloni, 3-qatlam (vaqt qadami o'sishi 1.05)",eng katta nisbiy farq,0.33%,tajribalar/t1_etalon.py
+"sonli yechim va MODFLOW 6, 1-qatlam",eng katta farq (m),4.52e-10,tajribalar/t3_modflow.py
+"sonli yechim va Laplas etaloni, 1-qatlam (vaqt qadami o'sishi 1.05)",eng katta nisbiy farq,0.22%,tajribalar/t3_modflow.py
+"sonli yechim va MODFLOW 6, 2-qatlam",eng katta farq (m),3.61e-09,tajribalar/t3_modflow.py
+"sonli yechim va Laplas etaloni, 2-qatlam (vaqt qadami o'sishi 1.05)",eng katta nisbiy farq,0.74%,tajribalar/t3_modflow.py
+"sonli yechim va MODFLOW 6, 3-qatlam",eng katta farq (m),2.76e-10,tajribalar/t3_modflow.py
+"sonli yechim va Laplas etaloni, 3-qatlam (vaqt qadami o'sishi 1.05)",eng katta nisbiy farq,0.33%,tajribalar/t3_modflow.py
+TTim 0.8.0 va Laplas etaloni,eng katta nisbiy farq (s_max ga),8.40e-05,tajribalar/t11_ttim.py
+TTim va sonli yechim,nisbiy farq (eng kichik / eng katta),0.2% / 0.9%,tajribalar/t11_ttim.py
+Maas/Olsthoorn misoli,etalondan eng katta farq,0.0926,tajribalar/t7_maas_mlu.py
+"MLU misoli, r = 5.01 m",sonli / etalon / manba,0.31480 / 0.31493 / 0.29826,tajribalar/t7_maas_mlu.py
+"MLU misoli, r = 15.85 m",sonli / etalon / manba,0.05173 / 0.05188 / 0.05,tajribalar/t7_maas_mlu.py
+"qalin ajratuvchilar, elastik suv berishi hisobga olingan",nisbiy balans xatosi (eng katta),1.84e-12,tajribalar/t6_qalin_ajratuvchi.py
+"qalin ajratuvchilar, elastik suv berishi hisobga olinmagan",nisbiy balans xatosi (eng katta),4.15e-12,tajribalar/t6_qalin_ajratuvchi.py
+"yupqa ajratuvchilar, elastik suv berishi hisobga olingan, K(x,y)",nisbiy balans xatosi (eng katta),2.20e-12,tajribalar/t5_geterogen.py
+"yupqa ajratuvchilar, elastik suv berishi hisobga olingan, bir jinsli K",nisbiy balans xatosi (eng katta),2.94e-12,tajribalar/t5_geterogen.py
+"yupqa ajratuvchilar, elastik suv berishi hisobga olinmagan, K(x,y)",nisbiy balans xatosi (eng katta),8.83e-13,tajribalar/t5_geterogen.py
+"yupqa ajratuvchilar, elastik suv berishi hisobga olinmagan, bir jinsli K",nisbiy balans xatosi (eng katta),1.17e-12,tajribalar/t5_geterogen.py
