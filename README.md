@@ -80,24 +80,26 @@ python vositalar/maqolaga_yigish.py             # collect article figures and ta
 
 | Article item | Script | Output |
 |---|---|---|
-| Figure 1 (system sketch) | `tajribalar/t0_sxema.py` | `natijalar/sxemalar/rasm1_sxema_uz.png`, `natijalar/maqola_uchun/Rasm_1.png` |
-| Figure 2 (Dalem pumping test) | `tajribalar/t4_dalem.py` | `natijalar/grafiklar/t4_dalem.png/.pdf`, `Rasm_2.png` |
-| Figure 3 (conductivity fields) | `tajribalar/t10_maydonlar_profil.py` | `natijalar/2D/t10_K_maydonlar.png/.pdf`, `Rasm_3.png` |
-| Figure 4 (thick clay aquitards: drawdown and sources of pumped water) | `tajribalar/t6_qalin_ajratuvchi.py` | `natijalar/grafiklar/t6_qalin_ajratuvchi.png/.pdf`, `Rasm_4.png` |
-| Figure 5 (drawdown maps after one year) | `tajribalar/t10_maydonlar_profil.py` | `natijalar/2D/t10_pasayish_xarita.png/.pdf`, `Rasm_5.png` |
-| Figure 6 (profile and fluxes inside aquitard 1) | `tajribalar/t10_maydonlar_profil.py` | `natijalar/grafiklar/t10_ajratuvchi_profil.png/.pdf`, `Rasm_6.png` |
-| Figure 7 (delay of the water-table response) | `tajribalar/t12_sath_kechikishi.py` (computation); the article figure is drawn from the stored data with `python tajribalar/t12_sath_kechikishi.py --plot-csv` (reads `natijalar_csv/t12_sath_kechikishi.csv`) | `natijalar/grafiklar/t12_sath_kechikishi.png/.pdf`, `Rasm_7.png` |
+| Figure 1 (system sketch) | `python tajribalar/t0_sxema.py` | `natijalar/sxemalar/rasm1_sxema.png/.pdf` |
+| Figure 2 (Dalem pumping test) | `python tajribalar/t4_dalem.py en` | `natijalar/grafiklar/t4_dalem_en.png/.pdf` |
+| Figure 3 (effect of aquitard storage versus `t/t_c`) | `python tajribalar/t2_tc_mezoni.py en` | `natijalar/grafiklar/t2_tc_mezoni_en.png/.pdf` |
+| Figure 4 (conductivity fields) | `python tajribalar/t10_maydonlar_profil.py en` | `natijalar/2D/t10_K_maydonlar_en.png/.pdf` |
+| Figure 5 (thick clay aquitards: drawdown and sources of pumped water) | `python tajribalar/t6_qalin_ajratuvchi.py en` | `natijalar/grafiklar/t6_qalin_ajratuvchi_en.png/.pdf` |
+| Figure 6 (drawdown maps after one year) | `python tajribalar/t10_maydonlar_profil.py en` | `natijalar/2D/t10_pasayish_xarita_en.png/.pdf` |
+| Figure 7 (profile and fluxes inside aquitard 1) | `python tajribalar/t10_maydonlar_profil.py en` | `natijalar/grafiklar/t10_ajratuvchi_profil_en.png/.pdf` |
+| Figure 8 (delay of the water-table response) | `python tajribalar/t12_sath_kechikishi.py en` | `natijalar/grafiklar/t12_sath_kechikishi_en.png/.pdf` |
 | Table 2 (aquitard subdivision, single column) | `tajribalar/t0_ajratuvchi_ustun.py` | `natijalar/json/t0_ajratuvchi_ustun.json`, `natijalar/jadvallar/jadval_2.csv` |
 | Table 3 (convergence in each parameter) | `tajribalar/t9_alohida_yaqinlashish.py` | `natijalar/json/t9_alohida_yaqinlashish.json`, `jadval_3.csv` |
 | Table 4 (Dalem parameters) | `tajribalar/t4_dalem.py` | `natijalar/json/t4_dalem.json`, `jadval_4.csv` |
 | Table 6 (water-table response at four points) | `tajribalar/t12_sath_kechikishi.py` | `natijalar/json/t12_sath_kechikishi.json`, `jadval_6.csv` |
 | Verification numbers quoted in the text | `t1_etalon.py`, `t3_modflow.py`, `t5_geterogen.py`, `t6_qalin_ajratuvchi.py`, `t7_maas_mlu.py`, `t11_ttim.py` | `natijalar/json/`, `natijalar/jadvallar/jadval_tekshiruv.csv` |
 
+Figure files without the `_en` suffix (and `natijalar/sxemalar/rasm1_sxema_uz.*`) are the Uzbek-language versions of the same figures (Uzbek labels, decimal comma); `natijalar/maqola_uchun/Rasm_1.png ... Rasm_7.png` collects these Uzbek-language versions for the Uzbek text. The Uzbek `t12_sath_kechikishi.png` was drawn from the stored data with `python tajribalar/t12_sath_kechikishi.py --plot-csv` (reads `natijalar_csv/t12_sath_kechikishi.csv`).
+
 Further experiments:
 
 | Script | Content | Output |
 |---|---|---|
-| `t2_tc_mezoni.py` | difference between models with and without aquitard storage versus `t/t_c` | `natijalar/json/t2_tc_mezoni.json`, `natijalar/grafiklar/t2_tc_mezoni.png` |
 | `t3_modflow.py` | comparison with MODFLOW 6 | `natijalar/json/t3_modflow.json` |
 | `t5_geterogen.py` | heterogeneous domain, four model variants | `natijalar/json/t5_geterogen.json` |
 | `t7_maas_mlu.py` | Maas/Olsthoorn 2003 and MLU "Two-aquifers" examples | `natijalar/json/t7_maas_mlu.json` |
@@ -112,7 +114,7 @@ Further experiments:
 | `t19_gorizontal_oqim.py` | horizontal flow inside the aquitards, checked with MODFLOW 6 | `natijalar/json/t19_gorizontal_oqim.json`, `natijalar/csv/t19_*.csv` |
 | `t20_gci.py` | Roache GCI and the order for a discontinuous `K'` field | `natijalar/json/t20_gci.json`, `natijalar/csv/t20_gci_*.csv` |
 
-The outputs of `t2` and `t8` are not stored in `natijalar/`; running the scripts creates them.
+The JSON output of `t2` and the output of `t8` are not stored in `natijalar/`; running the scripts creates them.
 
 `vositalar/rasm_csv.py <figure script>` re-runs a figure script and writes the plotted data to `natijalar_csv/`; `vositalar/json_csv.py` converts `natijalar/json` to CSV.
 
