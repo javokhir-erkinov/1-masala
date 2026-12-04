@@ -113,6 +113,11 @@ Further experiments:
 | `t18_balans.py` | water balance per time step | `natijalar/json/t18_balans.json`, `natijalar/csv/t18_balans_*.csv` |
 | `t19_gorizontal_oqim.py` | horizontal flow inside the aquitards, checked with MODFLOW 6 | `natijalar/json/t19_gorizontal_oqim.json`, `natijalar/csv/t19_*.csv` |
 | `t20_gci.py` | Roache GCI and the order for a discontinuous `K'` field | `natijalar/json/t20_gci.json`, `natijalar/csv/t20_gci_*.csv` |
+| `t21_pikar_qoldiq.py` | Picard residuals with evaporation regime switching | `natijalar/json/t21_pikar_qoldiq.json`, `natijalar/csv/t21_pikar_qoldiq.csv` |
+| `t22_quduq_tor.py` | well-cell grid sensitivity and Peaceman radius | `natijalar/json/t22_quduq_tor.json`, `natijalar/csv/t22_quduq_tor.csv`, `natijalar/csv/t22_quduq_re.csv` |
+| `t23_zaxira_xaritasi.py` | map of the error of neglecting aquitard storage over epsilon and r/B | `natijalar/json/t23_zaxira_xaritasi.json`, `natijalar/csv/t23_zaxira_xaritasi*.csv` |
+
+In `t22_quduq_tor.py` an extra run puts the well in the centre of a 5 by 5 block of 5 m cells; outside the block the spacing grows by the factor 1.15.
 
 The JSON output of `t2` and the output of `t8` are not stored in `natijalar/`; running the scripts creates them.
 
