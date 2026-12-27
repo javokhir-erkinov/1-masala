@@ -1,0 +1,63 @@
+{
+ "figure": "fig02_bounds_en",
+ "png": "results/figures/fig02_bounds_en.png",
+ "pdf": "results/figures/fig02_bounds_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig02_bounds_en.png",
+ "changes": [
+  "(b) title 'aquifers without a well'"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/bounds/b3.json",
+   "commit": "b3a9bbccb53f24dd72dcca93ddfe1358b0c71034"
+  },
+  {
+   "file": "results/bounds/b3_confirm40.json",
+   "commit": "b3a9bbccb53f24dd72dcca93ddfe1358b0c71034"
+  },
+  {
+   "file": "configs/bounds.json",
+   "commit": null
+  }
+ ],
+ "data_csv": "results/figures/fig02_bounds_data.csv",
+ "note": null,
+ "layout": [
+  [
+   15.44,
+   18.39,
+   61.22,
+   50.04
+  ],
+  [
+   95.44,
+   18.39,
+   61.22,
+   50.04
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

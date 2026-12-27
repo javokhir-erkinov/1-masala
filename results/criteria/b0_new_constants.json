@@ -1,0 +1,4026 @@
+{
+ "script": "b0_new_constants",
+ "config": {
+  "name": "criteria",
+  "work_stage": "criteria",
+  "question": "Model without aquitard storage (sufficient conditions), layer counts of published examples applied to the cell-centred column of this paper, and the error bounds and rule constants of the bounds stage in a bounded domain (Laplace and plan modes only; no full 2D time-stepping computation).",
+  "written_before_computation": "Written and committed (commit '17 config') before every computation of the criteria stage except the second run of b3_confirm40 (0.6a (a)), which the plan of this stage starts first in the background. Thresholds, constants, seeds and times are not changed after any result is seen; the SHA-256 of this file is stored in every JSON and in the reports.",
+  "notation": {
+   "source": "experiments/bounds/core.py (the bounds stage): U_ij = Q/(4 pi sqrt(T_i T_j)), Q of one well; eps = max over all cells of delta_c^2 S'_s,c/K'_c; n_e = t^2/sum tau_j^2; column types 'cell' (M equal cells, cell-centred) and 'exact'",
+   "none": "aquitard storage not counted: in Laplace Y11 = Y12 = 1 (port (u, v, c) = (0, 0, K'/b'); a layered aquitard: K'/b' replaced by 1/sum(delta/K'))",
+   "e": "e = (s_M,i - s_i)/U_ij with sign; L: law term of the bounds stage (core.LAWC['cell'] = (-1/6, -1/12))",
+   "D": "D = (s0 - s)/U_ij, s0 without storage ('none'), s with storage (exact column)",
+   "inversion": "double: fixed Talbot (columns.talbot_fixed), n = 28, check n = 24 (A3, A3b: also 22 and 34); 40 digits: core.mp_quantity / r11_contours_fast.talbot_mp (dps 40, n = 36) when needed",
+   "dimensionless": "unless stated otherwise T2 = S2 = r = 1 (A1, A2) or T = S = B = 1 (A3, A3b)"
+  },
+  "start_conditions": {
+   "git_status_clean": true,
+   "recomputation_stage_finished": "status file, commit e85f4ac",
+   "pytest_start": {
+    "command": "python -m pytest tests -q",
+    "result": "57 passed",
+    "log": "results/log/pytest_17_start.txt"
+   },
+   "rule_constants": {
+    "source": "configs/bounds.json",
+    "keys": {
+     "C_computed": "b5.part2.C_values.computed",
+     "delta1_coefficient": "b5.part3.delta1 (leading number of the string)",
+     "rho_coefficient": "b5.part3.rho (number inside exp(...))"
+    },
+    "expected": {
+     "C_computed": 0.0613,
+     "delta1_coefficient": 2.48,
+     "rho_coefficient": 2.62
+    },
+    "read_by": "experiments/criteria/criteria_common.rule_constants()"
+   },
+   "other_processes": "not touched (jobs of another project)"
+  },
+  "thresholds": {
+   "rule": "L1, L11 or L13 not passed: STOP and report (error in a proof, in the code or in a computed constant). L12 not passed: do not stop, report 'not passed' with value, place and time.",
+   "L1": {
+    "what": "A1: S1-S4 (all proved)",
+    "threshold": "violations 0",
+    "rounding_tolerance": 1e-07,
+    "violation_rule": "value - bound > 1e-7 * max(1, |bound|) after the 40-digit confirmation; S1: D_i < -1e-7"
+   },
+   "L11": {
+    "what": "A3, every row (including the note rows, both M of row 1, both S'/S of row 3, row 5 with both far faces), tol 5 % and 1 %: real time t_h and rule time t_q with the computed constant C = 0.0613 (configs/bounds.json); [computation], not a proof",
+    "threshold": "t_h <= t_q; '-' (error never above tol) passes"
+   },
+   "L12": {
+    "what": "A3b: order between M = 40 and 80, log2(err_40/err_80), at both times",
+    "threshold": {
+     "a": [
+      0.95,
+      1.05
+     ],
+     "b": [
+      1.9,
+      2.1
+     ],
+     "c": [
+      1.9,
+      2.1
+     ]
+    },
+    "control": "variant (a) must NOT pass the 1 % rule: at M = 20 and t/t_c = 0.015320 (the 1 % rule time of A3 row 4 with C = 0.0613 and M = 20) its largest error must exceed 1 % U"
+   },
+   "L13": {
+    "a": {
+     "what": "A4: B8, B9, B10 in every test of items 6 and 8",
+     "threshold": "violations 0 (confirmed in 40 digits)",
+     "violation_tolerance_rel": 1e-09
+    },
+    "b_dirichlet_unconditional": {
+     "what": "A4 item 5: largest C found, head given on the whole boundary, no time condition",
+     "threshold": 0.14
+    },
+    "b_dirichlet_conditional": {
+     "what": "A4 item 5: same, from t_min where the boundary effect at the well point of the pumped aquifer is 0.5 % U",
+     "threshold": 0.075
+    },
+    "b_partially_closed": {
+     "what": "A4 item 5: partially closed boundary, C/c at the well point (sup of c(x) refined after the tau grid to relative 1e-5)",
+     "threshold": 0.1401,
+     "note": "0.13999 is reached in item 2"
+    },
+    "c": {
+     "what": "A4 item 4: control, the real error at t_min must be LARGER than 0.0613 eps/t_min, for M = 1, 2, 4",
+     "threshold": "larger"
+    },
+    "d": {
+     "what": "A4 item 10 (b): boundary effect at t = 0.178 d^2 min_i(S_i/T_i) at the well point of the pumped aquifer; controls: 0.25 instead of 0.178, own S/T of the pumped aquifer instead of the minimum",
+     "threshold": "largest <= 0.5 % U in all three shapes; both controls: largest > 0.5 % U in all three shapes"
+    },
+    "confirmation_40": "every double value above a bound is recomputed in 40 digits with its own system, column and time before stopping; L13 fails only on a 40-digit confirmed violation; unconfirmed ones are listed"
+   }
+  },
+  "workers": {
+   "rule": "free logical cores minus one (columns.free_workers: logical minus busy over 2 s), at least 1; OMP_NUM_THREADS = MKL_NUM_THREADS = OPENBLAS_NUM_THREADS = 1 in every process",
+   "chunking": "chunks and random numbers do not depend on the worker count"
+  },
+  "reproducibility": {
+   "rule": "every script runs twice; difference < 1e-12 except time/date/worker keys (core.compare_json); scripts longer than 30 min are repeated on a seed-chosen subset",
+   "tolerance": 1e-12,
+   "subset_seed": 17091,
+   "repro_suffix": "_repro"
+  },
+  "b0_new_constants": {
+   "script": "experiments/criteria/b0_new_constants.py",
+   "phi0_over_pi": 0.65,
+   "C1": {
+    "formula": "1/(12 cos(phi0/2) |cos phi0|)",
+    "expected": 0.35131,
+    "old": "configs/bounds.json bounds.B1.C1 (0.4419)"
+   },
+   "C2": {
+    "formula": "(1/(pi cos^2 phi0)) [W1/(30 sin phi0) + W/(36 cos(phi0/2))]",
+    "W1": "pi/(2 cos(phi0/2))",
+    "W1_expected": 3.0064,
+    "W": "results/bounds/b1.json results.constants.W",
+    "W_expected": 3.7816,
+    "expected": 0.48418,
+    "old": "configs/bounds.json bounds.B2.C2 (0.529)"
+   },
+   "sources": {
+    "b3": "results/bounds/b3.json",
+    "b3_confirm40": "results/bounds/b3_confirm40.json",
+    "b3_recheck": "results/bounds/b3_recheck.json",
+    "b4": "results/bounds/b4.json",
+    "b1": "results/bounds/b1.json"
+   },
+   "quantities": {
+    "task1_task3": "|e| t/eps (b3 tasks 1 and 3) against C1",
+    "task2": "|e - L/U| (t/eps)^2 (b3 task 2) against C2",
+    "B4": "b4 part 2: |full| / (C1 eps/t + c_tau), resolved rows"
+   },
+   "value_rule": "per point the 40-digit value where the bounds stage has one: flagged points recomputed in b3 (confirmed_values), accepted points above the hypothesis or bound (b3_confirm40 'new'), refined points above B2 in double (b3_recheck); otherwise the double value; flagged points discarded in the bounds stage have no value and are counted only",
+   "violation": "value > C_new (1 + 1e-9) (configs/bounds.json bounds.violation_tolerance_rel)",
+   "required": "violations 0 for C1 = 0.35131, C2 = 0.48418 and B4 with C1 = 0.35131",
+   "b4_rerun": "not needed if b4.json part2.rows has full, c_tau, eps_over_t (raw values); otherwise the 60 systems of b4 with seed 15042 into results/criteria/b4_rerun"
+  },
+  "figures_bounds_final": {
+   "script": "experiments/criteria/figures_bounds_final.py (copy of experiments/bounds/figures_bounds.py; only the appearance changes)",
+   "data": "the same bounds-stage JSONs (results/bounds/*.json); the original script and results/bounds/fig are not touched",
+   "out": "results/criteria/fig/{law_ratio,bounds,time_steps,rules}_{en,uz}.{png,pdf}; data CSV results_csv/criteria_bounds_*.csv; *_sources.json",
+   "changes": [
+    "c_proved = 0.3513",
+    "every series with q1_style categorical() colours (law_ratio and time_steps: no blue shades)",
+    "no internal names (B1), (B7) inside the figure: 'proved, C1 = 0.3513' and '1/(6e) = 0.0613'",
+    "subtitles under the bounds panels move to the caption",
+    "bounds drawn from eps/t >= 1e-5",
+    "rules (a) drawn up to theta <= 100 (beyond it the search box (r/B)^2 <= 1e3 does not contain the largest value)",
+    "law_ratio: |e| and |L|/U below 1e-12 not drawn; label script L, not L; legend of (d) does not cover lines"
+   ]
+  },
+  "b3_open_checks": {
+   "script": "experiments/criteria/b3_open_checks.py",
+   "a": {
+    "first": "results/bounds/b3_confirm40.json",
+    "second": "results/criteria/b3_confirm40_run2.json",
+    "tolerance_rel": 1e-12,
+    "how": "b3_confirm40.main() imported as a module, core.OUT and core.LOG switched to results/criteria, core.Run.save with suffix '_run2' (started first, in the background, before this config)",
+    "stop": "relative difference above 1e-12"
+   },
+   "b": {
+    "source": "results/bounds/b3.json",
+    "confirm40": "results/bounds/b3_confirm40.json",
+    "case": "c",
+    "group": "task2|M=32|other",
+    "quantity_code": "R",
+    "group_index": 1,
+    "M": 32,
+    "dps": 60,
+    "nodes": 48,
+    "expected": 0.00670843,
+    "what": "the 40-digit value that follows the rejected 0.09849, recomputed at the same point in 60 digits (b3_confirm40.mp_hi) and in 40 digits (b3_suprema.mp_job)"
+   },
+   "c": {
+    "RSp_over_tc": [
+     1000,
+     10
+    ],
+    "M": [
+     1,
+     2,
+     8
+    ],
+    "S_over_Sp": 1e-09,
+    "SpA_over_Sp": 1e-12,
+    "r2_over_TR": 1e-12,
+    "z_scan": {
+     "range": [
+      0.01,
+      100.0
+     ],
+     "n": 81
+    },
+    "refine_iterations": 40,
+    "what": "one aquifer; two-layer aquitard: next to the aquifer one cell with resistance R and storage 1e-12 S', beyond it M equal cells with storage S' and time constant t_c, outer face closed; S = 1e-9 S', r^2/(T R) = 1e-12; max over t of |e - L/U| (t/eps)^2 in 40 digits (core.mp_quantity 'res'), z = t/(R S'); scan of z then golden-section refinement in ln z between the neighbours of the largest node",
+    "expected": {
+     "1000": [
+      0.01507,
+      0.01507,
+      0.01507
+     ],
+     "10": [
+      0.0148,
+      0.0147,
+      0.0147
+     ]
+    },
+    "closed_form": {
+     "function": "exp(-z) (z^3/72 - z^2/120)",
+     "expected_max": 0.015075,
+     "expected_z": 3.2283,
+     "z_formula": "(9 + sqrt(51))/5"
+    }
+   }
+  },
+  "a1_no_storage": {
+   "script": "experiments/criteria/a1_no_storage.py",
+   "system": "three confined aquifers, two aquitards between them, outer faces of aquifers 1 and 3 closed, no outer aquitard; linear, plan-homogeneous; well in aquifer j (all three j for every system)",
+   "F_j": "L^-1{(1/p) [Ln(1/G1_jj) - Ln(1/G0_jj)]}, G = B(p)^-1 (core.assemble, no horizontal flow), 1: with storage, 0: none, Ln principal value",
+   "checks": {
+    "S1": "D_i >= 0, all aquifers",
+    "S2": "D_j <= F_j (pumped aquifer)",
+    "S3": "F_j <= ln(1 + sum S'_a/S_j)",
+    "S4": "D_i <= (pi/2) sum S'_a / sqrt(S_i S_j), i != j"
+   },
+   "ratios_reported": {
+    "S1": "smallest D_i",
+    "S2": "D_j/F_j",
+    "S3": "F_j/ln(1 + sum S'_a/S_j)",
+    "S4": "D_i sqrt(S_i S_j)/sum S'_a"
+   },
+   "sampling": {
+    "n_systems": 20000,
+    "pairs_per_system": 10,
+    "seed": 17011,
+    "ranges": "configs/bounds.json b3.ranges, case c: S1/S2, S3/S2 in [1e-4, 1e4]; T1/T2, T3/T2 in [10^-3.5, 10^3.5]; per aquitard g_k = K'/b' (with r = 1: (r/B_k)^2) in [1e-7, 1e3] and S'_k/S2 in [1e-3, 1e5]; t/t_c1 in [1e-4, 1e3]; all log-uniform",
+    "materials": "per aquitard 1-3 materials (uniform integer); thickness fractions log-uniform over a factor 10 then normalised; relative K' and S'_s log-uniform over a factor 1e3 (as b3 task 3); scaled so that 1/sum(delta/K') = g_k and sum(S'_s delta) = S'_k",
+    "pairs": "r^2 log-uniform in [max(1e-7/g1, 1e-7/g2), min(1e3/g1, 1e3/g2)] (both (r/B_k)^2 stay in the b3 range), t/t_c1 log-uniform in [1e-4, 1e3], t_c1 = S'_1/g_1",
+    "chunk_systems": 250
+   },
+   "evaluation": {
+    "D": "core.build_case('c', X, well, columns) with core.column_spec of the materials, then the cell part of every spec replaced by one cell k = g (= 1/sum(delta/K')), eps = 0 (core.cell_port('cell', g, 0) = (0, 0, g): 'none'); core.evaluate(sy, n, discrete=True): e = D, H = s/U",
+    "F": "own Laplace image (1/p)[log(1/G1_jj) - log(1/G0_jj)] from core.ports_of + core.assemble + numpy.linalg.inv, inverted by core.invert",
+    "mp": "core.mp_case + core.mp_quantity('e') for D (dps 40, n 36); F with core.mp_B, mpmath inverse and log, r11_contours_fast.talbot_mp",
+    "all_j": "every point evaluated for j = 1, 2, 3 (points tiled three times)"
+   },
+   "rounding": {
+    "flag": "|v28 - v24| > 1e-8 for any D_i (U units) or any of the four checked ratios (one tenth of the L1 rounding tolerance)",
+    "ill_conditioned": "min_k S'_k/S_j < 1e-6, or eigenvalue ratio max|lambda|/min|lambda| of the real symmetric matrix T^-1/2 B(p) T^-1/2 at p = 1/t (exact columns) > 1e12 (estimated before the run: about 1.7 % of all points)",
+    "ill_conditioned_use": "never taken with their double values: evaluated in 40 digits directly, in the order of their double priority (largest double ratio relative to its bound over S2-S4, then smallest D for S1), at most 6000 per run (about 1.1 s per point, measured before the run); the rest are counted as not evaluated",
+    "flagged_use": "well-conditioned flagged points are not taken with their double values; those whose double value would enter the top 30 of a check or exceed a bound are recomputed in 40 digits (at most 300 per check, largest first); the others are discarded and counted",
+    "S2_ratio_floor": "D_j/F_j enters the largest-ratio statistic only where F_j > 1e-6; the violation D_j - F_j > 1e-7 max(1, F_j) is checked at every point"
+   },
+   "refine": {
+    "top": 30,
+    "per_check": [
+     "S1",
+     "S2",
+     "S3",
+     "S4"
+    ],
+    "method": "core.nelder_mead over the log10 of the b3 case-c 9-vector (r = 1: t/t_c1, (r/B1)^2, S'1/S2, S1/S2, T1/T2, S3/S2, T3/T2, (r/B2)^2, S'2/S2), material shapes fixed, box = b3 ranges, 150 iterations, step 0.25 decade",
+    "confirm": "start and end point of every refinement repeated in 40 digits (core.mp_quantity 'e' for D, mpmath F_j with r11_contours_fast.talbot_mp, dps 40, n 36)",
+    "ill_conditioned_points": "not refined in double: their start point goes straight to 40 digits"
+   },
+   "deliberate_errors": {
+    "S3_third": "sum S'_a replaced by sum S'_a / 3 in S3",
+    "S4_small": "pi/2 replaced by 0.1 in S4",
+    "detected_if": "violations > 0"
+   },
+   "table": {
+    "sum_Sp_over_S2": [
+     0.01,
+     0.1,
+     1.0,
+     10.0,
+     100.0
+    ],
+    "figure_grid": "10^(k/2), k = -6..10",
+    "j": "aquifer 2 (1-based, the middle aquifer; index 1 in the code)",
+    "observation": "aquifer 2 (the pumped one): D_2 against ln(1 + sum S'_a/S_2)",
+    "point": "one random system with one random (r, t) and random materials per sample",
+    "n_random": 2000,
+    "seed": 17012,
+    "split": "S'_1 = w x S2, S'_2 = (1 - w) x S2, w uniform (0, 1)",
+    "refine_top": 10,
+    "nm_iterations": 150,
+    "confirm": "largest refined value in 40 digits",
+    "reported": "largest D_2 found, ln(1 + x), x"
+   },
+   "statement": "sufficient conditions only; the text does not say 'storage must be counted'"
+  },
+  "a2_criterion": {
+   "script": "experiments/criteria/a2_criterion.py",
+   "relative_error": "max (s0 - s)/s over t, only where s >= 0.0025 U (Q = 500, T2 = 100: 1 mm)",
+   "s_min_over_U": 0.0025,
+   "part1_contours": {
+    "functions": "experiments/revision/r11_contours_fast.py: scan(), contour() (case a of configs/r11_h1_contours.json: three aquifers, two equal aquitards, well in aquifer 2)",
+    "case": "a",
+    "kind": "general",
+    "levels": [
+     0.05,
+     0.01
+    ],
+    "limit": "1mm",
+    "r_over_B": "10^(-k/12), k = 0..24 (0.01-1, 12 per decade)",
+    "beta": "beta = sum_j (r/(4 B_j)) sqrt(S'_j/S2) of the contour point (r11_h1_contours.setup)"
+   },
+   "part2_curve": {
+    "model": "p^ = p r^2 S2/T2; s = U L^-1{2 K0(sqrt(p^ + 4 beta sqrt(p^)))/p}; s0 = U L^-1{2 K0(sqrt(p^ + (r/B)^2))/p}",
+    "definition": "beta* = beta at which the largest (s0 - s)/s before the difference first changes sign (times with s >= 0.0025 U only) equals tol",
+    "tol": [
+     0.01,
+     0.02,
+     0.05,
+     0.1
+    ],
+    "r_over_B": "10^(-k/12), k = 0..30, plus 0.003, 0.03, 0.3",
+    "time_window": "t r^-2 S2^-1 T2 from 1e-3 to 1e3 max(1, (4 beta/(r/B)^2)^2), 20 per decade; the largest node refined by golden-section in ln t (30 iterations) between its neighbours; the first time with s = 0.0025 U by bisection in ln t (40 iterations)",
+    "beta_search": "scan beta = 10^(-6 + k/4) up to 1, then brentq in ln beta on the first crossing (xtol 1e-10)",
+    "use": "appendix only"
+   },
+   "part3_test": {
+    "n_systems": 960,
+    "seed": 17021,
+    "tol": [
+     0.01,
+     0.05
+    ],
+    "ranges": {
+     "r_over_B": [
+      0.003,
+      0.3
+     ],
+     "tc_ratio": [
+      0.03,
+      32.0
+     ],
+     "T1_T3_over_T2": [
+      0.1,
+      10.0
+     ],
+     "S1_S3_over_S2": [
+      0.1,
+      1000.0
+     ]
+    },
+    "sampling": "log-uniform; two aquitards with equal leakage K'_1/b'_1 = K'_2/b'_2 (as case a of r11), (r/B)^2 = r^2 sum K'_k/(b'_k T2); t_c1/t_c2 = tc_ratio; beta = beta*(r/B, tol) solved at the system's r/B (part 2 definition); S'_2/S2 = (4 sqrt(2) beta/((r/B)(1 + sqrt(tc_ratio))))^2, S'_1 = tc_ratio S'_2",
+    "model": "three aquifers, outer faces closed, well in aquifer 2, s with storage (exact columns), s0 none; core.build_case('c') with 'kernel' specs Y = (1, 1)",
+    "time_window": "t from 1e-3 min(t_c, r^2 S2/T2) to 1e3 max(t_c, r^2 S2/T2), 10 per decade, largest node refined by golden-section in ln t (30 iterations); first time with s = 0.0025 U by bisection",
+    "reported": "true largest relative error / tol: median, 95 % quantile, largest, number below 1",
+    "note": "beta* is not a bound; the factor found is written next to the curve; it is not written that the error is below tol left of the curve"
+   },
+   "part4_classical": {
+    "r_over_B": [
+     0.01,
+     0.03,
+     0.1,
+     0.3,
+     1.0
+    ],
+    "exact_case_a": {
+     "beta": [
+      0.01,
+      0.1
+     ],
+     "S1p_over_S2": "(2 sqrt(2) beta/(r/B))^2",
+     "functions": "r11_contours_fast.point('a', ratio, r/B), time_max(P, LIMITS['1mm'])"
+    },
+    "curve_model": {
+     "beta": [
+      0.01,
+      0.1
+     ],
+     "Sp_over_S_0_01": "beta = (r/B) 0.1/4",
+     "definition": "part 2 definition (largest before the first sign change, s >= 0.0025 U)"
+    },
+    "table_note": "condition s >= 0.0025 U written in the table"
+   },
+   "part5_two_aquifers": {
+    "Sp_over_S": [
+     0.1,
+     1.0,
+     10.0
+    ],
+    "r_over_B": [
+     0.1,
+     0.5
+    ],
+    "t_over_tc": [
+     0.1,
+     0.5,
+     1.0,
+     5.0
+    ],
+    "two_aquifers": "T1 = T2 = T, S1 = S2 = S, homogeneous aquitard between, outer faces closed, well in aquifer 2 (core case b with S1/S2 = T1/T2 = 1); D, D/s, D/s0 in both aquifers",
+    "one_aquifer": "core case a (drawdown zero beyond the aquitard); same table",
+    "small": "s < 0.0025 U: 's small' instead of the percentage",
+    "rules": "every percentage with its denominator (s or s0); only computed numbers; no closed formula for the late shift; the time criteria 0.1 t_c and 0.5 t_c are not called wrong (they say when the aquitard flow becomes steady, not the drawdown error)"
+   }
+  },
+  "a3_published": {
+   "script": "experiments/criteria/a3_published.py",
+   "what": "only the numbers of layers and the parameters are taken from the published work and applied to the cell-centred column of this paper (M equal cells, core.py); the authors' own schemes differ (Rushton: nodes on the aquitard faces; Hunt and Scott: S_y on the top sublayer) and are not recomputed. The table says nothing about the accuracy of the published models (written in the table title); no sentence such as 'not sufficient'.",
+   "selection_rule": "all read works in which the flow is transient, the aquifer drawdown is computed together with the aquitard, the number of equal sublayers and all parameters are given as numbers and the problem is linear. Separate columns with heads given on both faces and steady-state models are not in this rule.",
+   "excluded": [
+    {
+     "work": "Neuman et al. 1982",
+     "reason": "finite elements, non-uniform mesh"
+    },
+    {
+     "work": "Chorley and Frind 1978",
+     "reason": "finite elements, non-uniform mesh"
+    },
+    {
+     "work": "Hoffmann et al. 2003, example 3",
+     "reason": "elastic and inelastic storage alternate"
+    },
+    {
+     "work": "Hunt and Scott 2005, cases 2 and 3",
+     "reason": "the aquitard's own S' not given"
+    },
+    {
+     "work": "Mahmoudpour 2016",
+     "reason": "parameters not complete"
+    },
+    {
+     "work": "Domingo-Pinillos 2018",
+     "reason": "parameters not complete"
+    },
+    {
+     "work": "Jazaei 2018",
+     "reason": "parameters not complete"
+    },
+    {
+     "work": "Meng 2021",
+     "reason": "parameters not complete"
+    },
+    {
+     "work": "Hoan 2022",
+     "reason": "parameters not complete"
+    },
+    {
+     "work": "Timms 2001",
+     "reason": "parameters not complete"
+    },
+    {
+     "work": "Janardhanan 2020",
+     "reason": "parameters not complete"
+    }
+   ],
+   "rows": [
+    {
+     "id": "1",
+     "source": "Leake et al. 1994, example 2, pp. 28-31, M = 1 and 2 (the two taken equal); Hemker 1985, pp. 120-122, M = 1, the same dimensionless problem",
+     "scheme": "two_identical_aquifers_closed",
+     "Sp_over_S": 16.0,
+     "tc": 0.16,
+     "time_unit": "d",
+     "M": [
+      1,
+      2
+     ],
+     "r_over_B_authors": 0.1,
+     "observation_authors": "both aquifers separately",
+     "rate": "constant",
+     "duration": 100.0,
+     "duration_note": "Hemker 10 d"
+    },
+    {
+     "id": "2",
+     "source": "Hunt and Scott 2005, case 1, pp. 227-229",
+     "scheme": "one_aquifer_water_table",
+     "Sy_over_Sp": 400.0,
+     "Sp_over_S": 2.5,
+     "tc": 0.1736,
+     "time_unit": "d",
+     "M": [
+      6
+     ],
+     "r_over_B_authors": 0.2,
+     "rate": "constant",
+     "duration": 10000.0
+    },
+    {
+     "id": "3a",
+     "source": "Rushton 2005, Table 2, p. 335",
+     "scheme": "one_aquifer_zero_drawdown",
+     "Sp_over_S": 60.0,
+     "tc": 15.0,
+     "time_unit": "d",
+     "M": [
+      20
+     ],
+     "r_over_B_authors": 0.04,
+     "rate": "constant",
+     "duration": 3.2
+    },
+    {
+     "id": "3b",
+     "source": "Rushton 2005, Table 2, p. 335",
+     "scheme": "one_aquifer_zero_drawdown",
+     "Sp_over_S": 6.0,
+     "tc": 1.5,
+     "time_unit": "d",
+     "M": [
+      20
+     ],
+     "r_over_B_authors": 0.04,
+     "rate": "constant",
+     "duration": 3.2
+    },
+    {
+     "id": "4",
+     "source": "Rushton 2005, Fradley test, pp. 326, 330-333, b' = 60 m",
+     "scheme": "one_aquifer_zero_drawdown",
+     "Sp_over_S": 86.0,
+     "tc": 910.6,
+     "time_unit": "d",
+     "M": [
+      20
+     ],
+     "r_over_B_authors": 0.0541,
+     "r_authors_m": 200.0,
+     "rate": "rose from 7830 to 8700 m3/d in the first 5 days",
+     "duration": 30.0,
+     "time_origin_note": "times counted from the last change of the rate (stated for this row)"
+    },
+    {
+     "id": "5a",
+     "source": "Konikow and Neuzil 2007, synthetic example, pp. 6-8 (20 layers taken equal)",
+     "scheme": "one_aquifer_water_table",
+     "Sy_over_Sp": 10.0,
+     "Sp_over_S": 333.3,
+     "tc": 422.5,
+     "time_unit": "yr",
+     "M": [
+      20
+     ],
+     "r_over_B_authors": null,
+     "observation_authors": "no single observation distance given (26 wells)",
+     "rate": "constant",
+     "duration": 25.0,
+     "note": "U of one well; the errors of the wells add up"
+    },
+    {
+     "id": "5b",
+     "source": "same as 5a, far face with zero drawdown (horizontal flow in the article's upper aquifer not taken)",
+     "scheme": "one_aquifer_zero_drawdown",
+     "Sp_over_S": 333.3,
+     "tc": 422.5,
+     "time_unit": "yr",
+     "M": [
+      20
+     ],
+     "r_over_B_authors": null,
+     "rate": "constant",
+     "duration": 25.0
+    }
+   ],
+   "note_rows": [
+    {
+     "id": "2n",
+     "of_row": "2",
+     "scheme": "one_aquifer_water_table",
+     "Sy_over_Sp": 1000.0,
+     "Sp_over_S": 1.0,
+     "tc": 0.0694,
+     "time_unit": "d",
+     "M": [
+      6
+     ],
+     "r_over_B_authors": 0.2,
+     "rate": "constant",
+     "duration": 10000.0,
+     "why": "the second, inconsistent value of S' in the article"
+    },
+    {
+     "id": "4n",
+     "of_row": "4",
+     "scheme": "one_aquifer_zero_drawdown",
+     "Sp_over_S": 71.7,
+     "tc": 632.4,
+     "time_unit": "d",
+     "M": [
+      20
+     ],
+     "r_over_B_authors": 0.0593,
+     "rate": "rose from 7830 to 8700 m3/d in the first 5 days",
+     "duration": 30.0,
+     "why": "b' = 50 m (boxes in the figures of the bounds and of the rules)"
+    }
+   ],
+   "schemes": {
+    "two_identical_aquifers_closed": "T1 = T2, S1 = S2, aquitard between, outer faces closed (core case b with S1/S2 = T1/T2 = 1)",
+    "one_aquifer_zero_drawdown": "core case a (drawdown zero at the far face)",
+    "one_aquifer_water_table": "far face: water table without horizontal flow, storage S_y (an aquifer with T = 0): self term v + c (u + p S_y)/(c + u + p S_y)"
+   },
+   "units": "T = S = 1 of the (pumped) aquifer, B = 1 (K'/b' = T/B^2 = 1), S' = (S'/S) S, t_c = S'/S in units S B^2/T; physical time = dimensionless time * t_c(physical)/(S'/S)",
+   "tol": [
+    0.05,
+    0.01
+   ],
+   "t_q": {
+    "formula": "t_q = C t_c/(M^2 tol)",
+    "C": {
+     "computed": "configs/bounds.json b5.part2.C_values.computed (0.0613)",
+     "proved": 0.3513
+    },
+    "words": "'guarantees' only next to 0.3513; next to 0.0613 'by the rule with the computed constant'"
+   },
+   "t_h": {
+    "definition": "earliest time after which, at every later time, in every aquifer and at every r/B in [1e-5, 30], |s_M - s| <= tol U",
+    "t_over_tc": "1e-5 to 100, 40 per decade, then bisection of the bracketing interval in ln t (40 iterations)",
+    "r_over_B": "500 points on a ln scale in [1e-5, 30]; around the largest another 101 points between its neighbours (ln scale)",
+    "talbot": {
+     "n": 28,
+     "check": [
+      22,
+      34
+     ]
+    },
+    "never": "-",
+    "never_rule": "the sign '-' means only that the error never exceeds tol in the window; it is not used in any other sense",
+    "beyond": "error above tol at t/t_c = 100: '> 100 t_c'",
+    "location": "r/B, aquifer and time of the last exceedance are reported"
+   },
+   "t_o": {
+    "definition": "same definition at the authors' own distance only (row 1: both aquifers separately; row 5: 'distance not given')"
+   },
+   "ratio": "t_q/t_h with C = 0.0613",
+   "sentences": {
+    "rows_2_5": "the far face equals an aquifer with T = 0; this T does not enter the bound at the boundary of the pumped aquifer, so the bound holds in the limit T -> 0 as well",
+    "row_5": "the horizontal flow in the article's upper aquifer is not taken: the case with zero drawdown at the far face is computed too (row 5b), the difference in one sentence"
+   }
+  },
+  "a3b_face_nodes": {
+   "script": "experiments/criteria/a3b_face_nodes.py",
+   "what": "Laplace only: for which column the constants hold. One aquifer, drawdown zero at the far face of the aquitard, S'/S = 86, r/B as in A3 (500 + 101 points in [1e-5, 30])",
+   "M": [
+    10,
+    20,
+    40,
+    80
+   ],
+   "t_over_tc": [
+    0.01532,
+    0.032946
+   ],
+   "t_note": "13.95 and 30 d in row 4 of A3",
+   "variants": {
+    "a": "nodes on the faces: M intervals, interior nodes storage p/M, conductance M between nodes, far node zero; storage of the half interval next to the aquifer NOT counted",
+    "b": "the same with the half interval counted (p/(2M) added at the aquifer); equals M 'node' elements of core.cell_port",
+    "c": "the cell-centred column of this paper (core 'cell')"
+   },
+   "Sp_over_S": 86.0,
+   "talbot": {
+    "n": 28,
+    "check": [
+     22,
+     34
+    ]
+   },
+   "reported": "largest |s_M - s|, % U, per variant, M and time; order log2(err_M/err_2M); for (a) also the ratio to U sqrt(eps/t)/(2 sqrt(pi)), eps = t_c/M^2",
+   "report_rule": "no work or program is named; not a recommendation: only the condition under which the constants hold"
+  },
+  "a4_bounded": {
+   "script": "experiments/criteria/a4_bounded.py (library experiments/criteria/bounded.py)",
+   "question": "how the bounds and the rule constant of the bounds stage change in a domain with a boundary",
+   "definitions": {
+    "domain": "Omega a circle or a rectangle; on every piece of the boundary the same condition in all aquifers: drawdown zero ('head given') or flux zero ('closed')",
+    "modes": "phi_n, sigma_n: normalised eigenfunctions and eigenvalues of -Laplace with these conditions; H(x, x0, tau) = sum phi_n(x) phi_n(x0) exp(-sigma_n tau); h0 = 1/|Omega| if all sides closed, else 0",
+    "c": "c(x) = sup_tau 4 pi tau [H(x, x, tau) - h0] (>= 1); c = sqrt(c(x) c(x0)); c = 1 when the head is given on the whole boundary",
+    "solution": "s_i(x, t) = L^-1{(Q/p) sum_n phi_n(x) phi_n(x0) [(sigma_n T + B(p))^-1]_ij}, B(p) from core.assemble; an outer aquitard has its outer face closed or with zero drawdown",
+    "space_error": "D(sigma) = [(sigma T + B_M)^-1 - (sigma T + B)^-1]_ij at every sigma_n, then summed",
+    "time_error": "per mode the symmetric matrix D^-1/2 (sigma_n T^ + K^) D^-1/2 with N + sum M unknowns (D: S_i and S'_s,c delta_c; K^: conductances of the cell-centred network), numpy.linalg.eigh -> lambda_k, v_k; error = Q sum_n phi_n(x) phi_n(x0) sum_k v_ik v_jk w(lambda_k)/sqrt(S_i S_j), w(lambda) = [prod(1 + lambda tau_m)^-1 - exp(-lambda t)]/lambda; |lambda t| < 1e-5: w = lambda sum tau_m^2/2 (w = 0 at lambda = 0)"
+   },
+   "bounds": {
+    "phi0_over_pi": 0.65,
+    "J": "1/(30 sin phi0) + 1/(36 cos psi0), psi0 = phi0/2",
+    "B8": {
+     "statement": "|s_M,i - s_i| <= C8 c (eps/t) U_ij + 0.0915 h0 Q eps/sqrt(S_i S_j)",
+     "C8": "1/(12 cos^2 psi0 |cos phi0|)",
+     "CV": 0.0915
+    },
+    "B9": {
+     "statement": "|s_M,i - s_i - L_i| <= C9 c (eps/t)^2 U_ij + C9' h0 Q eps^2/(t sqrt(S_i S_j))",
+     "C9": "J/(2 cos^2 psi0 cos^2 phi0)",
+     "C9p": "J/(4 pi cos^2 psi0 |cos phi0|)"
+    },
+    "B10": {
+     "statement": "|s^tau_i - s_i| <= c K(n_e)/(2 n_e) U_ij + h0 Q t/(2 n_e sqrt(S_i S_j)) ((n_e - 1)/n_e)^(n_e - 1)",
+     "K": "K(N) = min over 1/N < theta < 1 - 1/N of x_theta (1 + x_theta/N)^(-(1 - theta) N)/(theta - 1/N), x_theta = 1/(1 - theta - 1/N)",
+     "n_e_min": "defined for n_e > 2; step sequences with n_e <= 2.05 are redrawn (counted)",
+     "s": "s_i here is the semi-discrete M-cell solution (time-continuous), s^tau the implicit Euler solution"
+    }
+   },
+   "numerics": {
+    "Q": 1.0,
+    "talbot": {
+     "n": 28,
+     "check": 24
+    },
+    "sigma_interpolation": "D(sigma) (and the time error per mode) computed at 160 nodes uniform in u = ln(sigma + sigma_s), sigma_s = sigma_1/2 (sigma_1: smallest non-zero eigenvalue), over [0, sigma_top], cubic interpolation to the modes",
+    "mode_sum": "modes with sigma_n < sigma_top enter with the smooth partition chi(sigma_n/sigma_top) (chi = 1 for s <= 1/2, 0 for s >= 1, C-infinity step); the rest of the sum is replaced by its free-space (Weyl) continuum: x = x0: (1/(4 pi)) int f(sigma) (1 - chi) d sigma (Gauss-Legendre in ln sigma, f evaluated directly); x != x0: free-space value of f at distance rho = |x - x0| (D, residual: closed form 2 K0 matrix functions of core; time error: Bromwich integral with the kernel prod(1 - z tau_m)^-1 minus the Talbot value) minus (1/(4 pi)) int J0(rho sqrt(sigma)) f(sigma) chi d sigma (composite Gauss-Legendre in ln(sigma + sigma_q), f evaluated directly). No smoothing factor exp(-sigma a) on the modes.",
+    "sigma_top": "(60/d_min)^2, d_min: smallest distance of x and x0 to the boundary (circle: R minus the larger radius)",
+    "mode_convergence": "with the number of modes doubled (sigma_top doubled for a rectangle, quadrupled for the circle's radial modes) the error/bound ratio changes by at most 1e-3 (checked for every reported maximum and for 100 random evaluations per item)",
+    "eps_over_t_min": 1e-05,
+    "eps_over_t_rule": "points with eps/t < 1e-5 are not taken (difference of two images near rounding)",
+    "circle_modes": "well at the centre: only the radial modes J0(j_0k r/R) enter (phi_k(x) phi_k(0) = J0(j_0k r/R)/(pi R^2 J1(j_0k)^2)); zeros of J0 by scipy.special.jn_zeros up to 5000, beyond by McMahon's expansion with two Newton steps",
+    "rectangle_modes": "products of one-dimensional modes: DD sin(k pi x/a), NN cos(k pi x/a), DN sin((k + 1/2) pi x/a), ND cos((k + 1/2) pi x/a)",
+    "heat_kernel_rectangle": "H(x, x, tau) = H_x(x, x, tau) H_y(y, y, tau), one-dimensional mode sums until exp(-sigma tau) < 1e-18",
+    "boundary_effect_definition": "|s_bounded - s_plane|/U_jj at the well point of the pumped aquifer, both with the exact (continuous) aquitard columns",
+    "boundary_effect": "rectangle: image wells (planar solution, r > 0): sum over images k != 0 of s_k 2 K0(R_k sqrt(lambda)) as a matrix function of T^-1/2 B T^-1/2 (s_k = +-1 by the reflections); when R_max sqrt(min|lambda|) < 40 is not reached with 2e4 images the image sum at a shifted argument mu is used: G_reg(lambda) = G_reg(mu) + sum_m X_m(x0)^2 [g_y(alpha_m + lambda) - g_y(alpha_m + mu)] + ln(lambda/mu)/(4 pi) (one-dimensional Green's function g_y in closed form); circle centre: -2 K0(kappa R)/I0(kappa R)",
+    "confirmation_40": "D(sigma) at the nodes, the free-space terms and the Talbot sum in mpmath (dps 40, n 36); weights of the modes in double"
+   },
+   "item1": {
+    "N": [
+     11,
+     26,
+     51,
+     77,
+     101,
+     151
+    ],
+    "tol": [
+     0.005,
+     0.01,
+     0.02,
+     0.05
+    ],
+    "N_search": [
+     3,
+     100000
+    ],
+    "K101_over_202": true,
+    "theta_search": "scipy minimize_scalar (bounded) on a 2001-point start grid, then mpmath (dps 30) findroot of the derivative"
+   },
+   "item2": {
+    "points": [
+     {
+      "id": "circle_centre",
+      "shape": "circle",
+      "R": 1.0,
+      "x": [
+       0.0,
+       0.0
+      ],
+      "d": 1.0
+     },
+     {
+      "id": "square_centre",
+      "shape": "rect",
+      "a": 1.0,
+      "b": 1.0,
+      "bc": "DDDD",
+      "x": [
+       0.5,
+       0.5
+      ],
+      "d": 0.5
+     },
+     {
+      "id": "square_quarter",
+      "shape": "rect",
+      "a": 1.0,
+      "b": 1.0,
+      "bc": "DDDD",
+      "x": [
+       0.25,
+       0.25
+      ],
+      "d": 0.25
+     },
+     {
+      "id": "rect41_centre",
+      "shape": "rect",
+      "a": 4.0,
+      "b": 1.0,
+      "bc": "DDDD",
+      "x": [
+       2.0,
+       0.5
+      ],
+      "d": 0.5
+     },
+     {
+      "id": "partial_26",
+      "shape": "rect",
+      "a": 2.6,
+      "b": 1.0,
+      "bc": "DNNN",
+      "x": [
+       1.7,
+       0.72
+      ],
+      "d": 0.28,
+      "note": "head given only on the short side x = 0; x0 1.7 from it and 0.72 from the long side y = 0; both numbers divided by c = c(x0)"
+     }
+    ],
+    "bc_order": "left (x = 0), right (x = a), bottom (y = 0), top (y = b); D head given, N closed",
+    "quantities": {
+     "space": "sup |tau h'|/6",
+     "time": "sup |h - tau h'|",
+     "h": "4 pi tau H(x0, x0, tau)"
+    },
+    "tau_range": "from 1e-5 d^2 to max(100 d^2, 50/sigma_1), sigma_1 the smallest eigenvalue of -Laplace in the domain (the partially closed domain needs tau beyond 100 d^2)",
+    "n_tau": 1201,
+    "refine": "golden-section in ln tau between the neighbours of the largest node, 60 iterations"
+   },
+   "item3": {
+    "point": "circle_centre",
+    "lambda": {
+     "zero": true,
+     "range": [
+      0.05,
+      60.0
+     ],
+     "n": 900,
+     "spacing": "log"
+    },
+    "levels": [
+     0.001,
+     0.005,
+     0.01,
+     0.05
+    ],
+    "figure_levels": "10^(-4 + k/4), k = 0..12",
+    "g": "exp(-lambda tau) |tau h' - lambda tau h|/6",
+    "beta": "int_0^tau (1 - h) exp(-lambda y) dy/y (fraction of U)",
+    "C": "max over lambda of sup_{tau >= tau_min} g(tau) tau_min/tau, tau_min: beta(tau_min) = level",
+    "no_tau_min": "lambda for which beta never reaches the level: sup g reported separately, not in the maximum",
+    "tau_grid": "tau in [1e-5, 1e3], 2401 log points, cumulative integral of beta by Gauss-Legendre (8 points) on every interval",
+    "also": "lambda = 0 and the unconditional sup g"
+   },
+   "item4": {
+    "R_m": 2000.0,
+    "T_m2_d": 400.0,
+    "S": 0.0005,
+    "upper": {
+     "b_m": 10.0,
+     "K_m_d": 0.05,
+     "Ss_1_m": 0.005,
+     "outer_face": "closed"
+    },
+    "lower": {
+     "b_m": 10.0,
+     "K_m_d": 0.0042,
+     "Ss_1_m": 1e-06,
+     "outer_face": "zero drawdown"
+    },
+    "well": "centre",
+    "head_given": "rim",
+    "t_min": "boundary effect at the well point 0.5 % U (bisection in ln t, 60 iterations)",
+    "M": [
+     1,
+     2,
+     4
+    ],
+    "C": [
+     0.0613,
+     0.075
+    ],
+    "error": "e at the well point at t_min from the mode sum; also the closed form at r = 0: (1/p)[ln(lambda/lambda_M) - 2 (K0(R sqrt lambda_M)/I0(R sqrt lambda_M) - K0(R sqrt lambda)/I0(R sqrt lambda))] as a check (relative 1e-6)"
+   },
+   "item5": {
+    "seed": 17051,
+    "shapes": [
+     {
+      "id": "circle",
+      "class": "dirichlet",
+      "shape": "circle",
+      "R": 1.0,
+      "x0": [
+       0.0,
+       0.0
+      ],
+      "observation": "centre and 8 points r = linspace(0.05, 0.95, 8)"
+     },
+     {
+      "id": "sq2",
+      "class": "dirichlet",
+      "shape": "rect",
+      "a": 2.0,
+      "b": 2.0,
+      "bc": "DDDD",
+      "x0": [
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "id": "sq4_11",
+      "class": "dirichlet",
+      "shape": "rect",
+      "a": 4.0,
+      "b": 4.0,
+      "bc": "DDDD",
+      "x0": [
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "id": "r82",
+      "class": "dirichlet",
+      "shape": "rect",
+      "a": 8.0,
+      "b": 2.0,
+      "bc": "DDDD",
+      "x0": [
+       4.0,
+       1.0
+      ]
+     },
+     {
+      "id": "sq2_one",
+      "class": "partial",
+      "shape": "rect",
+      "a": 2.0,
+      "b": 2.0,
+      "bc": "DNNN",
+      "x0": [
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "id": "r65",
+      "class": "partial",
+      "shape": "rect",
+      "a": 6.5,
+      "b": 2.5,
+      "bc": "DNNN",
+      "x0": [
+       4.23,
+       0.7
+      ]
+     },
+     {
+      "id": "r82_ends",
+      "class": "partial",
+      "shape": "rect",
+      "a": 8.0,
+      "b": 2.0,
+      "bc": "DDNN",
+      "x0": [
+       4.0,
+       1.0
+      ]
+     }
+    ],
+    "observation": "well point x = x0 in every aquifer (circle: also the 8 radial points)",
+    "systems": {
+     "n_aquifers": [
+      1,
+      3
+     ],
+     "T1": 1.0,
+     "T_other": [
+      0.01,
+      100.0
+     ],
+     "S": [
+      1e-06,
+      1.0
+     ],
+     "aquitard_K_over_b": [
+      0.001,
+      1000.0
+     ],
+     "aquitard_Ssb": [
+      1e-06,
+      100.0
+     ],
+     "M": [
+      1,
+      5
+     ],
+     "outer_aquitard_probability": 0.8,
+     "outer_face": "closed or zero drawdown with equal probability",
+     "well": "random aquifer",
+     "spacing": "log-uniform; integers uniform"
+    },
+    "search": {
+     "evaluations": 3000,
+     "start_random": 12,
+     "steps": 70,
+     "step_rule": "every continuous parameter multiplied by exp(s xi), xi standard normal, clipped to its range; s = 0.8 at the start of a cycle, multiplied by 0.96 after every unsuccessful step, not below 0.05; integers (number of aquifers, M, outer aquitards and faces, well) fixed within a cycle",
+     "repeat": "cycles of 12 + 70 evaluations until 3000"
+    },
+    "unconditional": {
+     "quantity": "sup_t |e| t/eps (partially closed: divided by c = c(x0))",
+     "times": "t/t_s in [1e-3, 100/sigma_0], t_s = (sum S + sum S')/sum T, sigma_0 the smallest eigenvalue of the domain; 4 per decade, at least 14 (log); around the largest node 4 more points (0.6, 0.8, 1.25, 1.6 times)"
+    },
+    "conditional": {
+     "shapes": [
+      "circle",
+      "sq2",
+      "sq4_11",
+      "r82"
+     ],
+     "quantity": "C = max_{t >= t_min} |e(t)| t_min/eps",
+     "t_min": "boundary effect at the well point of the pumped aquifer equals 0.5 % U (bisection in ln t, 50 iterations); systems where it never reaches 0.5 % U are not admitted (counted)",
+     "times": "t/t_min in [1, 10], 9 log points, plus 4 points around the largest node (0.6, 0.8, 1.25, 1.6 times, kept inside [1, 10])"
+    },
+    "selfcheck_before_search": {
+     "system": "one aquifer, S' = 1e6 S, outer face closed, no leakage, M = 1, eps/t <= 1e-3",
+     "points": [
+      "circle centre",
+      "2 x 2 centre",
+      "4 x 4 at (1, 1)"
+     ],
+     "boundary_effect_at": "T t/(S + S') = 0.2 d^2",
+     "expected_boundary_effect_pct": [
+      0.942,
+      0.458,
+      0.229
+     ],
+     "expected_sup_e_t_over_eps": [
+      0.1322,
+      0.1312,
+      0.0868
+     ],
+     "tolerance_rel": 0.01,
+     "stop": "relative difference above 1 %"
+    },
+    "c_refine": "sup of c(x) refined after the tau grid to relative 1e-5 (golden-section)"
+   },
+   "item6": {
+    "seed": 17061,
+    "rectangle": {
+     "short": 1.0,
+     "long": [
+      1.0,
+      5.0
+     ],
+     "long_spacing": "uniform",
+     "sides": "each side head given or closed with probability 1/2"
+    },
+    "classes": {
+     "dirichlet": "all four sides head given",
+     "mixed": "random sides, redrawn until at least one side of each kind",
+     "closed": "all four sides closed"
+    },
+    "points": "x and x0 uniform in [0.05 a, 0.95 a] x [0.05 b, 0.95 b]",
+    "systems": "item 5 distribution",
+    "B8": {
+     "n_systems": 1000,
+     "times": 5,
+     "t_over_eps": [
+      0.3,
+      300.0
+     ]
+    },
+    "B9": {
+     "n_systems": 200,
+     "times": 5,
+     "t_over_eps": [
+      0.3,
+      300.0
+     ],
+     "column": "homogeneous aquitards, uniform cells, law term in the closed form of core (law_port, divided by M^2)"
+    },
+    "B10": {
+     "n_systems": 1000,
+     "times": 5,
+     "t_over_ts": [
+      0.01,
+      30.0
+     ],
+     "n_steps": [
+      5,
+      60
+     ],
+     "f": [
+      1.0,
+      1.04,
+      1.2,
+      1.5,
+      "random"
+     ],
+     "random_steps": "ln tau ~ N(0, s^2), s uniform [0.1, 2]",
+     "scaling": "steps scaled so that their sum is t"
+    },
+    "spacing": "times log-uniform; f and n uniform over the list/range",
+    "mixed_extra": {
+     "quantity": "sup |e| t/(eps c)",
+     "status": "[computation], expected not above 0.14, not a stop condition (proved for x != x0: 0.173, one aquifer, t >> t_c)"
+    },
+    "deliberate_errors": {
+     "closed_no_h0": "closed class with the h0 terms removed (B8, B10)",
+     "B10_K_one": "B10 with 1 instead of K",
+     "detected_if": "violations > 0 for each"
+    }
+   },
+   "item7": {
+    "points": [
+     {
+      "id": "square_two_opposite",
+      "a": 1.0,
+      "b": 1.0,
+      "bc": "DDNN",
+      "x": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "square_one_side",
+      "a": 1.0,
+      "b": 1.0,
+      "bc": "DNNN",
+      "x": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "id": "rect41_short_sides",
+      "a": 4.0,
+      "b": 1.0,
+      "bc": "DDNN",
+      "x": [
+       2.0,
+       0.5
+      ]
+     },
+     {
+      "id": "thick_window",
+      "a": 1975.0,
+      "b": 1000.0,
+      "bc": "DDNN",
+      "x": [
+       1412.5,
+       662.5
+      ]
+     },
+     {
+      "id": "thick_well_762",
+      "a": 1975.0,
+      "b": 1000.0,
+      "bc": "DDNN",
+      "x": [
+       762.5,
+       512.5
+      ]
+     },
+     {
+      "id": "thick_well_1262",
+      "a": 1975.0,
+      "b": 1000.0,
+      "bc": "DDNN",
+      "x": [
+       1262.5,
+       512.5
+      ]
+     },
+     {
+      "id": "thick_west",
+      "a": 1975.0,
+      "b": 1000.0,
+      "bc": "DDNN",
+      "x": [
+       262.5,
+       812.5
+      ]
+     },
+     {
+      "id": "thick_mid",
+      "a": 1975.0,
+      "b": 1000.0,
+      "bc": "DDNN",
+      "x": [
+       1012.5,
+       512.5
+      ]
+     }
+    ],
+    "thick_source": "configs/refresh.json points_xy_m (the recomputation stage, thick example, 1975 x 1000 m, head given at the x edges, plan-homogeneous here)",
+    "tau_grid": "tau/a^2 in [1e-8, 10], 1601 log points, golden-section refinement to relative 1e-5"
+   },
+   "item8": {
+    "seed": 17081,
+    "grid": {
+     "n": [
+      12,
+      19
+     ],
+     "cell": 1.0,
+     "fields": "a = exp(sigma_a f), m = exp(sigma_m g); f, g: white noise smoothed with a Gaussian kernel of standard deviation l cells, l uniform [1, 5], then standardised to mean 0 and variance 1 over the grid",
+     "sigma_a": [
+      0.0,
+      1.5
+     ],
+     "sigma_m": [
+      0.0,
+      1.5
+     ]
+    },
+    "operator": "five-point matrix L, harmonic mean of a between cells; on a side with head given the half-cell conductance 2a; third kind: a/(1/2 + 1/kappa); eigh of m^-1/2 L m^-1/2; h0 = 1/sum m (closed class); c(x) from the same matrix (also with head given everywhere; slightly above 1 on the grid)",
+    "system": "two aquifers, T_i a(x, y), S_i m(x, y), aquitard between with K' and S'_s proportional to m(x, y); T in [0.1, 10], S in [1e-3, 1], K'/b' in [1e-3, 10], S'_s b' in [1e-2, 10], M in [1, 4]; outer faces closed; well and observation aquifer random; x, x0 random cells",
+    "classes": {
+     "dirichlet": 500,
+     "mixed": 500,
+     "closed": 500,
+     "third_kind": 500
+    },
+    "third_kind": "on some sides (at least one) a half cell in series with kappa (conductance a/(1/2 + 1/kappa)), kappa log-uniform in [1e-2, 300], the same in all aquifers; other sides head given or closed",
+    "times": 7,
+    "B8_t_over_eps": [
+     0.3,
+     300.0
+    ],
+    "B10_t": "10^U(-2, log10 30) (sum S + sum S')/sum T n_x n_y/4",
+    "B10_steps": "as item 6",
+    "modes": "all grid modes (finite sum)"
+   },
+   "item9": {
+    "t_min_over_tc": [
+     0.0001,
+     0.001,
+     0.01,
+     0.1,
+     1.0
+    ],
+    "tol": [
+     0.005,
+     0.01,
+     0.02,
+     0.05
+    ],
+    "C": {
+     "plane_computed": 0.0613,
+     "head_given_0_5pct": 0.075,
+     "head_given_any": 0.14,
+     "proved": 0.3513,
+     "C8": "item 1"
+    },
+    "rule": "M = ceil(sqrt(C t_c/(tol t_min)))",
+    "steps": "up to t_min N equal steps, then f <= (N + 1)/(N - 1); plane: N >= 1/(2 tol) + 1/6; bounded domain: N of item 1"
+   },
+   "item10": {
+    "a": {
+     "points": [
+      "circle_centre",
+      "square_centre",
+      "square_quarter",
+      "rect41_centre"
+     ],
+     "level": 0.005,
+     "at": [
+      0.178,
+      0.2
+     ]
+    },
+    "b": {
+     "seed": 17101,
+     "shapes": [
+      "sq2",
+      "sq4_11",
+      "r82"
+     ],
+     "n_systems": 2000,
+     "decoupled_fraction": 0.3,
+     "decoupled": "all aquitards K'/b' in [1e-7, 1e-3], S'_s b' in [1e-9, 1e-5]",
+     "t": "0.178 d^2 min_i(S_i/T_i)",
+     "controls": {
+      "c1": "0.25 instead of 0.178",
+      "c2": "own S/T of the pumped aquifer instead of min_i(S_i/T_i)"
+     },
+     "method": "item 5 (image wells)"
+    }
+   },
+   "report": "written openly: 0.0613 only for the plan-infinite domain; 0.075 and, with several aquifers, 0.14 are computed, not proved (one aquifer, t >> t_c: 0.14 c at the well point is proved); the thick example of the recomputation stage and the later synthetic example are not covered by this theorem (no common pattern of the coefficients, free surface)"
+  },
+  "figures": {
+   "style": "only from JSON via tools/q1_style.py (columns.figure_tools); every series its own colour (categorical), line style and marker; 600 dpi PNG + PDF; _en and _uz; numbers in results_csv/, *_sources.json next to every figure, 16-question table",
+   "no_storage": {
+    "a": "largest D_2 found and ln(1 + sum S'_a/S_2) against sum S'_a/S_2",
+    "b": "appendix: approximate curve beta*(r/B) for the four tol, case-a contours as markers, the line beta = 0.01, the factor 1.8 written next to it"
+   },
+   "bounded_domain": {
+    "a": "required C against the boundary effect (% U, log axis): with and without leakage through the aquitard; the largest values of item 5 as markers; lines 0.0613, 0.075, 0.14",
+    "b": "|tau h'|/6 against tau/d^2 for the four points of item 2; line 1/(6e)"
+   }
+  },
+  "expected": {
+   "note": "obtained with other code, for comparison only; differences are reported with both values and the reason, the results are not adjusted",
+   "b0": {
+    "C1": 0.35131,
+    "C2": 0.48418,
+    "W1": 3.0064
+   },
+   "b3_open_checks": {
+    "b": 0.00670843,
+    "c_1000": [
+     0.01507,
+     0.01507,
+     0.01507
+    ],
+    "c_10": [
+     0.0148,
+     0.0147,
+     0.0147
+    ],
+    "closed_form": [
+     0.015075,
+     3.2283
+    ]
+   },
+   "A1": {
+    "max_D_over_F": 1.0,
+    "max_F_over_ln": 0.99999,
+    "max_S4_ratio": 0.3,
+    "min_D": -2e-09
+   },
+   "A2_2": {
+    "r_over_B": [
+     0.01,
+     0.03,
+     0.1,
+     0.3,
+     1.0
+    ],
+    "0.01": [
+     0.00123,
+     0.00287,
+     0.00499,
+     0.00688,
+     0.02856
+    ],
+    "0.02": [
+     0.00191,
+     0.00454,
+     0.0093,
+     0.0116,
+     0.03333
+    ],
+    "0.05": [
+     0.00369,
+     0.00862,
+     0.01901,
+     0.02551,
+     0.0474
+    ],
+    "0.1": [
+     0.0069,
+     0.01517,
+     0.03253,
+     0.0479,
+     0.07006
+    ]
+   },
+   "A2_3": {
+    "0.01": {
+     "median": 1.003,
+     "q95": 1.13,
+     "max": 1.73
+    },
+    "0.05": {
+     "median": 1.004,
+     "q95": 1.08,
+     "max": 1.8
+    },
+    "below_1": 0
+   },
+   "A2_4": {
+    "r_over_B": [
+     0.01,
+     0.03,
+     0.1,
+     0.3,
+     1.0
+    ],
+    "exact_beta_0.01_pct": [
+     14.0,
+     6.1,
+     2.2,
+     1.7,
+     0.3
+    ],
+    "exact_beta_0.1_pct": [
+     50.0,
+     48.0,
+     34.0,
+     23.0,
+     17.0
+    ],
+    "curve_beta_0.01_pct": [
+     14.0,
+     6.1,
+     2.2,
+     1.7,
+     0.0
+    ],
+    "curve_beta_0.1_pct": [
+     58.0,
+     48.0,
+     34.0,
+     23.0,
+     17.0
+    ],
+    "curve_Sp_over_S_0.01_pct": [
+     0.08,
+     0.16,
+     0.47,
+     1.1,
+     0.3
+    ]
+   },
+   "A2_5": {
+    "t_over_tc": [
+     0.1,
+     0.5,
+     1.0,
+     5.0
+    ],
+    "two_aquifers_rB_0.1": {
+     "pumped": {
+      "0.1": [
+       [
+        0.017,
+        1.6,
+        1.6
+       ],
+       [
+        0.03,
+        1.2,
+        1.2
+       ],
+       [
+        0.03,
+        1.0,
+        1.0
+       ],
+       [
+        0.027,
+        0.6,
+        0.6
+       ]
+      ],
+      "1": [
+       [
+        0.205,
+        7.2,
+        6.7
+       ],
+       [
+        0.232,
+        5.6,
+        5.3
+       ],
+       [
+        0.215,
+        4.7,
+        4.5
+       ],
+       [
+        0.203,
+        3.8,
+        3.6
+       ]
+      ],
+      "10": [
+       [
+        0.942,
+        24.6,
+        19.7
+       ],
+       [
+        0.897,
+        19.1,
+        16.0
+       ],
+       [
+        0.895,
+        17.7,
+        15.1
+       ],
+       [
+        0.896,
+        15.3,
+        13.3
+       ]
+      ]
+     },
+     "neighbour": {
+      "0.1": [
+       [
+        0.005,
+        "s small",
+        "s small"
+       ],
+       [
+        0.016,
+        62.9,
+        38.6
+       ],
+       [
+        0.017,
+        25.1,
+        20.1
+       ],
+       [
+        0.021,
+        5.8,
+        5.5
+       ]
+      ],
+      "1": [
+       [
+        0.08,
+        1567.0,
+        94.0
+       ],
+       [
+        0.169,
+        78.4,
+        43.9
+       ],
+       [
+        0.19,
+        41.6,
+        29.4
+       ],
+       [
+        0.203,
+        16.6,
+        14.2
+       ]
+      ],
+      "10": [
+       [
+        0.617,
+        2141.0,
+        95.5
+       ],
+       [
+        0.89,
+        166.0,
+        62.5
+       ],
+       [
+        0.895,
+        102.0,
+        50.5
+       ],
+       [
+        0.896,
+        53.3,
+        34.8
+       ]
+      ]
+     }
+    },
+    "two_aquifers_rB_0.5_t_0.5tc": {
+     "pumped": {
+      "0.1": 0.007,
+      "1": 0.194,
+      "10": 0.86
+     },
+     "neighbour": {
+      "0.1": 0.003,
+      "1": 0.139,
+      "10": 0.853
+     }
+    },
+    "one_aquifer_rB_0.1": {
+     "0.1": [
+      0.017,
+      0.029,
+      0.029,
+      0.02
+     ],
+     "1": [
+      0.203,
+      0.193,
+      0.127,
+      0.004
+     ],
+     "10": [
+      0.805,
+      0.209,
+      0.046,
+      0.0
+     ]
+    },
+    "layout": "D (U units) with (D/s; D/s0) in %"
+   },
+   "A3": {
+    "layout": "per tol: t_q (0.0613); t_q (0.3513); t_h; t_o (days; row 5 years); '-' never above tol",
+    "1_M1": {
+     "0.05": [
+      0.196,
+      1.12,
+      0.0853,
+      {
+       "pumped": 0.063,
+       "neighbour": 0.054
+      }
+     ],
+     "0.01": [
+      0.981,
+      5.62,
+      0.436,
+      {
+       "pumped": 0.111,
+       "neighbour": 0.108
+      }
+     ]
+    },
+    "1_M2": {
+     "0.05": [
+      0.049,
+      0.281,
+      0.0214,
+      {
+       "pumped": 0.018,
+       "neighbour": "-"
+      }
+     ],
+     "0.01": [
+      0.245,
+      1.41,
+      0.104,
+      {
+       "pumped": 0.035,
+       "neighbour": 0.054
+      }
+     ]
+    },
+    "2": {
+     "0.05": [
+      0.0059,
+      0.034,
+      0.0015,
+      "-"
+     ],
+     "0.01": [
+      0.0296,
+      0.169,
+      0.0112,
+      0.0105
+     ]
+    },
+    "3a": {
+     "0.05": [
+      0.046,
+      0.263,
+      0.0232,
+      0.021
+     ],
+     "0.01": [
+      0.23,
+      1.32,
+      0.0832,
+      0.048
+     ]
+    },
+    "3b": {
+     "0.05": [
+      0.0046,
+      0.026,
+      "-",
+      "-"
+     ],
+     "0.01": [
+      0.023,
+      0.132,
+      0.0075,
+      0.0065
+     ]
+    },
+    "4": {
+     "0.05": [
+      2.79,
+      16.0,
+      1.33,
+      1.2
+     ],
+     "0.01": [
+      13.96,
+      80.0,
+      4.79,
+      2.65
+     ]
+    },
+    "5a": {
+     "0.05": [
+      1.29,
+      7.42,
+      0.52,
+      null
+     ],
+     "0.01": [
+      6.47,
+      37.1,
+      1.97,
+      null
+     ]
+    },
+    "5b": {
+     "note": "far face with zero drawdown: the same values as 5a"
+    },
+    "2n": {
+     "0.05": [
+      0.0024,
+      0.014,
+      "-",
+      "-"
+     ],
+     "0.01": [
+      0.0118,
+      0.068,
+      0.0024,
+      0.0022
+     ]
+    },
+    "4n": {
+     "0.05": [
+      1.94,
+      11.1,
+      0.95,
+      0.87
+     ],
+     "0.01": [
+      9.69,
+      55.5,
+      3.41,
+      1.99
+     ]
+    },
+    "tq_over_th": [
+     2.0,
+     5.0
+    ],
+    "largest_error_r_over_B": [
+     0.03,
+     4.0
+    ],
+    "proved_not_guaranteed_1pct": [
+     "4 (30 d)",
+     "5 (25 yr)"
+    ]
+   },
+   "A3b": {
+    "M": [
+     10,
+     20,
+     40,
+     80
+    ],
+    "0.01532": {
+     "a": [
+      23.29,
+      11.44,
+      5.691,
+      2.84
+     ],
+     "b": [
+      1.387,
+      0.311,
+      0.0762,
+      0.019
+     ],
+     "c": [
+      1.316,
+      0.308,
+      0.0761,
+      0.0189
+     ]
+    },
+    "0.032946": {
+     "a": [
+      15.69,
+      7.785,
+      3.883,
+      1.94
+     ],
+     "b": [
+      0.572,
+      0.1376,
+      0.0341,
+      0.0085
+     ],
+     "c": [
+      0.564,
+      0.1371,
+      0.0341,
+      0.0085
+     ]
+    },
+    "unit": "% U"
+   },
+   "A4": {
+    "legend": "a: first code, b: second independent code, no mark: both",
+    "1": {
+     "C8": 0.67236,
+     "C9": 0.80484,
+     "C9p": 0.05815,
+     "K": {
+      "11": 1.9765,
+      "26": 1.6577,
+      "51": 1.5622,
+      "77": 1.5306,
+      "101": 1.5162,
+      "151": 1.5012
+     },
+     "N_for_tol": {
+      "0.005": 151,
+      "0.01": 77,
+      "0.02": 40,
+      "0.05": 18
+     },
+     "K101_over_202_pct": 0.7506
+    },
+    "2": {
+     "circle_centre": [
+      0.1322,
+      1.393
+     ],
+     "square_centre": [
+      0.1312,
+      1.383
+     ],
+     "square_quarter": [
+      0.0868,
+      1.225
+     ],
+     "rect41_centre": [
+      0.1086,
+      1.266
+     ],
+     "partial_26": {
+      "c": 7.135,
+      "space_over_c": 0.14,
+      "time_over_c": 1.4715,
+      "mark": "a",
+      "note": "equal to 0.13999 of the proof and 4/e: they cannot be reduced"
+     }
+    },
+    "3": {
+     "levels": [
+      0.001,
+      0.005,
+      0.01,
+      0.05
+     ],
+     "C_max_lambda": [
+      0.066,
+      0.0742,
+      0.0804,
+      0.104
+     ],
+     "lambdaR2_at_0.005": 4.2,
+     "C_lambda0": [
+      0.0473,
+      0.0601,
+      0.068,
+      0.097
+     ],
+     "unconditional": 0.1322
+    },
+    "4": {
+     "t_min_d": 92.1,
+     "error_pct": [
+      0.724,
+      0.1815,
+      0.0454
+     ],
+     "C0613_pct": [
+      0.6656,
+      0.1664,
+      0.0416
+     ],
+     "C075_pct": [
+      0.814,
+      0.204,
+      0.0509
+     ]
+    },
+    "5": {
+     "unconditional": {
+      "circle": [
+       0.1322,
+       "b"
+      ],
+      "sq2": [
+       0.1311,
+       "a"
+      ],
+      "sq4_11": [
+       0.0871,
+       "a"
+      ]
+     },
+     "conditional": {
+      "circle": [
+       0.0741,
+       "b"
+      ],
+      "sq2": [
+       0.0731,
+       "a"
+      ],
+      "sq4_11": [
+       0.0697,
+       "a"
+      ],
+      "r82": [
+       0.07,
+       "a"
+      ]
+     },
+     "partial_C_over_c": {
+      "sq2_one": 0.139,
+      "r65": 0.139,
+      "r82_ends": [
+       0.137,
+       "a"
+      ]
+     },
+     "series_one_aquifer_b": {
+      "unconditional": {
+       "circle": 0.1322,
+       "sq2": 0.1312,
+       "sq4_11": 0.0878,
+       "r82": 0.1086
+      },
+      "conditional": {
+       "circle": 0.0742,
+       "sq2": 0.0734,
+       "sq4_11": 0.07,
+       "r82": 0.0702
+      },
+      "partial": {
+       "sq2_one": 0.1399,
+       "r65": 0.14,
+       "r82_ends": 0.1399
+      }
+     }
+    },
+    "6": {
+     "order": "head given everywhere; mixed; closed",
+     "B8": {
+      "a": [
+       0.19,
+       0.21,
+       0.41
+      ],
+      "b": [
+       0.056,
+       0.168,
+       0.405
+      ]
+     },
+     "B9": {
+      "a": [
+       0.014,
+       0.053,
+       0.027
+      ]
+     },
+     "B10": {
+      "a": [
+       0.92,
+       0.94,
+       0.94
+      ],
+      "b": [
+       0.838,
+       0.931,
+       0.972
+      ]
+     },
+     "note": "largest error/bound, depends on the sample"
+    },
+    "7": {
+     "square_two_opposite": 1.0,
+     "square_one_side": 1.874,
+     "rect41_short_sides": 3.748,
+     "thick_window": 1.368,
+     "thick_well_762": 1.648,
+     "thick_well_1262": 1.606,
+     "thick_west": 1.147,
+     "thick_mid": [
+      1.85,
+      "a"
+     ]
+    },
+    "8": {
+     "B8": {
+      "a": [
+       0.088,
+       0.187,
+       0.45
+      ],
+      "b": [
+       0.085,
+       0.165,
+       0.425
+      ]
+     },
+     "B10": {
+      "b": [
+       0.74,
+       0.831,
+       0.952
+      ]
+     },
+     "third_kind": {
+      "B8": 0.2,
+      "B10": [
+       0.94,
+       "b"
+      ]
+     }
+    },
+    "9": {
+     "tol": 0.01,
+     "t_min_over_tc": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+     ],
+     "0.0613": [
+      248,
+      79,
+      25,
+      8,
+      3
+     ],
+     "0.075": [
+      274,
+      87,
+      28,
+      9,
+      3
+     ],
+     "0.14": [
+      375,
+      119,
+      38,
+      12,
+      4
+     ],
+     "0.3513": [
+      593,
+      188,
+      60,
+      19,
+      6
+     ],
+     "C8": [
+      820,
+      260,
+      82,
+      26,
+      9
+     ]
+    },
+    "10": {
+     "a": {
+      "order": [
+       "circle_centre",
+       "square_centre",
+       "square_quarter",
+       "rect41_centre"
+      ],
+      "tau_over_d2_at_0.5pct": [
+       0.1789,
+       0.2031,
+       0.2304,
+       0.2302
+      ],
+      "beta_0.178_pct": [
+       0.485,
+       0.223,
+       0.112,
+       0.112
+      ],
+      "beta_0.2_pct": [
+       0.942,
+       0.458,
+       0.229,
+       0.23
+      ]
+     },
+     "b": {
+      "order": [
+       "sq2",
+       "sq4_11",
+       "r82"
+      ],
+      "largest_pct": [
+       0.223,
+       0.112,
+       0.112
+      ],
+      "control1_pct": [
+       1.5,
+       0.75,
+       0.76
+      ],
+      "control2_pct": [
+       [
+        10,
+        12
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        8
+       ]
+      ],
+      "control2_note": "depends on the sample; 35-52 of 2000 above 0.5 % (b)"
+     }
+    }
+   }
+  },
+  "outputs": {
+   "dir": "results/criteria",
+   "fig_dir": "results/criteria/fig",
+   "csv_dir_figures": "results_csv",
+   "log_dir": "results/log",
+   "files": [
+    "b0_new_constants.json/.csv",
+    "b3_confirm40_run2.json/.csv",
+    "b3_open_checks.json/.csv",
+    "a1_no_storage.json/.csv",
+    "a2_criterion.json/.csv",
+    "a3_published.json/.csv",
+    "a3b_face_nodes.json/.csv",
+    "a4_bounded.json/.csv",
+    "*_repro.json",
+    "fig/*",
+    "summary_criteria.md",
+    "check_criteria.md",
+    "numbers_catalogue_17.csv",
+    "sha_17_start.json",
+    "sha_17_end.json"
+   ],
+   "tests": "tests/test_criteria.py: A4 item 1 constants, A4 item 4 example, A3 row 1",
+   "catalogue_columns": "the columns of results/refresh/numbers_catalogue.csv"
+  },
+  "reports": {
+   "summary": "results/criteria/summary_criteria.md: a table per script, a JSON key next to every number, [proof], [computation] or [interpretation] next to every claim, comparison with section 5",
+   "check": "results/criteria/check_criteria.md: pytest; unchanged files by SHA-256; L1, L11-L13 table (threshold, value, passed or not, place and time); deliberate errors; differences of the two runs; expected values that differ by more than 5 % and why; everything added after the results",
+   "final": "status files updated; commit '17 criteria and bounded region'"
+  }
+ },
+ "config_file": "configs/criteria.json",
+ "config_sha256": "889cbd7c77626557d885ee94c919ac40cce9e035e366c9c9a8aa51c5d4053812",
+ "bounds_config_file": "configs/bounds.json",
+ "bounds_config_sha256": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778",
+ "git": {
+  "commit": "a29968a7cad0d13798b0181d92afadd6950f559e",
+  "tracked_code_clean": false
+ },
+ "hashes_start": {
+  "configs/criteria.json": "889cbd7c77626557d885ee94c919ac40cce9e035e366c9c9a8aa51c5d4053812",
+  "configs/bounds.json": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778"
+ },
+ "hashes_end": {
+  "configs/criteria.json": "889cbd7c77626557d885ee94c919ac40cce9e035e366c9c9a8aa51c5d4053812",
+  "configs/bounds.json": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778"
+ },
+ "hashes_equal": true,
+ "run_valid": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "mpmath": "1.4.1",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "started": "2026-12-25 16:55:17",
+ "wall_time_s": 0.33,
+ "workers": 1,
+ "seeds": {},
+ "results": {
+  "constants": {
+   "phi0_over_pi": 0.65,
+   "cos_psi0": 0.5224985647159489,
+   "cos_phi0": -0.45399049973954675,
+   "sin_phi0": 0.8910065241883679,
+   "W": 3.7815594903381218,
+   "W1": 3.006317017633999,
+   "C1": 0.351307067829417,
+   "C2": 0.4841802723000771,
+   "C1_old": 0.4419,
+   "C2_old": 0.529,
+   "C1_over_old": 0.7949922331509776,
+   "C2_over_old": 0.9152746168243423,
+   "expected": {
+    "C1": 0.35131,
+    "C2": 0.48418,
+    "W1": 3.0064
+   },
+   "rel_diff_expected": {
+    "C1": 8.346390888398317e-06,
+    "C2": 5.62394310169079e-07,
+    "W1": 2.76019046039614e-05
+   }
+  },
+  "b3_groups": {
+   "a|task1|M=1|pumped": {
+    "case": "a",
+    "group": "task1|M=1|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.04081257355119809,
+    "largest_source": "b3:cases.a.task1|M=1|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.04081257355119809,
+    "bounds_stage_key": "b3_confirm40:cases.a.task1|M=1|pumped.max_40_all",
+    "ratio_new": 0.11617350542749488,
+    "ratio_old": 0.09235703451278138,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task1|M=2|pumped": {
+    "case": "a",
+    "group": "task1|M=2|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.041971914446568406,
+    "largest_source": "b3:cases.a.task1|M=2|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.041971914446568406,
+    "bounds_stage_key": "b3_confirm40:cases.a.task1|M=2|pumped.max_40_all",
+    "ratio_new": 0.11947358391021204,
+    "ratio_old": 0.09498057127533018,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task1|M=4|pumped": {
+    "case": "a",
+    "group": "task1|M=4|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.04197402566428472,
+    "largest_source": "b3:cases.a.task1|M=4|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.04197402566428472,
+    "bounds_stage_key": "b3_confirm40:cases.a.task1|M=4|pumped.max_40_all",
+    "ratio_new": 0.11947959351807265,
+    "ratio_old": 0.09498534886690364,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task1|M=8|pumped": {
+    "case": "a",
+    "group": "task1|M=8|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.04197402566475661,
+    "largest_source": "b3:cases.a.task1|M=8|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.04197402566475661,
+    "bounds_stage_key": "b3_confirm40:cases.a.task1|M=8|pumped.max_40_all",
+    "ratio_new": 0.11947959351941588,
+    "ratio_old": 0.0949853488679715,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task1|M=16|pumped": {
+    "case": "a",
+    "group": "task1|M=16|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.04197402566476747,
+    "largest_source": "b3:cases.a.task1|M=16|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.04197402566476747,
+    "bounds_stage_key": "b3_confirm40:cases.a.task1|M=16|pumped.max_40_all",
+    "ratio_new": 0.1194795935194468,
+    "ratio_old": 0.09498534886799608,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task1|M=32|pumped": {
+    "case": "a",
+    "group": "task1|M=32|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.04197402566477466,
+    "largest_source": "b3:cases.a.task1|M=32|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.04197402566477466,
+    "bounds_stage_key": "b3_confirm40:cases.a.task1|M=32|pumped.max_40_all",
+    "ratio_new": 0.11947959351946726,
+    "ratio_old": 0.09498534886801234,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task2|M=1|pumped": {
+    "case": "a",
+    "group": "task2|M=1|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.00945727931059516,
+    "largest_source": "b3:cases.a.task2|M=1|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.00945727931059516,
+    "bounds_stage_key": "b3_confirm40:cases.a.task2|M=1|pumped.max_40_all",
+    "ratio_new": 0.01953255812276029,
+    "ratio_old": 0.017877654651408618,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task2|M=2|pumped": {
+    "case": "a",
+    "group": "task2|M=2|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.008061470187563936,
+    "largest_source": "b3:cases.a.task2|M=2|pumped.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.008061470187563936,
+    "bounds_stage_key": "b3_confirm40:cases.a.task2|M=2|pumped.max_40_all",
+    "ratio_new": 0.01664972872452708,
+    "ratio_old": 0.015239074078570766,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 50,
+    "n_discarded": 50,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task2|M=4|pumped": {
+    "case": "a",
+    "group": "task2|M=4|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.008111905754661223,
+    "largest_source": "b3:cases.a.task2|M=4|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.008111905754661223,
+    "bounds_stage_key": "b3_confirm40:cases.a.task2|M=4|pumped.max_40_all",
+    "ratio_new": 0.016753895643302385,
+    "ratio_old": 0.015334415415238606,
+    "n_values": 15,
+    "n_40_used": 5,
+    "n_double_used": 10,
+    "n_flagged": 3452,
+    "n_discarded": 3450,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task2|M=8|pumped": {
+    "case": "a",
+    "group": "task2|M=8|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.008111906508785504,
+    "largest_source": "b3:cases.a.task2|M=8|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.008111906508785504,
+    "bounds_stage_key": "b3_confirm40:cases.a.task2|M=8|pumped.max_40_all",
+    "ratio_new": 0.01675389720083028,
+    "ratio_old": 0.015334416840804353,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 9745,
+    "n_discarded": 9735,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a|task2|M=16|pumped": {
+    "case": "a",
+    "group": "task2|M=16|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.008111906508723251,
+    "largest_source": "b3:cases.a.task2|M=16|pumped.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.008111906508723251,
+    "bounds_stage_key": "b3_confirm40:cases.a.task2|M=16|pumped.max_40_all",
+    "ratio_new": 0.016753897200701705,
+    "ratio_old": 0.015334416840686675,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 16719,
+    "n_discarded": 16709,
+    "n_double_above_old_bound": 1,
+    "n_double_above_old_bound_with_40": 1,
+    "violations_new": 0
+   },
+   "a|task2|M=32|pumped": {
+    "case": "a",
+    "group": "task2|M=32|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.008080462743224347,
+    "largest_source": "b3_confirm40:cases.a.task2|M=32|pumped.new[6].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.008080462743224347,
+    "bounds_stage_key": "b3_confirm40:cases.a.task2|M=32|pumped.max_40_all",
+    "ratio_new": 0.016688954931679607,
+    "ratio_old": 0.01527497683029177,
+    "n_values": 28,
+    "n_40_used": 28,
+    "n_double_used": 0,
+    "n_flagged": 23523,
+    "n_discarded": 23513,
+    "n_double_above_old_bound": 5,
+    "n_double_above_old_bound_with_40": 5,
+    "violations_new": 0
+   },
+   "a|task3|pumped": {
+    "case": "a",
+    "group": "task3|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.05591253747800593,
+    "largest_source": "b3:cases.a.task3|pumped.max_double_refined",
+    "largest_digits": 15,
+    "bounds_stage_max": 0.055912537248388836,
+    "bounds_stage_key": "b3:cases.a.task3|pumped.max_confirmed",
+    "ratio_new": 0.1591557432176548,
+    "ratio_old": 0.12652757971940695,
+    "n_values": 4,
+    "n_40_used": 3,
+    "n_double_used": 1,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task1|M=1|pumped": {
+    "case": "a_prime",
+    "group": "task1|M=1|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.061279694154909234,
+    "largest_source": "b3:cases.a_prime.task1|M=1|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.061279694154909234,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task1|M=1|pumped.max_40_all",
+    "ratio_new": 0.17443342240032758,
+    "ratio_old": 0.1386732160102042,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task1|M=2|pumped": {
+    "case": "a_prime",
+    "group": "task1|M=2|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.0612736572059336,
+    "largest_source": "b3:cases.a_prime.task1|M=2|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.0612736572059336,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task1|M=2|pumped.max_40_all",
+    "ratio_new": 0.17441623814891774,
+    "ratio_old": 0.13865955466380087,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task1|M=4|pumped": {
+    "case": "a_prime",
+    "group": "task1|M=4|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06127214086680064,
+    "largest_source": "b3:cases.a_prime.task1|M=4|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06127214086680064,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task1|M=4|pumped.max_40_all",
+    "ratio_new": 0.17441192187044852,
+    "ratio_old": 0.1386561232559417,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task1|M=8|pumped": {
+    "case": "a_prime",
+    "group": "task1|M=8|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06127176133617037,
+    "largest_source": "b3:cases.a_prime.task1|M=8|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06127176133617037,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task1|M=8|pumped.max_40_all",
+    "ratio_new": 0.17441084153172204,
+    "ratio_old": 0.13865526439504497,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task1|M=16|pumped": {
+    "case": "a_prime",
+    "group": "task1|M=16|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06127166640765532,
+    "largest_source": "b3:cases.a_prime.task1|M=16|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06127166640765532,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task1|M=16|pumped.max_40_all",
+    "ratio_new": 0.1744105713165065,
+    "ratio_old": 0.13865504957604735,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task1|M=32|pumped": {
+    "case": "a_prime",
+    "group": "task1|M=32|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06127164255130628,
+    "largest_source": "b3:cases.a_prime.task1|M=32|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06127164255130628,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task1|M=32|pumped.max_40_all",
+    "ratio_new": 0.17441050340910802,
+    "ratio_old": 0.13865499559019298,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task2|M=1|pumped": {
+    "case": "a_prime",
+    "group": "task2|M=1|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010561350411612415,
+    "largest_source": "b3:cases.a_prime.task2|M=1|pumped.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010561350411612415,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task2|M=1|pumped.max_40_all",
+    "ratio_new": 0.02181284743684658,
+    "ratio_old": 0.01996474557960759,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task2|M=2|pumped": {
+    "case": "a_prime",
+    "group": "task2|M=2|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010445216247434252,
+    "largest_source": "b3:cases.a_prime.task2|M=2|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010445216247434252,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task2|M=2|pumped.max_40_all",
+    "ratio_new": 0.021572990154709756,
+    "ratio_old": 0.01974521029760728,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 119,
+    "n_discarded": 119,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task2|M=4|pumped": {
+    "case": "a_prime",
+    "group": "task2|M=4|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010439308651544379,
+    "largest_source": "b3:cases.a_prime.task2|M=4|pumped.top_random[0].value",
+    "largest_digits": 15,
+    "bounds_stage_max": 0.010438772685287286,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task2|M=4|pumped.max_40_all",
+    "ratio_new": 0.02156078892259055,
+    "ratio_old": 0.01973404281955459,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 4274,
+    "n_discarded": 4274,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task2|M=8|pumped": {
+    "case": "a_prime",
+    "group": "task2|M=8|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010464038722767086,
+    "largest_source": "b3:cases.a_prime.task2|M=8|pumped.top_random[0].value",
+    "largest_digits": 15,
+    "bounds_stage_max": 0.010438803141072199,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task2|M=8|pumped.max_40_all",
+    "ratio_new": 0.021611865087063812,
+    "ratio_old": 0.01978079153642171,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 11367,
+    "n_discarded": 11357,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task2|M=16|pumped": {
+    "case": "a_prime",
+    "group": "task2|M=16|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010432970677682778,
+    "largest_source": "b3_confirm40:cases.a_prime.task2|M=16|pumped.new[5].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010432970677682778,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task2|M=16|pumped.max_40_all",
+    "ratio_new": 0.021547698810861105,
+    "ratio_old": 0.019722061772557236,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 18428,
+    "n_discarded": 18418,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "a_prime|task2|M=32|pumped": {
+    "case": "a_prime",
+    "group": "task2|M=32|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010428638041468593,
+    "largest_source": "b3_confirm40:cases.a_prime.task2|M=32|pumped.new[7].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010428638041468593,
+    "bounds_stage_key": "b3_confirm40:cases.a_prime.task2|M=32|pumped.max_40_all",
+    "ratio_new": 0.021538750416095653,
+    "ratio_old": 0.019713871533967094,
+    "n_values": 28,
+    "n_40_used": 28,
+    "n_double_used": 0,
+    "n_flagged": 25361,
+    "n_discarded": 25351,
+    "n_double_above_old_bound": 5,
+    "n_double_above_old_bound_with_40": 5,
+    "violations_new": 0
+   },
+   "a_prime|task3|pumped": {
+    "case": "a_prime",
+    "group": "task3|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06063638381035572,
+    "largest_source": "b3:cases.a_prime.task3|pumped.max_double_refined",
+    "largest_digits": 15,
+    "bounds_stage_max": 0.060636383806977785,
+    "bounds_stage_key": "b3:cases.a_prime.task3|pumped.max_confirmed",
+    "ratio_new": 0.17260223138977301,
+    "ratio_old": 0.13721743337939743,
+    "n_values": 4,
+    "n_40_used": 3,
+    "n_double_used": 1,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=1|pumped": {
+    "case": "b",
+    "group": "task1|M=1|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06126027258937948,
+    "largest_source": "b3:cases.b.task1|M=1|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06126027258937948,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=1|pumped.max_40_all",
+    "ratio_new": 0.17437813866906152,
+    "ratio_old": 0.13862926587322805,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=1|other": {
+    "case": "b",
+    "group": "task1|M=1|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030654136331714255,
+    "largest_source": "b3:cases.b.task1|M=1|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.030654136331714255,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=1|other.max_40_all",
+    "ratio_new": 0.08725738574265998,
+    "ratio_old": 0.06936894395047354,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=2|pumped": {
+    "case": "b",
+    "group": "task1|M=2|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06125423618658607,
+    "largest_source": "b3:cases.b.task1|M=2|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06125423618658607,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=2|pumped.max_40_all",
+    "ratio_new": 0.17436095597236628,
+    "ratio_old": 0.13861560576281073,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=2|other": {
+    "case": "b",
+    "group": "task1|M=2|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030648109849487466,
+    "largest_source": "b3:cases.b.task1|M=2|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.030648109849487466,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=2|other.max_40_all",
+    "ratio_new": 0.08724023128498276,
+    "ratio_old": 0.06935530628985623,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=4|pumped": {
+    "case": "b",
+    "group": "task1|M=4|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.061252719818880766,
+    "largest_source": "b3:cases.b.task1|M=4|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.061252719818880766,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=4|pumped.max_40_all",
+    "ratio_new": 0.1743566396125655,
+    "ratio_old": 0.13861217429029365,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=4|other": {
+    "case": "b",
+    "group": "task1|M=4|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030646590050611863,
+    "largest_source": "b3:cases.b.task1|M=4|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.030646590050611863,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=4|other.max_40_all",
+    "ratio_new": 0.08723590515831246,
+    "ratio_old": 0.0693518670527537,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=8|pumped": {
+    "case": "b",
+    "group": "task1|M=8|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06125233280798764,
+    "largest_source": "b3:cases.b.task1|M=8|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06125233280798764,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=8|pumped.max_40_all",
+    "ratio_new": 0.17435553798117642,
+    "ratio_old": 0.13861129850189555,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=8|other": {
+    "case": "b",
+    "group": "task1|M=8|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030646209073372583,
+    "largest_source": "b3:cases.b.task1|M=8|other.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.030646209073372583,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=8|other.max_40_all",
+    "ratio_new": 0.08723482070179515,
+    "ratio_old": 0.06935100491824527,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=16|pumped": {
+    "case": "b",
+    "group": "task1|M=16|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06125224120993718,
+    "largest_source": "b3:cases.b.task1|M=16|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06125224120993718,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=16|pumped.max_40_all",
+    "ratio_new": 0.17435527724617036,
+    "ratio_old": 0.1386110912195908,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=16|other": {
+    "case": "b",
+    "group": "task1|M=16|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030646113002791187,
+    "largest_source": "b3:cases.b.task1|M=16|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.030646113002791187,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=16|other.max_40_all",
+    "ratio_new": 0.08723454723567337,
+    "ratio_old": 0.0693507875148024,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=32|pumped": {
+    "case": "b",
+    "group": "task1|M=32|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.061252194339622146,
+    "largest_source": "b3:cases.b.task1|M=32|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.061252194339622146,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=32|pumped.max_40_all",
+    "ratio_new": 0.1743551438292274,
+    "ratio_old": 0.13861098515415737,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 79,
+    "n_discarded": 79,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task1|M=32|other": {
+    "case": "b",
+    "group": "task1|M=32|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.03064608701774364,
+    "largest_source": "b3:cases.b.task1|M=32|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.03064608701774364,
+    "bounds_stage_key": "b3_confirm40:cases.b.task1|M=32|other.max_40_all",
+    "ratio_new": 0.08723447326890775,
+    "ratio_old": 0.06935072871179823,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 7,
+    "n_discarded": 7,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=1|pumped": {
+    "case": "b",
+    "group": "task2|M=1|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010557174202106542,
+    "largest_source": "b3:cases.b.task2|M=1|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010557174202106542,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=1|pumped.max_40_all",
+    "ratio_new": 0.021804222117425706,
+    "ratio_old": 0.01995685104367966,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 51,
+    "n_discarded": 51,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=1|other": {
+    "case": "b",
+    "group": "task2|M=1|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.005596670827063086,
+    "largest_source": "b3:cases.b.task2|M=1|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.005596670827063086,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=1|other.max_40_all",
+    "ratio_new": 0.011559064148723671,
+    "ratio_old": 0.01057971800957105,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 6,
+    "n_discarded": 6,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=2|pumped": {
+    "case": "b",
+    "group": "task2|M=2|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010441565658751102,
+    "largest_source": "b3:cases.b.task2|M=2|pumped.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010441565658751102,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=2|pumped.max_40_all",
+    "ratio_new": 0.021565450424382026,
+    "ratio_old": 0.01973830937382061,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 1469,
+    "n_discarded": 1469,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=2|other": {
+    "case": "b",
+    "group": "task2|M=2|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.005685309662154193,
+    "largest_source": "b3:cases.b.task2|M=2|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.005685309662154193,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=2|other.max_40_all",
+    "ratio_new": 0.011742134050911202,
+    "ratio_old": 0.010747277244147813,
+    "n_values": 13,
+    "n_40_used": 3,
+    "n_double_used": 10,
+    "n_flagged": 738,
+    "n_discarded": 738,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=4|pumped": {
+    "case": "b",
+    "group": "task2|M=4|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010431932203782456,
+    "largest_source": "b3_confirm40:cases.b.task2|M=4|pumped.new[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010431932203782456,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=4|pumped.max_40_all",
+    "ratio_new": 0.021545554002491717,
+    "ratio_old": 0.01972009868389878,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 6194,
+    "n_discarded": 6184,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=4|other": {
+    "case": "b",
+    "group": "task2|M=4|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.005462494346884181,
+    "largest_source": "b3:cases.b.task2|M=4|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.005462494346884181,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=4|other.max_40_all",
+    "ratio_new": 0.011281943233529202,
+    "ratio_old": 0.010326076270102421,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 3706,
+    "n_discarded": 3696,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=8|pumped": {
+    "case": "b",
+    "group": "task2|M=8|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010430889847967391,
+    "largest_source": "b3:cases.b.task2|M=8|pumped.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010430889847967391,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=8|pumped.max_40_all",
+    "ratio_new": 0.02154340117662355,
+    "ratio_old": 0.019718128257027203,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 12539,
+    "n_discarded": 12529,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=8|other": {
+    "case": "b",
+    "group": "task2|M=8|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.005353671824370106,
+    "largest_source": "b3:cases.b.task2|M=8|other.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.005353671824370106,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=8|other.max_40_all",
+    "ratio_new": 0.011057187024447988,
+    "ratio_old": 0.010120362616956721,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 8659,
+    "n_discarded": 8649,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=16|pumped": {
+    "case": "b",
+    "group": "task2|M=16|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.01039953815362004,
+    "largest_source": "b3_confirm40:cases.b.task2|M=16|pumped.new[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.01039953815362004,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=16|pumped.max_40_all",
+    "ratio_new": 0.02147864906642621,
+    "ratio_old": 0.019658862294177768,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 19291,
+    "n_discarded": 19281,
+    "n_double_above_old_bound": 2,
+    "n_double_above_old_bound_with_40": 2,
+    "violations_new": 0
+   },
+   "b|task2|M=16|other": {
+    "case": "b",
+    "group": "task2|M=16|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.005258394124810178,
+    "largest_source": "b3_confirm40:cases.b.task2|M=16|other.new[3].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.005258394124810178,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=16|other.max_40_all",
+    "ratio_new": 0.010860405567187627,
+    "ratio_old": 0.009940253544064609,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 14266,
+    "n_discarded": 14256,
+    "n_double_above_old_bound": 3,
+    "n_double_above_old_bound_with_40": 3,
+    "violations_new": 0
+   },
+   "b|task2|M=32|pumped": {
+    "case": "b",
+    "group": "task2|M=32|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.010378092199105375,
+    "largest_source": "b3_confirm40:cases.b.task2|M=32|pumped.new[4].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.010378092199105375,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=32|pumped.max_40_all",
+    "ratio_new": 0.02143435574069283,
+    "ratio_old": 0.01961832173743927,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 26259,
+    "n_discarded": 26249,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task2|M=32|other": {
+    "case": "b",
+    "group": "task2|M=32|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.005252716007547811,
+    "largest_source": "b3_confirm40:cases.b.task2|M=32|other.new[4].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.005252716007547811,
+    "bounds_stage_key": "b3_confirm40:cases.b.task2|M=32|other.max_40_all",
+    "ratio_new": 0.010848678287933984,
+    "ratio_old": 0.00992951986303934,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 20201,
+    "n_discarded": 20191,
+    "n_double_above_old_bound": 3,
+    "n_double_above_old_bound_with_40": 3,
+    "violations_new": 0
+   },
+   "b|task3|pumped": {
+    "case": "b",
+    "group": "task3|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.0606383114342232,
+    "largest_source": "b3:cases.b.task3|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.0606383114342232,
+    "bounds_stage_key": "b3:cases.b.task3|pumped.max_confirmed",
+    "ratio_new": 0.17260771839542705,
+    "ratio_old": 0.1372217955062756,
+    "n_values": 4,
+    "n_40_used": 3,
+    "n_double_used": 1,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "b|task3|other": {
+    "case": "b",
+    "group": "task3|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030312891848879774,
+    "largest_source": "b3:cases.b.task3|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.030312891848879774,
+    "bounds_stage_key": "b3:cases.b.task3|other.max_confirmed",
+    "ratio_new": 0.08628602901777856,
+    "ratio_old": 0.06859672289857383,
+    "n_values": 4,
+    "n_40_used": 3,
+    "n_double_used": 1,
+    "n_flagged": 0,
+    "n_discarded": 0,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=1|pumped": {
+    "case": "c",
+    "group": "task1|M=1|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06118400275844809,
+    "largest_source": "b3:cases.c.task1|M=1|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06118400275844809,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=1|pumped.max_40_all",
+    "ratio_new": 0.1741610356332398,
+    "ratio_old": 0.1384566706459563,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 1437,
+    "n_discarded": 1427,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=1|other": {
+    "case": "c",
+    "group": "task1|M=1|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.03064312097581671,
+    "largest_source": "b3:cases.c.task1|M=1|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.03064312097581671,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=1|other.max_40_all",
+    "ratio_new": 0.08722603039314879,
+    "ratio_old": 0.0693440166911444,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 1433,
+    "n_discarded": 1423,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=2|pumped": {
+    "case": "c",
+    "group": "task1|M=2|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06122664633548263,
+    "largest_source": "b3:cases.c.task1|M=2|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06122664633548263,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=2|pumped.max_40_all",
+    "ratio_new": 0.1742824211131791,
+    "ratio_old": 0.13855317115972535,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 1948,
+    "n_discarded": 1938,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=2|other": {
+    "case": "c",
+    "group": "task1|M=2|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030643198285868836,
+    "largest_source": "b3:cases.c.task1|M=2|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.030643198285868836,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=2|other.max_40_all",
+    "ratio_new": 0.08722625045718736,
+    "ratio_old": 0.06934419164034586,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 1907,
+    "n_discarded": 1897,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=4|pumped": {
+    "case": "c",
+    "group": "task1|M=4|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06114790915479603,
+    "largest_source": "b3:cases.c.task1|M=4|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06114790915479603,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=4|pumped.max_40_all",
+    "ratio_new": 0.17405829473515577,
+    "ratio_old": 0.13837499242995255,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 2585,
+    "n_discarded": 2575,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=4|other": {
+    "case": "c",
+    "group": "task1|M=4|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030641102501256234,
+    "largest_source": "b3:cases.c.task1|M=4|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.030641102501256234,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=4|other.max_40_all",
+    "ratio_new": 0.08722028477985115,
+    "ratio_old": 0.06933944897319809,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 2546,
+    "n_discarded": 2536,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=8|pumped": {
+    "case": "c",
+    "group": "task1|M=8|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.061149386808340776,
+    "largest_source": "b3:cases.c.task1|M=8|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.061149386808340776,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=8|pumped.max_40_all",
+    "ratio_new": 0.17406250089461017,
+    "ratio_old": 0.1383783362940502,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 3328,
+    "n_discarded": 3318,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=8|other": {
+    "case": "c",
+    "group": "task1|M=8|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.03064094748367155,
+    "largest_source": "b3:cases.c.task1|M=8|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.03064094748367155,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=8|other.max_40_all",
+    "ratio_new": 0.08721984352034093,
+    "ratio_old": 0.06933909817531465,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 3289,
+    "n_discarded": 3279,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=16|pumped": {
+    "case": "c",
+    "group": "task1|M=16|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06114375597349377,
+    "largest_source": "b3:cases.c.task1|M=16|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06114375597349377,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=16|pumped.max_40_all",
+    "ratio_new": 0.17404647265219025,
+    "ratio_old": 0.13836559396581527,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 4239,
+    "n_discarded": 4229,
+    "n_double_above_old_bound": 1,
+    "n_double_above_old_bound_with_40": 1,
+    "violations_new": 0
+   },
+   "c|task1|M=16|other": {
+    "case": "c",
+    "group": "task1|M=16|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.03064032219484519,
+    "largest_source": "b3:cases.c.task1|M=16|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.03064032219484519,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=16|other.max_40_all",
+    "ratio_new": 0.08721806362780925,
+    "ratio_old": 0.06933768317457613,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 4199,
+    "n_discarded": 4189,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=32|pumped": {
+    "case": "c",
+    "group": "task1|M=32|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.06113606702438726,
+    "largest_source": "b3:cases.c.task1|M=32|pumped.confirmed_values[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.06113606702438726,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=32|pumped.max_40_all",
+    "ratio_new": 0.17402458596156936,
+    "ratio_old": 0.13834819421676228,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 5313,
+    "n_discarded": 5303,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task1|M=32|other": {
+    "case": "c",
+    "group": "task1|M=32|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.03064074401538107,
+    "largest_source": "b3:cases.c.task1|M=32|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.03064074401538107,
+    "bounds_stage_key": "b3_confirm40:cases.c.task1|M=32|other.max_40_all",
+    "ratio_new": 0.08721926434528551,
+    "ratio_old": 0.06933863773564397,
+    "n_values": 23,
+    "n_40_used": 13,
+    "n_double_used": 10,
+    "n_flagged": 5259,
+    "n_discarded": 5249,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task2|M=1|pumped": {
+    "case": "c",
+    "group": "task2|M=1|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.014960919360368844,
+    "largest_source": "b3:cases.c.task2|M=1|pumped.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.014960919360368844,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=1|pumped.max_40_all",
+    "ratio_new": 0.030899481487128035,
+    "ratio_old": 0.02828151107820197,
+    "n_values": 37,
+    "n_40_used": 37,
+    "n_double_used": 0,
+    "n_flagged": 3544,
+    "n_discarded": 3534,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task2|M=1|other": {
+    "case": "c",
+    "group": "task2|M=1|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.0074462363558510936,
+    "largest_source": "b3:cases.c.task2|M=1|other.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.0074462363558510936,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=1|other.max_40_all",
+    "ratio_new": 0.015379057722608306,
+    "ratio_old": 0.014076061164179761,
+    "n_values": 23,
+    "n_40_used": 18,
+    "n_double_used": 5,
+    "n_flagged": 3592,
+    "n_discarded": 3582,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task2|M=2|pumped": {
+    "case": "c",
+    "group": "task2|M=2|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.014919358252658166,
+    "largest_source": "b3:cases.c.task2|M=2|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.014919358252658166,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=2|pumped.max_40_all",
+    "ratio_new": 0.03081364340142239,
+    "ratio_old": 0.0282029456571988,
+    "n_values": 33,
+    "n_40_used": 33,
+    "n_double_used": 0,
+    "n_flagged": 5428,
+    "n_discarded": 5418,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task2|M=2|other": {
+    "case": "c",
+    "group": "task2|M=2|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.0074302695953395136,
+    "largest_source": "b3:cases.c.task2|M=2|other.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.0074302695953395136,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=2|other.max_40_all",
+    "ratio_new": 0.015346080830683879,
+    "ratio_old": 0.01404587825205957,
+    "n_values": 23,
+    "n_40_used": 19,
+    "n_double_used": 4,
+    "n_flagged": 5562,
+    "n_discarded": 5552,
+    "n_double_above_old_bound": 1,
+    "n_double_above_old_bound_with_40": 1,
+    "violations_new": 0
+   },
+   "c|task2|M=4|pumped": {
+    "case": "c",
+    "group": "task2|M=4|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.014564485780038001,
+    "largest_source": "b3:cases.c.task2|M=4|pumped.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.014564485780038001,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=4|pumped.max_40_all",
+    "ratio_new": 0.030080708804697993,
+    "ratio_old": 0.027532109225024574,
+    "n_values": 32,
+    "n_40_used": 32,
+    "n_double_used": 0,
+    "n_flagged": 8191,
+    "n_discarded": 8181,
+    "n_double_above_old_bound": 1,
+    "n_double_above_old_bound_with_40": 1,
+    "violations_new": 0
+   },
+   "c|task2|M=4|other": {
+    "case": "c",
+    "group": "task2|M=4|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.007288226492593796,
+    "largest_source": "b3:cases.c.task2|M=4|other.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.007288226492593796,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=4|other.max_40_all",
+    "ratio_new": 0.015052712614604053,
+    "ratio_old": 0.013777365770498668,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 8178,
+    "n_discarded": 8168,
+    "n_double_above_old_bound": 2,
+    "n_double_above_old_bound_with_40": 2,
+    "violations_new": 0
+   },
+   "c|task2|M=8|pumped": {
+    "case": "c",
+    "group": "task2|M=8|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.013487157850602394,
+    "largest_source": "b3_confirm40:cases.c.task2|M=8|pumped.new[1].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.013487157850602394,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=8|pumped.max_40_all",
+    "ratio_new": 0.027855653404737543,
+    "ratio_old": 0.025495572496412842,
+    "n_values": 30,
+    "n_40_used": 30,
+    "n_double_used": 0,
+    "n_flagged": 11639,
+    "n_discarded": 11629,
+    "n_double_above_old_bound": 2,
+    "n_double_above_old_bound_with_40": 2,
+    "violations_new": 0
+   },
+   "c|task2|M=8|other": {
+    "case": "c",
+    "group": "task2|M=8|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.007328317201751953,
+    "largest_source": "b3:cases.c.task2|M=8|other.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.007328317201751953,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=8|other.max_40_all",
+    "ratio_new": 0.015135513817899073,
+    "ratio_old": 0.013853151610117112,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 11289,
+    "n_discarded": 11279,
+    "n_double_above_old_bound": 1,
+    "n_double_above_old_bound_with_40": 1,
+    "violations_new": 0
+   },
+   "c|task2|M=16|pumped": {
+    "case": "c",
+    "group": "task2|M=16|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.013486294857390228,
+    "largest_source": "b3_confirm40:cases.c.task2|M=16|pumped.new[3].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.013486294857390228,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=16|pumped.max_40_all",
+    "ratio_new": 0.027853871024782106,
+    "ratio_old": 0.02549394112928209,
+    "n_values": 24,
+    "n_40_used": 24,
+    "n_double_used": 0,
+    "n_flagged": 15361,
+    "n_discarded": 15351,
+    "n_double_above_old_bound": 3,
+    "n_double_above_old_bound_with_40": 3,
+    "violations_new": 0
+   },
+   "c|task2|M=16|other": {
+    "case": "c",
+    "group": "task2|M=16|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.007055674299574186,
+    "largest_source": "b3:cases.c.task2|M=16|other.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.007055674299574186,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=16|other.max_40_all",
+    "ratio_new": 0.014572411771459659,
+    "ratio_old": 0.013337758600329274,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 14589,
+    "n_discarded": 14579,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task2|M=32|pumped": {
+    "case": "c",
+    "group": "task2|M=32|pumped",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.01367734041684831,
+    "largest_source": "b3:cases.c.task2|M=32|pumped.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.01367734041684831,
+    "bounds_stage_key": "b3_confirm40:cases.c.task2|M=32|pumped.max_40_all",
+    "ratio_new": 0.028248446290210682,
+    "ratio_old": 0.025855085854155597,
+    "n_values": 23,
+    "n_40_used": 23,
+    "n_double_used": 0,
+    "n_flagged": 19478,
+    "n_discarded": 19468,
+    "n_double_above_old_bound": 2,
+    "n_double_above_old_bound_with_40": 2,
+    "violations_new": 0
+   },
+   "c|task2|M=32|other": {
+    "case": "c",
+    "group": "task2|M=32|other",
+    "quantity": "R",
+    "C_new": 0.4841802723000771,
+    "C_old": 0.529,
+    "largest": 0.006708433343659866,
+    "largest_source": "b3:cases.c.task2|M=32|other.confirmed_values[2].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.006708433343659866,
+    "bounds_stage_key": "next 40-digit value (the bounds stage rule)",
+    "ratio_new": 0.013855238900568476,
+    "ratio_old": 0.012681348475727534,
+    "n_values": 23,
+    "n_40_used": 16,
+    "n_double_used": 7,
+    "n_flagged": 18134,
+    "n_discarded": 18124,
+    "n_double_above_old_bound": 2,
+    "n_double_above_old_bound_with_40": 2,
+    "violations_new": 0
+   },
+   "c|task3|pumped": {
+    "case": "c",
+    "group": "task3|pumped",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.060745787678264794,
+    "largest_source": "b3:cases.c.task3|pumped.confirmed_values[0].value_40",
+    "largest_digits": 40,
+    "bounds_stage_max": 0.060745787678264794,
+    "bounds_stage_key": "b3:cases.c.task3|pumped.max_confirmed",
+    "ratio_new": 0.17291365087980787,
+    "ratio_old": 0.13746500945522697,
+    "n_values": 14,
+    "n_40_used": 13,
+    "n_double_used": 1,
+    "n_flagged": 4169,
+    "n_discarded": 4159,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   },
+   "c|task3|other": {
+    "case": "c",
+    "group": "task3|other",
+    "quantity": "E",
+    "C_new": 0.351307067829417,
+    "C_old": 0.4419,
+    "largest": 0.030494837908555797,
+    "largest_source": "b3:cases.c.task3|other.max_double_refined",
+    "largest_digits": 15,
+    "bounds_stage_max": 0.030494837908533957,
+    "bounds_stage_key": "b3:cases.c.task3|other.max_confirmed",
+    "ratio_new": 0.0868039407717327,
+    "ratio_old": 0.06900845872042498,
+    "n_values": 14,
+    "n_40_used": 13,
+    "n_double_used": 1,
+    "n_flagged": 4136,
+    "n_discarded": 4126,
+    "n_double_above_old_bound": 0,
+    "n_double_above_old_bound_with_40": 0,
+    "violations_new": 0
+   }
+  },
+  "b3_summary": {
+   "E": {
+    "n_groups": 42,
+    "largest": 0.061279694154909234,
+    "largest_where": "a_prime|task1|M=1|pumped",
+    "largest_source": "b3:cases.a_prime.task1|M=1|pumped.confirmed_values[1].value_40",
+    "C_new": 0.351307067829417,
+    "ratio_new": 0.17443342240032758,
+    "violations_new": 0,
+    "largest_by_group_pumped": 0.061279694154909234,
+    "largest_by_group_other": 0.030654136331714255
+   },
+   "R": {
+    "n_groups": 36,
+    "largest": 0.014960919360368844,
+    "largest_where": "c|task2|M=1|pumped",
+    "largest_source": "b3:cases.c.task2|M=1|pumped.confirmed_values[2].value_40",
+    "C_new": 0.4841802723000771,
+    "ratio_new": 0.030899481487128035,
+    "violations_new": 0,
+    "largest_by_group_pumped": 0.014960919360368844,
+    "largest_by_group_other": 0.0074462363558510936
+   }
+  },
+  "b3_counts": {
+   "n_flagged": 397276,
+   "n_discarded": 396874,
+   "n_40_used": 901,
+   "n_double_used": 512,
+   "n_double_above_old_bound": 34,
+   "n_double_above_old_bound_with_40": 34,
+   "violations_new": 0
+  },
+  "rejected_at_60_digits": [
+   {
+    "case": "c",
+    "group": "task2|M=32|other",
+    "value_40": 0.0984904917732895,
+    "value_60": 1.970654374821024e-07,
+    "rel_diff": 499784.7210868571,
+    "ratio_40_to_new": 0.20341698620931983,
+    "key": "b3_confirm40:cases.c.task2|M=32|other.max_40_all"
+   }
+  ],
+  "b4": {
+   "pumped": {
+    "n_rows": 9600,
+    "n_resolved": 8960,
+    "n_not_resolved": 640,
+    "max_ratio_new": 0.9983764646063295,
+    "max_ratio_old": 0.9983549580662257,
+    "violations_new": 0,
+    "worst": {
+     "system": 41,
+     "M": 16,
+     "n": 5,
+     "f": 1.5,
+     "r": 0.0,
+     "full": -0.12859503616902535,
+     "c_tau": 0.12879339437790577,
+     "eps_over_t": 3.0628175228639465e-05,
+     "share_C1_term": 8.353685867762176e-05
+    }
+   },
+   "other": {
+    "n_rows": 9600,
+    "n_resolved": 8960,
+    "n_not_resolved": 640,
+    "max_ratio_new": 0.49845212589336685,
+    "max_ratio_old": 0.4983857551264949,
+    "violations_new": 0,
+    "worst": {
+     "system": 35,
+     "M": 16,
+     "n": 40,
+     "f": 1.5,
+     "r": 0.0,
+     "full": -0.047710341832459924,
+     "c_tau": 0.09566756913859287,
+     "eps_over_t": 0.00014070384774200376,
+     "share_C1_term": 0.000516420870849595
+    }
+   },
+   "check_old_bound_and_ratio_max_rel": 4.1950675411690925e-16,
+   "source": "b4:part2.rows (full, c_tau, eps_over_t, resolved); rows with resolved = false not taken"
+  },
+  "violations_total": 0,
+  "passed": true,
+  "rule": "violation: value > C_new (1 + 1e-9); 40-digit values replace double values where the bounds stage has them; flagged points discarded in the bounds stage have no value (counted in n_discarded)"
+ }
+}

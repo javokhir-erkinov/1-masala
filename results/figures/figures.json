@@ -1,0 +1,51 @@
+{
+ "script": "scripts/figures.py",
+ "figures": {
+  "fig01_system": {
+   "png_sha256": "d2911bdd3a7c8884253151df8f2ae788552cdfbeb03834975dcf0f41c6161621",
+   "seconds": 1.4
+  },
+  "fig02_bounds": {
+   "png_sha256": "ac220f5fe29b57840aa6e839d3aeb80e8f0e81e4b3ea95a1f0b9302f2e775c13",
+   "seconds": 2.1
+  },
+  "fig03_time_steps": {
+   "png_sha256": "feef4dbd7687d96ada9b7dead01d92d2ce9ff167e18038788f68f1a2cce0069f",
+   "seconds": 1.9
+  },
+  "fig04_rules": {
+   "png_sha256": "dd3441c692cde8d760f7ca0d8748929b45b3a3a483b16010edd08e4aa1d89b65",
+   "seconds": 2.1
+  },
+  "fig05_verification": {
+   "png_sha256": "470145c629363189bad013d816b50bc198fa9009d906733d6a09359d47823cd0",
+   "seconds": 2.4
+  },
+  "fig06_ten_fields": {
+   "png_sha256": "9683586da55ff24d60ef72295221d4b15915eca667e5acbb4c53b238a5fec793",
+   "seconds": 5.2
+  },
+  "fig07_example": {
+   "png_sha256": "0b07f09462093b90d0a6e2d0caf9bd5ace5e348b51f389ced4b758d1f4f5b8d5",
+   "seconds": 2.7
+  },
+  "fig08_no_storage": {
+   "png_sha256": "317e14cdba1dbf84459f81268442da8f58007ec5c2d1137605bcbc17f3ab5aad",
+   "seconds": 1.0
+  },
+  "fig09_water_sources": {
+   "png_sha256": "8e1ec0d0eda31ed64991b539a8daf9b82a7152f75b9999ab6ed74fd43a35a301",
+   "seconds": 4.0
+  },
+  "fig10_threshold": {
+   "png_sha256": "3f8547449833f0ace91f6b51edf11679f9d2490f862107c0130061d94a765255",
+   "seconds": 2.0
+  }
+ },
+ "wall_time_s": 24.9,
+ "versions": {
+  "python": "3.13.17",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5"
+ }
+}

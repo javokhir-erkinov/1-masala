@@ -1,0 +1,77 @@
+{
+ "figure": "fig09_water_sources_en",
+ "png": "results/figures/fig09_water_sources_en.png",
+ "pdf": "results/figures/fig09_water_sources_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig09_water_sources_en.png",
+ "changes": [
+  "(a), (b) y 'decline of the water table, cm'",
+  "(c), (d) y 'share of the discharge, %'",
+  "(c) legend names of the sources",
+  "(d) title 'storage of the aquitards'",
+  "legends under the panels"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/refresh/e2_domains.json",
+   "commit": "72a0573e89c26ad97061f2e9219252af86f70d27"
+  }
+ ],
+ "data_csv": "results/figures/fig09_water_sources_data.csv",
+ "note": {
+  "Ss_prime_1_per_m": 0.0004,
+  "coarse_first_step_d": 0.02,
+  "coarse_factor": 1.1200000000000003,
+  "domain": "B, all sides 10 km farther (wide domain)",
+  "legends": "under the panels"
+ },
+ "layout": [
+  [
+   13.41,
+   136.28,
+   65.54,
+   56.98
+  ],
+  [
+   93.41,
+   136.28,
+   65.54,
+   56.98
+  ],
+  [
+   13.41,
+   28.73,
+   65.54,
+   56.98
+  ],
+  [
+   93.41,
+   28.73,
+   65.54,
+   56.98
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

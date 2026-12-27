@@ -1,0 +1,377 @@
+{
+  "name": "aplus_pilot",
+  "work_stage": "pilot (part B)",
+  "question": "Error of dividing one aquitard into M cells: how it shows in the aquifer heads and in the cumulative volume through the aquitard, and whether a non-uniform column with M <= 16 gives 1 %.",
+  "column": {
+    "scheme": "cell-centred finite volumes as in multiaquifer: interior face conductance K'/(distance between neighbouring centres), boundary face K'/(delta_edge/2); cell elastic yield S'_s delta_i",
+    "dimensionless": "zeta = z/b' in [0, 1], P = p t_c, t_c = b'^2 S'_s / K'; transfer functions divided by K'/b'",
+    "uniform_M": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128
+    ],
+    "geometric_M": [
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24
+    ],
+    "geometric_rho": [
+      1.3,
+      1.5,
+      1.8,
+      2.2,
+      2.5,
+      3.0
+    ],
+    "geometric_rule": "symmetric, refined towards both faces: from each face cells i = 1..M/2 have thickness proportional to rho^(i-1), then normalised so that the sum is b'",
+    "exact": {
+      "Y11": "w coth w",
+      "Y12": "w / sinh w",
+      "w": "sqrt(P)"
+    },
+    "solver": "complex Thomas algorithm (O(M)) on the tridiagonal system; no dense inverse",
+    "conserved_checks": {
+      "arithmetic": "mpmath, dps = 30",
+      "tolerance_rel": 1e-12,
+      "total_elastic_yield": "sum_i S'_s delta_i = S'_s b'",
+      "steady_conductance": "Y11_M(0) = 1 and Y12_M(0) = 1"
+    },
+    "late_time": {
+      "alpha_exact": 0.3333333333333333,
+      "gamma_exact": -0.16666666666666666,
+      "alpha_uniform_expected": "1/3 - 1/(12 M^2)",
+      "gamma_uniform_expected": "-1/6 - 1/(12 M^2)",
+      "method": "mpmath dps 50, (Y_M(P) - 1)/P at P = 1e-20",
+      "tolerance_rel": 1e-12
+    },
+    "deliberate_error": "U(8) column with boundary conductance K'/delta instead of 2K'/delta; must FAIL the steady-conductance check"
+  },
+  "inversion": {
+    "reference": "mpmath invertlaplace talbot, dps = 30",
+    "check": "mpmath invertlaplace dehoog, dps = 30, >= 4 points per script",
+    "scan": "double precision fixed Talbot contour (Abate and Valko 2004), complex K0 = scipy.special.kv(0, z)",
+    "fixed_talbot_nodes": 24,
+    "scan_acceptance": {
+      "subset_size": 200,
+      "seed": 13001,
+      "max_rel_difference": 1e-06,
+      "fallback": "if failed, all inversions in 30-digit arithmetic"
+    },
+    "theis_check": {
+      "rule": "K' = 0 reproduces Theis",
+      "tolerance_rel": 1e-08,
+      "arithmetic": "30-digit reference method"
+    },
+    "no_exp_factor": "expressions with exp(-p t_c) are not inverted by Talbot (ramp built from R(t) - R(t - t_c))",
+    "time_estimate": "printed and logged before each scan"
+  },
+  "p1_kernel": {
+    "P_min": 0.01,
+    "P_max": 1000000.0,
+    "points_per_decade": 20,
+    "e11": "|Y11_M - Y11| / |Y11|",
+    "e12": "|Y12_M - Y12| (relative to the steady value 1 of Y12)",
+    "maxima_ranges_P_max": [
+      100.0,
+      10000.0,
+      1000000.0
+    ],
+    "check_uniform_ratio": "max e11 (P <= 100) drops about 4x per doubling of M (reported ratio for M = 8..128)",
+    "expected": {
+      "e11_max_P100_uniform_M8_16_32_64_128_pct": [
+        15.2,
+        4.55,
+        1.2,
+        0.3,
+        0.076
+      ],
+      "e11_max_pct_P100_P1e4_P1e6": {
+        "U8": [
+          15.2,
+          84,
+          98
+        ],
+        "U32": [
+          1.2,
+          46,
+          94
+        ],
+        "U128": [
+          0.08,
+          6.9,
+          75
+        ],
+        "G12_2.5": [
+          5.1,
+          7.3,
+          46
+        ],
+        "G16_2.2": [
+          3.8,
+          4.4,
+          15.7
+        ],
+        "G20_1.8": [
+          2.2,
+          2.8,
+          15.1
+        ]
+      },
+      "e12_max_pct": {
+        "U8": 0.22,
+        "U32": 0.014,
+        "U128": 0.001,
+        "G12_2.5": 1.5,
+        "G16_2.2": 1.2,
+        "G20_1.8": 0.74
+      }
+    }
+  },
+  "p2_column_time": {
+    "boundary": {
+      "a_step": "unit head step at face 1, zero head at face 2",
+      "b_ramp": "linear rise 0 -> 1 during t_c, then 1; zero head at face 2"
+    },
+    "t_over_tc_min": 0.0001,
+    "t_over_tc_max": 100.0,
+    "points_per_decade": 10,
+    "exact": {
+      "step": "L^-1[Y / P^2] (Talbot)",
+      "ramp": "R(t) = L^-1[Y / P^3]; t <= t_c: R(t); t > t_c: R(t) - R(t - t_c)"
+    },
+    "euler_tau_over_tc": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "euler_growing": {
+      "tau0_over_tc": 0.0001,
+      "factor": 1.2
+    },
+    "euler_comparison_times": "step times t_n; for every output time the nearest step time t_n >= tau is used and the exact solution is evaluated at t_n; output times below the first step are null",
+    "cumulative_flux": "scheme balance sum_n tau_n q^n (no trapezoid)",
+    "error_split": {
+      "spatial": "semi-discrete (Y_M, Laplace, Talbot) minus exact",
+      "temporal": "Euler minus semi-discrete"
+    },
+    "E_V": "|V_M - V| / V with V >= 1e-3 V(t_max)",
+    "t_min_over_tc": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "grids": "all uniform and geometric grids",
+    "peak_record": "flux of the first step for the step boundary (recorded, not an error measure)"
+  },
+  "p3_heads": {
+    "error_measures": {
+      "E_h": "(s_M - s)/s, signed, |.| compared; only times with s >= 0.001 m, each aquifer separately",
+      "E_V": "(V_M - V)/V, signed, |.| compared; only times with V >= 1e-3 V(t_max), each face separately",
+      "maxima": "over t >= t_min, refined between the neighbours of the largest time node (golden-section in ln t, 12 iterations); sign, time and aquifer/face recorded",
+      "t_min_over_tc": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "no_yield_model": "Y11 = Y12 = 1 compared with the exact solution in every cell",
+      "kernel_to_head_ratio": "kernel error maximum taken over P <= 1/(t_min/t_c)"
+    },
+    "times": {
+      "t_over_tc_min": 0.0001,
+      "t_over_tc_max": 1000.0,
+      "t_over_tc_max_if_S1_over_S2_ge_300": 10000.0,
+      "points_per_decade": 10
+    },
+    "drawdown_scale": "Q/(4 pi T2) = 1 m",
+    "dimensional_base": {
+      "T2_m2_d": 100.0,
+      "S2": 0.0001,
+      "b_prime_m": 5.0,
+      "K_prime_m_d": 0.001,
+      "note": "results depend only on the dimensionless groups listed for each configuration"
+    },
+    "configuration_1": {
+      "description": "pumped aquifer 2 (T2, S2), aquitard above, constant-head aquifer above it, impermeable base",
+      "laplace": "s2 = Q/(2 pi T2 p) K0(r sqrt(q)), q = p S2/T2 + Y11(P)/B^2, B^2 = T2 b'/K'",
+      "volume_pumped_face": "V = Q (K'/(b' T2)) Y11 / (p^2 q)",
+      "volume_far_face": "same with Y12",
+      "r_over_B": [
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1.0
+      ],
+      "S_prime_over_S2": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "beta": "(r/4B) sqrt(S'/S2)",
+      "name_in_text": "configuration 1 (Hantush 1960 case to be checked from the source file before use in the paper)"
+    },
+    "configuration_2": {
+      "description": "pumped aquifer 2 (T2, S2), aquitard, aquifer 1 (T1, S1) without well; impermeable above 1 and below 2",
+      "matrix": "A11 = p S1/T1 + Y11/B1^2, A12 = -Y12/B1^2, A21 = -Y12/B2^2, A22 = p S2/T2 + Y11/B2^2, B_k^2 = T_k b'/K'",
+      "eigen": "closed-form 2x2 eigenvalues (numpy.linalg.eig as alternative), sqrt with positive real part, K0 = scipy.special.kv(0, z); no eigh",
+      "volumes": "I = A^-1 (0, Q/(T2 p)); V2 = (K'/b')(Y11 I2 - Y12 I1)/p; V1 = (K'/b')(Y12 I2 - Y11 I1)/p",
+      "balance_checks": {
+        "pumped": "Q/p^2 = S2 I2 + V2",
+        "far": "V1 = S1 I1",
+        "tolerance_rel": 1e-10
+      },
+      "T1_over_T2": 1.0,
+      "r_over_B2": [
+        0.1,
+        1.0
+      ],
+      "S_prime_over_S2": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "S1_over_S2": [
+        1.0,
+        300.0
+      ],
+      "paper_cells": {
+        "r_over_B2": [
+          0.1,
+          1.0
+        ],
+        "cells": [
+          {
+            "name": "thin_aquitard1",
+            "S_prime_over_S2": 6.0,
+            "S1_over_S2": 333.3333333333333,
+            "T1_over_T2": 0.7555555555555555,
+            "source": "experiments/t5_heterogeneous.py k_fields(False): K = [8, 12, 20] m/d, b = [0, 15, 25] m, S = [0.10, 3e-4, 4e-4], bq = [6, 8] m, Ss = [3e-4, 2e-4] 1/m; T1 = 136 m2/d from results/revision/r1_classical_criterion.json results.table5_homogeneous.params.T (head 17 m above z_bottom = 0)"
+          },
+          {
+            "name": "thin_aquitard2",
+            "S_prime_over_S2": 5.333333333333333,
+            "S1_over_S2": 1.3333333333333333,
+            "T1_over_T2": 2.7777777777777777,
+            "source": "same file; aquitard 2 between aquifer 2 (T = 180) and aquifer 3 (T = 500, S = 4e-4)"
+          },
+          {
+            "name": "thick_aquitard1",
+            "S_prime_over_S2": 20.0,
+            "S1_over_S2": 333.3333333333333,
+            "T1_over_T2": 0.7555555555555555,
+            "source": "experiments/t6_thick_aquitard.py: bq = [15, 20] m, Ss = [4e-4, 4e-4] 1/m, Kv0 = [1e-4, 5e-5] m/d; aquifers as in t5"
+          },
+          {
+            "name": "thick_aquitard2",
+            "S_prime_over_S2": 26.666666666666668,
+            "S1_over_S2": 1.3333333333333333,
+            "T1_over_T2": 2.7777777777777777,
+            "source": "same file; aquitard 2"
+          }
+        ]
+      },
+      "analytical_check": {
+        "n_real_p": 24,
+        "p_range": [
+          1e-06,
+          100.0
+        ],
+        "tolerance_rel": 1e-10,
+        "function": "multiaquifer.analytical.multi_aquifer_laplace (configuration 1 through upper_aquitard)",
+        "deliberate_error": "Y11 and Y12 swapped; comparison must FAIL"
+      },
+      "theis_limit": "K' -> 0 (K' = 1e-12 K'_base) reproduces Theis in aquifer 2"
+    },
+    "empty_cell_rule": "a cell without any point above the limit gets max = null (never 0) and is listed in the report"
+  },
+  "p4_rules": {
+    "condition": "E_h <= 0.01 and E_V <= 0.01 in all aquifers and faces",
+    "uniform": "smallest tested uniform M; previous failing M and both errors recorded; '> 128' if M = 128 fails; non-monotone cells listed",
+    "geometric": "all (M, rho) pairs satisfying the condition and the smallest M among them",
+    "M_le_16_question": "does any G(M, rho) with M <= 16 satisfy the condition in every non-empty cell of both configurations at t_min/t_c = 1e-3; if not: worst cell, error and violating quantity",
+    "selection_rule": "at t_min/t_c = 1e-3: smallest M for which some rho satisfies the condition in every cell; at that M the rho with the smallest maximum error; if no pair satisfies it, the pair with the smallest maximum error is tested and this is stated",
+    "random_test": {
+      "seed": 13002,
+      "n_points_per_configuration": 500,
+      "configuration_1": {
+        "r_over_B": [
+          0.01,
+          1.0
+        ],
+        "S_prime_over_S2": [
+          0.01,
+          10.0
+        ]
+      },
+      "configuration_2": {
+        "r_over_B2": [
+          0.1,
+          1.0
+        ],
+        "S_prime_over_S2": [
+          0.1,
+          10.0
+        ],
+        "S1_over_S2": [
+          1.0,
+          300.0
+        ],
+        "T1_over_T2": [
+          0.3,
+          3.0
+        ]
+      },
+      "sampling": "log-uniform, all parameters varied together; points on the grid values are excluded"
+    },
+    "plots": "required uniform M vs beta, r/B, S'/S2, S1/S2 and t_min/t_c (log-log), no fitted formula"
+  },
+  "gate_criteria": [
+    "1. For uniform grids, is the required M at 1 % reproduced within a factor 2 in every cell of both configurations by one expression built from the stored quantities? The script fits no expression; it writes the table needed for this.",
+    "2. Does some G(M, rho) with M <= 16 give E_h <= 1 % and E_V <= 1 % at t_min/t_c = 1e-3 in every non-empty cell of both configurations (number of empty cells written separately)?",
+    "3. If not, how large is the error floor and how does it depend on rho?"
+  ],
+  "self_checks": {
+    "uniform_M128_E_h_expected_below": 0.001
+  },
+  "reproducibility": {
+    "rule": "scripts shorter than 30 min are run twice in full; difference < 1e-12 except time/date keys"
+  },
+  "outputs": {
+    "dir": "results/aplus",
+    "fig_dir": "results/aplus/fig",
+    "csv_dir_figures": "results_csv",
+    "files": [
+      "p1_kernel.json",
+      "p1_kernel.csv",
+      "p2_column_time.json",
+      "p2_column_time.csv",
+      "p3_heads.json",
+      "p3_heads.csv",
+      "p4_rules.json",
+      "p4_rules.csv",
+      "summary_pilot.md",
+      "check_pilot.md"
+    ]
+  }
+}

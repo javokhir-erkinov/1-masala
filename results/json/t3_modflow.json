@@ -1,0 +1,79 @@
+{
+ "cpu_modflow_s": 376.9142301082611,
+ "cpu_multiaquifer_s": 66.64314937591553,
+ "n_steps": 175,
+ "points": [
+  {
+   "aquifer": 1,
+   "r": 10.74,
+   "s_max": 0.353308441113,
+   "multiaquifer_vs_modflow_max": 4.5151757332995146e-10,
+   "modflow_vs_laplace_rel": 0.0021871598682648356,
+   "multiaquifer_vs_laplace_rel": 0.00218715874439348
+  },
+  {
+   "aquifer": 1,
+   "r": 29.51,
+   "s_max": 0.352274461285,
+   "multiaquifer_vs_modflow_max": 4.4618891914538494e-10,
+   "modflow_vs_laplace_rel": 0.0021853230818224905,
+   "multiaquifer_vs_laplace_rel": 0.0021853219546055457
+  },
+  {
+   "aquifer": 1,
+   "r": 102.3,
+   "s_max": 0.343662844092,
+   "multiaquifer_vs_modflow_max": 4.144805054728806e-10,
+   "modflow_vs_laplace_rel": 0.0021928193504027996,
+   "multiaquifer_vs_laplace_rel": 0.0021928182419181305
+  },
+  {
+   "aquifer": 2,
+   "r": 10.74,
+   "s_max": 3.24693860321,
+   "multiaquifer_vs_modflow_max": 3.61236818235966e-09,
+   "modflow_vs_laplace_rel": 0.0071857173591370616,
+   "multiaquifer_vs_laplace_rel": 0.007185716287615033
+  },
+  {
+   "aquifer": 2,
+   "r": 29.51,
+   "s_max": 2.43969716885,
+   "multiaquifer_vs_modflow_max": 3.3831065726630527e-09,
+   "modflow_vs_laplace_rel": 0.007357659122148545,
+   "multiaquifer_vs_laplace_rel": 0.007357657866770352
+  },
+  {
+   "aquifer": 2,
+   "r": 102.3,
+   "s_max": 1.47086608407,
+   "multiaquifer_vs_modflow_max": 2.1062718236208866e-09,
+   "modflow_vs_laplace_rel": 0.0068088164980797915,
+   "multiaquifer_vs_laplace_rel": 0.006808815466826155
+  },
+  {
+   "aquifer": 3,
+   "r": 10.74,
+   "s_max": 0.133860645715,
+   "multiaquifer_vs_modflow_max": 2.7607784114369593e-10,
+   "modflow_vs_laplace_rel": 0.003303166248463527,
+   "multiaquifer_vs_laplace_rel": 0.0033031650540915375
+  },
+  {
+   "aquifer": 3,
+   "r": 29.51,
+   "s_max": 0.133630660411,
+   "multiaquifer_vs_modflow_max": 2.66253616376666e-10,
+   "modflow_vs_laplace_rel": 0.0033039752043273678,
+   "multiaquifer_vs_laplace_rel": 0.0033039740477733915
+  },
+  {
+   "aquifer": 3,
+   "r": 102.3,
+   "s_max": 0.131653247589,
+   "multiaquifer_vs_modflow_max": 2.2392647458513437e-10,
+   "modflow_vs_laplace_rel": 0.0033300202284622564,
+   "multiaquifer_vs_laplace_rel": 0.003330019656935273
+  }
+ ]
+}

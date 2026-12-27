@@ -1,0 +1,55 @@
+{
+ "figure": "fig03_time_steps_en",
+ "png": "results/figures/fig03_time_steps_en.png",
+ "pdf": "results/figures/fig03_time_steps_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig03_time_steps_en.png",
+ "changes": [
+  "exact width, common layout of both languages, mathtext 0.8"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/bounds/b4.json",
+   "commit": "b3a9bbccb53f24dd72dcca93ddfe1358b0c71034"
+  }
+ ],
+ "data_csv": "results/figures/fig03_time_steps_data.csv",
+ "note": null,
+ "layout": [
+  [
+   11.03,
+   10.64,
+   67.92,
+   58.15
+  ],
+  [
+   91.03,
+   10.64,
+   67.92,
+   58.15
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

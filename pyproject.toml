@@ -3,10 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "masala1"
+name = "multiaquifer"
 version = "0.1.0"
 description = "Groundwater flow in a three-aquifer system: aquitards with elastic storage, K(x,y), unconfined upper aquifer"
-authors = [{name = "Javokhir Erkinov"}]
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "matplotlib"]
 
@@ -15,4 +14,4 @@ test = ["pytest"]
 modflow = ["flopy"]
 
 [tool.setuptools]
-packages = ["masala1"]
+packages = ["multiaquifer"]

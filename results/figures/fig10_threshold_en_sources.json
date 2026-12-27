@@ -1,0 +1,69 @@
+{
+ "figure": "fig10_threshold_en",
+ "png": "results/figures/fig10_threshold_en.png",
+ "pdf": "results/figures/fig10_threshold_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig10_threshold_en.png",
+ "changes": [
+  "x 'decline of the water table, mm'",
+  "(a), (b) y 'ratio of the times'",
+  "(c), (d) y 'difference of the times, d'"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/example/d3_wide_storage.json",
+   "commit": "7c00b50290c930f72d1c27fc8274b6e9115d063a"
+  }
+ ],
+ "data_csv": "results/figures/fig10_threshold_data.csv",
+ "note": null,
+ "layout": [
+  [
+   11.03,
+   64.27,
+   67.14,
+   37.12
+  ],
+  [
+   91.8,
+   64.27,
+   67.14,
+   37.12
+  ],
+  [
+   11.03,
+   10.64,
+   67.14,
+   37.12
+  ],
+  [
+   91.8,
+   10.64,
+   67.14,
+   37.12
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

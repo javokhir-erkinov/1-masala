@@ -1,0 +1,55 @@
+{
+ "figure": "fig01_system_en",
+ "png": "results/figures/fig01_system_en.png",
+ "pdf": "results/figures/fig01_system_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig01_system_en.png",
+ "changes": [
+  "exact width, common layout of both languages, mathtext 0.8"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "configs/refresh.json",
+   "commit": null
+  }
+ ],
+ "data_csv": "results/figures/fig01_system_data.csv",
+ "note": "schematic, no computed numbers",
+ "layout": [
+  [
+   1.06,
+   1.06,
+   108.56,
+   70.03
+  ],
+  [
+   111.74,
+   1.06,
+   47.2,
+   70.03
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

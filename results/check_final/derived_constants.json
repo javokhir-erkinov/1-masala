@@ -1,0 +1,643 @@
+{
+ "work_stage": 23,
+ "script": "experiments/check/derived_constants.py",
+ "dps": 50,
+ "results": {
+  "C3.leading_ratio_limit": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "e/L -> 1 as eps -> 0 (L is the leading term of e)",
+   "where": "C.3, error law"
+  },
+  "C3.doubling_factor": {
+   "value": 4.0,
+   "value_50_digits": "4.0",
+   "formula": "eps = t_c/n^2, remainder O(eps^2) relative to L = O(eps): deviation ratio (2n/n)^2",
+   "where": "C.3, error law"
+  },
+  "D5.indicator_inside": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "1_E(x) = 1 for x in E",
+   "where": "D.5, Table D.4"
+  },
+  "D5.indicator_outside": {
+   "value": 0.0,
+   "value_50_digits": "0.0",
+   "formula": "1_E(x) = 0 for x outside E",
+   "where": "D.5, Table D.4"
+  },
+  "A.C1": {
+   "value": 0.351307067829417,
+   "value_50_digits": "0.35130706782941701760456662309468743406867010810098",
+   "formula": "C_1 = 1/(12 cos(phi0/2) |cos phi0|), phi0 = 0.65 pi",
+   "where": "Appendix A, (A.23); Eq. (13)"
+  },
+  "A.C5": {
+   "value": 0.6723598714963008,
+   "value_50_digits": "0.6723598714963008601558207350322192580120508497719",
+   "formula": "1/(12 cos^2(phi0/2) |cos phi0|), phi0 = 0.65 pi",
+   "where": "Appendix A, (A.52); Eq. (22)"
+  },
+  "A.C2": {
+   "value": 0.48459407462293813,
+   "value_50_digits": "0.48459407462293810632780579342160490024357982266207",
+   "formula": "C_2 = [0.0375 pi/(2 cos(phi0/2)) + Xi(phi0)/(36 cos(phi0/2))]/(pi cos^2 phi0), 0.0375 of (A.15), Xi of (A.30)",
+   "where": "Appendix A, (A.32)-(A.33); Eq. (15)"
+  },
+  "A.CV": {
+   "value": 0.09146074811639343,
+   "value_50_digits": "0.09146074811639342791917206066587446849168719477508",
+   "formula": "C_V = (1/(24 pi)) [E1(x1 |cos phi1|)/cos^2(phi1/2) + int_0^phi1 exp(x1 cos phi)/cos^2(phi/2) dphi], phi1 = 1.92, x1 = 0.95: (A.49) inserted in (A.50)",
+   "where": "Appendix A, (A.47)-(A.50); Table C.1"
+  },
+  "A5.leading_limit": {
+   "value": 0.061313240195240384,
+   "value_50_digits": "0.061313240195240386932587295026910144574301855171961",
+   "formula": "1/(6e)",
+   "where": "Proposition 1, (A.35)"
+  },
+  "A5.remainder_limit": {
+   "value": 0.015075000490393573,
+   "value_50_digits": "0.015075000490393572945651511886110770071533452554129",
+   "formula": "max over x > 0 of exp(-x) (x^3/72 - x^2/120), at x = (9 + sqrt 51)/5",
+   "where": "Proposition 1, (A.38)"
+  },
+  "T3.ctau_coefficient": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "the bound (17) is c_tau U_ij itself: coefficient 1",
+   "where": "Theorem 3, Eq. (17); Table C.1"
+  },
+  "T29.coefficient": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "the bound (29) is its right-hand side itself: coefficient 1",
+   "where": "Eq. (29); Table C.1"
+  },
+  "A46.kappa_limit": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "kappa = t^2 |d2s/dt2| / U <= U t^2 int lambda exp(-lambda t) dlambda / U = 1 (homogeneous plane)",
+   "where": "(A.46), (35); Appendix D.3"
+  },
+  "T3.ctau_equal_n1": {
+   "value": 0.5772156649015329,
+   "value_50_digits": "0.57721566490153286060651209008240243104215933593992",
+   "formula": "c_tau of 1 equal steps = ln n - psi(n), n = 1",
+   "where": "Theorem 3, Eq. (18); Section 4.3"
+  },
+  "T3.ctau_equal_n2": {
+   "value": 0.27036284546147815,
+   "value_50_digits": "0.27036284546147817002374421154057899911765947030018",
+   "formula": "c_tau of 2 equal steps = ln n - psi(n), n = 2",
+   "where": "Theorem 3, Eq. (18); Section 4.3"
+  },
+  "T3.ctau_equal_n3": {
+   "value": 0.17582795356964256,
+   "value_50_digits": "0.17582795356964255200175732700492813568964989376267",
+   "formula": "c_tau of 3 equal steps = ln n - psi(n), n = 3",
+   "where": "Theorem 3, Eq. (18); Section 4.3"
+  },
+  "T3.ctau_equal_n5": {
+   "value": 0.1033202440022999,
+   "value_50_digits": "0.10332024400229990187393808997525673723442735687511",
+   "formula": "c_tau of 5 equal steps = ln n - psi(n), n = 5",
+   "where": "Theorem 3, Eq. (18); Section 4.3"
+  },
+  "T3.ctau_equal_n10": {
+   "value": 0.05083250392732458,
+   "value_50_digits": "0.050832503927324576370535290798512670389292570600444",
+   "formula": "c_tau of 10 equal steps = ln n - psi(n), n = 10",
+   "where": "Theorem 3, Eq. (18); Section 4.3"
+  },
+  "A41.example_tc": {
+   "value": 100.0,
+   "value_50_digits": "100.0",
+   "formula": "t_c = b'^2 S'_s/K' with b' = 10 m, K' = 1e-4 m/d, S'_s = 1e-4 1/m (example of Section 4.1)",
+   "where": "Section 4.1, Eq. (11)"
+  },
+  "E2.invariance_with_km": {
+   "value": 3.0,
+   "value_50_digits": "3.0",
+   "formula": "max over t_10mm|<point>|with and s365_cm|<point>|with of the km in results/refresh/e2_domains.json results.invariance_B.<key>.domain ('B<km>')",
+   "where": "Section 8, threshold and domain"
+  },
+  "E2.invariance_without_km": {
+   "value": 10.0,
+   "value_50_digits": "10.0",
+   "formula": "same, keys ending in |without",
+   "where": "Section 8, threshold and domain"
+  },
+  "D10.sum_ratio_coefficient": {
+   "value": 16.0,
+   "value_50_digits": "16.0",
+   "formula": "sum S'/S_j = c beta_H^2/(r/B)^2 for one aquitard and for two equal ones, beta_H of (D.9), B^-2 = sum K'/(b' T_j); c computed with arbitrary parameters, both cases equal",
+   "where": "Section D.9, after (D.9)"
+  },
+  "D10.bound_yeh_pct": {
+   "value": 0.09995003330835332,
+   "value_50_digits": "0.099950033308353316680939892053501146075506239316694",
+   "formula": "100 ln(1 + S'/S) of (37) at the criterion S'/S = 1e-3 of Yeh and Huang (2005, p. 43)",
+   "where": "Table D.8, row 1"
+  },
+  "D10.bound_hantush_pct": {
+   "value": 0.9950330853168082,
+   "value_50_digits": "0.995033085316808284821535754426074168867960994006",
+   "formula": "100 ln(1 + S'/S) of (37) at the criterion S'/S = 0.01 of Hantush (1960, p. 3718)",
+   "where": "Table D.8, row 2"
+  },
+  "A67.coefficient": {
+   "value": 4.0,
+   "value_50_digits": "4.0",
+   "formula": "d2s/d(ln t)^2 = U theta d/dtheta[4 pi theta H] = 4 pi theta U ...: the factor 4 of the normalisation 4 pi theta H = 1 of the plane kernel",
+   "where": "Appendix A, (A.67)"
+  },
+  "A10.neg_curvature_bound": {
+   "value": 0.8399620946571751,
+   "value_50_digits": "0.83996209465717508980036636815286052334316407396319",
+   "formula": "e^(v-2)/(v(1-v)) at the best v = (3 - sqrt 5)/2; equal to e max_y y(y-1)e^-y (at y = (3 + sqrt 5)/2)",
+   "where": "Appendix A.10, after (A.67)"
+  },
+  "A10.error_coefficient": {
+   "value": 0.1399936824428625,
+   "value_50_digits": "0.13999368244286251496672772802547675389052734566053",
+   "formula": "max(0.83996..., 1/2)/6: the larger of the two directions of the curvature, by (A.65)",
+   "where": "Appendix A.10; Table 2"
+  },
+  "A10.majorant_margin": {
+   "value": 0.009218396724532806,
+   "value_50_digits": "0.0092183967245328047440472732086425024373181048666403",
+   "formula": "min over y >= 0 of [0.395 e^(-0.455 y) + 0.76 e^(-4.6 y)]/(|y - 1| e^-y) - 1 (> 0: the majorant of the two-point proof holds; the minimum lies at y = 2.83)",
+   "where": "Appendix A.10"
+  },
+  "A10.majorant_rate1": {
+   "value": -0.455,
+   "value_50_digits": "-0.455",
+   "formula": "constant 2 of the majorant |y - 1| e^-y <= 0.395 e^(-0.455 y) + 0.76 e^(-4.6 y); returned only after A10.majorant_margin > 0 is checked",
+   "where": "Appendix A.10"
+  },
+  "A10.majorant_coef2": {
+   "value": 0.76,
+   "value_50_digits": "0.76",
+   "formula": "constant 3 of the majorant |y - 1| e^-y <= 0.395 e^(-0.455 y) + 0.76 e^(-4.6 y); returned only after A10.majorant_margin > 0 is checked",
+   "where": "Appendix A.10"
+  },
+  "A10.majorant_rate2": {
+   "value": -4.6,
+   "value_50_digits": "-4.6",
+   "formula": "constant 4 of the majorant |y - 1| e^-y <= 0.395 e^(-0.455 y) + 0.76 e^(-4.6 y); returned only after A10.majorant_margin > 0 is checked",
+   "where": "Appendix A.10"
+  },
+  "A10.two_point_coefficient": {
+   "value": 0.17222487657270266,
+   "value_50_digits": "0.17222487657270265965918139831183309444179009396401",
+   "formula": "(0.395/0.455 + 0.76/4.6)/6: Cauchy-Schwarz with the majorant, by (A.65)",
+   "where": "Appendix A.10"
+  },
+  "A10.y2_max_scaled": {
+   "value": 4.0,
+   "value_50_digits": "4.0",
+   "formula": "e^2 max_y y^2 e^-y (at y = 2) = 4: Phi(inf) = 4/e of (23)",
+   "where": "Appendix A.10; Eq. (23)"
+  },
+  "A69.diag_at_p0_bound": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "diagonal elements of the second factor at p = 0 are at most 1",
+   "where": "Appendix A.10, (A.69)"
+  },
+  "A69.step_lower": {
+   "value": 0.0,
+   "value_50_digits": "0.0",
+   "formula": "the function of time is between 0 and 1: lower value 0",
+   "where": "Appendix A.10, (A.69)"
+  },
+  "A69.step_upper": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "the function of time is between 0 and 1: upper value 1",
+   "where": "Appendix A.10, (A.69)"
+  },
+  "A70.upper_limit": {
+   "value": 0.1789257535196929,
+   "value_50_digits": "0.17892575351969290470035068307463876434729417983725",
+   "formula": "x with int_0^x [1 - 4 pi theta H_d] dtheta/theta = 0.005 (disc of unit radius, centre; unit d_b^2); a largest time: rounded down (bound=lower)",
+   "where": "Appendix A.10, (A.70)"
+  },
+  "A70.integral_at_printed_limit": {
+   "value": 0.004995691463102179,
+   "value_50_digits": "0.0049956914631021792337813158333117025025203404282968",
+   "formula": "int_0^0.1789 [1 - 4 pi theta H_d] dtheta/theta (disc of unit radius, centre)",
+   "where": "Appendix A.10, (A.70)"
+  },
+  "A73.coefficient": {
+   "value": 24.0,
+   "value_50_digits": "24.000000000000000000000000000000000000000000000009",
+   "formula": "int_0^x0 (x0 - xi)^4 cosh xi dxi / (sinh x0 - x0 - x0^3/6), equal at x0 = 0.7, 1.7 and 3.5",
+   "where": "Appendix A.11, (A.73)"
+  },
+  "A75.c_x2": {
+   "value": 0.7732976542571118,
+   "value_50_digits": "0.77329765425711187027897911220113777118003596778312",
+   "formula": "coefficient of x2 (x = sqrt(eps1/t), w = omega) in (A.75): (A.50) with phi1 = 1.92, x1 = 1.1 applied to (A.74); an upper bound",
+   "where": "Appendix A.11, (A.75)"
+  },
+  "A75.c_xw": {
+   "value": 1.1603987272421386,
+   "value_50_digits": "1.1603987272421385255098736657995171347302872129843",
+   "formula": "coefficient of xw (x = sqrt(eps1/t), w = omega) in (A.75): (A.50) with phi1 = 1.92, x1 = 1.1 applied to (A.74); an upper bound",
+   "where": "Appendix A.11, (A.75)"
+  },
+  "A75.c_w2": {
+   "value": 0.4604870995940467,
+   "value_50_digits": "0.46048709959404671049695697655457958797737327673767",
+   "formula": "coefficient of w2 (x = sqrt(eps1/t), w = omega) in (A.75): (A.50) with phi1 = 1.92, x1 = 1.1 applied to (A.74); an upper bound",
+   "where": "Appendix A.11, (A.75)"
+  },
+  "A75.c_x4": {
+   "value": 0.4998542655673591,
+   "value_50_digits": "0.49985426556735910633210936057287099317078309953108",
+   "formula": "coefficient of x4 (x = sqrt(eps1/t), w = omega) in (A.75): (A.50) with phi1 = 1.92, x1 = 1.1 applied to (A.74); an upper bound",
+   "where": "Appendix A.11, (A.75)"
+  },
+  "A75.c_x3w": {
+   "value": 1.936239440939257,
+   "value_50_digits": "1.9362394409392569153044221906604239692161096994481",
+   "formula": "coefficient of x3w (x = sqrt(eps1/t), w = omega) in (A.75): (A.50) with phi1 = 1.92, x1 = 1.1 applied to (A.74); an upper bound",
+   "where": "Appendix A.11, (A.75)"
+  },
+  "A75.c_x2w2": {
+   "value": 3.1214035839919183,
+   "value_50_digits": "3.1214035839919182340042969018851103436134294296352",
+   "formula": "coefficient of x2w2 (x = sqrt(eps1/t), w = omega) in (A.75): (A.50) with phi1 = 1.92, x1 = 1.1 applied to (A.74); an upper bound",
+   "where": "Appendix A.11, (A.75)"
+  },
+  "A75.c_xw3": {
+   "value": 2.450468674292188,
+   "value_50_digits": "2.4504686742921883901786712629011971226872348617786",
+   "formula": "coefficient of xw3 (x = sqrt(eps1/t), w = omega) in (A.75): (A.50) with phi1 = 1.92, x1 = 1.1 applied to (A.74); an upper bound",
+   "where": "Appendix A.11, (A.75)"
+  },
+  "A75.c_w4": {
+   "value": 0.7788162612724621,
+   "value_50_digits": "0.77881626127246201278929984516000275067759040499705",
+   "formula": "coefficient of w4 (x = sqrt(eps1/t), w = omega) in (A.75): (A.50) with phi1 = 1.92, x1 = 1.1 applied to (A.74); an upper bound",
+   "where": "Appendix A.11, (A.75)"
+  },
+  "A75.quad_x2": {
+   "value": 1.3545,
+   "value_50_digits": "1.3545",
+   "formula": "c_x2 + c_xw/2 with the coefficients of (A.75) as printed (rounded up to 3 decimals), by 2 x w <= x^2 + w^2",
+   "where": "Appendix A.11"
+  },
+  "A75.quad_w2": {
+   "value": 1.0415,
+   "value_50_digits": "1.0415",
+   "formula": "c_w2 + c_xw/2 with the printed coefficients of (A.75)",
+   "where": "Appendix A.11"
+  },
+  "A75.quart_x4": {
+   "value": 4.1265,
+   "value_50_digits": "4.1265",
+   "formula": "c_x4 + 3/4 c_x3w + 1/2 c_x2w2 + 1/4 c_xw3 with the printed coefficients of (A.75), by 4x^3w <= 3x^4 + w^4, 2x^2w^2 <= x^4 + w^4, 4xw^3 <= x^4 + 3w^4",
+   "where": "Appendix A.11"
+  },
+  "A75.quart_w4": {
+   "value": 4.6625,
+   "value_50_digits": "4.6625",
+   "formula": "c_w4 + 1/4 c_x3w + 1/2 c_x2w2 + 3/4 c_xw3 with the printed coefficients of (A.75)",
+   "where": "Appendix A.11"
+  },
+  "T6.c_eps": {
+   "value": 1.3545,
+   "value_50_digits": "1.3545",
+   "formula": "constant of eps1/t in (29) = A75.quad_x2",
+   "where": "Theorem 6, Eq. (29)"
+  },
+  "T6.c_omega2": {
+   "value": 1.0415,
+   "value_50_digits": "1.0415",
+   "formula": "constant of omega^2 in (29) = A75.quad_w2",
+   "where": "Theorem 6, Eq. (29)"
+  },
+  "T6.c_fourth": {
+   "value": 4.6625,
+   "value_50_digits": "4.6625",
+   "formula": "constant of the fourth-order terms in (29) = max(A75.quart_x4, A75.quart_w4)",
+   "where": "Theorem 6, Eq. (29)"
+  },
+  "A11.bounded_factor": {
+   "value": 1.4267338212872462,
+   "value_50_digits": "1.4267338212872462686700144891204509842144409302219",
+   "formula": "max over the contour of pi/(2 cos^2(phi/2) Xi(phi)) (factor chi pi/[2 cos^2 Xi] of (A.53) against (A.30)), unit chi",
+   "where": "Appendix A.11"
+  },
+  "A11.bounded_c_x2": {
+   "value": 1.932510960933575,
+   "value_50_digits": "1.9325109609335750709135346255136508581184602399856",
+   "formula": "A11.bounded_factor times A75.quad_x2, unit chi",
+   "where": "Appendix A.11"
+  },
+  "A11.bounded_c_w2": {
+   "value": 1.485943274870667,
+   "value_50_digits": "1.4859432748706669888198200904189497000593402288261",
+   "formula": "A11.bounded_factor times A75.quad_w2, unit chi",
+   "where": "Appendix A.11"
+  },
+  "A11.bounded_c_fourth": {
+   "value": 6.6521464417517855,
+   "value_50_digits": "6.6521464417517857276739425555241027138998308371597",
+   "formula": "A11.bounded_factor times max(A75.quart_x4, A75.quart_w4), unit chi",
+   "where": "Appendix A.11"
+  },
+  "T6.bounded_c_eps": {
+   "value": 1.940357996950655,
+   "value_50_digits": "1.9403579969506549253912197052038133385316396651018",
+   "formula": "A11.bounded_factor times the constant 1.36 of (29) as printed (T6.c_eps rounded up to two decimals), unit chi",
+   "where": "Theorem 6, bounded domain"
+  },
+  "T6.bounded_c_omega2": {
+   "value": 1.4980705123516085,
+   "value_50_digits": "1.498070512351608582103515213576473533425162976733",
+   "formula": "A11.bounded_factor times the printed 1.05 of (29) (T6.c_omega2 rounded up to two decimals), unit chi",
+   "where": "Theorem 6, bounded domain"
+  },
+  "T6.bounded_c_fourth": {
+   "value": 6.705648960050057,
+   "value_50_digits": "6.7056489600500574627490680988661196258078723720431",
+   "formula": "A11.bounded_factor times the printed 4.7 of (29) (T6.c_fourth rounded up to one decimal), unit chi",
+   "where": "Theorem 6, bounded domain"
+  },
+  "A2.elements": {
+   "value": 3.0,
+   "value_50_digits": "3.0",
+   "formula": "number of the 2x2 transfer matrices (resistance delta/(2K'), storage S'_s delta, resistance) whose product equals (A.4); the product is checked at y = 0.7 + 0.4i",
+   "where": "Appendix A.2, Lemma A.1"
+  },
+  "A2.int_g_reciprocal": {
+   "value": 6.0,
+   "value_50_digits": "6.0",
+   "formula": "1 / int_0^1 g dx, g = (1 - x^2)/4",
+   "where": "Appendix A.2, after (A.6)"
+  },
+  "A2.int_quarter_minus_g_reciprocal": {
+   "value": 12.0,
+   "value_50_digits": "12.0",
+   "formula": "1 / int_0^1 1/4 - g dx, g = (1 - x^2)/4",
+   "where": "Appendix A.2, after (A.6)"
+  },
+  "A2.int_g2_reciprocal": {
+   "value": 30.0,
+   "value_50_digits": "30.0",
+   "formula": "1 / int_0^1 g^2 dx, g = (1 - x^2)/4",
+   "where": "Appendix A.2, after (A.6)"
+  },
+  "A2.int_quarter_minus_g_times_g_reciprocal": {
+   "value": 120.0,
+   "value_50_digits": "120.0",
+   "formula": "1 / int_0^1 (1/4 - g) g dx, g = (1 - x^2)/4",
+   "where": "Appendix A.2, after (A.6)"
+  },
+  "A2.identity_coefficient": {
+   "value": -6.0,
+   "value_50_digits": "-6.0",
+   "formula": "factor of int (g - 1/6)[s(g) - s(1/6)] dx in int (1 - 6g) s dx (int (g - 1/6) dx = 0); checked with s = |1 + y g|^-2 at y = 1.5 e^(2i)",
+   "where": "Appendix A.2, (A.10)"
+  },
+  "A2.a10_bound": {
+   "value": 0.048021085125492545,
+   "value_50_digits": "0.048021085125492544632937257582302756833313154640444",
+   "formula": "c/(15 (1 - c^2)^2), c = -cos phi0, phi0 = 0.65 pi",
+   "where": "Appendix A.2, (A.10)"
+  },
+  "A2.a12_factor": {
+   "value": 4.9079809994790935,
+   "value_50_digits": "4.907980999479093583120816732715742397966095406098",
+   "formula": "(1 + 2c)|y| + 3 at |y| = 1, c = -cos phi0",
+   "where": "Appendix A.2, (A.12)"
+  },
+  "A2.a12_sigma_max": {
+   "value": 1.1968812862453915,
+   "value_50_digits": "1.1968812862453914408482312782297359260710647902578",
+   "formula": "largest s = |1 + y g|^-2 for |y| g <= 1/4, |phi| <= phi0: 1/(1 - c/2 + 1/16)",
+   "where": "Appendix A.2, (A.12)"
+  },
+  "A2.a12_lower": {
+   "value": 0.5104774490396267,
+   "value_50_digits": "0.51047744903962671775017432955038988415947629003113",
+   "formula": "1 - A2.a12_factor A2.a12_sigma_max/12 (the integral of 1/4 - g is 1/12); a lower bound",
+   "where": "Appendix A.2, (A.12)"
+  },
+  "A2.root_limit": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "sqrt(1 + 4/y) -> 1 as |y| -> inf: the number the root is compared with",
+   "where": "Appendix A.2"
+  },
+  "A2.root_dev": {
+   "value": 0.02020410288672876,
+   "value_50_digits": "0.020204102886728760721086370117643443213621007737332",
+   "formula": "largest |sqrt(1 + w) - 1| = |w|/|sqrt(1 + w) + 1| for |w| = 4/|y| <= 0.04: 0.04/(1 + sqrt(0.96))",
+   "where": "Appendix A.2, |y| >= 100"
+  },
+  "A2.log_dev": {
+   "value": 0.010205144336438036,
+   "value_50_digits": "0.010205144336438036054318505882172160681050386866597",
+   "formula": "|ln(1 + z)| <= |z|/(1 - |z|) with |z| = A2.root_dev/2: bound of the last logarithm",
+   "where": "Appendix A.2, |y| >= 100"
+  },
+  "A2.tan_term": {
+   "value": -1.6661493134103724,
+   "value_50_digits": "-1.6661493134103724461420803993647886346030111686505",
+   "formula": "-(phi0/2) tan(phi0/2): lower bound of the contribution of (1/2) ln y beside (1/2) ln|y|",
+   "where": "Appendix A.2, |y| >= 100"
+  },
+  "A2.ln_factor": {
+   "value": 0.9613317542839328,
+   "value_50_digits": "0.96133175428393278016818645350707209645197753905281",
+   "formula": "1 - A2.root_dev/cos(phi0/2): factor of (1/2) ln|y| in the first term of D after the corrections",
+   "where": "Appendix A.2, |y| >= 100"
+  },
+  "A2.const": {
+   "value": -1.72595093375769,
+   "value_50_digits": "-1.7259509337576899262209948342680850799887427199455",
+   "formula": "A2.tan_term - [l (1 + r) + r (phi0/2 + l)]/cos(phi0/2), r = A2.root_dev, l = A2.log_dev: constant of the first term of D (Re(e^(i phi/2) R L)/cos(phi/2), R = 1 + rho, L = (1/2) ln y + l)",
+   "where": "Appendix A.2, |y| >= 100"
+  },
+  "A2.first_term_min": {
+   "value": 0.4875972330783085,
+   "value_50_digits": "0.48759723307830850977977219361979650790252703370024",
+   "formula": "A2.ln_factor (1/2) ln 100 + A2.const: smallest first term of D for |y| >= 100",
+   "where": "Appendix A.2, |y| >= 100"
+  },
+  "A2.second_term_max": {
+   "value": 0.06973289454801072,
+   "value_50_digits": "0.069732894548010726243744322297995133460545277840236",
+   "formula": "36 (|1/b| + 1)^2/|y|^2 at |y| = 100, |1/b| <= (1 + r)((1/2) ln|y| + phi0/2 + l); decreasing in |y|",
+   "where": "Appendix A.2, |y| >= 100"
+  },
+  "A2.further_estimates": {
+   "value": 3.0,
+   "value_50_digits": "3.0",
+   "formula": "number of the estimates (A.13), (A.14), (A.15) that follow from (A.6)",
+   "where": "Appendix A.2, after Lemma A.2"
+  },
+  "S44.difference_share_quarters": {
+   "value": 3.0,
+   "value_50_digits": "3.0",
+   "formula": "4 (1 - 2^-2): with error proportional to 1/M^2 the difference of the runs with M and 2M sublayers is 3/4 of the error with M; the number of quarters",
+   "where": "Section 4.4; Table 5, line 8"
+  },
+  "A41.example_Sprime": {
+   "value": 0.001,
+   "value_50_digits": "0.001",
+   "formula": "S' = b' S'_s with b' = 10 m, S'_s = 1e-4 1/m (example of Section 4.1)",
+   "where": "Section 7"
+  },
+  "T7.factor_start": {
+   "value": 0.0,
+   "value_50_digits": "0.0",
+   "formula": "the storage of all aquitards is multiplied by a factor that starts at 0",
+   "where": "Section 7, idea of the proof of Theorem 7; Appendix A.12"
+  },
+  "T7.factor_end": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "... and ends at 1 (full storage)",
+   "where": "Section 7, idea of the proof of Theorem 7; Appendix A.12"
+  },
+  "T7.log_proved_aquifers": {
+   "value": 3.0,
+   "value_50_digits": "3.0",
+   "formula": "largest number of aquifers without further aquitards above or below them for which Appendix A.12 proves the logarithm in (37)",
+   "where": "Theorem 7"
+  },
+  "T7.bound38_factor": {
+   "value": 1.5707963267948966,
+   "value_50_digits": "1.5707963267948966192313216916397514420985846996876",
+   "formula": "pi/2 of (38)",
+   "where": "Theorem 7, (38)"
+  },
+  "S93.m_factor_for_ten": {
+   "value": 3.1622776601683795,
+   "value_50_digits": "3.1622776601683793319988935444327185337195551393252",
+   "formula": "sqrt(10): by (26) M is proportional to sqrt(t_c) = b' sqrt(S'_s/K'), so a factor of 10 in S'_s/K' changes M by sqrt(10)",
+   "where": "Section 9.2, first paragraph"
+  },
+  "S93.lab_sublayer_factor": {
+   "value": 10.0,
+   "value_50_digits": "10.0",
+   "formula": "sqrt(10 x 10): K' about ten times smaller and S'_s about ten times larger for laboratory samples (Zhuang et al., 2024) multiply S'_s/K' by 100 and M of (26) by 10",
+   "where": "Section 9.2, first paragraph"
+  },
+  "A8.chi_plane": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "4 pi theta H(x, x, theta) of the unbounded plane, H = 1/(4 pi theta): the domain factor of the plane",
+   "where": "Section 3.4, (21); Appendix A.8"
+  },
+  "A8.const_part_remainder": {
+   "value": 0.058210987082968894,
+   "value_50_digits": "0.058210987082968895847946329216381627873507817655462",
+   "formula": "[0.0375 + 1/(36 cos(phi0/2))] / [4 cos^2(phi0/2)] times (1/pi) int_0^inf e^{-x |cos phi0|} dx = .../(4 pi cos^2(phi0/2) |cos phi0|), with the printed 0.0375; results/criteria/a4_bounded.json item1.C9p gives 0.05815; both round up to 0.059",
+   "where": "Section 3.4, law of Theorem 5; Appendix A.8"
+  },
+  "A15.sup_ratio": {
+   "value": 0.037093917831167236,
+   "value_50_digits": "0.037093917831167235647714563725086013239941447102994",
+   "formula": "sup over |arg y| <= phi0 of max(|a - 1 + y/6|, |b - 1 + y/12|)/|y|^2 with a, b of (12); grid |y| = 10^-2..10^3 (800 points) x 66 angles, then golden section on the ray phi0 where the grid maximum lies; the printed 0.0375 of (A.15) is a valid but looser bound",
+   "where": "Appendix A.3, (A.15); A.4"
+  },
+  "A4.pi_over_2c": {
+   "value": 3.0063170176339993,
+   "value_50_digits": "3.0063170176339993972929993478538737340340736651547",
+   "formula": "pi/(2 cos(phi0/2)): norm of the kernel 1/(theta e^{-i phi/2} + theta' e^{i phi/2}) with equal fields (A.30)",
+   "where": "Appendix A.4, (A.32)"
+  },
+  "A4.xi_phi0": {
+   "value": 3.7815594903381213,
+   "value_50_digits": "3.7815594903381212751983389863646523834429122638586",
+   "formula": "Xi(phi0) of (A.30)",
+   "where": "Appendix A.4, (A.32)"
+  },
+  "A4.bracket": {
+   "value": 0.3137825511916015,
+   "value_50_digits": "0.31378255119160147223781846395128382398873691500125",
+   "formula": "0.0375 x 3.0064 + 3.7816/(36 cos(phi0/2)) with the printed numbers of (A.32)",
+   "where": "Appendix A.4, (A.32), (A.33)"
+  },
+  "A4.kernel_degree": {
+   "value": -1.0,
+   "value_50_digits": "-1.0",
+   "formula": "degree of homogeneity of 1/(theta e^{-i phi/2} + theta' e^{i phi/2}): k(c theta, c theta') = c^-1 k(theta, theta')",
+   "where": "Appendix A.4, after (A.30)"
+  },
+  "A6.exp_mean": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "mean of the exponential distribution with density e^{-z}: int_0^inf z e^{-z} dz",
+   "where": "Section 3.2, implicit Euler as a mean"
+  },
+  "A12.unit": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "normalisation of the proof of Theorem 7: unit impulse / unit drawdown in aquifer j; the steady drawdown at z and the integrals of F_z are at most this unit",
+   "where": "Appendix A.12"
+  },
+  "A12.zero": {
+   "value": 0.0,
+   "value_50_digits": "0.0",
+   "formula": "lower end of the steady profile (constant head at the outer face) and of the parameter x",
+   "where": "Appendix A.12"
+  },
+  "A12.crossover": {
+   "value": 5.711441083321151,
+   "value_50_digits": "5.711441083321150454130421082484405381841094413686",
+   "formula": "positive root of x/3 = ln(1 + x): below it Sigma S'/(3 S_j) is smaller than the logarithm of (37)",
+   "where": "Appendix A.12"
+  },
+  "S24.ln10": {
+   "value": 2.302585092994046,
+   "value_50_digits": "2.3025850929940456840179914546843642076011014886288",
+   "formula": "ln 10: late Theis drawdown grows by ln(10) U_jj per tenfold time (W(u) ~ -gamma - ln u)",
+   "where": "Section 2.4"
+  },
+  "S24.U_example": {
+   "value": 0.3978873577297383,
+   "value_50_digits": "0.39788735772973833942220940843128590508614911435114",
+   "formula": "U_jj = Q/(4 pi T) with Q = 2000 m3/d and T = 400 m2/d of the illustration, m",
+   "where": "Section 2.4 (Q, T chosen for the illustration)"
+  },
+  "A6.weights_sum": {
+   "value": 1.0,
+   "value_50_digits": "1.0",
+   "formula": "sum of the weights w_k = tau_k/t_n, t_n = sum tau_k (checked for a sample of unequal steps)",
+   "where": "Appendix A.6, proof of (18)"
+  },
+  "A9.c_eps": {
+   "value": 0.6583690447823195,
+   "value_50_digits": "0.65836904478231954483123623770342230050574341263244",
+   "formula": "(A.50) with phi1 = 2.04 < phi0, x1 = 0.8 applied to the first term of (A.64); an upper bound",
+   "where": "Appendix A.9, (A.60)"
+  },
+  "A9.c_eps2": {
+   "value": 0.34653744127760516,
+   "value_50_digits": "0.34653744127760516511251755848371598756704555096137",
+   "formula": "(A.50) with phi1 = 2.04, x1 = 0.8 applied to the second term of (A.64); an upper bound",
+   "where": "Appendix A.9, (A.60)"
+  },
+  "A9.c_eps_printed": {
+   "value": 0.66,
+   "value_50_digits": "0.66",
+   "formula": "0.659 of A.9 rounded up to two decimals, as in (A.60)",
+   "where": "Appendix A.9, (A.60)"
+  },
+  "A9.c_eps2_printed": {
+   "value": 0.35,
+   "value_50_digits": "0.35",
+   "formula": "0.347 of A.9 rounded up to two decimals, as in (A.60)",
+   "where": "Appendix A.9, (A.60)"
+  }
+ }
+}

@@ -1,0 +1,789 @@
+{
+ "script": "experiments/numbers/n3_settings.py",
+ "name": "n3_settings",
+ "work_stage": 19,
+ "added_after_example_stage": "Everything of this stage was added AFTER the results of the example stage. The files and conclusions of the example stage stay in place; the JSON of this stage and its reports say so.",
+ "config_file": "configs/numbers.json",
+ "config_sha256": "d8ddc83bdb5df1f8bb367046e8bb78173fd20a311117dfdee7ddc5a71548d27b",
+ "config": {
+  "name": "numbers",
+  "work_stage": "reference: time-refined reference for the rule errors of the example stage and the numbers left uncomputed in the bounds, recomputation, criteria and example stages",
+  "written_before_computation": "2026-12-26; written and committed ('19 config') before any computation of the reference stage; not changed afterwards (SHA-256 in every JSON and in the reports)",
+  "added_after_example_stage": "Everything of this stage was added AFTER the results of the example stage. The files and conclusions of the example stage stay in place; the JSON of this stage and its reports say so.",
+  "why": "The leading term of the explicit Euler error is kappa U/(2 n_e), n_e = t^2/sum tau_j^2; for long times n_e -> (f + 1)/(f - 1): 401 for (400; 1.005), 201 for (200; 1.01), 101 for (101; 1.02), 51 for (51; 1.04). The references of the example stage therefore carry a time error of the same order; the new reference E removes it.",
+  "base_config": "configs/example.json (the example stage): grid, fields, parameters, wells, units, columns, steps, rule constants and output times are read from it and not changed",
+  "stop_rules": {
+   "stop": "L20, L21 or L24 not passed",
+   "other": "not passed -> written as 'failed' with value, place and time, no stop",
+   "expected_failures": "parts of L2 and L5 are expected not to pass",
+   "example_stage_failures": "L4 (b), L10 (a), C2b L5 (a) and the C5 Talbot check of the example stage stay 'not passed' in the reports"
+  },
+  "reference": {
+   "column": "the column of the example-stage reference, not changed (B: graded 0.5 % made 2.5 times finer; C2, C2b, C4, seed 11: graded 1 % made 2.5 times finer)",
+   "sequences": {
+    "s200": [
+     200,
+     1.01
+    ],
+    "s400": [
+     400,
+     1.005
+    ],
+    "s800": [
+     800,
+     1.0025
+    ]
+   },
+   "step_rule": "steps() of configs/example.json steps.rule (experiments/refresh/common.steps without tau_max), exactly as section 1.4 of the example stage: after an output time the unshortened h, then growth again; the steps are not changed",
+   "E": "E = 2 s400 - s200 at every output time, in every cell and every aquifer",
+   "E_check": "E' = 2 s800 - s400 (B3 and C2b only)",
+   "C4": "every sequence restarted in each period, as in the example stage",
+   "aquitard_water": "cumulative aquitard water extrapolated with the same formula (2 V400 - V200) at 10, 30, 365 d",
+   "day_2cm": "day of 2 cm drawdown in aquifer 3 found in every sequence with the method of the example stage (common.reach_day) and extrapolated: 2 t400 - t200",
+   "area_5cm_60d": "computed from the E field at 60 d",
+   "column_error_check": "B1, B4 and C2 (seed 4): column of the 0.5 % rule made five times finer (delta1/5, growth exp(2.62 sqrt(tol)/5), tol 0.005) against the reference column, both with (101; 1.02) steps (L26); the column error of the reference is 4/3 of that difference, written next to the numbers that may enter the tables of the two examples",
+   "step_counts_check": "the step counts of the example stage (1265; 325; 169; 91; 43) and of the other code (1261; 321; 165; 86; 39) are compared by counting the steps of the same rule with growth applied to the first step after an output time (h = h f instead of h); counting only, every result uses the rule of section 1.4",
+   "step_times_file": "results/numbers/step_times.json: all step times of every variant"
+  },
+  "kappa": {
+   "definition": "kappa(t) = |s200 - s400|/[U (1/(2 n200) - 1/(2 n400))], n = t^2/sum tau^2 of the actual steps up to t (output times)",
+   "where": "B: the well cell of the pumped aquifer; C: the well cells (pumped aquifer) and the largest over all cells and three aquifers (U_i of the aquifer)",
+   "reported": "largest over the output times t >= t_min and its time",
+   "expected_B1_B4": [
+    0.76,
+    1.62,
+    2.5,
+    0.63
+   ]
+  },
+  "U_h": {
+   "definition": "U^h = Q_k/(4 pi T1^w h_min/20) in the well cell of aquifer 1: T1^w the initial T1 of that cell (20 K1), h_min the smallest saturated thickness of that cell over the whole period (all steps of s400), Q_k the rate of that well (B: the full rate of the case)",
+   "C2b_second": "also with T1^w replaced by the median 120 m2/d and Q = 2500 (not judged)"
+  },
+  "thresholds": {
+   "L2": {
+    "what": "B1-B4 against E: rule 0.5 + 0.5 % and rule 1 + 1 %, three aquifers, all cells, t >= 1 d",
+    "rule_05_05_pct_U": 1.0,
+    "rule_1_1_pct_U": 2.0,
+    "note": "same thresholds as in the example stage, only the reference differs"
+   },
+   "L5": {
+    "what": "C2 (seed 4), C2 short (seed 11), C2b against E: rules 1 + 1 % and 1 + 0.5 %",
+    "rule": "(a), (b), (c) exactly as configs/example.json thresholds.L5; C2b only (a), also with the C2 threshold units"
+   },
+   "L8": {
+    "what": "C4 against E: rule 1 + 1 %, count restarted",
+    "pct_Um": 2.0
+   },
+   "L20": {
+    "what": "accuracy of the reference: max|E' - E|, B3 and C2b, three aquifers, all cells, all output times",
+    "pct_U": 0.05,
+    "units": "B3: U of the case; C2b: U^m of C2b (configs/example.json units.C2b_U)"
+   },
+   "L21": {
+    "what": "control: every recomputed variant against its own example-stage reference reproduces the example-stage JSON error",
+    "relative": 1e-09,
+    "compared": "largest_pct_U / largest_pct_Um and the signed error of every aquifer (B: errors[k].signed_pct_U; C2, seed 11: errors[k].cm; C2b: errors[k].cm; C4: by_period_pct_Um)"
+   },
+   "L22": {
+    "what": "estimate by two runs (3.3): e = |s51 - s101| over the time error |s101 - E| of s101, at the place of the largest |s101 - E|/U_i (over the three aquifers, all cells, output times)",
+    "range": [
+     0.8,
+     1.2
+    ],
+    "judged_on": "B1, B4, C2 (seed 4), seed 11, C2b and C1 (every field and well, E = exact-in-time solution of the graded column)",
+    "not_judged": "B3 [0.90] and B2 [0.94]: the range was chosen after them, the conclusion rests on the other cases"
+   },
+   "L23": {
+    "what": "r3: Talbot 16 against 20 nodes on the 83.3 m grid, exact column, the four well sources (Q = 2500), t = 10 and 60 d, all cells, three aquifers",
+    "m": 1e-09
+   },
+   "L24": {
+    "what": "n1: the points of A1 (the criteria stage) not computed in 40 digits, S1-S4",
+    "threshold": "violations 0 in 40 digits with rounding 1e-12: S2-S4 value - bound > 1e-12 max(1, |bound|), S1 D_i < -1e-12; the counts with the A1 rule of configs/criteria.json L1 (1e-7) written next to them; the smallest D compared with -2e-9 (configs/criteria.json expected.A1.min_D)"
+   },
+   "L25": {
+    "what": "B2, B3, C2b: steps only ((101; 1.02) and (51; 1.04), reference column) against E, aquifer 1, well cells, error in U^h (kappa h_min/20 <= 1)",
+    "pct_Uh": {
+     "101_102": 0.5,
+     "51_104": 1.0
+    },
+    "judged_on": "C2b only",
+    "known": "B2 and B3 from the other code: kappa h_min/20 = 0.90 and 0.80",
+    "note": "does not replace the L2 and L5 conclusions"
+   },
+   "L26": {
+    "what": "reference column, B1, B4, C2: difference from the column five times finer, three aquifers, all cells, all output times (B: t >= 1 d, C2: t >= 10 d)",
+    "pct_U": 0.1,
+    "units": "B: U of the case; C2: U^m"
+   },
+   "L27": {
+    "what": "control on C1 seed 4: T1 (eq. 26: |s_M - s| <= [0.66 eps/t + 0.35 (eps/t)^2] sqrt(s_ff s_gg)) with both constants 300 times smaller",
+    "threshold": "violations must be found; their number is written",
+    "columns": "local 1 % (recomputed for seed 4 with the exact_job column definitions of c1_ten_fields.py, 18 sources, because the cache of the example stage holds only the exact and the graded arrays) and graded 1 % (cache arrays of the four well sources, pairs of the four wells)",
+    "judged_on": "local (in the example stage its error/bound was 0.0054; graded 1.2e-5 from the example stage, so 300 cannot reach a violation there: written so)"
+   }
+  },
+  "r1_reference_b": {
+   "file": "experiments/numbers/r1_reference_b.py",
+   "cases": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+   ],
+   "runs": {
+    "s200": "reference column, (200; 1.01)",
+    "s400": "reference column, (400; 1.005)",
+    "s800": "reference column, (800; 1.0025), B3 only"
+   },
+   "variants": {
+    "rule_05_05": "graded 0.5 % and (101; 1.02)",
+    "rule_1_05": "graded 1 % and (101; 1.02)",
+    "rule_1_1": "graded 1 % and (51; 1.04)",
+    "rule_1_025": "graded 1 % and (201; 1.01)",
+    "column_only": "graded 0.5 % column with the s400 steps, against s400 (pure column error)",
+    "steps_only_101": "reference column and (101; 1.02)",
+    "steps_only_51": "reference column and (51; 1.04)",
+    "M10": "M = 10 with (5; 1.2)",
+    "M1": "M = 1 with (5; 1.2)",
+    "fine5_101": "B1 and B4 only: column of the 0.5 % rule five times finer with (101; 1.02) (L26)"
+   },
+   "functions": "b1_water_table.job (with an extended step_seq/column through the spec), U, errors",
+   "table": "largest error in three aquifers with sign, % U, place and time; own error of s200 and s400; kappa in the well cell; U^h errors for B2, B3"
+  },
+  "r1_reference_c": {
+   "file": "experiments/numbers/r1_reference_c.py",
+   "C2": {
+    "seed": 4,
+    "runs": [
+     "s200",
+     "s400"
+    ],
+    "variants": [
+     "rule_5_5",
+     "rule_2_2",
+     "rule_1_1",
+     "rule_1_05",
+     "rule_05_05",
+     "daily",
+     "mf20",
+     "M1_mf20"
+    ],
+    "extra": [
+     "steps_only_101",
+     "steps_only_51",
+     "fine5_101"
+    ],
+    "column_only_kept": "none, M = 1 ... 40: steps of the reference, stay against s400 (pure column error), not recomputed"
+   },
+   "C2_short": {
+    "seed": 11,
+    "runs": [
+     "s200",
+     "s400"
+    ],
+    "variants": [
+     "rule_1_1",
+     "rule_1_05",
+     "mf20"
+    ],
+    "extra": [
+     "steps_only_101",
+     "steps_only_51"
+    ],
+    "column_only_kept": "M = 1 and M = 10 (steps (200; 1.01)) stay against s200 as in the example stage"
+   },
+   "C2b": {
+    "seed": 4,
+    "runs": [
+     "s200",
+     "s400",
+     "s800"
+    ],
+    "variants": [
+     "rule_1_1",
+     "rule_1_05",
+     "rule_1_025",
+     "mf20"
+    ],
+    "extra": [
+     "steps_only_101",
+     "steps_only_51"
+    ],
+    "column_only_kept": "M = 1 (steps (200; 1.01)) stays against s200"
+   },
+   "C4": {
+    "seed": 4,
+    "runs": [
+     "s200",
+     "s400"
+    ],
+    "variants": [
+     "rule_1_1_restarted",
+     "rule_1_1_not_restarted",
+     "mf20"
+    ],
+    "column_only_kept": "M = 1 (steps (200; 1.01)) stays against s200"
+   },
+   "functions": "c2_example.run_nonlinear, compare, column, step_seq, L5; c4_seasonal.step_plan, Rate",
+   "table": "the C2, C2b and C4 tables of the example stage with the value of the example stage and the difference; kappa in the well cells and over all cells",
+   "expected": {
+    "C2_rule_1_1_cm": 0.69,
+    "C4_cm": 0.67,
+    "seed11_L5b_d": -0.33,
+    "C2b_rule_1_1_pct_Um": 2.8,
+    "C2b_rule_1_05_pct_Um": 1.45,
+    "C2b_kappa_hmin_over_20": [
+     1.1,
+     1.2
+    ]
+   }
+  },
+  "r2_two_runs": {
+   "file": "experiments/numbers/r2_two_runs.py",
+   "estimate": "same column (the reference column): e = |s51 - s101|; true time error |s101 - E|; extrapolation s* = 2 s101 - s51 and its error |s* - E|",
+   "cases": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "C2",
+    "C2_short",
+    "C2b"
+   ],
+   "arrays": "from results/numbers/cache (runs steps_only_51 and steps_only_101 of r1_reference_b and r1_reference_c)",
+   "reported": "per aquifer the largest of the three quantities; ratio e/|s101 - E| at the place of the largest error; smallest and largest ratio over all cells and times with time error > 0.1 % U",
+   "C1": {
+    "E": "exact-in-time solution of the graded 1 % column (s_graded of the example-stage cache results/example/cache/c1/89ed6cc1ff35, read only)",
+    "runs": "51_104 and 101_102 of the same cache",
+    "fields": "seeds 1-10 and 11-20 separately, four wells",
+    "if_missing": "seeds 4 and 19 recomputed"
+   },
+   "L27": "on the C1 seed-4 arrays (see thresholds.L27)",
+   "expected": {
+    "B3": {
+     "e_pct": 1.07,
+     "error_pct": 1.19,
+     "ratio": 0.9,
+     "s_star_error_pct": 0.12
+    }
+   }
+  },
+  "r3_talbot_grid": {
+   "file": "experiments/numbers/r3_talbot_grid.py",
+   "grid": "C5 83.3 m grid (c5_plan_grid functions), seed 4, linear variant",
+   "nodes": [
+    16,
+    20
+   ],
+   "times_d": [
+    10,
+    60
+   ],
+   "reported": "L23; the % U^m column errors of the C5 table with 16 and 20 nodes against 12 nodes (the example stage c5_plan_grid.json)"
+  },
+  "n1_unevaluated_points": {
+   "file": "experiments/numbers/n1_unevaluated_points.py",
+   "source": "experiments/criteria/a1_no_storage.py functions (sample_main, points_of, chunk_task, mp_task, checks_of), seed, ranges, S1-S4 and bounds of A1; the A1 files are read, never written",
+   "ill": "every ill-conditioned point not computed in 40 digits by A1 [4208]",
+   "flagged": {
+    "class": "the 86383 flagged well-conditioned points discarded by A1",
+    "strata": "j (3) x pair number q (10) = 30 cells",
+    "n_h": "max(100, ceil(3000 W_h)), W_h the share of the cell in the class; all points if the cell has fewer",
+    "seed": 19011,
+    "sampling": "numpy.random.default_rng(19011), cells in the order (j, q), choice without replacement"
+   },
+   "double_next_to_40": "the double values (24 and 28 nodes) of every point are written next to the 40-digit value",
+   "bound_statement": "if no violation is found: the 95 % upper bound of the violating share is 3/n_h per cell and max_h(3 W_h/n_h) for the class [<= 0.1 %]; no stronger sentence",
+   "reported": "S1-S4 violations; largest D/F_j (written as 1 - ratio), F_j/ln(1 + sum S'_a/S_j), D_i sqrt(S_i S_j)/sum S'_a; smallest D (bound -2e-9 of configs/criteria.json); the aquifer pair of 0.3004; combined table with A1 per class (accepted in double; in 40 digits; not computed); table of the discarded points per cell",
+   "repro_subset": "400 points chosen with numpy.random.default_rng(19012) from all 40-digit points of n1",
+   "statement": "added after the result; the counts of the criteria-stage table do not change, this result is a separate column next to it"
+  },
+  "n2_example_a10": {
+   "file": "experiments/numbers/n2_example_a10.py",
+   "source": "A4 item 4 of the criteria stage (configs/criteria.json a4_bounded.item4, experiments/criteria/bounded.py functions)",
+   "times": "t_min to 100 t_min, 40 per decade (81 times), then 21 more times log-uniform between the neighbours of the largest",
+   "M": [
+    1,
+    2,
+    4
+   ],
+   "reported": "largest |s_M - s| at the well point, % U, and its time",
+   "expected_at_t_min_pct_U": [
+    0.724,
+    0.1815,
+    0.0454
+   ]
+  },
+  "n3_settings": {
+   "file": "experiments/numbers/n3_settings.py",
+   "items": {
+    "a": "the bounds stage, case c: ranges of the second aquitard and of aquifer 3, aquifer of the well in cases b and c; compared with the table of the parameter ranges",
+    "b": "the 660 systems of b5: 40 x 4 + 500",
+    "c": "the criteria stage, A4 item 5 with condition: why the condition failed in 142; 127; 134; 114 evaluations; item 6 B9: the rule that separated the 803; 828; 413 unresolved points",
+    "d": "99 % quantile of the 960 values of A2.3 (raw values from the JSON, otherwise recomputed with the same seed), tol 1 and 5 %",
+    "e": "default number of cells of the CSUB delay bed in the MODFLOW 6 document mf6io.pdf on this computer, with the page; if not found, written so"
+   },
+   "computation": "none (code and configs are read), except (d) if the raw values were not stored"
+  },
+  "n4_florida": {
+   "file": "results/numbers/n4_florida.csv",
+   "source": "Yobbi and Halford (2006), USGS SIR 2005-5201 (printed page + 8 = PDF page)",
+   "sites": [
+    "ROMP 5 (p. 16)",
+    "ROMP 13 (p. 31)",
+    "ROMP 20 (p. 41)",
+    "ROMP 22 (p. 44)",
+    "ROMP 25 (p. 49)",
+    "ROMP 39 (p. 57)",
+    "TR 9-2 (p. 64)",
+    "Lakeland NE (p. 67)",
+    "and the remaining five sites"
+   ],
+   "values": "for every confining layer K', b', S'_s (or leakance) and the sensitivity rating (high, fair, low or as given), read from the PAGE IMAGE (text extraction breaks minus signs), with page and table number",
+   "images": "results/numbers/florida/ (not in git); the author compares the rows by eye",
+   "derived": "number of confining layers with both K' and S'_s rated fair or high; their t_c = b'^2 S'_s/K' (d): smallest, median, largest; M by (29) with C = 0.0613, tol = 1 %, t_min = 1 and 30 d; layers without separate ratings for K' and S'_s are listed, not counted",
+   "expected": {
+    "n": 7,
+    "tc_min_median_max_d": [
+     0.02,
+     1.7,
+     571
+    ],
+    "M": "six of them 1-4 and 1; the seventh 60 and 11"
+   }
+  },
+  "n5_figure": {
+   "what": "the no_storage figure of the criteria stage redrawn from a copy of its drawing code in experiments/numbers/, axis labels in one font; same JSON, same style, en and uz, 16-question table; output results/numbers/fig/",
+   "untouched": "the criteria-stage files and refresh/ are not written"
+  },
+  "seeds": {
+   "C2": 4,
+   "C2_short": 11,
+   "C2b": 4,
+   "C4": 4,
+   "C1": "1-20 (cache)",
+   "n1_strata": 19011,
+   "n1_repro_subset": 19012,
+   "repro_subset_other": 18099
+  },
+  "reproducibility": {
+   "rule": "every script twice; all keys except time, date and worker keys agree to < 1e-12 (relative)",
+   "long": "scripts longer than 30 min repeated on a subset: r1_reference_b on B3 and B4, r1_reference_c on C2b (without s800) and seed 11, n1 on 400 seed-chosen points",
+   "skip_keys": [
+    "started",
+    "finished",
+    "wall_time_s",
+    "elapsed_s",
+    "seconds",
+    "workers",
+    "time_s",
+    "wall_s",
+    "date",
+    "timing",
+    "solve_s"
+   ]
+  },
+  "workers": "free logical cores minus one, OMP_NUM_THREADS = 1 in every process; workers x memory of one process <= 70 % of the free memory (measured before the runs, written in the log)",
+  "expected": {
+   "note": "obtained with another code; only for comparison; differences above 5 % written with both values and the reason, the result is not adjusted",
+   "B_against_E_pct_U": {
+    "cases": [
+     "B1",
+     "B2",
+     "B3",
+     "B4"
+    ],
+    "rule_05_05": [
+     0.21,
+     0.75,
+     1.19,
+     0.27
+    ],
+    "rule_1_05": [
+     0.25,
+     0.75,
+     null,
+     0.46
+    ],
+    "rule_1_1": [
+     0.39,
+     1.45,
+     2.27,
+     0.5
+    ],
+    "s400_own": [
+     0.09,
+     0.19,
+     0.31,
+     0.07
+    ],
+    "s200_own": [
+     0.19,
+     0.38,
+     0.6,
+     0.14
+    ],
+    "B3_E_prime_minus_E_pct": 0.0095,
+    "note": "the other code applied the growth factor also to the first step after an output time; with the steps of section 1.4 of the example stage the B3 values 1.15 and 2.15 % are expected",
+    "B3_expected_with_our_steps": {
+     "rule_05_05": 1.15,
+     "rule_1_1": 2.15
+    }
+   },
+   "B_example_stage_pct_U": {
+    "rule_05_05_B3": 0.861,
+    "rule_1_1_B3": 1.858
+   },
+   "kappa_B1_B4": [
+    0.76,
+    1.62,
+    2.5,
+    0.63
+   ],
+   "reference_column_error_pct_U_aq2_1d": {
+    "B1": 0.042,
+    "B4": 0.05
+   },
+   "C": {
+    "C2_rule_1_1_cm": 0.69,
+    "C4_cm": 0.67,
+    "seed11_L5b_d": -0.33,
+    "C2b_rule_1_1_pct_Um": 2.8,
+    "C2b_rule_1_05_pct_Um": 1.45
+   },
+   "L22": {
+    "B3": 0.9,
+    "B2": 0.94
+   },
+   "r2_B3": {
+    "e_pct": 1.07,
+    "error_pct": 1.19,
+    "ratio": 0.9,
+    "s_star_error_pct": 0.12
+   },
+   "L25_kappa_hmin_over_20": {
+    "B2": 0.9,
+    "B3": 0.8,
+    "C2b": [
+     1.1,
+     1.2
+    ]
+   },
+   "C5_talbot_12_vs_16_m": 7e-08,
+   "n1_bound_pct": 0.1,
+   "n1_ill_not_evaluated": 4208,
+   "n1_flagged_discarded": 86383,
+   "n2_at_t_min_pct_U": [
+    0.724,
+    0.1815,
+    0.0454
+   ],
+   "n4": {
+    "n": 7,
+    "tc_min_median_max_d": [
+     0.02,
+     1.7,
+     571
+    ]
+   },
+   "step_counts_other_code": {
+    "C2_reference_1": 1261,
+    "rule_05_05": 321,
+    "rule_1_1": 165,
+    "rule_2_2": 86,
+    "rule_5_5": 39
+   },
+   "step_counts_example_stage": {
+    "C2_reference_1": 1265,
+    "rule_05_05": 325,
+    "rule_1_1": 169,
+    "rule_2_2": 91,
+    "rule_5_5": 43
+   }
+  },
+  "outputs": {
+   "scripts_dir": "experiments/numbers",
+   "dir": "results/numbers",
+   "cache_dir": "results/numbers/cache (not in git)",
+   "fig_dir": "results/numbers/fig",
+   "florida_dir": "results/numbers/florida (not in git)",
+   "log_dir": "results/log",
+   "files": [
+    "ncommon.py",
+    "r1_reference_b.py",
+    "r1_reference_c.py",
+    "r2_two_runs.py",
+    "r3_talbot_grid.py",
+    "n1_unevaluated_points.py",
+    "n2_example_a10.py",
+    "n3_settings.py",
+    "n5_figure.py",
+    "report19.py",
+    "sha19.py"
+   ],
+   "results": "results/numbers/<script>.json/.csv (+ _repro), step_times.json, n4_florida.csv, fig/",
+   "reports": [
+    "results/numbers/summary_numbers.md",
+    "results/numbers/check_numbers.md",
+    "results/numbers/numbers_catalogue.csv"
+   ]
+  }
+ },
+ "base_config_file": "configs/example.json",
+ "base_config_sha256": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+ "git": {
+  "commit": "a45cacc03592d199b46e5f2fb6757533118aee2d",
+  "tracked_code_clean": false
+ },
+ "hashes_start": {
+  "configs/numbers.json": "d8ddc83bdb5df1f8bb367046e8bb78173fd20a311117dfdee7ddc5a71548d27b",
+  "configs/example.json": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+  "configs/bounds.json": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778",
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_end": {
+  "configs/numbers.json": "d8ddc83bdb5df1f8bb367046e8bb78173fd20a311117dfdee7ddc5a71548d27b",
+  "configs/example.json": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+  "configs/bounds.json": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778",
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_equal": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mpmath": "1.4.1"
+ },
+ "started": "2026-12-26 11:34:41",
+ "wall_time_s": 0.27,
+ "seeds": null,
+ "workers": 1,
+ "rule_constants": {
+  "C_computed": 0.0613,
+  "delta1_coefficient": 2.48,
+  "rho_coefficient": 2.62,
+  "source": "configs/bounds.json: b5.part2.C_values.computed, b5.part3.delta1, b5.part3.rho"
+ },
+ "balance": null,
+ "results": {
+  "a": {
+   "case_c_ranges_all": {
+    "t_over_tc": [
+     0.0001,
+     1000.0
+    ],
+    "r_over_B_sq": [
+     1e-07,
+     1000.0
+    ],
+    "Sp_over_S2": [
+     0.001,
+     100000.0
+    ],
+    "S1_over_S2": [
+     0.0001,
+     10000.0
+    ],
+    "T1_over_T2": [
+     0.00031622776601683794,
+     3162.2776601683795
+    ],
+    "S3_over_S2": [
+     0.0001,
+     10000.0
+    ],
+    "T3_over_T2": [
+     0.00031622776601683794,
+     3162.2776601683795
+    ],
+    "r_over_B2_sq": [
+     1e-07,
+     1000.0
+    ],
+    "Sp2_over_S2": [
+     0.001,
+     100000.0
+    ]
+   },
+   "aquitard_2": {
+    "r_over_B2_sq": [
+     1e-07,
+     1000.0
+    ],
+    "Sp2_over_S2": [
+     0.001,
+     100000.0
+    ],
+    "t_c2_over_t_c1": "random (S'_2/g_2 against S'_1/g_1, both sampled)"
+   },
+   "aquifer_3": {
+    "S3_over_S2": [
+     0.0001,
+     10000.0
+    ],
+    "T3_over_T2": [
+     0.00031622776601683794,
+     3162.2776601683795
+    ]
+   },
+   "range_keys_shared": {
+    "t_over_tc": "t_over_tc",
+    "r_over_B_sq": "r_over_B_sq",
+    "Sp_over_S2": "Sp_over_S2",
+    "S1_over_S2": "S1_over_S2",
+    "T1_over_T2": "T1_over_T2",
+    "S3_over_S2": "S1_over_S2",
+    "T3_over_T2": "T1_over_T2",
+    "r_over_B2_sq": "r_over_B_sq",
+    "Sp2_over_S2": "Sp_over_S2"
+   },
+   "case_b_well": "aquifer 2 of 2 (core.build_case: j = 1, aquifer 1 above the aquitard)",
+   "case_c_well": "drawn uniformly from aquifers 1, 2, 3 (core.sample: rng.integers(0, 3))",
+   "case_c_well_counts_seed_15014": {
+    "1": 33160,
+    "2": 33330,
+    "3": 33510
+   },
+   "case_c_n_points": 100000,
+   "outer_faces": "closed in b and c (configs/bounds.json b3.cases)",
+   "case_descriptions": {
+    "a": "one aquifer (aquifer 2, pumped), aquitard above with constant head behind it; parameters t/t_c, (r/B)^2, S'/S2",
+    "a_prime": "one aquifer, outer face of the aquitard closed (Y11 - Y12^2/Y11); parameters as a",
+    "b": "two aquifers: aquifer 1 (T1, S1) - aquitard - aquifer 2 (pumped); outer faces closed; parameters t/t_c, (r/B)^2, S'/S2, S1/S2, T1/T2",
+    "c": "three aquifers 1 - aquitard 1 - 2 - aquitard 2 - 3, outer faces closed; aquifers 1 and 3 sampled from the S1/S2 and T1/T2 ranges; aquitard 2: (r/B2)^2 = K'_2 r^2/(b'_2 T2) and S'_2/S2 sampled from the same ranges (so its t_c is random); the pumped aquifer drawn uniformly from 1, 2, 3; t/t_c refers to aquitard 1"
+   },
+   "table_C1": "the article text with the table of the parameter ranges was not found on this computer (searched *.tex, *.md, *.txt in the article folders of this computer and two earlier drafts); the comparison is left to the author"
+  },
+  "b": {
+   "n_rows": 660,
+   "by_source": {
+    "pilot_configuration_1": 80,
+    "pilot_configuration_2": 48,
+    "pilot_paper_thin_aquitard1": 8,
+    "pilot_paper_thin_aquitard2": 8,
+    "pilot_paper_thick_aquitard1": 8,
+    "pilot_paper_thick_aquitard2": 8,
+    "random": 500
+   },
+   "pilot_rows": 160,
+   "pilot_t_min_values": 4,
+   "pilot_systems": 40,
+   "random": 500,
+   "pilot_cells_config": "configs/aplus_pilot.json: configuration_1 (5 x 4 = 20, case a), configuration_2 (2 x 3 x 2 = 12, case b), paper_cells (4 x 2 = 8, case b)",
+   "is_40_x_4_plus_500": true
+  },
+  "c": {
+   "item5_conditional": {
+    "circle": {
+     "evaluations": 3000,
+     "not_admitted": 142,
+     "no_valid_times": 0
+    },
+    "sq2": {
+     "evaluations": 3000,
+     "not_admitted": 127,
+     "no_valid_times": 1
+    },
+    "sq4_11": {
+     "evaluations": 3000,
+     "not_admitted": 134,
+     "no_valid_times": 2
+    },
+    "r82": {
+     "evaluations": 3000,
+     "not_admitted": 114,
+     "no_valid_times": 2
+    }
+   },
+   "item5_unconditional": {
+    "circle": {
+     "not_admitted": 0,
+     "no_valid_times": 3
+    },
+    "sq2": {
+     "not_admitted": 0,
+     "no_valid_times": 0
+    },
+    "sq4_11": {
+     "not_admitted": 0,
+     "no_valid_times": 0
+    },
+    "r82": {
+     "not_admitted": 0,
+     "no_valid_times": 0
+    },
+    "sq2_one": {
+     "not_admitted": 0,
+     "no_valid_times": 0
+    },
+    "r65": {
+     "not_admitted": 0,
+     "no_valid_times": 0
+    },
+    "r82_ends": {
+     "not_admitted": 0,
+     "no_valid_times": 0
+    }
+   },
+   "item5_not_admitted_rule": "a4_bounded.eval_cond: t_min = bounded.t_at_boundary_effect(sys, dom, x0, 0.005, 1e-4 t_s, 100 t_s/sigma0) returns None, i.e. the boundary effect at the well never reaches 0.5 % U inside [1e-4 t_s, 100 t_s/sigma0]; the system is not admitted (value -inf, counted in not_admitted)",
+   "item5_no_valid_times_rule": "admitted, but eps/t < 1e-5 (bounded.EPS_T_MIN) at all of the 9 times t_min ... 10 t_min",
+   "item6_B9_rule": "|r24 - r28| <= 0.001 r28 (24 and 28 Talbot nodes, double); unresolved points above the largest resolved value recomputed in 40 digits",
+   "item6_B9_unresolved": {
+    "dirichlet": {
+     "n_points": 1900,
+     "n_unresolved": 803,
+     "n_points_40": 1
+    },
+    "mixed": {
+     "n_points": 2005,
+     "n_unresolved": 828,
+     "n_points_40": 1
+    },
+    "closed": {
+     "n_points": 2000,
+     "n_unresolved": 413,
+     "n_points_40": 0
+    }
+   }
+  },
+  "d": {
+   "source": "raw ratios stored in the JSON (not recomputed)",
+   "tol": {
+    "0.01": {
+     "n": 960,
+     "q99": 1.2265147654531037,
+     "q95": 1.184348772894177,
+     "q95_stored": 1.184348772894177,
+     "max": 1.465216755888998,
+     "n_above_q99": 10
+    },
+    "0.05": {
+     "n": 960,
+     "q99": 1.105443750986442,
+     "q95": 1.0787951607040358,
+     "q95_stored": 1.0787951607040358,
+     "max": 1.5730694410500639,
+     "n_above_q99": 10
+    }
+   }
+  },
+  "e": {
+   "found": true,
+   "path": "results/numbers/cache/mf6io.pdf",
+   "source": "MODFLOW 6.8.2 distribution mf6.8.2_win64.zip, docs/mf6io.pdf",
+   "sha256": "d132687e9ae038ad8730e2a036b4d26838df0c507d38aa5f04f65c8b20c911a5",
+   "mf6_version": "6.8.2",
+   "pdf_page": 83,
+   "printed_page": 65,
+   "section": "Groundwater Flow (GWF) Model Input, CSUB, options block",
+   "quote": "ndelaycells—number of nodes used to discretize delay interbeds. If not specified, then a default value of 19 is assigned",
+   "default_cells": 19,
+   "page_text_file": "results/numbers/cache/mf6io_pdf_p083.txt",
+   "page_image_file": "results/numbers/cache/mf6io_pdf_p083.png",
+   "other_page_with_ndelaycells": "PDF page 82 (the option list of the block)"
+  }
+ }
+}

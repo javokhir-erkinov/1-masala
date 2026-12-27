@@ -1,0 +1,96 @@
+{
+ "figure": "fig06_ten_fields_en",
+ "png": "results/figures/fig06_ten_fields_en.png",
+ "pdf": "results/figures/fig06_ten_fields_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig06_ten_fields_en.png",
+ "changes": [
+  "(a) axes and legend, grey single fields in the legend",
+  "(b) x 'field', legend, 'trial' and 'blind' at the line between 10 and 11",
+  "(c), (d) y and legend",
+  "the check stage: panels (c) and (d) with the same y range",
+  "the final-check stage: legend lines 3 font sizes long; a dash-dot line keeps its dash-dot pattern in the legend (pattern shifted so that a dot shows on both sides of the marker)",
+  "the final-check stage: (b) 'local numbers' and 'refined column' in the colour and marker of the same series in (a); (b) 'rule with the largest t_c' in #CC79A7 (used in neither (a) nor (b))",
+  "(a) y from 0.1; legends of (a), (b) above the panels, height 6.4 in, (b) y 8-400; (b)-(d) every field a marker, no line, overlapping markers shifted sideways by 1.25 marker sizes, markers counted; (b) rule marker 'v'"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/example/c1_ten_fields_trial.json",
+   "commit": "381adf00a381a54090c77111b41d40d83509a0cf"
+  },
+  {
+   "file": "results/example/c1_ten_fields_blind.json",
+   "commit": "7c00b50290c930f72d1c27fc8274b6e9115d063a"
+  }
+ ],
+ "data_csv": "results/figures/fig06_ten_fields_data.csv",
+ "note": {
+  "a_values_below_ymin": [],
+  "a_ymin": 0.1,
+  "markers_counted": {
+   "b": 80,
+   "c": 30,
+   "d": 30
+  },
+  "markers_expected": {
+   "b": 80,
+   "c": 30,
+   "d": 30
+  },
+  "markers_shifted": {
+   "b": 14,
+   "c": 0,
+   "d": 0
+  },
+  "shift_marker_sizes": 1.25
+ },
+ "layout": [
+  [
+   17.07,
+   81.5,
+   61.87,
+   55.0
+  ],
+  [
+   95.24,
+   81.5,
+   61.87,
+   55.0
+  ],
+  [
+   17.07,
+   10.64,
+   61.87,
+   55.0
+  ],
+  [
+   95.24,
+   10.64,
+   61.87,
+   55.0
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

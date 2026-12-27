@@ -1,0 +1,92 @@
+{
+ "figure": "fig05_verification_en",
+ "png": "results/figures/fig05_verification_en.png",
+ "pdf": "results/figures/fig05_verification_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig05_verification_en.png",
+ "changes": [
+  "(b) legend: total error; total error, cells of half the size; sublayers and time steps alone",
+  "(b), (c) y: error, % of U_ij",
+  "the final-check stage: legend lines 3 font sizes long; a dash-dot line keeps its dash-dot pattern in the legend (pattern shifted so that a dot shows on both sides of the marker)",
+  "(b), (c) y label '|error|, % of $U$', logarithmic axis"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/refresh/v1_analytic.npz",
+   "sha256": "a047addc70e404536e656804c18f2725351fe5bb1188271460b990285ed29aff",
+   "commit": "72a0573e89c26ad97061f2e9219252af86f70d27"
+  },
+  {
+   "file": "configs/refresh.json",
+   "commit": null
+  }
+ ],
+ "data_csv": "results/figures/fig05_verification_data.csv",
+ "note": {
+  "steps": {
+   "theis_old": {
+    "n_steps": 175,
+    "f": 1.05,
+    "first_step_d": 0.0001
+   },
+   "theis_rule": {
+    "n_steps": 494,
+    "f": 1.02,
+    "first_step_d": 9.900990099009902e-05
+   },
+   "hj_old": {
+    "n_steps": 175,
+    "f": 1.05,
+    "first_step_d": 0.0001
+   },
+   "hj_rule": {
+    "n_steps": 494,
+    "f": 1.02,
+    "first_step_d": 9.900990099009902e-05
+   }
+  }
+ },
+ "layout": [
+  [
+   11.88,
+   67.78,
+   67.06,
+   41.98
+  ],
+  [
+   91.88,
+   67.78,
+   67.06,
+   41.98
+  ],
+  [
+   11.88,
+   10.63,
+   147.06,
+   41.98
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

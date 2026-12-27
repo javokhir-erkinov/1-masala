@@ -1,0 +1,3834 @@
+{
+ "script": "experiments/refresh/v1_analytic.py",
+ "name": "v1_analytic",
+ "config_file": "configs/refresh.json",
+ "config_sha256": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41",
+ "config": {
+  "work_stage": "recomputation: every experiment and figure checked, recomputed and redrawn",
+  "written": "before any computation of the recomputation stage; not changed afterwards (its SHA-256 is stored in every JSON and in the reports)",
+  "language": "code, file names, JSON keys and figure labels in English; reports in Uzbek",
+  "excluded": [
+   "time and memory measurements (r9, t17 timings)",
+   "closed formula for the late-time drift",
+   "new random-field 2D example"
+  ],
+  "general": {
+   "C_rule": {
+    "value": 0.0613132402,
+    "definition": "1/(6e)",
+    "source": "the bounds stage, B7; largest value found 0.061280 (results/bounds/b3_confirm40.json cases.a_prime.task1|M=1|pumped.max_40_all) and 0.061255 (b5.json part1.pumped.c), both below 0.0613, so 1/(6e) is kept"
+   },
+   "rule_M": "M_j = ceil(sqrt(C * t_c_j / (tol * t_min))), t_c_j = max over the plan of b'_j^2 S's_j / K'_j (computed from the arrays and asserted against the expected M)",
+   "rule_steps": {
+    "tol_0.01": {
+     "n0": 51,
+     "f": 1.04
+    },
+    "tol_0.005": {
+     "n0": 101,
+     "f": 1.02
+    }
+   },
+   "steps": "steps(t_min, t_end, n0, f, marks, tau_max): n0 equal steps t_min/n0 up to t_min; afterwards the nominal step h grows by f per step and is capped by tau_max; with R the residual to the next output time: h >= R -> R; h(1+f) > R -> R/2 (never above tau_max); otherwise h. A shortened step does not advance h: after an output time the stepping continues from the unshortened h. At every output time n_e = t^2 / sum(tau_j^2) and ln n_e - psi(n_e) are stored.",
+   "legacy_steps": "Solver.simulate stepping (tau0, growth f, tau_max, last step cut at t_end), used for the settings 'old' and for the plan-grid study; values at output times by linear interpolation in time, as in the old scripts; n_e at an output time uses the last step ending at or before it",
+   "error_measures": {
+    "e": "computed minus reference, with sign",
+    "i": "max|e| / max s at the same point (over the stated time window)",
+    "ii": "pointwise |e|/s where s exceeds 1 %, 5 % and 20 % of its own maximum",
+    "iii": "|e| / U_ij, U_ij = Q / (4 pi sqrt(T_i T_j)), j = pumped aquifer",
+    "fractions_ii": [
+     0.01,
+     0.05,
+     0.2
+    ]
+   },
+   "u_num": {
+    "definition": "u_num = u_ct + u_xy (added, not combined in quadrature)",
+    "u_ct": "|rule05 - rule1|; the printed value is taken from rule05",
+    "u_xy": "|s1 - s2| / (1 - 2^-p), s1, s2 on the 25 m and 12.5 m plan grids; p from three grids (25, 12.5, 6.25 m); p = 1.4 for quantities with two grids only; if the three values are not monotone or p is outside [1, 2.5]: u_xy = 3 x largest difference, with sign",
+    "laplace": "difference between the 24- and 28-node Talbot values",
+    "print_value": "last printed digit at the position of the first significant digit of u_num, followed by +- u_num",
+    "note_en": "+- estimated numerical error from the aquitard columns, the time step and the plan grid; parameter uncertainty not included"
+   },
+   "plan_grid": {
+    "blocks": "K and K' are given as constant in 25 m x 25 m blocks (the 80 x 40 arrays of t5 k_fields evaluated at the 25 m cell centres)",
+    "refined_n": "refined(n), n = 1, 2, 4: K and K' by np.repeat in both directions; the two fixed-head columns are not split in x (25 m wide, heads stay at x = 12.5 and 1987.5 m), they are split in y; a well rate is divided equally over the n^2 sub-cells of its 25 m cell; a point value is the mean of the n^2 sub-cells",
+    "not_used": "rcommon.Case(refine=2) is not used: it re-evaluates the fields at the new centres and moves the fixed-head line by 18.75 m",
+    "B_domain": "in e2 domain B every cell (added cells and the old edge columns too) is split by n; only the two new outer fixed-head columns stay whole in x",
+    "cheap_setting_365": {
+     "M": 16,
+     "legacy_steps": {
+      "tau0": 0.5,
+      "f": 1.25,
+      "tau_max": 25.0
+     },
+     "n_steps_expected": 29,
+     "n": [
+      1,
+      2,
+      4
+     ]
+    },
+    "cheap_setting_times_shares": {
+     "M": 16,
+     "steps": "old",
+     "n": [
+      1,
+      2
+     ]
+    }
+   },
+   "drawdown": "always run without wells minus run with wells; where the no-well run is shown to be stationary (max change <= 1e-8 m over the year) the drawdown is H0 - H",
+   "repeat": {
+    "rule": "every script is run twice; for scripts longer than 30 min the second run covers the subset below; all keys except time and date keys must agree to < 1e-12 (relative)",
+    "skip_keys": [
+     "started",
+     "finished",
+     "wall_time_s",
+     "elapsed_s",
+     "seconds",
+     "workers",
+     "time_s",
+     "wall_s",
+     "date"
+    ],
+    "subsets": {
+     "v3_convergence": [
+      "dx n = 20, 40, 80",
+      "delta M = 2, 4, 8",
+      "tau 0.5, 0.25, 0.125",
+      "together smooth stages 1-3"
+     ],
+     "v6_horizontal_flow": [
+      "base, K'h/K' = 10"
+     ],
+     "v8_solver": [
+      "(a) M = 8",
+      "(b) t16 base and t21 base"
+     ],
+     "v9_well_cell": [
+      "well cell 10 m and 5 m"
+     ],
+     "e1_thick": [
+      "rule1 both models",
+      "old both models",
+      "grid study n = 1, 2"
+     ],
+     "e2_domains": [
+      "B 3 km rule1 both models",
+      "A 1 km rule1 both models"
+     ],
+     "e3_thin": [
+      "heterogeneous rule1 both models"
+     ],
+     "e4_no_window": [
+      "rule1 both models"
+     ]
+    }
+   },
+   "workers": "free logical cores minus one (experiments/bounds/core.py workers()), each with OMP_NUM_THREADS=1; processes of the problem 3 project are not touched",
+   "picard": {
+    "maxit": 50,
+    "tol_m": 1e-08
+   },
+   "run_metadata": "each JSON: config copy and SHA-256, git commit, SHA-256 of the script, refresh/common.py and multiaquifer/*.py at start and end (unequal -> run invalid), versions, start time, wall time, seed; per run the largest relative balance residual and the Picard flag"
+  },
+  "examples": {
+   "heterogeneous": {
+    "source": "experiments/t5_heterogeneous.py (parameter part executed as in t6, t12, t15 via rcommon.t5_namespace)",
+    "Lx_m": 2000.0,
+    "Ly_m": 1000.0,
+    "nx": 80,
+    "ny": 40,
+    "dx_m": 25.0,
+    "N": 3,
+    "b": [
+     0.0,
+     15.0,
+     25.0
+    ],
+    "S": [
+     0.1,
+     0.0003,
+     0.0004
+    ],
+    "unconfined_top": true,
+    "z_bottom_m": 0.0,
+    "z_ground_m": 20.0,
+    "E0_m_d": 0.0015,
+    "Delta_m": 3.0,
+    "nE": 1.5,
+    "K_fields": "t5 k_fields(True): K1 = 8 (x0.25 ellipse (800,600,300,150), 20 on the band |y-(350+100 sin(2 pi x/2000))|<60), K2 = 12(1+0.4 sin(2 pi x/L)cos(pi y/H)) with 3.6 in ellipse (1300,400,250,180), K3 = 16 / 30 (x > 1100)",
+    "fixed_heads_m": {
+     "west_column_i0": [
+      18.0,
+      17.0,
+      16.5
+     ],
+     "east_column_i79": [
+      16.0,
+      15.5,
+      15.0
+     ],
+     "source": "t5 hd"
+    },
+    "wells": {
+     "list_k_j_i_Q": [
+      [
+       1,
+       20,
+       30,
+       800.0
+      ],
+      [
+       1,
+       20,
+       50,
+       800.0
+      ],
+      [
+       1,
+       12,
+       40,
+       600.0
+      ],
+      [
+       2,
+       28,
+       40,
+       1000.0
+      ]
+     ],
+     "source": "t5 well_positions"
+    },
+    "initial_guess_m": [
+     17.0,
+     16.5,
+     16.0
+    ],
+    "points_j_i": {
+     "window": [
+      26,
+      56
+     ],
+     "well_762": [
+      20,
+      30
+     ],
+     "well_1262": [
+      20,
+      50
+     ],
+     "west": [
+      32,
+      10
+     ],
+     "mid": [
+      20,
+      40
+     ]
+    },
+    "points_xy_m": {
+     "window": [
+      1412.5,
+      662.5
+     ],
+     "well_762": [
+      762.5,
+      512.5
+     ],
+     "well_1262": [
+      1262.5,
+      512.5
+     ],
+     "west": [
+      262.5,
+      812.5
+     ],
+     "mid": [
+      1012.5,
+      512.5
+     ]
+    }
+   },
+   "thick": {
+    "source": "experiments/t6_thick_aquitard.py, t12_water_table_delay.py",
+    "Kv": "t5 K'1 / 1e-3 * 1e-4 and K'2 / 5e-4 * 5e-5 (window x20 in aquitard 1)",
+    "bq_m": [
+     15.0,
+     20.0
+    ],
+    "Ss_1_m": [
+     0.0004,
+     0.0004
+    ],
+    "W_m_d": 0.0006,
+    "t_c_max_d_expected": [
+     900.0,
+     6395.0
+    ],
+    "initial_state": "steady_state() of the storage-free model without wells (as t6/t12); e2 uses its own spin-up"
+   },
+   "thin": {
+    "source": "experiments/t5_heterogeneous.py",
+    "Kv": "t5 k_fields: K'1 = 1e-3 (x20 window), K'2 = 5e-4(1+0.5 cos(2 pi x/L)); homogeneous K = 8, 12, 20, K' = 1e-3, 5e-4",
+    "bq_m": [
+     6.0,
+     8.0
+    ],
+    "Ss_1_m": [
+     0.0003,
+     0.0002
+    ],
+    "W": "6e-4 (1 + cos(2 pi (t - 60)/365)) m/d"
+   },
+   "three_aquifer_t1": {
+    "source": "experiments/t1 (three aquifers against the analytical solution), t3_modflow.py, t11_ttim.py, r5_fv_analytic.py",
+    "T": [
+     200.0,
+     100.0,
+     300.0
+    ],
+    "S": [
+     0.0002,
+     0.0001,
+     0.0003
+    ],
+    "b_m": 10.0,
+    "Kv": [
+     0.002,
+     0.001
+    ],
+    "bq_m": [
+     5.0,
+     8.0
+    ],
+    "Ss_1_m": [
+     0.0001,
+     0.0001
+    ],
+    "Q_m3_d": 500.0,
+    "pumped_aquifer": 2,
+    "grid": {
+     "L_m": 20000.0,
+     "d0_m": 2.0,
+     "growth": 1.15
+    },
+    "grid_fine": {
+     "L_m": 20000.0,
+     "d0_m": 1.0,
+     "growth": "sqrt(1.15)"
+    },
+    "radii_m": [
+     10.0,
+     30.0,
+     100.0
+    ],
+    "times_d": [
+     0.01,
+     0.03,
+     0.1,
+     0.3,
+     1.0,
+     3.0,
+     10.0
+    ]
+   },
+   "theis": {
+    "source": "r5_fv_analytic.py run_theis",
+    "T": 100.0,
+    "S": 0.0001,
+    "Q": 500.0
+   },
+   "hantush_jacob": {
+    "source": "r5_fv_analytic.py run_hj",
+    "T": 100.0,
+    "S": 0.0001,
+    "Q": 500.0,
+    "c_d": 2000.0
+   }
+  },
+  "settings_2d": {
+   "output_times_d": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    30,
+    60,
+    120,
+    200,
+    365
+   ],
+   "rule1": {
+    "t_min_d": 1.0,
+    "tol": 0.01,
+    "M_thick": [
+     75,
+     199
+    ],
+    "n_steps_expected": 334,
+    "tau_max_d": 2.0
+   },
+   "rule05": {
+    "t_min_d": 1.0,
+    "tol": 0.005,
+    "M_thick": [
+     106,
+     281
+    ],
+    "n_steps_expected": 656,
+    "tau_max_d": 1.0
+   },
+   "old": {
+    "M": 16,
+    "legacy_steps": {
+     "tau0": 0.02,
+     "f": 1.12,
+     "tau_max": 2.0
+    },
+    "n_steps_expected": 215,
+    "n_e_1d_expected": 13
+   },
+   "none": "storage-free aquitards (M = 0), same steps as the setting it accompanies",
+   "mixed": "rule05 columns (106, 281) with rule1 steps (e1 only)"
+  },
+  "runs": {
+   "inventory": {
+    "script": "inventory.py",
+    "outputs": [
+     "inventory.json",
+     "inventory.csv",
+     "inventory.md"
+    ]
+   },
+   "v1_analytic": {
+    "replaces": [
+     "t1",
+     "r5"
+    ],
+    "reference": "Talbot of experiments/bounds/core.py (columns.talbot_fixed), 24 and 28 nodes; Stehfest 12 of multiaquifer/analytical.py beside it",
+    "points": "cell centres nearest to r = 10, 30, 100 m; reference at the true r of each centre on each grid",
+    "settings": {
+     "old": {
+      "M": [
+       20,
+       20
+      ],
+      "legacy_steps": {
+       "tau0": 0.0001,
+       "f": 1.05,
+       "tau_max": null
+      },
+      "window_t_min_d": 0.001
+     },
+     "rule": {
+      "t_min_d": 0.01,
+      "tol": 0.005,
+      "M": [
+       40,
+       89
+      ],
+      "steps": {
+       "n0": 101,
+       "f": 1.02,
+       "tau_max": null
+      },
+      "n_steps_expected": 494
+     },
+     "rule_fine": {
+      "as": "rule",
+      "grid": "grid_fine"
+     },
+     "rule_1pct": {
+      "t_min_d": 0.01,
+      "tol": 0.01,
+      "M": [
+       28,
+       63
+      ],
+      "steps": {
+       "n0": 51,
+       "f": 1.04,
+       "tau_max": null
+      },
+      "n_steps_expected": 255
+     }
+    },
+    "theis_hj_settings": [
+     "old",
+     "rule"
+    ],
+    "P1b": "e_xy = 4/3 (e(rule) - e(rule_fine)) with each error at its own r; e_ct = e(rule) - e_xy; for rule_1pct the same e_xy is subtracted at the output times",
+    "expected": {
+     "rule_i_pct": [
+      0.13,
+      0.375,
+      0.07
+     ],
+     "rule_iii_pct_U_pumped": [
+      3.05,
+      1.71,
+      0.92
+     ],
+     "rule_r_m": 10.7,
+     "e_ct_rule_pct_U_max": 0.29,
+     "e_ct_rule_1pct_pct_U_max": 0.56
+    }
+   },
+   "v2_column": {
+    "replaces": [
+     "t0"
+    ],
+    "source": "t0 (one aquitard column)",
+    "Kv": 0.01,
+    "bq": 2.0,
+    "Ss": 0.01,
+    "t_d": 0.5,
+    "M": [
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "tau_d": [
+     0.0001,
+     1e-05
+    ],
+    "faces": [
+     "top",
+     "bottom"
+    ],
+    "expected_order_tau_1e-5": {
+     "top": [
+      2.21,
+      2.03,
+      1.99,
+      1.94
+     ],
+     "bottom": [
+      1.68,
+      1.93,
+      1.97,
+      1.93
+     ]
+    }
+   },
+   "v3_convergence": {
+    "replaces": [
+     "t8",
+     "t9",
+     "t14",
+     "t20"
+    ],
+    "problem": "t8 solution (smooth K') and t20 discontinuous solution (K'1 x20 on the square 400-600 m)",
+    "dx": {
+     "n": [
+      20,
+      40,
+      80,
+      160
+     ],
+     "M": 16,
+     "tau": 0.125,
+     "reference_old": "n = 160"
+    },
+    "delta": {
+     "M": [
+      2,
+      4,
+      8,
+      16
+     ],
+     "n": 40,
+     "tau": 0.125,
+     "reference_old": "M = 128"
+    },
+    "tau": {
+     "tau": [
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+     ],
+     "n": 40,
+     "M": 16,
+     "reference_old": "tau = 1/256"
+    },
+    "together": {
+     "stages_n_M_tau": [
+      [
+       20,
+       4,
+       0.5
+      ],
+      [
+       40,
+       8,
+       0.125
+      ],
+      [
+       80,
+       16,
+       0.03125
+      ],
+      [
+       160,
+       32,
+       0.0078125
+      ]
+     ],
+     "fields": [
+      "smooth",
+      "jump"
+     ]
+    },
+    "orders": "(1) against the finest-grid reference of the old scripts; (2) without reference: p = log2(||u_4h - u_2h|| / ||u_2h - u_h||), all fields averaged to the coarsest grid of the triple; (2) goes into the paper",
+    "gci": "Roache, Fs = 1.25, three finest stages, at the points of t20 (475,575), (275,275), (725,725), aquifers 1-3"
+   },
+   "v4_manufactured": {
+    "new": true,
+    "L_m": 1000.0,
+    "H_m": 10.0,
+    "lambda_1_d": 0.2,
+    "t_end_d": 5.0,
+    "g": [
+     "1.5 cos(pi x/L) cos(pi y/L)",
+     "cos(2 pi x/L) cos(pi y/L)",
+     "0.8 cos(pi x/L) cos(2 pi y/L)"
+    ],
+    "K1": "10 exp[0.5 sin(2 pi x/L) cos(pi y/L)], unconfined, bottom 0",
+    "T2": "50 exp[0.4 cos(2 pi x/L) sin(pi y/L)]",
+    "T3": 100.0,
+    "Sy": 0.1,
+    "S2": 0.0003,
+    "S3": 0.0004,
+    "z_ground_m": 13.0,
+    "Delta_m": 6.0,
+    "E0": 0.005,
+    "nE": 1.5,
+    "bq_m": [
+     4.0,
+     6.0
+    ],
+    "Ss": [
+     0.002,
+     0.001
+    ],
+    "Kv1": "2e-3 [1 + 0.5 sin(pi x/L)]",
+    "Kv2": "3e-3 [1 + 0.5 cos(pi y/L)]",
+    "stages_n_M_tau": [
+     [
+      10,
+      2,
+      1.0
+     ],
+     [
+      20,
+      4,
+      0.25
+     ],
+     [
+      40,
+      8,
+      0.0625
+     ],
+     [
+      80,
+      16,
+      0.015625
+     ]
+    ],
+    "derivative_check": "20 random points, mpmath numerical derivatives, relative difference <= 1e-8",
+    "R": "R = (4 ebar_fine - e_coarse)/3 per aquifer, rms; ebar = 2x2 average of the fine-grid signed error",
+    "deliberate_errors": {
+     "x1.01": [
+      "E0",
+      "Sy",
+      "K1",
+      "T2",
+      "T3",
+      "Kv1",
+      "Kv2",
+      "nE",
+      "Delta",
+      "bq1"
+     ],
+     "x1.05": [
+      "Ss1",
+      "Ss2"
+     ],
+     "x1.1": [
+      "S2",
+      "S3"
+     ],
+     "edge_conductance": "K'/delta instead of 2K'/delta (subclass of Solver with the edge term halved)",
+     "stages": "(20; 40)"
+    },
+    "expected": {
+     "head_rms": [
+      0.02645,
+      0.00697,
+      0.001767,
+      0.0004433
+     ],
+     "orders": [
+      1.92,
+      1.98,
+      1.99
+     ],
+     "aquitard_flux_order_last": [
+      2.0,
+      1.99
+     ],
+     "R_20_40_m": [
+      2.8e-05,
+      5.6e-05,
+      1.8e-05
+     ],
+     "R_40_80_m": [
+      1.8e-06,
+      3.5e-06,
+      1.1e-06
+     ],
+     "deliberate_R_max_m": [
+      0.00025,
+      0.0042
+     ],
+     "power": "with the P2b limit 1e-4 m: S2, S3 tested to about 2.5 and 4 %, the other coefficients better than 1 %"
+    }
+   },
+   "v4b_dirichlet": {
+    "g_added": [
+     "0.6 (2x/L - 1)",
+     "0.5 (2x/L - 1)",
+     "0.4 (2x/L - 1)"
+    ],
+    "boundary": "the two edge columns in all three aquifers are fixed-head cells; before every step y.hfix = exact solution at the column CENTRE at the end of the step",
+    "deliberate_error": "boundary value from x = 0 and x = L instead of the centre",
+    "expected": {
+     "head_rms": [
+      0.01896,
+      0.005644,
+      0.0015,
+      0.0003842
+     ],
+     "orders": [
+      1.75,
+      1.91,
+      1.97
+     ],
+     "deliberate_stage3": 0.00326,
+     "deliberate_order": 1.4
+    }
+   },
+   "v5_codes": {
+    "replaces": [
+     "t3",
+     "t11"
+    ],
+    "modflow": "43 layers (3 + 2 x 20), t3 steps (175, multiplier 1.05, 10 d), IMS complex BiCGSTAB, outer_dvclose 1e-10",
+    "ttim": "ModelMaq as t11, tmin 1e-4, tmax 20, M = 20, rw = 0.1",
+    "deliberate_error": "the two aquitards' K' swapped in MODFLOW: difference > 1e-3 m"
+   },
+   "v6_horizontal_flow": {
+    "replaces": [
+     "t19"
+    ],
+    "cases": "t19 _case_run: a0 (K'h = 1e-12), base a = 1, 10, 100; b' = 20, 30 m with a = 1, 10; window x20 with a = 1, 10",
+    "first": "no window and K'h ~ 0 against the code (must be <= 1e-8 m as in t19), then compare with t19 JSON"
+   },
+   "v7_published": {
+    "replaces": [
+     "t7",
+     "r10(c)"
+    ],
+    "maas": "Olsthoorn (2003) Stromingen 9(3) p. 49-50, 18 times x 2 aquifers, columns N = 8, 10, 12 (r10_housekeeping.MAAS)",
+    "methods": [
+     "Stehfest 10",
+     "Stehfest 12",
+     "mpmath Talbot dps 30",
+     "finite-volume code (t7 grid, M = 20)"
+    ],
+    "mlu": "Hemker and Randall two-aquifer example as t7",
+    "expected": {
+     "fv_at_t_1e-4_rel_pct": 16
+    }
+   },
+   "v8_solver": {
+    "replaces": [
+     "t16",
+     "t17",
+     "t18",
+     "t21"
+    ],
+    "a": "condensed scheme against the full system with every sublayer as a layer (r9_timing.full_layers), t3 setting, M = 8; no timing",
+    "b": "all cases of t16 (variants list) and t21 (cases list): iterations, the three residuals (dh_inf, normalised nonlinear residual, balance), cells that switch evaporation mode, picard_converged",
+    "c": "annual balance in m3, both models, from e1 rule1",
+    "d": "largest relative balance residual of every run of the recomputation stage"
+   },
+   "v9_well_cell": {
+    "replaces": [
+     "t22"
+    ],
+    "well_cell_m": [
+     40.0,
+     20.0,
+     10.0,
+     5.0,
+     2.5
+    ],
+    "steps": {
+     "tau0": 1e-05,
+     "f": 1.05,
+     "tau_max": 2.0
+    },
+    "peaceman_factor": 0.198
+   },
+   "v10_dalem": {
+    "replaces": [
+     "t4",
+     "r6"
+    ],
+    "data": "data/dalem.csv (Kruseman and de Ridder 1990, Table 4.2, p. 84), Q = 761 m3/d, 4 piezometers (r = 30, 60, 90, 120 m)",
+    "inversion": "Talbot 24 nodes, double; one point checked with mpmath dps 30",
+    "starts": 8,
+    "profile_log10_Sp": [
+     -5.0,
+     -4.5,
+     -4.0,
+     -3.75,
+     -3.5,
+     -3.25,
+     -3.0,
+     -2.75,
+     -2.5,
+     -2.25,
+     -2.0,
+     -1.5,
+     -1.0
+    ],
+    "leave_one_out": "each piezometer removed in turn and both models refitted",
+    "offset_model": "one free constant per piezometer added to both models, F(1; 43)",
+    "expected": {
+     "RMSE_mm": [
+      1.299,
+      1.275
+     ],
+     "F": 1.69,
+     "p": 0.2,
+     "no_storage": {
+      "T": 1875,
+      "S": 0.00041,
+      "c": 2922
+     },
+     "storage": {
+      "T": 1814,
+      "S": 0.00031,
+      "c": 2782,
+      "Sp": 0.00011
+     }
+    }
+   },
+   "e1_thick": {
+    "replaces": [
+     "t6",
+     "t10",
+     "t12",
+     "t18",
+     "r2"
+    ],
+    "grid_80x40": [
+     "rule1",
+     "rule1_none",
+     "rule05",
+     "rule05_none",
+     "old",
+     "old_none",
+     "mixed"
+    ],
+    "refined_2": [
+     "rule1",
+     "rule1_none",
+     "old",
+     "old_none"
+    ],
+    "grid_study": "refined(1, 2, 4), M = 16 and none, 29 legacy steps (0.5 d, x1.25, <= 25 d)",
+    "no_well_check": "one run without wells per grid (80x40 rule1 steps; refined grids 29 steps): max change <= 1e-8 m, then s = H0 - H",
+    "outputs": [
+     "(1) max |s - s0|/s in aquifer 2 where s > 5 % of its maximum, at mid first; well_762 = pumped 25 m cell value, no +-",
+     "(2) sources (aquitards, aquifers, boundaries, evaporation reduction) per step, share at 1 d, sums 0-1, 0-30, 0-365 d",
+     "(3) times to 1, 2, 5 mm, 1, 2, 3, 5 cm of water-table drawdown, s at 365 d, largest difference between the models and its place",
+     "(4) aquitard head drawdown in the well_762 and window columns at 1, 5, 30, 120, 365 d and both face fluxes",
+     "(5) fields of the three aquifers at 30 and 365 d (.npz)"
+    ],
+    "no_peak_flux": true,
+    "expected": {
+     "old_to_rule1_mid_pct": [
+      29.54,
+      41.4
+     ],
+     "t_1cm_rule1_d": {
+      "window": 11.85,
+      "well_762": 135.8,
+      "well_1262": 34.3,
+      "west": 288.1
+     },
+     "t_1cm_none_d": {
+      "window": 3.24,
+      "well_762": 34.8,
+      "well_1262": 13.35,
+      "west": 148.4
+     },
+     "s365_rule1_cm": {
+      "window": 9.17,
+      "well_762": 3.75,
+      "well_1262": 6.67,
+      "west": 1.24
+     },
+     "s365_none_cm": {
+      "window": 9.9,
+      "well_762": 4.46,
+      "well_1262": 7.46,
+      "west": 1.52
+     },
+     "u_xy_window_cm": 0.033,
+     "u_xy_relative_times_shares_annual_max": 0.006,
+     "boundary_share_annual_pct": 95.9,
+     "t_1mm_none_window_d": 0.62,
+     "max_difference_time_d": [
+      1.34,
+      1.06
+     ],
+     "refined_window_365_cm": [
+      9.044,
+      9.02,
+      9.014
+     ],
+     "refined_order": 1.85,
+     "Case_refine_window_365_cm": [
+      9.044,
+      8.739
+     ]
+    },
+    "report_conditions": [
+     "(a) beside every e1 number: in this domain [95.9] % of the pumped water comes from the fixed-head boundaries",
+     "(b) 1 % U is 3.5-4 mm per well here, larger than 1 and 2 mm: the rule does not promise such times, they rest on P8 (b) only; the 1 mm time at window in the storage-free model is before t_min = 1 d",
+     "(c) the largest model difference lies near t_min; rule05 (M = 106, 281, 101 steps per day = the 1 % rule for t_min = 0.5 d) must show no larger value between 0.5 and 1 d (P8 e)"
+    ]
+   },
+   "e2_domains": {
+    "replaces": [
+     "t15",
+     "r3"
+    ],
+    "A_x_only_km": [
+     0,
+     1,
+     3
+    ],
+    "B_all_sides_km": [
+     3,
+     10,
+     20,
+     40
+    ],
+    "growth": 1.2,
+    "first_added_cell_m": 30.0,
+    "properties": "continued with the edge values; fixed heads 18/17/16.5 and 16/15.5/15 at the new outer columns",
+    "settings": {
+     "rule1": "all domains, both models",
+     "rule05": "A 0 km and B 10 km",
+     "old": "B 10 km",
+     "u_ct_other": "2 x the relative rule05 - rule1 difference found at B 10 km",
+     "u_xy": "365 d and annual quantities: B 10 km refined(1, 2), M = 16, 29 steps, p = 1.4, relative value used for all domains; times and 1, 30 d shares: relative u_xy of e1"
+    },
+    "spin_up": "uniform heads (17, 16.5, 16 m); 100 years without wells in the storage-free model (legacy steps tau0 = 1 d, f = 1.2, tau_max = 200 d as t15), continued with steps growing by 1.2 without cap until 1e6 years; check year (365 d, legacy steps 1 d, 1.2, 10 d): max change <= 1e-9 m; steady_state() not used",
+    "no_well_run": "only at B 3 km (difference <= 1e-8 m); elsewhere s = initial minus current head",
+    "corridor_note": "in A the 1-3 km extension is a 1 km wide corridor, which itself raises the drawdown; stated in tables and captions",
+    "table": "five points: times to 1, 2, 5 mm, 1, 2, 3, 5 cm (or 'not reached in 365 d'), ratio and difference in days; s at 365 d; annual evaporation reduction; sources 0-1, 0-30, 0-365 d",
+    "B10_full": "all e1 outputs (1)-(5), also with old",
+    "placement_before_results": "main example = 0 km domain, A and B = sensitivity table; B 10 km given in full as a second example (order chosen by the author after the results, both stay); abstract and conclusions: a quantity enters only if in B there is a smallest domain after which it changes by less than 2 % in every larger domain (for times at all five points); value from that domain; otherwise text only, with the domain size",
+    "expected": {
+     "M16_aquitard_share_pct": {
+      "main": [
+       19.6,
+       11.7,
+       2.9
+      ],
+      "B10": [
+       26.3,
+       76.9,
+       72.6
+      ]
+     },
+     "boundary_share_year_pct": {
+      "main": 95.9,
+      "B10": 12.5
+     },
+     "window_365_cm": {
+      "A3": 36.45,
+      "B3": 9.16,
+      "B10": 9.26
+     },
+     "B10_t1cm_d": {
+      "window": 13.49,
+      "well_762": 148.0,
+      "well_1262": 38.6,
+      "west": 219.6
+     },
+     "B10_t1cm_none_d": {
+      "window": 4.03,
+      "well_762": 33.3,
+      "well_1262": 13.8,
+      "west": 56.1
+     },
+     "evaporation_reduction_m3": {
+      "B3": [
+       32024,
+       96965
+      ],
+      "B10": [
+       44021,
+       282701
+      ]
+     }
+    }
+   },
+   "e3_thin": {
+    "replaces": [
+     "t5",
+     "r4"
+    ],
+    "fields": [
+     "heterogeneous",
+     "homogeneous"
+    ],
+    "initial_state": "years without wells repeated (same model, same steps) from steady_state(t_recharge = 60 + 365/4) until max |H(365) - H(0)| and max |u(365) - u(0)| <= 1e-6 m, at most 40 years; closure error and number of years stored",
+    "rule1": {
+     "M_het": [
+      9,
+      18
+     ],
+     "M_hom": [
+      9,
+      13
+     ],
+     "tau_max": 2.0
+    },
+    "rule05": {
+     "M_het": [
+      12,
+      26
+     ],
+     "M_hom": [
+      12,
+      18
+     ],
+     "tau_max": 1.0
+    },
+    "u_xy": "refined(1, 2), rule1, p = 1.4",
+    "old": {
+     "M": 12,
+     "legacy_steps": {
+      "tau0": 0.05,
+      "f": 1.15,
+      "tau_max": 5.0
+     }
+    },
+    "outputs": "well effect at 365 d (water table and aquifer 2), fields stored"
+   },
+   "e4_no_window": {
+    "replaces": [
+     "r7"
+    ],
+    "K1_aquitard": "1e-4 everywhere",
+    "settings": [
+     "rule1",
+     "rule05",
+     "old on refined(1, 2)"
+    ],
+    "models": "both",
+    "outputs": "s at 365 d, maximum and place, 1 cm times at the five points"
+   },
+   "c1_ratio": {
+    "replaces": [
+     "r1 (criterion part)",
+     "t2",
+     "t23",
+     "r8"
+    ],
+    "method": "r11_contours_fast.time_max: continuous search in time, s >= 1 mm, t = t_c 10^[-3, 3]",
+    "base": {
+     "T": [
+      200.0,
+      100.0,
+      300.0
+     ],
+     "Kv": 0.001,
+     "bq": 5.0,
+     "r_over_B1": 0.1,
+     "Q": 500.0
+    },
+    "items": {
+     "1": "sum S = 6e-4, S'/sum S = 0.03, S2/sum S = 2/3, 1/6, 1/30, 1/120, 1/300; rest split S1:S3 = 1:1 and 2:3",
+     "2": "S2 = 1e-4, S'/S2 = 0.18, S1 = 2e-4, S3 = 3e-4 multiplied together by 0.1-1000",
+     "3": "324 combinations as r1 rejection test (S1/S2, S3/S2 = 0.01-1000; T1/T2, T3/T2 = 0.1, 1, 10)",
+     "4": "early time Hantush H(u, beta) with S'/S2 and with S'/sum S at 0.056 t_c",
+     "5": "homogeneous thick variant: T = 136, 180, 500; S = 0.10, 3e-4, 4e-4; K' = 1e-4, 5e-5; b' = 15, 20; S's = 4e-4; r/B1 = 0.01, 0.03, 0.1",
+     "6": "12 random r11 contours (seed 16) recomputed, difference <= 1e-6"
+    },
+    "expected": {
+     "1": [
+      2.14,
+      4.7,
+      12.8,
+      28.37,
+      45.54
+     ],
+     "2": [
+      4.71,
+      4.7
+     ],
+     "3": [
+      4.7,
+      5.37
+     ],
+     "4": {
+      "exact": 0.39526,
+      "H_Sp_S2": 0.39526,
+      "H_Sp_sumS": 0.40845
+     },
+     "5": [
+      21.3,
+      31.0,
+      60.1
+     ]
+    }
+   }
+  },
+  "thresholds": {
+   "chosen": "after the preliminary test computations of these examples (stated in the reports)",
+   "P1": {
+    "what": "v1 rule, t >= 0.01 d, measure (i), all points",
+    "limit_pct": 0.5
+   },
+   "P1b": {
+    "what": "v1, |e_ct| / U, all three aquifers, t >= 0.01 d",
+    "rule_pct": 1.0,
+    "rule_1pct_pct": 2.0
+   },
+   "P2": {
+    "what": "v2 (tau = 1e-5, from M >= 8), v3 (dx, delta, together; without reference), v4 and v4b last pair",
+    "order_range": [
+     1.8,
+     2.2
+    ]
+   },
+   "P2b": {
+    "what": "v4 R in each aquifer",
+    "min_decrease_per_stage": 8.0,
+    "max_at_20_40_m": 0.0001
+   },
+   "P3": {
+    "what": "v3 order in tau, without reference",
+    "order_range": [
+     0.95,
+     1.1
+    ]
+   },
+   "P4": {
+    "what": "v5: MODFLOW 6 vs code; TTim vs reference",
+    "modflow_m": 1e-07,
+    "ttim_rel": 0.0002
+   },
+   "P5": {
+    "what": "v8 (a)",
+    "limit_m": 1e-10
+   },
+   "P6": {
+    "what": "every run of our code: relative balance; Picard",
+    "balance": 1e-10,
+    "picard": "converged in every step"
+   },
+   "P7": {
+    "what": "c1 items 1-5: difference from expected",
+    "limit_pct": 1.0
+   },
+   "P8": {
+    "what": "e1 rule1 vs rule05, t >= 1 d",
+    "a_water_table_mm": 0.2,
+    "b_times_pct": 1.5,
+    "c_aquifer2_pct": 0.3,
+    "d_difference_and_shares_pp": 0.5,
+    "e": "in rule05 the model difference between 0.5 and 1 d does not exceed the largest value at t >= 1 d",
+    "control": "old must FAIL (d)"
+   },
+   "P9": {
+    "what": "deliberate errors (15 in v4, 1 in v4b, v5, figures)",
+    "limit": "all detected"
+   },
+   "stop_rule": "a failing threshold is reported with value, place and reason, never changed; with correct code a failure of P2b, P4-P6 or P9 stops the work (code error)"
+  },
+  "figures": {
+   "rules": "only from JSON/NPZ via tools/q1_style.py; _en and _uz; 600 dpi PNG and PDF; width 85 or 160 mm; *_sources.json (file, SHA-256, commit); no internal names; symbols as symbols.md; every series its own colour, line style and marker; at most 4 series per panel; maps of one quantity on one scale; grey-scale check; first five for the main text",
+   "list": {
+    "system_scheme": "(a) three aquifers, two aquitards, well, recharge, evaporation, h1-h3, zeta, face fluxes; (b) one aquitard column: uniform and two-sided graded sublayers, nodes, delta_c, 2K'/delta",
+    "verification_analytic": "(a) r = 30 m drawdown of three aquifers, reference line and code markers; (b) pumped aquifer error / U vs time: total, fine plan grid, columns and time step only, promised 1 % line; (c) Theis and Hantush-Jacob: old and rule steps",
+    "convergence_orders": "(a) column: both face flux errors vs M; (b) dx, delta, tau separately; (c) together: smooth K', jump K', manufactured solution closed and fixed-head; slopes 1 and 2",
+    "thick_drawdown_sources": "(a) window and well_762, (b) well_1262 and west: water-table drawdown, two models; (c) sources of pumped water (rule); (d) aquitard share: rule and M = 16",
+    "threshold_delay": "delay ratio (a) window, (b) well_762, days (c), (d) vs drawdown threshold: main domain, A 3 km, B 10 km",
+    "wide_drawdown_sources": "panels of thick_drawdown_sources for B 10 km",
+    "conductivity_fields": "K1, K2, K3, K'1, K'2, wells, window",
+    "thick_maps": "drawdown of three aquifers at 365 d (top row) and model difference (bottom row)",
+    "aquitard_profile": "(a) drawdown inside the aquitard at 1, 5, 30, 365 d; (b) both face fluxes, t >= 1 d",
+    "dalem_fit": "four panels, one piezometer each: observation and two models",
+    "dalem_profile": "(a) residuals per piezometer, two models; (b) RMSE and (c) c vs S'",
+    "thin_well_effect": "water table and aquifer 2: heterogeneous and homogeneous field",
+    "window_control": "water-table drawdown at 365 d with and without window",
+    "storage_ratio": "largest difference: S'/sum S fixed and S'/S2 fixed",
+    "picard_residuals": "the three residuals vs iteration in the hardest step"
+   },
+   "not_redrawn": "r11 contour figure and the figures of the bounds stage: only their source hashes are checked",
+   "files": [
+    "captions_refresh.md",
+    "figures_checklist.md",
+    "symbols.md"
+   ],
+   "checks": [
+    "second drawing from JSON gives identical PNG",
+    "one JSON value changed deliberately -> source hash mismatch detected"
+   ]
+  },
+  "criticism_matrix": {
+   "files": [
+    "criticism_matrix.md",
+    "criticism_matrix.csv"
+   ],
+   "states": [
+    "closed",
+    "partial",
+    "text",
+    "not_here"
+   ]
+  },
+  "numbers_catalogue": {
+   "file": "numbers_catalogue.csv",
+   "columns": [
+    "name",
+    "value",
+    "print_value",
+    "unit",
+    "u_num",
+    "measure",
+    "denominator",
+    "condition",
+    "json_file",
+    "json_key",
+    "commit",
+    "sha256"
+   ]
+  },
+  "outputs": {
+   "scripts_dir": "experiments/refresh",
+   "results_dir": "results/refresh",
+   "fig_dir": "results/refresh/fig",
+   "csv_dir": "results_csv",
+   "log_dir": "results/log",
+   "files": [
+    "common.py",
+    "inventory.py",
+    "v1_analytic.py",
+    "v2_column.py",
+    "v3_convergence.py",
+    "v4_manufactured.py",
+    "v5_codes.py",
+    "v6_horizontal_flow.py",
+    "v7_published.py",
+    "v8_solver.py",
+    "v9_well_cell.py",
+    "v10_dalem.py",
+    "e1_thick.py",
+    "e2_domains.py",
+    "e3_thin.py",
+    "e4_no_window.py",
+    "c1_ratio.py",
+    "figures_refresh.py",
+    "old_new.csv",
+    "criticism_matrix.md",
+    "criticism_matrix.csv",
+    "numbers_catalogue.csv",
+    "summary_16.md",
+    "check_16.md"
+   ],
+   "tests": "tests/test_refresh.py"
+  }
+ },
+ "git": {
+  "commit": "72a0573e89c26ad97061f2e9219252af86f70d27",
+  "tracked_code_clean": false
+ },
+ "hashes_start": {
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_end": {
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_equal": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mpmath": "1.4.1"
+ },
+ "started": "2026-12-25 13:16:02",
+ "wall_time_s": 3636.68,
+ "seed": null,
+ "balance": {
+  "max_relative": 1.7766659776249232e-12,
+  "picard_all": true
+ },
+ "results": {
+  "t1": {
+   "old": {
+    "nx": 105,
+    "M": [
+     20,
+     20
+    ],
+    "n_steps": 175,
+    "balance_max": 4.2230723060020425e-13,
+    "picard_all": true,
+    "iter_max": 1,
+    "n_e_at_marks": [
+     {
+      "t_mark_d": 0.01,
+      "t_step_d": 0.00958363227194373,
+      "n_e": 28.926646075458528,
+      "c_tau": 0.017384680711554967,
+      "exact_mark": false
+     },
+     {
+      "t_mark_d": 0.03,
+      "t_step_d": 0.02873482492438516,
+      "n_e": 35.990044994013964,
+      "c_tau": 0.013957061640005097,
+      "exact_mark": false
+     },
+     {
+      "t_mark_d": 0.1,
+      "t_step_d": 0.09712288213368504,
+      "n_e": 39.37821078138186,
+      "c_tau": 0.012751114973367894,
+      "exact_mark": false
+     },
+     {
+      "t_mark_d": 0.3,
+      "t_step_d": 0.2879602735510999,
+      "n_e": 40.438279742633185,
+      "c_tau": 0.012415479364609183,
+      "exact_mark": false
+     },
+     {
+      "t_mark_d": 1.0,
+      "t_step_d": 0.9799084050043054,
+      "n_e": 40.83331781783149,
+      "c_tau": 0.012294878828571498,
+      "exact_mark": false
+     },
+     {
+      "t_mark_d": 3.0,
+      "t_step_d": 2.870338087720088,
+      "n_e": 40.942943385574324,
+      "c_tau": 0.01226182560109379,
+      "exact_mark": false
+     },
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.0,
+      "n_e": 41.95836812123012,
+      "c_tau": 0.011963906256749368,
+      "exact_mark": true
+     }
+    ],
+    "points": [
+     {
+      "aquifer": 1,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 0.35351697378013636,
+      "max_abs_e_m": 0.0007679420573269424,
+      "e_at_max_m": -0.0007679420573269424,
+      "t_at_max_abs_e_d": 1.7613664207012818,
+      "i": 0.002172291896243009,
+      "ii_1pct": 0.09487143075641238,
+      "ii_1pct_t_d": 0.11848448275150752,
+      "ii_1pct_signed": 0.09487143075641238,
+      "ii_5pct": 0.017472372640763484,
+      "ii_5pct_t_d": 0.21437282053679899,
+      "ii_5pct_signed": 0.017472372640763484,
+      "ii_20pct": 0.0054352264226792,
+      "ii_20pct_t_d": 0.6958239713344055,
+      "ii_20pct_signed": -0.0054352264226792,
+      "U_m": 0.28134884879909566,
+      "iii": 0.002729501331193685,
+      "iii_signed": -0.002729501331193685,
+      "n_e_at_t_max": 40.907101439068434,
+      "c_tau_at_t_max": 0.012272612743081002,
+      "column_bound_0613_eps_over_t": [
+       0.00010878138323354298,
+       0.0005569606821557401
+      ],
+      "talbot_24_vs_28_max_rel": 3.4531460078797013e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.5178888042170576e-05,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 0.35351697378013636,
+       "max_abs_e_m": 0.0007679420573269424,
+       "e_at_max_m": -0.0007679420573269424,
+       "t_at_max_abs_e_d": 1.7613664207012818,
+       "i": 0.002172291896243009,
+       "ii_1pct": 0.09487143075641238,
+       "ii_1pct_t_d": 0.11848448275150752,
+       "ii_1pct_signed": 0.09487143075641238,
+       "ii_5pct": 0.017472372640763484,
+       "ii_5pct_t_d": 0.21437282053679899,
+       "ii_5pct_signed": 0.017472372640763484,
+       "ii_20pct": 0.0054352264226792,
+       "ii_20pct_t_d": 0.6958239713344055,
+       "ii_20pct_signed": -0.0054352264226792,
+       "U_m": 0.28134884879909566,
+       "iii": 0.002729501331193685,
+       "iii_signed": -0.002729501331193685
+      }
+     },
+     {
+      "aquifer": 2,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 3.235554884427593,
+      "max_abs_e_m": 0.02307042429542494,
+      "e_at_max_m": 0.02307042429542494,
+      "t_at_max_abs_e_d": 0.002157856358822735,
+      "i": 0.007130283713146274,
+      "ii_1pct": 0.017836949574511877,
+      "ii_1pct_t_d": 0.0015917126520442588,
+      "ii_1pct_signed": 0.017836949574511877,
+      "ii_5pct": 0.017836949574511877,
+      "ii_5pct_t_d": 0.0015917126520442588,
+      "ii_5pct_signed": 0.017836949574511877,
+      "ii_20pct": 0.017836949574511877,
+      "ii_20pct_t_d": 0.0015917126520442588,
+      "ii_20pct_signed": 0.017836949574511877,
+      "U_m": 0.3978873577297383,
+      "iii": 0.057982300385365185,
+      "iii_signed": 0.057982300385365185,
+      "n_e_at_t_max": 14.367355384146423,
+      "c_tau_at_t_max": 0.03520462667116364,
+      "column_bound_0613_eps_over_t": [
+       0.08879361911259637,
+       0.45462332985649345
+      ],
+      "talbot_24_vs_28_max_rel": 6.012773944507913e-12,
+      "stehfest12_vs_talbot28_max_rel": 6.490630461385858e-06,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 3.235554884427593,
+       "max_abs_e_m": 0.012409689058440643,
+       "e_at_max_m": 0.012409689058440643,
+       "t_at_max_abs_e_d": 0.010162813885540916,
+       "i": 0.0038354129358668136,
+       "ii_1pct": 0.00671401701798944,
+       "ii_1pct_t_d": 0.010162813885540916,
+       "ii_1pct_signed": 0.00671401701798944,
+       "ii_5pct": 0.00671401701798944,
+       "ii_5pct_t_d": 0.010162813885540916,
+       "ii_5pct_signed": 0.00671401701798944,
+       "ii_20pct": 0.00671401701798944,
+       "ii_20pct_t_d": 0.010162813885540916,
+       "ii_20pct_signed": 0.00671401701798944,
+       "U_m": 0.3978873577297383,
+       "iii": 0.03118895038346461,
+       "iii_signed": 0.03118895038346461
+      }
+     },
+     {
+      "aquifer": 3,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 0.13430248745083423,
+      "max_abs_e_m": 0.00044255667960596545,
+      "e_at_max_m": -0.00044255667960596545,
+      "t_at_max_abs_e_d": 9.26157740503278,
+      "i": 0.0032952232531655652,
+      "ii_1pct": 0.11559713609205455,
+      "ii_1pct_t_d": 0.51872699155185,
+      "ii_1pct_signed": 0.11559713609205455,
+      "ii_5pct": 0.0332545932717128,
+      "ii_5pct_t_d": 0.8058184748159913,
+      "ii_5pct_signed": 0.0332545932717128,
+      "ii_20pct": 0.006159909525087273,
+      "ii_20pct_t_d": 2.6032953176599434,
+      "ii_20pct_signed": -0.006159909525087273,
+      "U_m": 0.22972037309241336,
+      "iii": 0.0019265016578565758,
+      "iii_signed": -0.0019265016578565758,
+      "n_e_at_t_max": 40.98230007771439,
+      "c_tau_at_t_max": 0.012250002468587429,
+      "column_bound_0613_eps_over_t": [
+       2.0688039115332737e-05,
+       0.00010592276027050362
+      ],
+      "talbot_24_vs_28_max_rel": 7.954522106946433e-13,
+      "stehfest12_vs_talbot28_max_rel": 8.581754946180682e-05,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 0.13430248745083423,
+       "max_abs_e_m": 0.00044255667960596545,
+       "e_at_max_m": -0.00044255667960596545,
+       "t_at_max_abs_e_d": 9.26157740503278,
+       "i": 0.0032952232531655652,
+       "ii_1pct": 0.11559713609205455,
+       "ii_1pct_t_d": 0.51872699155185,
+       "ii_1pct_signed": 0.11559713609205455,
+       "ii_5pct": 0.0332545932717128,
+       "ii_5pct_t_d": 0.8058184748159913,
+       "ii_5pct_signed": 0.0332545932717128,
+       "ii_20pct": 0.006159909525087273,
+       "ii_20pct_t_d": 2.6032953176599434,
+       "ii_20pct_signed": -0.006159909525087273,
+       "U_m": 0.22972037309241336,
+       "iii": 0.0019265016578565758,
+       "iii_signed": -0.0019265016578565758
+      }
+     },
+     {
+      "aquifer": 1,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 0.3524807748612609,
+      "max_abs_e_m": 0.000764862094331964,
+      "e_at_max_m": -0.000764862094331964,
+      "t_at_max_abs_e_d": 1.7613664207012818,
+      "i": 0.0021699398914253394,
+      "ii_1pct": 0.08709611043886686,
+      "ii_1pct_t_d": 0.1245087068890829,
+      "ii_1pct_signed": 0.08709611043886686,
+      "ii_5pct": 0.01833610174402673,
+      "ii_5pct_t_d": 0.21437282053679899,
+      "ii_5pct_signed": 0.01833610174402673,
+      "ii_20pct": 0.005419881585334626,
+      "ii_20pct_t_d": 0.7307151699011258,
+      "ii_20pct_signed": -0.005419881585334626,
+      "U_m": 0.28134884879909566,
+      "iii": 0.002718554199161246,
+      "iii_signed": -0.002718554199161246,
+      "n_e_at_t_max": 40.907101439068434,
+      "c_tau_at_t_max": 0.012272612743081002,
+      "column_bound_0613_eps_over_t": [
+       0.00010878138323354298,
+       0.0005569606821557401
+      ],
+      "talbot_24_vs_28_max_rel": 2.7374395981781233e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.547343190754403e-05,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 0.3524807748612609,
+       "max_abs_e_m": 0.000764862094331964,
+       "e_at_max_m": -0.000764862094331964,
+       "t_at_max_abs_e_d": 1.7613664207012818,
+       "i": 0.0021699398914253394,
+       "ii_1pct": 0.08709611043886686,
+       "ii_1pct_t_d": 0.1245087068890829,
+       "ii_1pct_signed": 0.08709611043886686,
+       "ii_5pct": 0.01833610174402673,
+       "ii_5pct_t_d": 0.21437282053679899,
+       "ii_5pct_signed": 0.01833610174402673,
+       "ii_20pct": 0.005419881585334626,
+       "ii_20pct_t_d": 0.7307151699011258,
+       "ii_20pct_signed": -0.005419881585334626,
+       "U_m": 0.28134884879909566,
+       "iii": 0.002718554199161246,
+       "iii_signed": -0.002718554199161246
+      }
+     },
+     {
+      "aquifer": 2,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 2.433628232034585,
+      "max_abs_e_m": 0.017783165317525662,
+      "e_at_max_m": 0.017783165317525662,
+      "t_at_max_abs_e_d": 0.002157856358822735,
+      "i": 0.007307264553985886,
+      "ii_1pct": 0.03325012416625434,
+      "ii_1pct_t_d": 0.001257789253554883,
+      "ii_1pct_signed": 0.03325012416625434,
+      "ii_5pct": 0.03325012416625434,
+      "ii_5pct_t_d": 0.001257789253554883,
+      "ii_5pct_signed": 0.03325012416625434,
+      "ii_20pct": 0.03287722430022884,
+      "ii_20pct_t_d": 0.0014206787162326273,
+      "ii_20pct_signed": 0.03287722430022884,
+      "U_m": 0.3978873577297383,
+      "iii": 0.04469396921528914,
+      "iii_signed": 0.04469396921528914,
+      "n_e_at_t_max": 14.367355384146423,
+      "c_tau_at_t_max": 0.03520462667116364,
+      "column_bound_0613_eps_over_t": [
+       0.08879361911259637,
+       0.45462332985649345
+      ],
+      "talbot_24_vs_28_max_rel": 5.410358414455388e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.565080449268646e-06,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 2.433628232034585,
+       "max_abs_e_m": 0.007869604316480983,
+       "e_at_max_m": 0.007869604316480983,
+       "t_at_max_abs_e_d": 0.010162813885540916,
+       "i": 0.0032336920705023876,
+       "ii_1pct": 0.00738008061499536,
+       "ii_1pct_t_d": 0.010162813885540916,
+       "ii_1pct_signed": 0.00738008061499536,
+       "ii_5pct": 0.00738008061499536,
+       "ii_5pct_t_d": 0.010162813885540916,
+       "ii_5pct_signed": 0.00738008061499536,
+       "ii_20pct": 0.00738008061499536,
+       "ii_20pct_t_d": 0.010162813885540916,
+       "ii_20pct_signed": 0.00738008061499536,
+       "U_m": 0.3978873577297383,
+       "iii": 0.019778472885852147,
+       "iii_signed": 0.019778472885852147
+      }
+     },
+     {
+      "aquifer": 3,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 0.13407186235617632,
+      "max_abs_e_m": 0.00044190483911457634,
+      "e_at_max_m": -0.00044190483911457634,
+      "t_at_max_abs_e_d": 9.26157740503278,
+      "i": 0.0032960296914546364,
+      "ii_1pct": 0.11721086216768238,
+      "ii_1pct_t_d": 0.51872699155185,
+      "ii_1pct_signed": 0.11721086216768238,
+      "ii_5pct": 0.03378989907700956,
+      "ii_5pct_t_d": 0.8058184748159913,
+      "ii_5pct_signed": 0.03378989907700956,
+      "ii_20pct": 0.006139654012140527,
+      "ii_20pct_t_d": 2.7335600835429408,
+      "ii_20pct_signed": -0.006139654012140527,
+      "U_m": 0.22972037309241336,
+      "iii": 0.001923664118971303,
+      "iii_signed": -0.001923664118971303,
+      "n_e_at_t_max": 40.98230007771439,
+      "c_tau_at_t_max": 0.012250002468587429,
+      "column_bound_0613_eps_over_t": [
+       2.0688039115332737e-05,
+       0.00010592276027050362
+      ],
+      "talbot_24_vs_28_max_rel": 8.574774168089185e-13,
+      "stehfest12_vs_talbot28_max_rel": 8.604787833236312e-05,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 0.13407186235617632,
+       "max_abs_e_m": 0.00044190483911457634,
+       "e_at_max_m": -0.00044190483911457634,
+       "t_at_max_abs_e_d": 9.26157740503278,
+       "i": 0.0032960296914546364,
+       "ii_1pct": 0.11721086216768238,
+       "ii_1pct_t_d": 0.51872699155185,
+       "ii_1pct_signed": 0.11721086216768238,
+       "ii_5pct": 0.03378989907700956,
+       "ii_5pct_t_d": 0.8058184748159913,
+       "ii_5pct_signed": 0.03378989907700956,
+       "ii_20pct": 0.006139654012140527,
+       "ii_20pct_t_d": 2.7335600835429408,
+       "ii_20pct_signed": -0.006139654012140527,
+       "U_m": 0.22972037309241336,
+       "iii": 0.001923664118971303,
+       "iii_signed": -0.001923664118971303
+      }
+     },
+     {
+      "aquifer": 1,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 0.34386364487469423,
+      "max_abs_e_m": 0.0007479971455771894,
+      "e_at_max_m": -0.0007479971455771894,
+      "t_at_max_abs_e_d": 1.849534741736346,
+      "i": 0.0021752725440043644,
+      "ii_1pct": 0.09675349584526488,
+      "ii_1pct_t_d": 0.13083414223353704,
+      "ii_1pct_signed": 0.09675349584526488,
+      "ii_5pct": 0.020879622583097827,
+      "ii_5pct_t_d": 0.22519146156363895,
+      "ii_5pct_signed": 0.020879622583097827,
+      "ii_20pct": 0.005340655693055719,
+      "ii_20pct_t_d": 0.7673509283961821,
+      "ii_20pct_signed": -0.005340655693055719,
+      "U_m": 0.28134884879909566,
+      "iii": 0.0026586110047008434,
+      "iii_signed": -0.0026586110047008434,
+      "n_e_at_t_max": 40.91152040676268,
+      "c_tau_at_t_max": 0.01227128176647474,
+      "column_bound_0613_eps_over_t": [
+       0.00010359571588534856,
+       0.0005304100653329847
+      ],
+      "talbot_24_vs_28_max_rel": 2.787312795187069e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.6723749900458225e-05,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 0.34386364487469423,
+       "max_abs_e_m": 0.0007479971455771894,
+       "e_at_max_m": -0.0007479971455771894,
+       "t_at_max_abs_e_d": 1.849534741736346,
+       "i": 0.0021752725440043644,
+       "ii_1pct": 0.09675349584526488,
+       "ii_1pct_t_d": 0.13083414223353704,
+       "ii_1pct_signed": 0.09675349584526488,
+       "ii_5pct": 0.020879622583097827,
+       "ii_5pct_t_d": 0.22519146156363895,
+       "ii_5pct_signed": 0.020879622583097827,
+       "ii_20pct": 0.005340655693055719,
+       "ii_20pct_t_d": 0.7673509283961821,
+       "ii_20pct_signed": -0.005340655693055719,
+       "U_m": 0.28134884879909566,
+       "iii": 0.0026586110047008434,
+       "iii_signed": -0.0026586110047008434
+      }
+     },
+     {
+      "aquifer": 2,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 1.4679539685955902,
+      "max_abs_e_m": 0.009974050061357514,
+      "e_at_max_m": 0.009974050061357514,
+      "t_at_max_abs_e_d": 0.004450199887427402,
+      "i": 0.006794525083712135,
+      "ii_1pct": 0.34450570455374824,
+      "ii_1pct_t_d": 0.0014206787162326273,
+      "ii_1pct_signed": 0.34450570455374824,
+      "ii_5pct": 0.11590861413188255,
+      "ii_5pct_t_d": 0.003306595410288842,
+      "ii_5pct_signed": 0.11590861413188255,
+      "ii_20pct": 0.0187284727987195,
+      "ii_20pct_t_d": 0.01278397629546177,
+      "ii_20pct_signed": 0.0187284727987195,
+      "U_m": 0.3978873577297383,
+      "iii": 0.025067521919438077,
+      "iii_signed": 0.025067521919438077,
+      "n_e_at_t_max": 21.592175074579377,
+      "c_tau_at_t_max": 0.02333524038781576,
+      "column_bound_0613_eps_over_t": [
+       0.04305511672999559,
+       0.22044219765757744
+      ],
+      "talbot_24_vs_28_max_rel": 4.362526746509363e-12,
+      "stehfest12_vs_talbot28_max_rel": 1.3004688824032686e-05,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 1.4679539685955902,
+       "max_abs_e_m": 0.007114735138509964,
+       "e_at_max_m": 0.007114735138509964,
+       "t_at_max_abs_e_d": 0.010162813885540916,
+       "i": 0.004846701797684242,
+       "ii_1pct": 0.027469592797209577,
+       "ii_1pct_t_d": 0.010162813885540916,
+       "ii_1pct_signed": 0.027469592797209577,
+       "ii_5pct": 0.027469592797209577,
+       "ii_5pct_t_d": 0.010162813885540916,
+       "ii_5pct_signed": 0.027469592797209577,
+       "ii_20pct": 0.0187284727987195,
+       "ii_20pct_t_d": 0.01278397629546177,
+       "ii_20pct_signed": 0.0187284727987195,
+       "U_m": 0.3978873577297383,
+       "iii": 0.017881279714704053,
+       "iii_signed": 0.017881279714704053
+      }
+     },
+     {
+      "aquifer": 3,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 0.1320915467447529,
+      "max_abs_e_m": 0.0004388417255052346,
+      "e_at_max_m": -0.0004388417255052346,
+      "t_at_max_abs_e_d": 9.26157740503278,
+      "i": 0.003322254423693216,
+      "ii_1pct": 0.1286108866603394,
+      "ii_1pct_t_d": 0.51872699155185,
+      "ii_1pct_signed": 0.1286108866603394,
+      "ii_5pct": 0.03228950409479545,
+      "ii_5pct_t_d": 0.846209398556791,
+      "ii_5pct_signed": 0.03228950409479545,
+      "ii_20pct": 0.006004744052884499,
+      "ii_20pct_t_d": 2.7335600835429408,
+      "ii_20pct_signed": -0.006004744052884499,
+      "U_m": 0.22972037309241336,
+      "iii": 0.00191033002253002,
+      "iii_signed": -0.00191033002253002,
+      "n_e_at_t_max": 40.98230007771439,
+      "c_tau_at_t_max": 0.012250002468587429,
+      "column_bound_0613_eps_over_t": [
+       2.0688039115332737e-05,
+       0.00010592276027050362
+      ],
+      "talbot_24_vs_28_max_rel": 7.881743131935858e-13,
+      "stehfest12_vs_talbot28_max_rel": 8.720304235747232e-05,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 0.1320915467447529,
+       "max_abs_e_m": 0.0004388417255052346,
+       "e_at_max_m": -0.0004388417255052346,
+       "t_at_max_abs_e_d": 9.26157740503278,
+       "i": 0.003322254423693216,
+       "ii_1pct": 0.1286108866603394,
+       "ii_1pct_t_d": 0.51872699155185,
+       "ii_1pct_signed": 0.1286108866603394,
+       "ii_5pct": 0.03228950409479545,
+       "ii_5pct_t_d": 0.846209398556791,
+       "ii_5pct_signed": 0.03228950409479545,
+       "ii_20pct": 0.006004744052884499,
+       "ii_20pct_t_d": 2.7335600835429408,
+       "ii_20pct_signed": -0.006004744052884499,
+       "U_m": 0.22972037309241336,
+       "iii": 0.00191033002253002,
+       "iii_signed": -0.00191033002253002
+      }
+     }
+    ]
+   },
+   "rule": {
+    "nx": 105,
+    "M": [
+     40,
+     89
+    ],
+    "n_steps": 494,
+    "balance_max": 9.724470050387029e-13,
+    "picard_all": true,
+    "iter_max": 1,
+    "n_e_at_marks": [
+     {
+      "t_mark_d": 0.01,
+      "t_step_d": 0.010000000000000007,
+      "n_e": 101.00000000000011,
+      "c_tau": 0.004958664103171806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.03,
+      "t_step_d": 0.030000000000000006,
+      "n_e": 130.0061000746632,
+      "c_tau": 0.003850903853614085,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.1,
+      "t_step_d": 0.10000000000000003,
+      "n_e": 113.49537540155502,
+      "c_tau": 0.0044119351721256805,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.3,
+      "t_step_d": 0.3,
+      "n_e": 107.58089783222269,
+      "c_tau": 0.004654865447979439,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 1.0,
+      "t_step_d": 1.0,
+      "n_e": 106.34081551818187,
+      "c_tau": 0.004709232617301495,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 3.0,
+      "t_step_d": 3.0,
+      "n_e": 103.92910683587162,
+      "c_tau": 0.004818686857355203,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.0,
+      "n_e": 104.69721336091574,
+      "c_tau": 0.004783278587003004,
+      "exact_mark": true
+     }
+    ],
+    "points": [
+     {
+      "aquifer": 1,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.35351697378013636,
+      "max_abs_e_m": 0.00044589630162567007,
+      "e_at_max_m": 0.00044589630162567007,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0012613151127023037,
+      "ii_1pct": 0.03282193978734938,
+      "ii_1pct_t_d": 0.11774657734944866,
+      "ii_1pct_signed": 0.03282193978734938,
+      "ii_5pct": 0.007378262762529578,
+      "ii_5pct_t_d": 0.20988921558076773,
+      "ii_5pct_signed": 0.007378262762529578,
+      "ii_20pct": 0.0012613151127023037,
+      "ii_20pct_t_d": 10.0,
+      "ii_20pct_signed": 0.0012613151127023037,
+      "U_m": 0.28134884879909566,
+      "iii": 0.001584852056544485,
+      "iii_signed": 0.001584852056544485,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 4.807804304909313e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.518027950259377e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 3.235554884427593,
+      "max_abs_e_m": 0.012125370917761114,
+      "e_at_max_m": 0.012125370917761114,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0037475398659189275,
+      "ii_1pct": 0.004400104529134101,
+      "ii_1pct_t_d": 0.011882383263328843,
+      "ii_1pct_signed": 0.004400104529134101,
+      "ii_5pct": 0.004400104529134101,
+      "ii_5pct_t_d": 0.011882383263328843,
+      "ii_5pct_signed": 0.004400104529134101,
+      "ii_20pct": 0.004400104529134101,
+      "ii_20pct_t_d": 0.011882383263328843,
+      "ii_20pct_signed": 0.004400104529134101,
+      "U_m": 0.3978873577297383,
+      "iii": 0.030474380957831716,
+      "iii_signed": 0.030474380957831716,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 6.664450594629434e-12,
+      "stehfest12_vs_talbot28_max_rel": 6.510148777126567e-06
+     },
+     {
+      "aquifer": 3,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.13430248745083423,
+      "max_abs_e_m": 9.192176696866047e-05,
+      "e_at_max_m": 9.192176696866047e-05,
+      "t_at_max_abs_e_d": 0.7908892998701198,
+      "i": 0.0006844383057485172,
+      "ii_1pct": 0.04464153498289038,
+      "ii_1pct_t_d": 0.4988077651363063,
+      "ii_1pct_signed": 0.04464153498289038,
+      "ii_5pct": 0.013515361788643501,
+      "ii_5pct_t_d": 0.8063319710989097,
+      "ii_5pct_signed": 0.013515361788643501,
+      "ii_20pct": 0.0009275709896353402,
+      "ii_20pct_t_d": 2.675692071977746,
+      "ii_20pct_signed": -0.0009275709896353402,
+      "U_m": 0.22972037309241336,
+      "iii": 0.0004001463419689015,
+      "iii_signed": 0.0004001463419689015,
+      "n_e_at_t_max": 105.01581891917148,
+      "c_tau_at_t_max": 0.004768743692162403,
+      "column_bound_0613_eps_over_t": [
+       6.0565958995925626e-05,
+       6.263809318200009e-05
+      ],
+      "talbot_24_vs_28_max_rel": 1.325133690562238e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.602491302953922e-05
+     },
+     {
+      "aquifer": 1,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.3524807748612609,
+      "max_abs_e_m": 0.00044801447474457357,
+      "e_at_max_m": 0.00044801447474457357,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.001271032370264493,
+      "ii_1pct": 0.03269897867051038,
+      "ii_1pct_t_d": 0.11992080703524116,
+      "ii_1pct_signed": 0.03269897867051038,
+      "ii_5pct": 0.0077369822682725525,
+      "ii_5pct_t_d": 0.20988921558076773,
+      "ii_5pct_signed": 0.0077369822682725525,
+      "ii_20pct": 0.001271032370264493,
+      "ii_20pct_t_d": 10.0,
+      "ii_20pct_signed": 0.001271032370264493,
+      "U_m": 0.28134884879909566,
+      "iii": 0.0015923806927125184,
+      "iii_signed": 0.0015923806927125184,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 3.409436765674732e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.549508396692394e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 2.433628232034585,
+      "max_abs_e_m": 0.006810455027272955,
+      "e_at_max_m": 0.006810455027272955,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0027984779834589663,
+      "ii_1pct": 0.0028257120262088972,
+      "ii_1pct_t_d": 0.014279903921292724,
+      "ii_1pct_signed": 0.0028257120262088972,
+      "ii_5pct": 0.0028257120262088972,
+      "ii_5pct_t_d": 0.014279903921292724,
+      "ii_5pct_signed": 0.0028257120262088972,
+      "ii_20pct": 0.0028257120262088972,
+      "ii_20pct_t_d": 0.014279903921292724,
+      "ii_20pct_signed": 0.0028257120262088972,
+      "U_m": 0.3978873577297383,
+      "iii": 0.017116540385027513,
+      "iii_signed": 0.017116540385027513,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 5.933894395131718e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.589461161497434e-06
+     },
+     {
+      "aquifer": 3,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.13407186235617632,
+      "max_abs_e_m": 9.231109523931066e-05,
+      "e_at_max_m": 9.231109523931066e-05,
+      "t_at_max_abs_e_d": 0.7908892998701198,
+      "i": 0.0006885195268942882,
+      "ii_1pct": 0.04528318428862866,
+      "ii_1pct_t_d": 0.4988077651363063,
+      "ii_1pct_signed": 0.04528318428862866,
+      "ii_5pct": 0.013735678459006296,
+      "ii_5pct_t_d": 0.8063319710989097,
+      "ii_5pct_signed": 0.013735678459006296,
+      "ii_20pct": 0.0009101059842325912,
+      "ii_20pct_t_d": 2.7284069340761636,
+      "ii_20pct_signed": -0.0009101059842325912,
+      "U_m": 0.22972037309241336,
+      "iii": 0.0004018411340563824,
+      "iii_signed": 0.0004018411340563824,
+      "n_e_at_t_max": 105.01581891917148,
+      "c_tau_at_t_max": 0.004768743692162403,
+      "column_bound_0613_eps_over_t": [
+       6.0565958995925626e-05,
+       6.263809318200009e-05
+      ],
+      "talbot_24_vs_28_max_rel": 1.0457622334645708e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.621377224916683e-05
+     },
+     {
+      "aquifer": 1,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.34386364487469423,
+      "max_abs_e_m": 0.0004522442859880016,
+      "e_at_max_m": 0.0004522442859880016,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0013151849366128887,
+      "ii_1pct": 0.034390913396832326,
+      "ii_1pct_t_d": 0.12906135595137705,
+      "ii_1pct_signed": 0.034390913396832326,
+      "ii_5pct": 0.008176722143171795,
+      "ii_5pct_t_d": 0.22644605474507384,
+      "ii_5pct_signed": 0.008176722143171795,
+      "ii_20pct": 0.0013151849366128887,
+      "ii_20pct_t_d": 10.0,
+      "ii_20pct_signed": 0.0013151849366128887,
+      "U_m": 0.28134884879909566,
+      "iii": 0.0016074147376765639,
+      "iii_signed": 0.0016074147376765639,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 4.275246423893151e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.6768239314721676e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 1.4679539685955902,
+      "max_abs_e_m": 0.0036519409242876666,
+      "e_at_max_m": 0.0036519409242876666,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.002487776185367395,
+      "ii_1pct": 0.0027391582181827117,
+      "ii_1pct_t_d": 0.010000000000000007,
+      "ii_1pct_signed": 0.0027391582181827117,
+      "ii_5pct": 0.0027391582181827117,
+      "ii_5pct_t_d": 0.010000000000000007,
+      "ii_5pct_signed": 0.0027391582181827117,
+      "ii_20pct": 0.0025388847313245226,
+      "ii_20pct_t_d": 0.012306670277120575,
+      "ii_20pct_signed": 0.0025388847313245226,
+      "U_m": 0.3978873577297383,
+      "iii": 0.009178328623268842,
+      "iii_signed": 0.009178328623268842,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 4.305803764298586e-12,
+      "stehfest12_vs_talbot28_max_rel": 1.306148108829898e-05
+     },
+     {
+      "aquifer": 3,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.1320915467447529,
+      "max_abs_e_m": 9.386453691292464e-05,
+      "e_at_max_m": 9.386453691292464e-05,
+      "t_at_max_abs_e_d": 0.8220834957522755,
+      "i": 0.0007106021484804306,
+      "ii_1pct": 0.045493494306863155,
+      "ii_1pct_t_d": 0.518201867015216,
+      "ii_1pct_signed": 0.045493494306863155,
+      "ii_5pct": 0.01375317451346161,
+      "ii_5pct_t_d": 0.8381500508987085,
+      "ii_5pct_signed": 0.01375317451346161,
+      "ii_20pct": 0.0008296855633014217,
+      "ii_20pct_t_d": 1.6150144466954282,
+      "ii_20pct_signed": 0.0008296855633014217,
+      "U_m": 0.22972037309241336,
+      "iii": 0.0004086034497043247,
+      "iii_signed": 0.0004086034497043247,
+      "n_e_at_t_max": 104.8941493525014,
+      "c_tau_at_t_max": 0.004774283861900486,
+      "column_bound_0613_eps_over_t": [
+       5.826776617430641e-05,
+       6.026127262970813e-05
+      ],
+      "talbot_24_vs_28_max_rel": 1.0295014789368099e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.722342946394663e-05
+     }
+    ]
+   },
+   "rule_fine": {
+    "nx": 209,
+    "M": [
+     40,
+     89
+    ],
+    "n_steps": 494,
+    "balance_max": 1.7766659776249232e-12,
+    "picard_all": true,
+    "iter_max": 1,
+    "n_e_at_marks": [
+     {
+      "t_mark_d": 0.01,
+      "t_step_d": 0.010000000000000007,
+      "n_e": 101.00000000000011,
+      "c_tau": 0.004958664103171806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.03,
+      "t_step_d": 0.030000000000000006,
+      "n_e": 130.0061000746632,
+      "c_tau": 0.003850903853614085,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.1,
+      "t_step_d": 0.10000000000000003,
+      "n_e": 113.49537540155502,
+      "c_tau": 0.0044119351721256805,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.3,
+      "t_step_d": 0.3,
+      "n_e": 107.58089783222269,
+      "c_tau": 0.004654865447979439,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 1.0,
+      "t_step_d": 1.0,
+      "n_e": 106.34081551818187,
+      "c_tau": 0.004709232617301495,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 3.0,
+      "t_step_d": 3.0,
+      "n_e": 103.92910683587162,
+      "c_tau": 0.004818686857355203,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.0,
+      "n_e": 104.69721336091574,
+      "c_tau": 0.004783278587003004,
+      "exact_mark": true
+     }
+    ],
+    "points": [
+     {
+      "aquifer": 1,
+      "r_m": 10.722676251371013,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.3535174328519133,
+      "max_abs_e_m": 0.00038538952251152003,
+      "e_at_max_m": -0.00038538952251152003,
+      "t_at_max_abs_e_d": 2.4272227039804717,
+      "i": 0.0010901570522349822,
+      "ii_1pct": 0.030751493436552618,
+      "ii_1pct_t_d": 0.11774657734944866,
+      "ii_1pct_signed": 0.030751493436552618,
+      "ii_5pct": 0.005436785224235772,
+      "ii_5pct_t_d": 0.20988921558076773,
+      "ii_5pct_signed": 0.005436785224235772,
+      "ii_20pct": 0.002666033831993625,
+      "ii_20pct_t_d": 0.6648425619221318,
+      "ii_20pct_signed": -0.002666033831993625,
+      "U_m": 0.28134884879909566,
+      "iii": 0.0013697924272891456,
+      "iii_signed": -0.0013697924272891456,
+      "n_e_at_t_max": 103.8966964068413,
+      "c_tau_at_t_max": 0.00482019244739007,
+      "column_bound_0613_eps_over_t": [
+       1.9734888285156464e-05,
+       2.041007509556896e-05
+      ],
+      "talbot_24_vs_28_max_rel": 4.258680881442126e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.518017449025938e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 10.722676251371013,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 3.236523782455162,
+      "max_abs_e_m": 0.002624374869116153,
+      "e_at_max_m": 0.002624374869116153,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0008108622230253951,
+      "ii_1pct": 0.0008108622230253951,
+      "ii_1pct_t_d": 10.0,
+      "ii_1pct_signed": 0.0008108622230253951,
+      "ii_5pct": 0.0008108622230253951,
+      "ii_5pct_t_d": 10.0,
+      "ii_5pct_signed": 0.0008108622230253951,
+      "ii_20pct": 0.0008108622230253951,
+      "ii_20pct_t_d": 10.0,
+      "ii_20pct_signed": 0.0008108622230253951,
+      "U_m": 0.3978873577297383,
+      "iii": 0.006595773447264785,
+      "iii_signed": 0.006595773447264785,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 6.521676206612548e-12,
+      "stehfest12_vs_talbot28_max_rel": 6.508395623665015e-06
+     },
+     {
+      "aquifer": 3,
+      "r_m": 10.722676251371013,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.13430258857551466,
+      "max_abs_e_m": 0.00022334037913249172,
+      "e_at_max_m": -0.00022334037913249172,
+      "t_at_max_abs_e_d": 9.695027202438315,
+      "i": 0.0016629640686851954,
+      "ii_1pct": 0.04265480426059031,
+      "ii_1pct_t_d": 0.4988077651363063,
+      "ii_1pct_signed": 0.04265480426059031,
+      "ii_5pct": 0.011616624808734917,
+      "ii_5pct_t_d": 0.8063319710989097,
+      "ii_5pct_signed": 0.011616624808734917,
+      "ii_20pct": 0.0027694828121243085,
+      "ii_20pct_t_d": 2.675692071977746,
+      "ii_20pct_signed": -0.0027694828121243085,
+      "U_m": 0.22972037309241336,
+      "iii": 0.0009722271304280223,
+      "iii_signed": -0.0009722271304280223,
+      "n_e_at_t_max": 103.44523434477736,
+      "c_tau_at_t_max": 0.004841262866143836,
+      "column_bound_0613_eps_over_t": [
+       4.940777153694095e-06,
+       5.109815230786773e-06
+      ],
+      "talbot_24_vs_28_max_rel": 1.0944951249224828e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.602484065559062e-05
+     },
+     {
+      "aquifer": 1,
+      "r_m": 29.476704031756526,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.35248339281920876,
+      "max_abs_e_m": 0.0003845457480236847,
+      "e_at_max_m": -0.0003845457480236847,
+      "t_at_max_abs_e_d": 2.4272227039804717,
+      "i": 0.0010909613214626567,
+      "ii_1pct": 0.030550358440688506,
+      "ii_1pct_t_d": 0.11992080703524116,
+      "ii_1pct_signed": 0.030550358440688506,
+      "ii_5pct": 0.005736863224403505,
+      "ii_5pct_t_d": 0.20988921558076773,
+      "ii_5pct_signed": 0.005736863224403505,
+      "ii_20pct": 0.002664602753392204,
+      "ii_20pct_t_d": 0.677764298391962,
+      "ii_20pct_signed": -0.002664602753392204,
+      "U_m": 0.28134884879909566,
+      "iii": 0.00136679339426862,
+      "iii_signed": -0.00136679339426862,
+      "n_e_at_t_max": 103.8966964068413,
+      "c_tau_at_t_max": 0.00482019244739007,
+      "column_bound_0613_eps_over_t": [
+       1.9734888285156464e-05,
+       2.041007509556896e-05
+      ],
+      "talbot_24_vs_28_max_rel": 4.517796945366647e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.549434235962654e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 29.476704031756526,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 2.434591287473238,
+      "max_abs_e_m": 0.0013449963236653595,
+      "e_at_max_m": 0.0013449963236653595,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0005524526151825984,
+      "ii_1pct": 0.0005524526151825984,
+      "ii_1pct_t_d": 10.0,
+      "ii_1pct_signed": 0.0005524526151825984,
+      "ii_5pct": 0.0005524526151825984,
+      "ii_5pct_t_d": 10.0,
+      "ii_5pct_signed": 0.0005524526151825984,
+      "ii_20pct": 0.0005524526151825984,
+      "ii_20pct_t_d": 10.0,
+      "ii_20pct_signed": 0.0005524526151825984,
+      "U_m": 0.3978873577297383,
+      "iii": 0.0033803444556258985,
+      "iii_signed": 0.0033803444556258985,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 5.791092865099547e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.58600487798165e-06
+     },
+     {
+      "aquifer": 3,
+      "r_m": 29.476704031756526,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.134072449117084,
+      "max_abs_e_m": 0.0002231612196254007,
+      "e_at_max_m": -0.0002231612196254007,
+      "t_at_max_abs_e_d": 9.695027202438315,
+      "i": 0.0016644823085950825,
+      "ii_1pct": 0.04324694480782865,
+      "ii_1pct_t_d": 0.4988077651363063,
+      "ii_1pct_signed": 0.04324694480782865,
+      "ii_5pct": 0.011804127041210814,
+      "ii_5pct_t_d": 0.8063319710989097,
+      "ii_5pct_signed": 0.011804127041210814,
+      "ii_20pct": 0.0027647110872243367,
+      "ii_20pct_t_d": 2.7284069340761636,
+      "ii_20pct_signed": -0.0027647110872243367,
+      "U_m": 0.22972037309241336,
+      "iii": 0.0009714472278678826,
+      "iii_signed": -0.0009714472278678826,
+      "n_e_at_t_max": 103.44523434477736,
+      "c_tau_at_t_max": 0.004841262866143836,
+      "column_bound_0613_eps_over_t": [
+       4.940777153694095e-06,
+       5.109815230786773e-06
+      ],
+      "talbot_24_vs_28_max_rel": 1.1013423208685945e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.621334748620013e-05
+     },
+     {
+      "aquifer": 1,
+      "r_m": 102.1732478675658,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.3438827208088323,
+      "max_abs_e_m": 0.00037940862340729575,
+      "e_at_max_m": -0.00037940862340729575,
+      "t_at_max_abs_e_d": 2.4749681787189437,
+      "i": 0.0011033081933134192,
+      "ii_1pct": 0.03204981324580122,
+      "ii_1pct_t_d": 0.12906135595137705,
+      "ii_1pct_signed": 0.03204981324580122,
+      "ii_5pct": 0.005979121483162047,
+      "ii_5pct_t_d": 0.22644605474507384,
+      "ii_5pct_signed": 0.005979121483162047,
+      "ii_20pct": 0.002655994925448762,
+      "ii_20pct_t_d": 0.7320877974480646,
+      "ii_20pct_signed": -0.002655994925448762,
+      "U_m": 0.28134884879909566,
+      "iii": 0.0013485344796211418,
+      "iii_signed": -0.0013485344796211418,
+      "n_e_at_t_max": 103.84941873518638,
+      "c_tau_at_t_max": 0.004822390366420848,
+      "column_bound_0613_eps_over_t": [
+       1.9354175669055994e-05,
+       2.0016337215112573e-05
+      ],
+      "talbot_24_vs_28_max_rel": 3.3108197733087607e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.676656319321872e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 102.1732478675658,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 1.468871622996566,
+      "max_abs_e_m": 0.0005570107972470151,
+      "e_at_max_m": 0.0005570107972470151,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0003792099925728617,
+      "ii_1pct": 0.000674976989935281,
+      "ii_1pct_t_d": 0.010000000000000007,
+      "ii_1pct_signed": 0.000674976989935281,
+      "ii_5pct": 0.000674976989935281,
+      "ii_5pct_t_d": 0.010000000000000007,
+      "ii_5pct_signed": 0.000674976989935281,
+      "ii_20pct": 0.0005134128457106536,
+      "ii_20pct_t_d": 0.061310081508352085,
+      "ii_20pct_signed": -0.0005134128457106536,
+      "U_m": 0.3978873577297383,
+      "iii": 0.0013999208228811333,
+      "iii_signed": 0.0013999208228811333,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004,
+      "column_bound_0613_eps_over_t": [
+       4.790096890625001e-06,
+       4.953979766191138e-06
+      ],
+      "talbot_24_vs_28_max_rel": 4.843837381171474e-12,
+      "stehfest12_vs_talbot28_max_rel": 1.3055704797772869e-05
+     },
+     {
+      "aquifer": 3,
+      "r_m": 102.1732478675658,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 0.13209600800511997,
+      "max_abs_e_m": 0.0002221917575563892,
+      "e_at_max_m": -0.0002221917575563892,
+      "t_at_max_abs_e_d": 9.695027202438315,
+      "i": 0.0016820474813120556,
+      "ii_1pct": 0.04327024664902026,
+      "ii_1pct_t_d": 0.518201867015216,
+      "ii_1pct_signed": 0.04327024664902026,
+      "ii_5pct": 0.0116777982077048,
+      "ii_5pct_t_d": 0.8381500508987085,
+      "ii_5pct_signed": 0.0116777982077048,
+      "ii_20pct": 0.002730129008288206,
+      "ii_20pct_t_d": 2.78217609341655,
+      "ii_20pct_signed": -0.002730129008288206,
+      "U_m": 0.22972037309241336,
+      "iii": 0.0009672270446252693,
+      "iii_signed": -0.0009672270446252693,
+      "n_e_at_t_max": 103.44523434477736,
+      "c_tau_at_t_max": 0.004841262866143836,
+      "column_bound_0613_eps_over_t": [
+       4.940777153694095e-06,
+       5.109815230786773e-06
+      ],
+      "talbot_24_vs_28_max_rel": 9.423733428134388e-13,
+      "stehfest12_vs_talbot28_max_rel": 8.72220653941607e-05
+     }
+    ]
+   },
+   "rule_1pct": {
+    "nx": 105,
+    "M": [
+     28,
+     63
+    ],
+    "n_steps": 255,
+    "balance_max": 7.252505544241457e-13,
+    "picard_all": true,
+    "iter_max": 1,
+    "n_e_at_marks": [
+     {
+      "t_mark_d": 0.01,
+      "t_step_d": 0.010000000000000009,
+      "n_e": 51.00000000000009,
+      "c_tau": 0.00983595929643366,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.03,
+      "t_step_d": 0.030000000000000006,
+      "n_e": 66.5001344680301,
+      "c_tau": 0.00753762538939462,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.1,
+      "t_step_d": 0.1,
+      "n_e": 59.52256533063994,
+      "c_tau": 0.00842369590369696,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 0.3,
+      "t_step_d": 0.3,
+      "n_e": 56.55757022234832,
+      "c_tau": 0.008866600472618558,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 1.0,
+      "t_step_d": 1.0,
+      "n_e": 54.7506923318535,
+      "c_tau": 0.009160103345573045,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 3.0,
+      "t_step_d": 3.0,
+      "n_e": 54.52310631102042,
+      "c_tau": 0.009198455233377256,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.0,
+      "n_e": 54.89501193751128,
+      "c_tau": 0.00913594844433252,
+      "exact_mark": true
+     }
+    ],
+    "points": [
+     {
+      "aquifer": 1,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 0.35351697378013636,
+      "max_abs_e_m": 0.0004749907043437862,
+      "e_at_max_m": -0.0004749907043437862,
+      "t_at_max_abs_e_d": 1.2853627441140056,
+      "i": 0.0013436149876050881,
+      "ii_1pct": 0.05826531019640035,
+      "ii_1pct_t_d": 0.11934645743301252,
+      "ii_1pct_signed": 0.05826531019640035,
+      "ii_5pct": 0.011020338182008602,
+      "ii_5pct_t_d": 0.21419017116689004,
+      "ii_5pct_signed": 0.011020338182008602,
+      "ii_20pct": 0.003786422866436621,
+      "ii_20pct_t_d": 0.6922145776147526,
+      "ii_20pct_signed": -0.003786422866436621,
+      "U_m": 0.28134884879909566,
+      "iii": 0.001688262476890266,
+      "iii_signed": -0.001688262476890266,
+      "n_e_at_t_max": 55.12848246672991,
+      "c_tau_at_t_max": 0.009097140863155495,
+      "column_bound_0613_eps_over_t": [
+       7.6054078779056e-05,
+       7.691790288370702e-05
+      ],
+      "talbot_24_vs_28_max_rel": 5.162367702926336e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.51829468650969e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 3.235554884427593,
+      "max_abs_e_m": 0.011692406322529436,
+      "e_at_max_m": 0.011692406322529436,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.003613725231119965,
+      "ii_1pct": 0.00397227680871151,
+      "ii_1pct_t_d": 0.013390570821582381,
+      "ii_1pct_signed": 0.00397227680871151,
+      "ii_5pct": 0.00397227680871151,
+      "ii_5pct_t_d": 0.013390570821582381,
+      "ii_5pct_signed": 0.00397227680871151,
+      "ii_20pct": 0.00397227680871151,
+      "ii_20pct_t_d": 0.013390570821582381,
+      "ii_20pct_signed": 0.00397227680871151,
+      "U_m": 0.3978873577297383,
+      "iii": 0.02938622224451626,
+      "iii_signed": 0.02938622224451626,
+      "n_e_at_t_max": 54.89501193751128,
+      "c_tau_at_t_max": 0.00913594844433252,
+      "column_bound_0613_eps_over_t": [
+       9.77570794005102e-06,
+       9.886740672209624e-06
+      ],
+      "talbot_24_vs_28_max_rel": 6.819409090414437e-12,
+      "stehfest12_vs_talbot28_max_rel": 6.496131731747332e-06
+     },
+     {
+      "aquifer": 3,
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 0.13430248745083423,
+      "max_abs_e_m": 0.00026407008422385525,
+      "e_at_max_m": -0.00026407008422385525,
+      "t_at_max_abs_e_d": 8.10120503474207,
+      "i": 0.001966233755130758,
+      "ii_1pct": 0.08320670813766767,
+      "ii_1pct_t_d": 0.4959248471051695,
+      "ii_1pct_signed": 0.08320670813766767,
+      "ii_5pct": 0.023631423678049865,
+      "ii_5pct_t_d": 0.8043195001441348,
+      "ii_5pct_signed": 0.023631423678049865,
+      "ii_20pct": 0.003994259958744939,
+      "ii_20pct_t_d": 2.7011369554668536,
+      "ii_20pct_signed": -0.003994259958744939,
+      "U_m": 0.22972037309241336,
+      "iii": 0.001149528362108412,
+      "iii_signed": -0.001149528362108412,
+      "n_e_at_t_max": 53.92076772665483,
+      "c_tau_at_t_max": 0.009301526026038065,
+      "column_bound_0613_eps_over_t": [
+       1.2066980033375074e-05,
+       1.2204037090544273e-05
+      ],
+      "talbot_24_vs_28_max_rel": 9.855836822038853e-13,
+      "stehfest12_vs_talbot28_max_rel": 8.603328045210293e-05
+     },
+     {
+      "aquifer": 1,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 0.3524807748612609,
+      "max_abs_e_m": 0.0004719551828734625,
+      "e_at_max_m": -0.0004719551828734625,
+      "t_at_max_abs_e_d": 1.3329069202013684,
+      "i": 0.0013389529771069858,
+      "ii_1pct": 0.06058968988812328,
+      "ii_1pct_t_d": 0.11934645743301252,
+      "ii_1pct_signed": 0.06058968988812328,
+      "ii_5pct": 0.011611234621750665,
+      "ii_5pct_t_d": 0.21419017116689004,
+      "ii_5pct_signed": 0.011611234621750665,
+      "ii_20pct": 0.003767164201589942,
+      "ii_20pct_t_d": 0.6922145776147526,
+      "ii_20pct_signed": -0.003767164201589942,
+      "U_m": 0.28134884879909566,
+      "iii": 0.0016774733036511345,
+      "iii_signed": -0.0016774733036511345,
+      "n_e_at_t_max": 55.124398296114535,
+      "c_tau_at_t_max": 0.009097816902469802,
+      "column_bound_0613_eps_over_t": [
+       7.334126480920483e-05,
+       7.417427670580321e-05
+      ],
+      "talbot_24_vs_28_max_rel": 3.823942635103153e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.5485779651432956e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 2.433628232034585,
+      "max_abs_e_m": 0.006377567084958624,
+      "e_at_max_m": 0.006377567084958624,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.002620600386291044,
+      "ii_1pct": 0.002620600386291044,
+      "ii_1pct_t_d": 10.0,
+      "ii_1pct_signed": 0.002620600386291044,
+      "ii_5pct": 0.002620600386291044,
+      "ii_5pct_t_d": 10.0,
+      "ii_5pct_signed": 0.002620600386291044,
+      "ii_20pct": 0.002620600386291044,
+      "ii_20pct_t_d": 10.0,
+      "ii_20pct_signed": 0.002620600386291044,
+      "U_m": 0.3978873577297383,
+      "iii": 0.01602857432150567,
+      "iii_signed": 0.01602857432150567,
+      "n_e_at_t_max": 54.89501193751128,
+      "c_tau_at_t_max": 0.00913594844433252,
+      "column_bound_0613_eps_over_t": [
+       9.77570794005102e-06,
+       9.886740672209624e-06
+      ],
+      "talbot_24_vs_28_max_rel": 6.5389990699043604e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.58438623034129e-06
+     },
+     {
+      "aquifer": 3,
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 0.13407186235617632,
+      "max_abs_e_m": 0.0002634367606095672,
+      "e_at_max_m": -0.0002634367606095672,
+      "t_at_max_abs_e_d": 8.41359538645489,
+      "i": 0.0019648922300319746,
+      "ii_1pct": 0.07735547539380672,
+      "ii_1pct_t_d": 0.514472851176848,
+      "ii_1pct_signed": 0.07735547539380672,
+      "ii_5pct": 0.02139993415948715,
+      "ii_5pct_t_d": 0.835203290337372,
+      "ii_5pct_signed": 0.02139993415948715,
+      "ii_20pct": 0.003976366486982134,
+      "ii_20pct_t_d": 2.8053121000083303,
+      "ii_20pct_signed": -0.003976366486982134,
+      "U_m": 0.22972037309241336,
+      "iii": 0.0011467714293829318,
+      "iii_signed": -0.0011467714293829318,
+      "n_e_at_t_max": 53.84246974401584,
+      "c_tau_at_t_max": 0.009315094087376075,
+      "column_bound_0613_eps_over_t": [
+       1.1618942308289515e-05,
+       1.1750910541914533e-05
+      ],
+      "talbot_24_vs_28_max_rel": 1.0436920320719852e-12,
+      "stehfest12_vs_talbot28_max_rel": 8.624180374151261e-05
+     },
+     {
+      "aquifer": 1,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 0.34386364487469423,
+      "max_abs_e_m": 0.00045577372452190734,
+      "e_at_max_m": -0.00045577372452190734,
+      "t_at_max_abs_e_d": 1.4337766441883173,
+      "i": 0.0013254490008328555,
+      "ii_1pct": 0.05864950264011953,
+      "ii_1pct_t_d": 0.1329121159504553,
+      "ii_1pct_signed": 0.05864950264011953,
+      "ii_5pct": 0.012251706993798493,
+      "ii_5pct_t_d": 0.23079472554214112,
+      "ii_5pct_signed": 0.012251706993798493,
+      "ii_20pct": 0.003674475345776373,
+      "ii_20pct_t_d": 0.7460697479305588,
+      "ii_20pct_signed": -0.003674475345776373,
+      "U_m": 0.28134884879909566,
+      "iii": 0.0016199594434714187,
+      "iii_signed": -0.0016199594434714187,
+      "n_e_at_t_max": 55.084998691721054,
+      "c_tau_at_t_max": 0.009104343752913024,
+      "column_bound_0613_eps_over_t": [
+       6.818152589997862e-05,
+       6.895593335464506e-05
+      ],
+      "talbot_24_vs_28_max_rel": 3.887160013628486e-12,
+      "stehfest12_vs_talbot28_max_rel": 3.67458637979116e-05
+     },
+     {
+      "aquifer": 2,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 1.4679539685955902,
+      "max_abs_e_m": 0.0032200236429289486,
+      "e_at_max_m": 0.0032200236429289486,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0021935453779995465,
+      "ii_1pct": 0.0029703761820214524,
+      "ii_1pct_t_d": 0.010000000000000009,
+      "ii_1pct_signed": 0.0029703761820214524,
+      "ii_5pct": 0.0029703761820214524,
+      "ii_5pct_t_d": 0.010000000000000009,
+      "ii_5pct_signed": 0.0029703761820214524,
+      "ii_20pct": 0.0023900075646765377,
+      "ii_20pct_t_d": 0.012448304197622941,
+      "ii_20pct_signed": 0.0023900075646765377,
+      "U_m": 0.3978873577297383,
+      "iii": 0.008092802096808823,
+      "iii_signed": 0.008092802096808823,
+      "n_e_at_t_max": 54.89501193751128,
+      "c_tau_at_t_max": 0.00913594844433252,
+      "column_bound_0613_eps_over_t": [
+       9.77570794005102e-06,
+       9.886740672209624e-06
+      ],
+      "talbot_24_vs_28_max_rel": 5.3600949269895564e-12,
+      "stehfest12_vs_talbot28_max_rel": 1.3061283680522506e-05
+     },
+     {
+      "aquifer": 3,
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 205,
+      "max_s_ref_m": 0.1320915467447529,
+      "max_abs_e_m": 0.00026064096125628933,
+      "e_at_max_m": -0.00026064096125628933,
+      "t_at_max_abs_e_d": 8.41359538645489,
+      "i": 0.001973184262577672,
+      "ii_1pct": 0.08490764874284815,
+      "ii_1pct_t_d": 0.514472851176848,
+      "ii_1pct_signed": 0.08490764874284815,
+      "ii_5pct": 0.02396534704894776,
+      "ii_5pct_t_d": 0.835203290337372,
+      "ii_5pct_signed": 0.02396534704894776,
+      "ii_20pct": 0.0038670147063532556,
+      "ii_20pct_t_d": 2.8053121000083303,
+      "ii_20pct_signed": -0.0038670147063532556,
+      "U_m": 0.22972037309241336,
+      "iii": 0.001134600983568127,
+      "iii_signed": -0.001134600983568127,
+      "n_e_at_t_max": 53.84246974401584,
+      "c_tau_at_t_max": 0.009315094087376075,
+      "column_bound_0613_eps_over_t": [
+       1.1618942308289515e-05,
+       1.1750910541914533e-05
+      ],
+      "talbot_24_vs_28_max_rel": 9.524911121584975e-13,
+      "stehfest12_vs_talbot28_max_rel": 8.719588851879613e-05
+     }
+    ]
+   }
+  },
+  "theis": {
+   "old": {
+    "nx": 105,
+    "n_steps": 175,
+    "balance_max": 3.838823953692178e-13,
+    "picard_all": true,
+    "iter_max": 1,
+    "points": [
+     {
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 4.846274970872829,
+      "max_abs_e_m": 0.014265963379409108,
+      "e_at_max_m": -0.014265963379409108,
+      "t_at_max_abs_e_d": 0.0011026564319570314,
+      "i": 0.002943696646424452,
+      "ii_1pct": 0.011590728826980564,
+      "ii_1pct_t_d": 0.0011026564319570314,
+      "ii_1pct_signed": -0.011590728826980564,
+      "ii_5pct": 0.011590728826980564,
+      "ii_5pct_t_d": 0.0011026564319570314,
+      "ii_5pct_signed": -0.011590728826980564,
+      "ii_20pct": 0.011590728826980564,
+      "ii_20pct_t_d": 0.0011026564319570314,
+      "ii_20pct_signed": -0.011590728826980564,
+      "U_m": 0.3978873577297383,
+      "iii": 0.03585427659930614,
+      "iii_signed": -0.03585427659930614,
+      "n_e_at_t_max": 8.859878048442155,
+      "c_tau_at_t_max": 0.05749444680161053,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 4.846274970872829,
+       "max_abs_e_m": 0.011827925546696427,
+       "e_at_max_m": 0.011827925546696427,
+       "t_at_max_abs_e_d": 10.0,
+       "i": 0.0024406220484361374,
+       "ii_1pct": 0.0024406220484361374,
+       "ii_1pct_t_d": 10.0,
+       "ii_1pct_signed": 0.0024406220484361374,
+       "ii_5pct": 0.0024406220484361374,
+       "ii_5pct_t_d": 10.0,
+       "ii_5pct_signed": 0.0024406220484361374,
+       "ii_20pct": 0.0024406220484361374,
+       "ii_20pct_t_d": 10.0,
+       "ii_20pct_signed": 0.0024406220484361374,
+       "U_m": 0.3978873577297383,
+       "iii": 0.029726819203766828,
+       "iii_signed": 0.029726819203766828
+      }
+     },
+     {
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 4.041563676683774,
+      "max_abs_e_m": 0.012646908325810835,
+      "e_at_max_m": -0.012646908325810835,
+      "t_at_max_abs_e_d": 0.0011026564319570314,
+      "i": 0.003129211695654393,
+      "ii_1pct": 0.02577750293029629,
+      "ii_1pct_t_d": 0.0011026564319570314,
+      "ii_1pct_signed": -0.02577750293029629,
+      "ii_5pct": 0.02577750293029629,
+      "ii_5pct_t_d": 0.0011026564319570314,
+      "ii_5pct_signed": -0.02577750293029629,
+      "ii_20pct": 0.008565007841654341,
+      "ii_20pct_t_d": 0.002813238467382169,
+      "ii_20pct_signed": -0.008565007841654341,
+      "U_m": 0.3978873577297383,
+      "iii": 0.03178514742959273,
+      "iii_signed": -0.03178514742959273,
+      "n_e_at_t_max": 8.859878048442155,
+      "c_tau_at_t_max": 0.05749444680161053,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 4.041563676683774,
+       "max_abs_e_m": 0.006518879891297402,
+       "e_at_max_m": 0.006518879891297402,
+       "t_at_max_abs_e_d": 10.0,
+       "i": 0.001612959837526633,
+       "ii_1pct": 0.001612959837526633,
+       "ii_1pct_t_d": 10.0,
+       "ii_1pct_signed": 0.001612959837526633,
+       "ii_5pct": 0.001612959837526633,
+       "ii_5pct_t_d": 10.0,
+       "ii_5pct_signed": 0.001612959837526633,
+       "ii_20pct": 0.001612959837526633,
+       "ii_20pct_t_d": 10.0,
+       "ii_20pct_signed": 0.001612959837526633,
+       "U_m": 0.3978873577297383,
+       "iii": 0.01638373214090732,
+       "iii_signed": 0.01638373214090732
+      }
+     },
+     {
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 3.052455725936526,
+      "max_abs_e_m": 0.003373289530665513,
+      "e_at_max_m": 0.003373289530665513,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0011051067840240506,
+      "ii_1pct": 0.07078686525103521,
+      "ii_1pct_t_d": 0.0015917126520442588,
+      "ii_1pct_signed": 0.07078686525103521,
+      "ii_5pct": 0.008842599609479456,
+      "ii_5pct_t_d": 0.0051113453758887106,
+      "ii_5pct_signed": -0.008842599609479456,
+      "ii_20pct": 0.004021009352573813,
+      "ii_20pct_t_d": 0.019842666258578456,
+      "ii_20pct_signed": -0.004021009352573813,
+      "U_m": 0.3978873577297383,
+      "iii": 0.008478001286376111,
+      "iii_signed": 0.008478001286376111,
+      "n_e_at_t_max": 41.95836812123012,
+      "c_tau_at_t_max": 0.011963906256749368,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 3.052455725936526,
+       "max_abs_e_m": 0.003373289530665513,
+       "e_at_max_m": 0.003373289530665513,
+       "t_at_max_abs_e_d": 10.0,
+       "i": 0.0011051067840240506,
+       "ii_1pct": 0.0065709325846700865,
+       "ii_1pct_t_d": 0.010162813885540916,
+       "ii_1pct_signed": -0.0065709325846700865,
+       "ii_5pct": 0.0065709325846700865,
+       "ii_5pct_t_d": 0.010162813885540916,
+       "ii_5pct_signed": -0.0065709325846700865,
+       "ii_20pct": 0.004021009352573813,
+       "ii_20pct_t_d": 0.019842666258578456,
+       "ii_20pct_signed": -0.004021009352573813,
+       "U_m": 0.3978873577297383,
+       "iii": 0.008478001286376111,
+       "iii_signed": 0.008478001286376111
+      }
+     }
+    ]
+   },
+   "rule": {
+    "nx": 105,
+    "n_steps": 494,
+    "balance_max": 3.298848601140818e-13,
+    "picard_all": true,
+    "iter_max": 1,
+    "points": [
+     {
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 4.846274970872829,
+      "max_abs_e_m": 0.014652111460385697,
+      "e_at_max_m": 0.014652111460385697,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0030233760049621795,
+      "ii_1pct": 0.0038383083745496074,
+      "ii_1pct_t_d": 0.01446649209872848,
+      "ii_1pct_signed": 0.0038383083745496074,
+      "ii_5pct": 0.0038383083745496074,
+      "ii_5pct_t_d": 0.01446649209872848,
+      "ii_5pct_signed": 0.0038383083745496074,
+      "ii_20pct": 0.0038383083745496074,
+      "ii_20pct_t_d": 0.01446649209872848,
+      "ii_20pct_signed": 0.0038383083745496074,
+      "U_m": 0.3978873577297383,
+      "iii": 0.03682477257882122,
+      "iii_signed": 0.03682477257882122,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004
+     },
+     {
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 4.041563676683774,
+      "max_abs_e_m": 0.009342957767125348,
+      "e_at_max_m": 0.009342957767125348,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0023117185610673167,
+      "ii_1pct": 0.0023591594970910398,
+      "ii_1pct_t_d": 0.02119322172458125,
+      "ii_1pct_signed": 0.0023591594970910398,
+      "ii_5pct": 0.0023591594970910398,
+      "ii_5pct_t_d": 0.02119322172458125,
+      "ii_5pct_signed": 0.0023591594970910398,
+      "ii_20pct": 0.0023591594970910398,
+      "ii_20pct_t_d": 0.02119322172458125,
+      "ii_20pct_signed": 0.0023591594970910398,
+      "U_m": 0.3978873577297383,
+      "iii": 0.023481413987200554,
+      "iii_signed": 0.023481413987200554,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004
+     },
+     {
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 3.052455725936526,
+      "max_abs_e_m": 0.006195992843161413,
+      "e_at_max_m": 0.006195992843161413,
+      "t_at_max_abs_e_d": 10.0,
+      "i": 0.0020298387264111473,
+      "ii_1pct": 0.0020298387264111473,
+      "ii_1pct_t_d": 10.0,
+      "ii_1pct_signed": 0.0020298387264111473,
+      "ii_5pct": 0.0020298387264111473,
+      "ii_5pct_t_d": 10.0,
+      "ii_5pct_signed": 0.0020298387264111473,
+      "ii_20pct": 0.0020298387264111473,
+      "ii_20pct_t_d": 10.0,
+      "ii_20pct_signed": 0.0020298387264111473,
+      "U_m": 0.3978873577297383,
+      "iii": 0.015572228478216666,
+      "iii_signed": 0.015572228478216666,
+      "n_e_at_t_max": 104.69721336091574,
+      "c_tau_at_t_max": 0.004783278587003004
+     }
+    ]
+   }
+  },
+  "hantush_jacob": {
+   "old": {
+    "nx": 105,
+    "n_steps": 175,
+    "balance_max": 3.527422739597362e-14,
+    "picard_all": true,
+    "iter_max": 1,
+    "points": [
+     {
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 3.060618046411462,
+      "max_abs_e_m": 0.014277226520413633,
+      "e_at_max_m": -0.014277226520413633,
+      "t_at_max_abs_e_d": 0.0011026564319570314,
+      "i": 0.004664818119710661,
+      "ii_1pct": 0.011618352116113562,
+      "ii_1pct_t_d": 0.0011026564319570314,
+      "ii_1pct_signed": -0.011618352116113562,
+      "ii_5pct": 0.011618352116113562,
+      "ii_5pct_t_d": 0.0011026564319570314,
+      "ii_5pct_signed": -0.011618352116113562,
+      "ii_20pct": 0.011618352116113562,
+      "ii_20pct_t_d": 0.0011026564319570314,
+      "ii_20pct_signed": -0.011618352116113562,
+      "U_m": 0.3978873577297383,
+      "iii": 0.03588258396013507,
+      "iii_signed": -0.03588258396013507,
+      "n_e_at_t_max": 8.859878048442155,
+      "c_tau_at_t_max": 0.05749444680161053,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 3.060618046411462,
+       "max_abs_e_m": 0.012175380404572334,
+       "e_at_max_m": 0.012175380404572334,
+       "t_at_max_abs_e_d": 9.724756275284419,
+       "i": 0.003978079008861567,
+       "ii_1pct": 0.003978079008861725,
+       "ii_1pct_t_d": 9.724756275284419,
+       "ii_1pct_signed": 0.003978079008861725,
+       "ii_5pct": 0.003978079008861725,
+       "ii_5pct_t_d": 9.724756275284419,
+       "ii_5pct_signed": 0.003978079008861725,
+       "ii_20pct": 0.003978079008861725,
+       "ii_20pct_t_d": 9.724756275284419,
+       "ii_20pct_signed": 0.003978079008861725,
+       "U_m": 0.3978873577297383,
+       "iii": 0.030600068506932455,
+       "iii_signed": 0.030600068506932455
+      }
+     },
+     {
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 2.258666616572871,
+      "max_abs_e_m": 0.012671080275742208,
+      "e_at_max_m": -0.012671080275742208,
+      "t_at_max_abs_e_d": 0.0011026564319570314,
+      "i": 0.005609982536939578,
+      "ii_1pct": 0.02589349580737976,
+      "ii_1pct_t_d": 0.0011026564319570314,
+      "ii_1pct_signed": -0.02589349580737976,
+      "ii_5pct": 0.02589349580737976,
+      "ii_5pct_t_d": 0.0011026564319570314,
+      "ii_5pct_signed": -0.02589349580737976,
+      "ii_20pct": 0.02589349580737976,
+      "ii_20pct_t_d": 0.0011026564319570314,
+      "ii_20pct_signed": -0.02589349580737976,
+      "U_m": 0.3978873577297383,
+      "iii": 0.031845898165854605,
+      "iii_signed": -0.031845898165854605,
+      "n_e_at_t_max": 8.859878048442155,
+      "c_tau_at_t_max": 0.05749444680161053,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 2.258666616572871,
+       "max_abs_e_m": 0.006860034227291312,
+       "e_at_max_m": 0.006860034227291312,
+       "t_at_max_abs_e_d": 9.724756275284419,
+       "i": 0.003037205303764664,
+       "ii_1pct": 0.003037205303764678,
+       "ii_1pct_t_d": 9.724756275284419,
+       "ii_1pct_signed": 0.003037205303764678,
+       "ii_5pct": 0.003037205303764678,
+       "ii_5pct_t_d": 9.724756275284419,
+       "ii_5pct_signed": 0.003037205303764678,
+       "ii_20pct": 0.003037205303764678,
+       "ii_20pct_t_d": 9.724756275284419,
+       "ii_20pct_signed": 0.003037205303764678,
+       "U_m": 0.3978873577297383,
+       "iii": 0.017241146505466334,
+       "iii_signed": 0.017241146505466334
+      }
+     },
+     {
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.001,
+      "t_min_d": 0.001,
+      "n_times": 167,
+      "max_s_ref_m": 1.2932177780178664,
+      "max_abs_e_m": 0.003696971460550369,
+      "e_at_max_m": 0.003696971460550369,
+      "t_at_max_abs_e_d": 8.82045467145979,
+      "i": 0.0028587385074591,
+      "ii_1pct": 0.15909231248214134,
+      "ii_1pct_t_d": 0.001257789253554883,
+      "ii_1pct_signed": 0.15909231248214134,
+      "ii_5pct": 0.009451060564154524,
+      "ii_5pct_t_d": 0.002365749176763872,
+      "ii_5pct_signed": 0.009451060564154524,
+      "ii_20pct": 0.008978837925767515,
+      "ii_20pct_t_d": 0.0062322711907631684,
+      "ii_20pct_signed": -0.008978837925767515,
+      "U_m": 0.3978873577297383,
+      "iii": 0.009291502704796934,
+      "iii_signed": 0.009291502704796934,
+      "n_e_at_t_max": 40.98141528217821,
+      "c_tau_at_t_max": 0.012250268019228017,
+      "window_0p01": {
+       "t_min_d": 0.01,
+       "n_times": 139,
+       "max_s_ref_m": 1.2932177780178664,
+       "max_abs_e_m": 0.003696971460550369,
+       "e_at_max_m": 0.003696971460550369,
+       "t_at_max_abs_e_d": 8.82045467145979,
+       "i": 0.0028587385074591,
+       "ii_1pct": 0.006965345604798236,
+       "ii_1pct_t_d": 0.010162813885540916,
+       "ii_1pct_signed": -0.006965345604798236,
+       "ii_5pct": 0.006965345604798236,
+       "ii_5pct_t_d": 0.010162813885540916,
+       "ii_5pct_signed": -0.006965345604798236,
+       "ii_20pct": 0.006965345604798236,
+       "ii_20pct_t_d": 0.010162813885540916,
+       "ii_20pct_signed": -0.006965345604798236,
+       "U_m": 0.3978873577297383,
+       "iii": 0.009291502704796934,
+       "iii_signed": 0.009291502704796934
+      }
+     }
+    ]
+   },
+   "rule": {
+    "nx": 105,
+    "n_steps": 494,
+    "balance_max": 3.9666789665318586e-14,
+    "picard_all": true,
+    "iter_max": 1,
+    "points": [
+     {
+      "r_m": 10.735756250000122,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 3.0606180464415154,
+      "max_abs_e_m": 0.012175380404590541,
+      "e_at_max_m": 0.012175380404590541,
+      "t_at_max_abs_e_d": 9.144318528012324,
+      "i": 0.003978079008828453,
+      "ii_1pct": 0.003978079008867615,
+      "ii_1pct_t_d": 9.144318528012324,
+      "ii_1pct_signed": 0.003978079008867615,
+      "ii_5pct": 0.003978079008867615,
+      "ii_5pct_t_d": 9.144318528012324,
+      "ii_5pct_signed": 0.003978079008867615,
+      "ii_20pct": 0.003978079008867615,
+      "ii_20pct_t_d": 9.144318528012324,
+      "ii_20pct_signed": 0.003978079008867615,
+      "U_m": 0.3978873577297383,
+      "iii": 0.030600068506978217,
+      "iii_signed": 0.030600068506978217,
+      "n_e_at_t_max": 103.55095128966974,
+      "c_tau_at_t_max": 0.0048363123956747245
+     },
+     {
+      "r_m": 29.512661029726587,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 2.258666616653018,
+      "max_abs_e_m": 0.0068600342273548165,
+      "e_at_max_m": 0.0068600342273548165,
+      "t_at_max_abs_e_d": 9.144318528012324,
+      "i": 0.003037205303685007,
+      "ii_1pct": 0.003037205303792794,
+      "ii_1pct_t_d": 9.144318528012324,
+      "ii_1pct_signed": 0.003037205303792794,
+      "ii_5pct": 0.003037205303792794,
+      "ii_5pct_t_d": 9.144318528012324,
+      "ii_5pct_signed": 0.003037205303792794,
+      "ii_20pct": 0.003037205303792794,
+      "ii_20pct_t_d": 9.144318528012324,
+      "ii_20pct_signed": 0.003037205303792794,
+      "U_m": 0.3978873577297383,
+      "iii": 0.01724114650562594,
+      "iii_signed": 0.01724114650562594,
+      "n_e_at_t_max": 103.55095128966974,
+      "c_tau_at_t_max": 0.0048363123956747245
+     },
+     {
+      "r_m": 102.29788335133344,
+      "window_t_min_d": 0.01,
+      "t_min_d": 0.01,
+      "n_times": 394,
+      "max_s_ref_m": 1.2932177780182934,
+      "max_abs_e_m": 0.003696971461098819,
+      "e_at_max_m": 0.003696971461098819,
+      "t_at_max_abs_e_d": 8.625373444271915,
+      "i": 0.002858738507882253,
+      "ii_1pct": 0.0028587385078844814,
+      "ii_1pct_t_d": 8.625373444271915,
+      "ii_1pct_signed": 0.0028587385078844814,
+      "ii_5pct": 0.0028587385078844814,
+      "ii_5pct_t_d": 8.625373444271915,
+      "ii_5pct_signed": 0.0028587385078844814,
+      "ii_20pct": 0.0028587385078844814,
+      "ii_20pct_t_d": 8.625373444271915,
+      "ii_20pct_signed": 0.0028587385078844814,
+      "U_m": 0.3978873577297383,
+      "iii": 0.00929150270617534,
+      "iii_signed": 0.00929150270617534,
+      "n_e_at_t_max": 103.6575352206038,
+      "c_tau_at_t_max": 0.004831331564919772
+     }
+    ]
+   }
+  },
+  "P1b": {
+   "definition": "e_xy = 4/3 (e(rule) - e(rule_fine)) with each error at its own r; e_ct = e(rule) - e_xy; for rule_1pct the same e_xy is subtracted at the output times",
+   "points": [
+    {
+     "aquifer": 1,
+     "r_rule_m": 10.735756250000122,
+     "r_rule_fine_m": 10.722676251371013,
+     "U_m": 0.28134884879909566,
+     "rule_total_max_pct_U": 0.15848520565444849,
+     "rule_total_t_d": 10.0,
+     "rule_total_signed_pct_U": 0.15848520565444849,
+     "e_xy_at_t_max_m": 0.0006048945996256123,
+     "rule_e_ct_max_pct_U": 0.18980621307483872,
+     "rule_e_ct_t_d": 2.892962069321481,
+     "rule_e_ct_signed_pct_U": -0.18980621307483872,
+     "rule_1pct_total_at_marks_max_pct_U": 0.16639261037993922,
+     "rule_1pct_e_ct_max_pct_U": 0.35988089050273,
+     "rule_1pct_e_ct_t_d": 3.0,
+     "rule_1pct_e_ct_signed_pct_U": -0.35988089050273,
+     "rule_e_ct_at_marks_pct_U": [
+      1.030475819715141e-11,
+      9.523612048672042e-05,
+      0.030537052328643996,
+      -0.007500112580225922,
+      -0.14917314546582286,
+      -0.18918790707306715,
+      -0.150092442649266
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      1.8814793204973153e-10,
+      0.00021803718209779003,
+      0.05818110195546765,
+      -0.01372200799445162,
+      -0.2886397505821593,
+      -0.35988089050273,
+      -0.2862956023881731
+     ],
+     "e_xy_at_marks_pct_U": [
+      4.330549801545657e-14,
+      7.202969536472703e-07,
+      0.0019286674885045517,
+      0.03281722023415929,
+      0.12224714020222015,
+      0.2180559820650243,
+      0.3085776483037145
+     ]
+    },
+    {
+     "aquifer": 2,
+     "r_rule_m": 10.735756250000122,
+     "r_rule_fine_m": 10.722676251371013,
+     "U_m": 0.3978873577297383,
+     "rule_total_max_pct_U": 3.0474380957831717,
+     "rule_total_t_d": 10.0,
+     "rule_total_signed_pct_U": 3.0474380957831717,
+     "e_xy_at_t_max_m": 0.011563002694273312,
+     "rule_e_ct_max_pct_U": 0.3073071465180812,
+     "rule_e_ct_t_d": 0.4204417996694455,
+     "rule_e_ct_signed_pct_U": -0.3073071465180812,
+     "rule_1pct_total_at_marks_max_pct_U": 2.9386222244516262,
+     "rule_1pct_e_ct_max_pct_U": 0.5626992975996197,
+     "rule_1pct_e_ct_t_d": 0.3,
+     "rule_1pct_e_ct_signed_pct_U": -0.5626992975996197,
+     "rule_e_ct_at_marks_pct_U": [
+      -0.27524317429318407,
+      -0.25546355716909536,
+      -0.2942301375358458,
+      -0.3042790972160217,
+      -0.2669578094860345,
+      -0.22673197520998045,
+      -0.13637623895908574
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      -0.5186509046579173,
+      -0.47940311728736534,
+      -0.5440327666495058,
+      -0.5626992975996197,
+      -0.5027917664285636,
+      -0.4166379517392033,
+      -0.24519211029063104
+     ],
+     "e_xy_at_marks_pct_U": [
+      2.3012502026577932,
+      2.5051578997316937,
+      2.7005876288390502,
+      2.8607399726680782,
+      3.0087092783416303,
+      3.110070368460209,
+      3.183814334742258
+     ]
+    },
+    {
+     "aquifer": 3,
+     "r_rule_m": 10.735756250000122,
+     "r_rule_fine_m": 10.722676251371013,
+     "U_m": 0.22972037309241336,
+     "rule_total_max_pct_U": 0.04001463419689015,
+     "rule_total_t_d": 0.7908892998701198,
+     "rule_total_signed_pct_U": 0.04001463419689015,
+     "e_xy_at_t_max_m": 0.0003235600418292073,
+     "rule_e_ct_max_pct_U": 0.13243509293248704,
+     "rule_e_ct_t_d": 9.695027202438315,
+     "rule_e_ct_signed_pct_U": -0.13243509293248704,
+     "rule_1pct_total_at_marks_max_pct_U": 0.10751436703747895,
+     "rule_1pct_e_ct_max_pct_U": 0.2505562960393266,
+     "rule_1pct_e_ct_t_d": 10.0,
+     "rule_1pct_e_ct_signed_pct_U": -0.2505562960393266,
+     "rule_e_ct_at_marks_pct_U": [
+      5.0480738731877505e-42,
+      9.78919724655876e-20,
+      6.572796404404299e-07,
+      0.006212945005532108,
+      0.02241211644974117,
+      -0.08586113060989112,
+      -0.1316781917637753
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      5.852636707604138e-35,
+      1.31982606958139e-17,
+      1.8299577848768117e-06,
+      0.011950496925600601,
+      0.04314174110362078,
+      -0.16262287501128259,
+      -0.2505562960393266
+     ],
+     "e_xy_at_marks_pct_U": [
+      2.249623779192868e-44,
+      3.7165697495261073e-22,
+      2.85952147604878e-09,
+      0.00013505587760579972,
+      0.012575094840232965,
+      0.06317334217767583,
+      0.14304192900184767
+     ]
+    },
+    {
+     "aquifer": 1,
+     "r_rule_m": 29.512661029726587,
+     "r_rule_fine_m": 29.476704031756526,
+     "U_m": 0.28134884879909566,
+     "rule_total_max_pct_U": 0.15923806927125184,
+     "rule_total_t_d": 10.0,
+     "rule_total_signed_pct_U": 0.15923806927125184,
+     "e_xy_at_t_max_m": 0.0006068402380966879,
+     "rule_e_ct_max_pct_U": 0.18969450309490174,
+     "rule_e_ct_t_d": 2.892962069321481,
+     "rule_e_ct_signed_pct_U": -0.18969450309490174,
+     "rule_1pct_total_at_marks_max_pct_U": 0.1650976157862313,
+     "rule_1pct_e_ct_max_pct_U": 0.3596758193537432,
+     "rule_1pct_e_ct_t_d": 3.0,
+     "rule_1pct_e_ct_signed_pct_U": -0.3596758193537432,
+     "rule_e_ct_at_marks_pct_U": [
+      5.898564320898432e-12,
+      8.07316160646031e-05,
+      0.030060504252485874,
+      -0.006063510018777937,
+      -0.1488053215653025,
+      -0.1890804034841627,
+      -0.15006995699600698
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      1.1826864519786965e-10,
+      0.00018644908490140442,
+      0.05728022728392376,
+      -0.011005712694424137,
+      -0.28791552823266564,
+      -0.3596758193537432,
+      -0.2862523848259333
+     ],
+     "e_xy_at_marks_pct_U": [
+      9.037971098349209e-15,
+      5.477604569206008e-07,
+      0.0019020231044691138,
+      0.03301434946283764,
+      0.12281791244643434,
+      0.2187497554511646,
+      0.30930802626725884
+     ]
+    },
+    {
+     "aquifer": 2,
+     "r_rule_m": 29.512661029726587,
+     "r_rule_fine_m": 29.476704031756526,
+     "U_m": 0.3978873577297383,
+     "rule_total_max_pct_U": 1.7116540385027512,
+     "rule_total_t_d": 10.0,
+     "rule_total_signed_pct_U": 1.7116540385027512,
+     "e_xy_at_t_max_m": 0.006188948881864201,
+     "rule_e_ct_max_pct_U": 0.28754540109461474,
+     "rule_e_ct_t_d": 0.428475520894222,
+     "rule_e_ct_signed_pct_U": -0.28754540109461474,
+     "rule_1pct_total_at_marks_max_pct_U": 1.6028574321505669,
+     "rule_1pct_e_ct_max_pct_U": 0.5387142235646516,
+     "rule_1pct_e_ct_t_d": 0.3,
+     "rule_1pct_e_ct_signed_pct_U": -0.5387142235646516,
+     "rule_e_ct_at_marks_pct_U": [
+      -0.22021764355730633,
+      -0.22624724208316743,
+      -0.2715219531615601,
+      -0.2838402200739642,
+      -0.24913810431869124,
+      -0.20975659206653985,
+      -0.11983875208413058
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      -0.4240200577986376,
+      -0.4377024257015987,
+      -0.5156188327068437,
+      -0.5387142235646516,
+      -0.48372879206625546,
+      -0.3992417763324732,
+      -0.22863535843631486
+     ],
+     "e_xy_at_marks_pct_U": [
+      0.9398774904420805,
+      1.1480218103175672,
+      1.3458630926557058,
+      1.507317768583656,
+      1.656087606868527,
+      1.7577031749020133,
+      1.8314927905868819
+     ]
+    },
+    {
+     "aquifer": 3,
+     "r_rule_m": 29.512661029726587,
+     "r_rule_fine_m": 29.476704031756526,
+     "U_m": 0.22972037309241336,
+     "rule_total_max_pct_U": 0.040184113405638246,
+     "rule_total_t_d": 0.7908892998701198,
+     "rule_total_signed_pct_U": 0.040184113405638246,
+     "e_xy_at_t_max_m": 0.00032407332935972344,
+     "rule_e_ct_max_pct_U": 0.13241296271226421,
+     "rule_e_ct_t_d": 9.695027202438315,
+     "rule_e_ct_signed_pct_U": -0.13241296271226421,
+     "rule_1pct_total_at_marks_max_pct_U": 0.10725021405246982,
+     "rule_1pct_e_ct_max_pct_U": 0.25051596266027315,
+     "rule_1pct_e_ct_t_d": 10.0,
+     "rule_1pct_e_ct_signed_pct_U": -0.25051596266027315,
+     "rule_e_ct_at_marks_pct_U": [
+      2.116665668902038e-42,
+      6.758076672389735e-20,
+      5.958738503476321e-07,
+      0.0060977677103417425,
+      0.022699550033453197,
+      -0.08559735783123168,
+      -0.13165720865491723
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      3.008463600569545e-35,
+      9.786265158643293e-18,
+      1.6720949085383182e-06,
+      0.01173361871963476,
+      0.043691945548397663,
+      -0.16211811418674268,
+      -0.25051596266027315
+     ],
+     "e_xy_at_marks_pct_U": [
+      1.0654993594025906e-46,
+      1.5596342898825646e-22,
+      2.5009371896999116e-09,
+      0.0001347732646668789,
+      0.012640115404377787,
+      0.06336010059572562,
+      0.14326574860780333
+     ]
+    },
+    {
+     "aquifer": 1,
+     "r_rule_m": 102.29788335133344,
+     "r_rule_fine_m": 102.1732478675658,
+     "U_m": 0.28134884879909566,
+     "rule_total_max_pct_U": 0.16074147376765638,
+     "rule_total_t_d": 10.0,
+     "rule_total_signed_pct_U": 0.16074147376765638,
+     "e_xy_at_t_max_m": 0.0006094729268238952,
+     "rule_e_ct_max_pct_U": 0.18829037677293378,
+     "rule_e_ct_t_d": 2.892962069321481,
+     "rule_e_ct_signed_pct_U": -0.18829037677293378,
+     "rule_1pct_total_at_marks_max_pct_U": 0.15677437324191343,
+     "rule_1pct_e_ct_max_pct_U": 0.3570934020162125,
+     "rule_1pct_e_ct_t_d": 3.0,
+     "rule_1pct_e_ct_signed_pct_U": -0.3570934020162125,
+     "rule_e_ct_at_marks_pct_U": [
+      3.487015950249378e-13,
+      2.9716954985723924e-05,
+      0.02594349581370666,
+      0.004084911592171083,
+      -0.14461532677801905,
+      -0.18772870159142013,
+      -0.14978568090774794
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      1.0819413403328804e-11,
+      7.210942931651234e-05,
+      0.04949566571764068,
+      0.008165651159960952,
+      -0.27969911075767573,
+      -0.3570934020162125,
+      -0.2857045382110404
+     ],
+     "e_xy_at_marks_pct_U": [
+      7.681369055972098e-16,
+      3.615580680564815e-08,
+      0.0013986385467970035,
+      0.03160492850722384,
+      0.12292473751576234,
+      0.21970150280894216,
+      0.3105271546754043
+     ]
+    },
+    {
+     "aquifer": 2,
+     "r_rule_m": 102.29788335133344,
+     "r_rule_fine_m": 102.1732478675658,
+     "U_m": 0.3978873577297383,
+     "rule_total_max_pct_U": 0.9178328623268842,
+     "rule_total_t_d": 10.0,
+     "rule_total_signed_pct_U": 0.9178328623268842,
+     "e_xy_at_t_max_m": 0.0030965520115510494,
+     "rule_e_ct_max_pct_U": 0.26228792745505936,
+     "rule_e_ct_t_d": 0.4988077651363063,
+     "rule_e_ct_signed_pct_U": -0.26228792745505936,
+     "rule_1pct_total_at_marks_max_pct_U": 0.8092802096808823,
+     "rule_1pct_e_ct_max_pct_U": 0.47942978757342014,
+     "rule_1pct_e_ct_t_d": 0.3,
+     "rule_1pct_e_ct_signed_pct_U": -0.47942978757342014,
+     "rule_e_ct_at_marks_pct_U": [
+      -0.0007097729891778062,
+      -0.13639516741297555,
+      -0.22342739331885128,
+      -0.252586445855539,
+      -0.2369885718130634,
+      -0.20513383657932205,
+      -0.11928817772481018
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      0.014164088845538976,
+      -0.2605638642473937,
+      -0.42355953764556115,
+      -0.47942978757342014,
+      -0.4602667435020514,
+      -0.3906478210904528,
+      -0.22784083037081213
+     ],
+     "e_xy_at_marks_pct_U": [
+      0.17691520358938095,
+      0.35669275385153987,
+      0.5486751466997946,
+      0.7098544476443993,
+      0.8604439029597841,
+      0.9630459959237168,
+      1.0371210400516944
+     ]
+    },
+    {
+     "aquifer": 3,
+     "r_rule_m": 102.29788335133344,
+     "r_rule_fine_m": 102.1732478675658,
+     "U_m": 0.22972037309241336,
+     "rule_total_max_pct_U": 0.04086034497043247,
+     "rule_total_t_d": 0.8220834957522755,
+     "rule_total_signed_pct_U": 0.04086034497043247,
+     "e_xy_at_t_max_m": 0.0003253777112716497,
+     "rule_e_ct_max_pct_U": 0.1321328976129571,
+     "rule_e_ct_t_d": 9.695027202438315,
+     "rule_e_ct_signed_pct_U": -0.1321328976129571,
+     "rule_1pct_total_at_marks_max_pct_U": 0.10616844411137306,
+     "rule_1pct_e_ct_max_pct_U": 0.2500048201303953,
+     "rule_1pct_e_ct_t_d": 10.0,
+     "rule_1pct_e_ct_signed_pct_U": -0.2500048201303953,
+     "rule_e_ct_at_marks_pct_U": [
+      3.4500037089397905e-44,
+      9.686506993285245e-21,
+      3.2221205390935806e-07,
+      0.005277464612863993,
+      0.024707428050174084,
+      -0.08310911660772877,
+      -0.13139152848018182
+     ],
+     "rule_1pct_e_ct_at_marks_pct_U": [
+      1.2004279283820631e-36,
+      1.9622750494748945e-18,
+      9.4549049335468e-07,
+      0.010183800423084218,
+      0.04753503910282055,
+      -0.15736295877358636,
+      -0.2500048201303953
+     ],
+     "e_xy_at_marks_pct_U": [
+      1.0319023602999991e-45,
+      -2.2281116069690094e-23,
+      7.147441431989541e-10,
+      0.00011575209259863365,
+      0.012548942369216545,
+      0.06368657136036104,
+      0.14383637601902227
+     ]
+    }
+   ],
+   "max": {
+    "rule": {
+     "value_pct_U": 0.3073071465180812,
+     "where": "aquifer 2, r = 10 m"
+    },
+    "rule_1pct": {
+     "value_pct_U": 0.5626992975996197,
+     "where": "aquifer 2, r = 10 m"
+    },
+    "rule_total": {
+     "value_pct_U": 3.0474380957831717,
+     "where": "aquifer 2, r = 10 m"
+    }
+   },
+   "P1b_rule_passed": true,
+   "P1b_rule_1pct_passed": true
+  },
+  "P1": {
+   "what": "v1 rule, t >= 0.01 d, measure (i), all points",
+   "max_i_pct": 0.37475398659189274,
+   "where": "aquifer 2, r = 10.74 m",
+   "passed": true
+  },
+  "balance_table": [
+   {
+    "run": "t1_old",
+    "balance_max": 4.2230723060020425e-13,
+    "picard_all": true,
+    "iter_max": 1
+   },
+   {
+    "run": "t1_rule",
+    "balance_max": 9.724470050387029e-13,
+    "picard_all": true,
+    "iter_max": 1
+   },
+   {
+    "run": "t1_rule_fine",
+    "balance_max": 1.7766659776249232e-12,
+    "picard_all": true,
+    "iter_max": 1
+   },
+   {
+    "run": "t1_rule_1pct",
+    "balance_max": 7.252505544241457e-13,
+    "picard_all": true,
+    "iter_max": 1
+   },
+   {
+    "run": "theis_old",
+    "balance_max": 3.838823953692178e-13,
+    "picard_all": true,
+    "iter_max": 1
+   },
+   {
+    "run": "theis_rule",
+    "balance_max": 3.298848601140818e-13,
+    "picard_all": true,
+    "iter_max": 1
+   },
+   {
+    "run": "hj_old",
+    "balance_max": 3.527422739597362e-14,
+    "picard_all": true,
+    "iter_max": 1
+   },
+   {
+    "run": "hj_rule",
+    "balance_max": 3.9666789665318586e-14,
+    "picard_all": true,
+    "iter_max": 1
+   }
+  ]
+ }
+}

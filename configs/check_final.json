@@ -1,0 +1,281 @@
+{
+ "name": "check_final",
+ "work_stage": 23,
+ "written_before_work": "2026-12-26, before any number of section 3 was linked and before any figure or clean-copy change; the thresholds L58-L64 are not changed afterwards",
+ "article": {
+  "text": "article/article_text.md",
+  "text_md5": "0003c58f4640d92cb0bc3eaddb0349cd",
+  "previous_text": "article/article_text_old_22.md",
+  "previous_text_md5": "7a0f5e5d4c9fc61306eabcdf95dfc447",
+  "sources_guide": "article/article_sources.md"
+ },
+ "start": {
+  "git_head": "811d6e1",
+  "pytest": "97 passed, 6 failed on the new text: the six failures are all in tests/test_check_numbers.py (self-test of the check stage), whose planted errors name ids and sentences of the previous text (6.4-047, 6.4-048, 'at all wells, and the limit was kept.'); the same test in a temporary copy with the previous text gives 11 passed (a log of the working folder, not in this copy). The self-test of the final-check stage (L58) replaces it for the new text."
+ },
+ "unchanged": [
+  "article/article_text.md",
+  "multiaquifer",
+  "experiments/revision",
+  "results/revision",
+  "experiments/aplus",
+  "experiments/bounds",
+  "experiments/refresh",
+  "experiments/criteria",
+  "experiments/example",
+  "experiments/numbers",
+  "experiments/final",
+  "experiments/closing",
+  "results/aplus",
+  "results/bounds",
+  "results/refresh",
+  "results/criteria",
+  "results/example",
+  "results/numbers",
+  "results/final (except the outputs of part D)",
+  "results/closing",
+  "results/check",
+  "1-masala_lean",
+  "1-masala_github"
+ ],
+ "sha_dirs": [
+  "multiaquifer",
+  "experiments/revision",
+  "experiments/aplus",
+  "experiments/bounds",
+  "experiments/refresh",
+  "experiments/criteria",
+  "experiments/example",
+  "experiments/numbers",
+  "experiments/final",
+  "experiments/closing",
+  "results/for_article",
+  "results/revision",
+  "results/aplus",
+  "results/bounds",
+  "results/refresh",
+  "results/criteria",
+  "results/example",
+  "results/numbers",
+  "results/final",
+  "results/closing",
+  "results/check",
+  "article"
+ ],
+ "sha_exclude": [
+  "results/final/cache/n1_rest",
+  "results/final/d_remaining_points",
+  "results/final/d_remaining_points_repro",
+  "results/final/d_remaining_points.json",
+  "results/final/d_remaining_points_repro.json",
+  "results/final/numbers_catalogue.csv",
+  "results/final/report20.md",
+  "results/final/summary_final.md",
+  "results/final/check_final.md",
+  "results/check/d_counts.md"
+ ],
+ "stop_rules": {
+  "L58": "if L58 fails: STOP (the checker is wrong)",
+  "others": "if any other threshold fails: do not stop, write 'failed' with value and place",
+  "wrong_number": "a number of the text that is wrong is listed; neither the text nor the result is corrected"
+ },
+ "thresholds": {
+  "L58": {
+   "what": "self-test of the checker: the eight planted errors of the check stage (a)-(h), carried to the new text, and the four new ones of section 3.5 (i)-(l)",
+   "required": "all twelve found, each alone and all together; 0 errors on the copy without planted errors"
+  },
+  "L59": {
+   "what": "numbers of the text that are neither a row of the table nor an exception",
+   "required": "0"
+  },
+  "L60": {
+   "what": "rows of kind computed, derived, proved, input, count",
+   "required": "all equal by their own rule; the rows that are not equal are listed"
+  },
+  "L61": {
+   "what": "rows of kind no_source and rows with basis value_only",
+   "required": "0; if not 0, the full list"
+  },
+  "L61a": {
+   "what": "key check (3.8): 60 random new rows read by eye (sentence words against the key name and condition)",
+   "required": "0 wrong keys"
+  },
+  "L61b": {
+   "what": "key check (3.8): in 100 random rows the key is replaced by the key of the neighbouring column or condition (temporary copy)",
+   "required": "the number rejected by the checker is written; every row that passes with the wrong key has its condition written in full words and is read again"
+  },
+  "L62": {
+   "what": "corrected colour check (section 4)",
+   "required": "0 series of the same colour in the 11 figures; the three planted errors of the self-test found; fig05 and fig06 drawn twice give identical PNG files"
+  },
+  "L63": {
+   "what": "traces in the clean copy (section 5)",
+   "required": "0"
+  },
+  "L64": {
+   "what": "clean copy in a new environment after the renaming",
+   "required": "tests pass; the 11 items of the check stage (6.3) equal to relative 1e-9"
+  }
+ },
+ "kinds": {
+  "computed": "from a JSON of the computations",
+  "derived": "from a formula of the article, computed in experiments/check/derived.py or derived_constants.py; the formula number is written",
+  "proved": "a constant of Appendix A or of a theorem, recomputed from the closed expression of its proof in experiments/check/derived_constants.py to high precision; an upper bound must be rounded UP (condition bound=upper), a lower bound down (bound=lower)",
+  "input": "a condition of an experiment compared with a key of configs/*.json (Tables C.3, D.1, D.2, D.4, D.5, parameters of Sections 5.2 and 8)",
+  "source": "a number of a published work; the work and its page, table or equation are written in the condition; columns computed from it are computed or derived",
+  "count": "a number of items counted in a result (or written as a word)",
+  "chosen": "a value chosen by the author, not a result (tol = 1 %, the 1 cm limit, t_min = 10 d, a number taken as an example): only when it is not in a config (then it is input) and when the text itself shows why it was chosen; not compared, listed",
+  "no_source": "a number that should be a result but whose source was NOT found in a JSON, CSV, log or formula; the places searched are written in the condition; it is not used to shorten the work and counts under L61"
+ },
+ "basis": {
+  "condition": "the key is found from the condition, place and meaning of the number; the value is compared afterwards",
+  "value_only": "only the value is equal; counts under L61",
+  "rule": "a key may never be chosen because its value is equal"
+ },
+ "rounding_rules": {
+  "inherited": "round, ceil, floor, atmost, atleast, exact as in configs/check.json",
+  "round_sig": {
+   "when": "only when the word 'about', 'some' or 'nearly' stands right before the number in the text (spaces, $, ~ and \\approx between are allowed)",
+   "words": [
+    "about",
+    "some",
+    "nearly"
+   ],
+   "rule": "the value rounded to the number of significant digits printed equals the printed number AND |value - printed| / |value| <= 0.01",
+   "max_rel_diff": 0.01,
+   "significant_digits": "digits of the printed number without leading zeros; for an integer without a decimal point the trailing zeros are not significant (43 500 has 3, 400 has 1)",
+   "without_word": "a number without these words, even if it ends in zeros (T = 200, 20 000), is checked with round or exact"
+  },
+  "eight_numbers_of_check_stage": "the eight numbers that were not equal by round in the check stage are listed in a separate table: old printed, new printed, value, status"
+ },
+ "exceptions": {
+  "inherited": "the exception types of configs/check.json",
+  "formula": "a DECIMAL number inside a formula (also in an exponent such as e^{-0.455y} or 10^{-3.5}) is not an exception: it is a row of kind proved, derived or input; only integer coefficients, powers, indices and exact fractions such as 1/2, 1/6 stay exceptions",
+  "label_words_added": "labels written with a capital or small first letter after Example, Case, Problem, Run, Test, Arrangement, Panel, Item (already in the check stage: aquifer, aquitard, case, field, row, line, layer, well, column, step, group, arrangement, item, point, block, seed, panel, example, variant) and labels of the form 'case 2 and 2.5' only when the decimal is itself a label",
+  "label_sample": {
+   "n": 30,
+   "seed": 2301,
+   "rule": "30 exceptions of type label drawn with this seed are read by eye; if one of them is a number of a result, the pattern is corrected and everything is run again (new draw with seed + 1)"
+  },
+  "report": "number left of every exception type"
+ },
+ "key_check": {
+  "swap": {
+   "n": 100,
+   "seed": 2302,
+   "rule": "in 100 random rows (temporary copy of the table) the key is replaced by the key of the neighbouring column of the same table or, in prose, of the neighbouring condition (next key of the same JSON object); the rows the checker rejects are counted; the rows that pass with the wrong key get their condition written in full words and are read again one by one"
+  },
+  "eye": {
+   "n": 60,
+   "seed": 2303,
+   "seed_step": 1,
+   "rule": "60 random rows among those added in the final-check stage are read by eye: the words of the sentence against the key name and condition; if one wrong key is found, its section is read again from beginning to end, corrected, and 60 new rows are drawn with seed + 1; every attempt is written"
+  }
+ },
+ "section_order": [
+  "C.3",
+  "D.5",
+  "D.2",
+  "4.1",
+  "4.5",
+  "8",
+  "C.4",
+  "5.1",
+  "4.3",
+  "D.3",
+  "D.4",
+  "D.10",
+  "D.1",
+  "6.4",
+  "rest",
+  "Abstract",
+  "10"
+ ],
+ "self_test": {
+  "file": "tests/test_check_numbers23.py",
+  "planted": {
+   "a": "last digit of one number in the text changed",
+   "b": "printed number in the CSV changed",
+   "c": "key replaced by another existing key",
+   "d": "number added to the text that is not in the table",
+   "e": "two neighbouring cells of an article table swapped",
+   "f": "value in the source JSON changed",
+   "g": "unit changed (cm instead of m)",
+   "h": "condition replaced by that of another row",
+   "i": "decimal coefficient of a formula changed (0.352 -> 0.342)",
+   "j": "config input different in the text (T = 200 -> T = 250)",
+   "k": "round_sig given to an integer written without about/some/nearly",
+   "l": "proved upper bound rounded down"
+  },
+  "on_copies": true
+ },
+ "v1_analysis": {
+  "source": "results/refresh/v1_analytic.json (stored values); only if the sign is not stored, the two computations are rerun with the existing function",
+  "r_m": 10.7,
+  "t_d": [
+   0.01,
+   0.1,
+   1.0,
+   10.0
+  ],
+  "steps": [
+   175,
+   494
+  ],
+  "solutions": [
+   "Theis",
+   "Hantush-Jacob"
+  ],
+  "outputs": "signed total error in m and in % U, the difference of the two step numbers, and the time interval where the error with 494 steps is larger"
+ },
+ "figures": {
+  "checker": "experiments/check/figures_check_colours.py (corrected copy of figures_check.py)",
+  "open_marker": "an open or white marker (markerfacecolor 'none' or white) takes the colour of markeredgecolor",
+  "pairs": "fig05 (a): the reference line *_ref and the code marker *_code of one horizon are one series; horizons are compared with each other; figD1: the line and the open marker of the same tol are one series by the same rule",
+  "same_name_rule": "a series with the same name in two panels of one figure has the same colour and marker",
+  "self_test": "a temporary figure in which two series are given the same colour on purpose, three cases: filled marker, open marker, line; each must be found",
+  "real_repeat": "a real repeated colour is listed, the figure is not changed",
+  "fig07_q7": "question 7 of fig07 ('no', four colours) stays",
+  "redrawn": [
+   "fig05_verification",
+   "fig06_ten_fields"
+  ],
+  "fig06": "'local numbers' and 'refined column' get the same colour and marker in panels (a) and (b); the third series of (b) gets a colour not used for them; panels (c) and (d) keep the same y range of the check stage",
+  "legend": "longer legend lines: handlelength 3.0; a dash-dot line looks dash-dot in the legend",
+  "data_size_axes": "data, size and axes unchanged",
+  "out": "results/figures"
+ },
+ "clean_copy": {
+  "traces_changed_only_in_copy": [
+   "source paths in JSON -> name of the work and place only",
+   "note fields such as closed_decisions removed",
+   "headings with a stage number in code strings -> neutral English text",
+   "trace list and folder paths removed from configs/check*.json and group_reference*.json"
+  ],
+  "not_copied": "the program that searches for traces",
+  "unchanged_in_copy": "numbers, arrays, computation lines; every changed JSON is compared recursively with its original, differences only in those text fields",
+  "names": "the remaining Uzbek file, module, function, argument and variable names become English (one table old -> new); package multiaquifer -> multiaquifer; the table applied backwards gives the same ast as the original; JSON keys of the result files unchanged; Lean file names unchanged (their English meaning is a README table)",
+  "uzbek_words": "searched in code lines, comments, docstrings and JSON text fields (uz figure labels and Lean names excepted): translated; number left written (0 expected)",
+  "added": "new check_final files and the three new figures (fig05, fig06 of the final-check stage, fig07 of the check stage)",
+  "licence": "no licence file"
+ },
+ "d_part": {
+  "waiter": "experiments/check/wait_and_finish_d.py",
+  "poll_s": 300,
+  "resume": "if the D processes have stopped, continue with 'python experiments/final/d_remaining_points.py --resume' (no block computed again)",
+  "priority": "IDLE; may be raised to BELOW_NORMAL when no heavy work is left",
+  "then": "experiments/check/finish_d.py, then the numbers of Section 7 and C.3 about the 600 000 points next to the new counts (old printed, new value, points that break the limit: 0 expected, else listed in full)"
+ },
+ "outputs": {
+  "dir": "results/check_final",
+  "fig_dir": "results/figures",
+  "log_dir": "results/log"
+ },
+ "commits": [
+  "23 config",
+  "23 numbers: <sections> (internal, one per group of sections)",
+  "23 numbers, clean code",
+  "20 part D / 22 counts of D (by finish_d.py)",
+  "final commit after the reports"
+ ]
+}

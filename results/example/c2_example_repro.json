@@ -1,0 +1,5239 @@
+{
+ "script": "experiments/example/c2_example.py",
+ "name": "c2_example",
+ "config_file": "configs/example.json",
+ "config_sha256": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+ "config": {
+  "name": "example",
+  "work_stage": "example: rules on an unconfined aquifer and on a synthetic 2D example that is not homogeneous in plan (B, C), thick-aquitard example at published S'_s (D)",
+  "written_before_computation": "2026-12-26; written and committed ('18 config') before any computation of the example stage; not changed afterwards (SHA-256 in the reports)",
+  "stop_rules": {
+   "stop": "L1 or L7 not passed (error in a proof or in the code); test of section 1.7 (well-cell parameters of seed 4) not passed",
+   "L0": "not passed -> 'the test is not hard enough' for that part",
+   "other": "not passed -> written as 'failed' with value, place and time, no stop",
+   "blind": "not passed on the blind set -> 'failed'"
+  },
+  "rule_constants": {
+   "source": "configs/bounds.json: b5.part2.C_values.computed (C of M = ceil(sqrt(C t_c/(tol t_min)))), b5.part3.delta1 (2.48), b5.part3.rho (2.62); read by experiments/criteria/criteria_common.rule_constants(), never typed by hand",
+   "note": "0.0613 is proved/computed for a domain infinite in plan; here the outer boundaries are 30 km away and the constant is tested there",
+   "C2_C3_D_rule_of_recomputation_stage": "D1 and D3 take the layer counts of the recomputation stage (configs/refresh.json general.C_rule = 1/(6e) and settings_2d, through experiments/refresh/common.rule_M)"
+  },
+  "example": {
+   "kind": "synthetic, not homogeneous in plan (the reports do not call it 'realistic'); three aquifers, two aquitards; units m, d",
+   "grid": {
+    "inner_x_m": 12000.0,
+    "inner_y_m": 8000.0,
+    "d_m": 250.0,
+    "outer_growth": 1.4,
+    "outer_rule": "outside the inner domain cells grow by 1.4 per step (first outer cell 350 m) until the outer cells of one side exceed 30 km in total",
+    "expected_cells": [
+     70,
+     54
+    ],
+    "origin": "corner of the inner domain (x, y >= 0 inside it)",
+    "outer_boundaries": "closed"
+   },
+   "fields": {
+    "count": 7,
+    "rng": "numpy.random.default_rng(100*seed + i), i = 1..7, then in this order u = r.random(400); a = r.uniform(0, 2 pi, 400); phi = r.uniform(0, 2 pi, 400)",
+    "k": "min(sqrt(1/(1-u)^2 - 1)/ell_i, 2 pi/300)",
+    "f": "sqrt(2/400) sum cos(k (x cos a + y sin a) + phi), clipped to [-2.5, 2.5], evaluated at cell centres",
+    "ell_m": [
+     1200.0,
+     1500.0,
+     1500.0,
+     2500.0,
+     2500.0,
+     1200.0,
+     1200.0
+    ]
+   },
+   "parameters": {
+    "K1": "6 exp(0.8 f1) m/d",
+    "T2": "250 exp(0.7 f2) m2/d",
+    "T3": "450 exp(0.6 f3) m2/d",
+    "b1_prime": "12 + 4 f4, clipped to [4, 25] m",
+    "b2_prime": "18 + 5 f5, clipped to [6, 32] m",
+    "K1_prime": "1.5e-4 exp(1.2 f6) m/d",
+    "K2_prime": "6e-5 exp(1.2 f7) m/d",
+    "Ss_prime_1_m": [
+     0.0002,
+     0.0002
+    ],
+    "Sy": 0.1,
+    "S2": 0.0003,
+    "S3": 0.0004
+   },
+   "aquifer1": {
+    "unconfined": true,
+    "bottom_z_m": 0.0,
+    "initial_head_m": 20.0,
+    "ground_z_m": 21.5,
+    "E0_m_d": 0.003,
+    "Delta_m": 3.0,
+    "nE": 1.0,
+    "W": "E0 (1 - 1.5/3) = 0.0015 m/d: initial state in equilibrium",
+    "W_m_d": 0.0015
+   },
+   "initial_head_all_m": 20.0,
+   "wells": {
+    "aquifer": 2,
+    "Q_m3_d": 2500.0,
+    "xy_m": [
+     [
+      2375.0,
+      2125.0
+     ],
+     [
+      5125.0,
+      5625.0
+     ],
+     [
+      8375.0,
+      2625.0
+     ],
+     [
+      9875.0,
+      6125.0
+     ]
+    ]
+   },
+   "points_xy_m": [
+    [
+     2375.0,
+     2125.0
+    ],
+    [
+     5125.0,
+     5625.0
+    ],
+    [
+     8375.0,
+     2625.0
+    ],
+    [
+     9875.0,
+     6125.0
+    ],
+    [
+     3875.0,
+     3875.0
+    ],
+    [
+     7125.0,
+     4375.0
+    ]
+   ],
+   "points_note": "points 1-4 are the wells; all are cell centres",
+   "seeds": {
+    "main": 4,
+    "trial": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "blind": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "C2_short_blind": 11
+   },
+   "t_min_d": 10.0,
+   "t_end_d": 365.0,
+   "expected_tc": {
+    "inner_tc1_d": [
+     3,
+     12962
+    ],
+    "inner_tc1_median_d": 307,
+    "inner_tc2_d": [
+     17,
+     30978
+    ],
+    "inner_tc2_median_d": 758,
+    "grid_max_d": [
+     12962,
+     62282
+    ],
+    "Kprime_ratio_seed4": 403,
+    "Kprime_ratio_seeds_1_10_at_least": 290
+   },
+   "eps_and_tc_rule": "eps and 'the rule with the largest t_c' are taken over the whole grid",
+   "linear_variant": {
+    "T1": "20 K1, constant (aquifer 1 confined, b = 20 m)",
+    "evaporation": "(E0/Delta) s1, i.e. Averyanov with nE = 1 inside 0 < depth < Delta (initial depth 1.5 m); the reports say that the linear variant is exactly linear only while 0 < depth < 3 m, checked after every run",
+    "rest": "as the example"
+   }
+  },
+  "units": {
+   "T_m_m2_d": [
+    120.0,
+    250.0,
+    450.0
+   ],
+   "T_m_note": "medians of the field distributions, fixed before the results",
+   "U_m": "U_i^m = Q/(4 pi sqrt(T_i^m T_2^m)) [Q = 2500: 1.149, 0.796, 0.593 m]; a scale, not a bound",
+   "U_w": "U_2^w = Q/(4 pi T_2^w), U_i^w = Q/(4 pi sqrt(T_i^m T_2^w)) for i = 1, 3; T_2^w: T2 in the well cell",
+   "U_w_multi_well_decided_before_results": "C2, C3, C4 (four wells together): T_2^w of the well nearest to the place of the error",
+   "every_error": "kept in % U^m, in % U^w and in cm; the errors of neglected storage, of M and of the time step are given at the same points and times and in the same units",
+   "C2b_U": "U_i^m = 2500/(4 pi sqrt(T_i^m T_1^m)), T_1^m = 120 [1.658, 1.149, 0.856 m]; second column Q_k/(4 pi T_1^w) per well"
+  },
+  "columns": {
+   "none": "storage neglected (Laplace: Y11 = Y12 = 1 in units K'/b'; time marching: Solver mode M = 0)",
+   "uniform": "M equal cells",
+   "local": "M(x) = ceil(b' sqrt(C S'_s/(K' tol t_min))) in every plan cell, equal cells inside the column (C = 0.0613)",
+   "graded": "same fractions in every plan cell; rule of the bounds stage, b5 part 3: delta1 = 2.48 sqrt(tol) sqrt(K' t_min/S'_s), growth rho = exp(2.62 sqrt(tol)), from both faces, m = smallest with delta1 (rho^m - 1)/(rho - 1) >= b'/2, M = 2m, cells delta1 rho^(i-1) scaled to b'; computed with the smallest delta1/b' over the plan, separately for each aquitard [seed 4, tol 1 %: 24 and 30 cells]",
+   "reference_fine": "graded with delta1/2.5 and growth exp(2.62 sqrt(tol)/2.5) (2.5 times finer)",
+   "uniform_M_C1": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    14,
+    20,
+    30
+   ],
+   "uniform_M_C1_blind": [
+    1,
+    10,
+    20,
+    30
+   ],
+   "uniform_M_C2": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    40
+   ],
+   "tol_local_graded": 0.01
+  },
+  "steps": {
+   "rule": "steps(t_min, t_end, n0, f, marks) of experiments/refresh/common.py, without tau_max: n0 equal steps up to t_min, then every step grows by f; output times hit exactly (remainder <= h: remainder; h(1+f) > remainder: half of it; after an output time the unshortened h, then growth again)",
+   "mf_steps": "first step t_end (f - 1)/(f^n - 1), then growth f; output times are extra nodes that split a step [365 d, n = 20, f = 1.2: 1.955 d; C1: 23, C2: 26 steps]",
+   "mf_steps_n_f": [
+    20,
+    1.2
+   ],
+   "pairs_n0_f": {
+    "0.005": [
+     101,
+     1.02
+    ],
+    "0.01": [
+     51,
+     1.04
+    ],
+    "0.02": [
+     26,
+     1.08
+    ],
+    "0.05": [
+     11,
+     1.2
+    ]
+   },
+   "rule_1_1": "graded 1 % and (51; 1.04)",
+   "rule_1_05": "graded 1 % and (101; 1.02), for media not homogeneous in plan",
+   "n_e_check": "n_e = t^2/sum tau^2 >= 1/(2 tol) + 1/6 at every output time, written for every sequence",
+   "daily": "1 d steps",
+   "reference": [
+    400,
+    1.005
+   ],
+   "reference_2": [
+    200,
+    1.01
+   ]
+  },
+  "graded_solver": {
+   "file": "experiments/example/graded_solver.py",
+   "class": "GradedSolver(model, frac), subclass of multiaquifer.Solver",
+   "rewritten": [
+    "(i) aquitard system with delta_m = frac_m b', face conductance 2K'/delta_1 and 2K'/delta_M, between cells 2K'/(delta_m + delta_m+1), storage S'_s delta_m/tau, thomas_solve imported",
+    "(ii) initial linear profile at the cell centres",
+    "(iii) water from every aquitard sum S'_s delta_m A (u^n - u^n+1) collected separately and put into the budget"
+   ],
+   "picard_tol_m": 1e-08,
+   "picard_maxit": 50
+  },
+  "exact_linear": {
+   "equation": "[L_T + A(p S_i) + A(E0/Delta) delta_i1 + A(K'/b') Y] s_bar = q/p",
+   "L_T": "horizontal operator of multiaquifer (harmonic mean), Solver._operator with zero aquitard terms",
+   "Y": "2 x 2 matrix of every aquitard column: exact (core.exact_port) or of the cells (core.cell_uniform, core.stack_cells 'cell')",
+   "solver": "complex scipy.sparse.linalg.splu, one LU per p, all sources in one right-hand-side matrix",
+   "talbot_nodes": 16,
+   "check_nodes": 20,
+   "check_tolerance_m": 1e-09,
+   "check_rule": "seed 4, exact column and graded column, t = 10 and 365 d, all 18 sources, all cells",
+   "sources": "3 aquifers x 6 points = 18 unit sources (Q = 1 m3/d, results scaled by Q)"
+  },
+  "tests": {
+   "file": "tests/test_example.py",
+   "items": [
+    "GradedSolver against Solver with equal fractions (M = 10): <= 1e-12 m",
+    "budget of every step: relative <= 1e-9",
+    "seed 4, first well cell: K1, T2, T3, b'1, b'2, K'1, K'2 = 12.240, 235.24, 1020.9, 19.282, 10.686, 4.342e-5, 1.190e-4 within relative 1e-3 (if not: stop, section 7 cannot be compared)"
+   ],
+   "well_cell_values": [
+    12.24,
+    235.24,
+    1020.9,
+    19.282,
+    10.686,
+    4.342e-05,
+    0.000119
+   ]
+  },
+  "thresholds": {
+   "L0": {
+    "what": "is the test hard enough",
+    "B2_water_table_drop_min_fraction": 0.4,
+    "B3_water_table_drop_min_fraction": 0.6,
+    "initial_thickness_m": 20.0,
+    "B4_evaporation_stopped_area_km2_gt": 0.0,
+    "C_Kprime_ratio_min_each_seed": 100.0,
+    "C2b_well_cells_thickness_drop_ge_40pct_at_365d_min": 2,
+    "C2b_dry_cells_max": 0
+   },
+   "L1": {
+    "what": "C1 T1 and T2 (both proved)",
+    "threshold": "violations 0",
+    "rounding": "a violation is |e|/sqrt(s_ff s_gg) - bound > 1e-7"
+   },
+   "L2": {
+    "what": "B: four cases, three aquifers, all cells, t >= 1 d",
+    "rule_05_05_pct_U": 1.0,
+    "rule_1_1_pct_U": 2.0,
+    "U": "initial T (T1 = 20 K1)"
+   },
+   "L3": {
+    "what": "C1 blind set: local and graded, tol 1 %, only the column error; 10 fields, every well separately, three aquifers, all cells, t >= 10 d",
+    "pct_Um": 1.0,
+    "cm": [
+     1.15,
+     0.8,
+     0.59
+    ]
+   },
+   "L4": {
+    "what": "C1 blind set: rules '1 + 1 %' and '1 + 0.5 %', each (a) total error, (b) max|column error| + max|time error|",
+    "pct_Um": 2.0,
+    "cm": [
+     2.3,
+     1.59,
+     1.19
+    ]
+   },
+   "L5": {
+    "what": "C2 (seed 4) and C2 short (blind seed 11): '1 + 1 %' and '1 + 0.5 %', t >= 10 d; C2b: only (a), U^m with T of aquifer 1",
+    "a_pct_Um_all_cells": 2.0,
+    "a_cm_C2": [
+     2.3,
+     1.59,
+     1.19
+    ],
+    "a_cm_C2b": [
+     3.32,
+     2.3,
+     1.71
+    ],
+    "a_C2b_also_with_C2_threshold": true,
+    "b": "day on which the aquifer-3 drawdown reaches 2 cm (linear in ln t between steps) at the six points differs by <= 0.3 d; points reaching 2 cm in the reference before 10 d or after 365 d are not counted (their number is written)",
+    "b_days": 0.3,
+    "b_level_m": 0.02,
+    "c": "difference of the water taken from the aquitards <= 0.5 % of the total volume pumped, at 10, 30 and 365 d",
+    "c_pct": 0.5
+   },
+   "L6": {
+    "what": "C2: difference of the two references",
+    "cm": 0.2
+   },
+   "L7": {
+    "what": "C3: MODFLOW 6 against GradedSolver, same columns and steps, three aquifers, all cells, all output times",
+    "mm": 1.0
+   },
+   "L8": {
+    "what": "C4: count restarted after every change of rate, outputs from 10 d after every change",
+    "threshold": "L5 (a)"
+   },
+   "L9": {
+    "what": "C5: plan grid 83.3 m",
+    "threshold": "L3"
+   },
+   "L10": {
+    "what": "C1 blind set: only the time error, graded 1 % column: (a) (51; 1.04); (b) (101; 1.02)",
+    "pct_Um": 1.0,
+    "note": "(a) is expected not to pass and is written as 'failed': in a medium not homogeneous in plan 1 % is not proved for (51; 1.04) (only T2) and failed in five fields of seeds 1-10 in the other code's trial; the doubled rule (101; 1.02) was chosen before the blind run and is tested by (b)"
+   },
+   "L11": {
+    "what": "D1, D3: rule05 against rule1, t >= 1 d: (a) 1 cm times; (b) model difference and shares (P8 (b), (d) of the recomputation stage)",
+    "a_pct": 1.5,
+    "b_pp": 0.5
+   },
+   "L12": {
+    "what": "D2, D3: rule05 against the kernel solution, four values of S'_s, t >= 1 d: (a) 1 cm times; (b) model difference, share at 1 d and annual share",
+    "a_pct": 0.5,
+    "b_pp": 0.5,
+    "control": "kernel with S'_s 10 % larger (1.1e-4 against the rule05 of 1e-4) must NOT pass (b)"
+   },
+   "controls_seed4": {
+    "what": "the threshold must separate: M = 1, M = 10, daily step, 20 steps (f = 1.2) and the seasonal regime without restarted count must NOT pass L5 (a)",
+    "if_passed": "written as 'threshold does not separate'"
+   },
+   "time_error_statement": "In a medium not homogeneous in plan 1 % is not proved for (51; 1.04) (only T2) and failed in five fields of seeds 1-10; L10 (a) is expected to fail and is written as 'failed': this rule keeps the order in such a medium, not 1 %. The error is proportional to 1/n_e, therefore the rule with doubled step count (101; 1.02) was chosen before the blind run and is tested with L10 (b). Column and time errors are often of opposite sign and the total error can be smaller than both; therefore L4 (b) exists and every error is written with its sign."
+  },
+  "deliberate_errors": {
+   "T1_constant_tenfold_small": "C1 T1 with 0.066 and 0.035 instead of 0.66 and 0.35 must be violated (seed 4, graded and local columns)",
+   "T2_rho_tenfold_small": "C1 T2 with rho_tau/10 must be violated (seed 4, (51; 1.04))",
+   "budget_without_aquitard_water": "GradedSolver budget with the aquitard water left out must exceed the 1e-9 relative budget threshold (seed 4, C2 '1 + 1 %', first 10 steps)",
+   "exact_with_wrong_Y": "the exact solution with Y of the 'none' column must differ from the exact column by more than 1 % U^m (seed 4) (the comparison can see a wrong column)"
+  },
+  "B": {
+   "file": "experiments/example/b1_water_table.py",
+   "grid": {
+    "quarter_plane": true,
+    "well_cell_m": 5.0,
+    "corner_cell_m": [
+     2.5,
+     2.5
+    ],
+    "well_rate_factor": 0.25,
+    "growth": 1.3,
+    "extent_m": 20000.0,
+    "expected_cells": [
+     28,
+     28
+    ],
+    "boundaries": "closed (two symmetry planes and the far sides)"
+   },
+   "aquifer1": "unconfined as example.aquifer1 (20 m, ground 21.5 m, E0, Delta, W)",
+   "K1": 8.0,
+   "Sy": 0.1,
+   "T2": 240.0,
+   "T3": 500.0,
+   "S2": 0.0003,
+   "S3": 0.0004,
+   "Kprime": [
+    0.0002,
+    0.0001
+   ],
+   "bprime_m": [
+    10.0,
+    15.0
+   ],
+   "Ss_prime": [
+    0.0002,
+    0.0003
+   ],
+   "t_min_d": 1.0,
+   "output_times_d": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    365
+   ],
+   "cases": {
+    "B1": {
+     "aquifer": 2,
+     "Q": 3000.0
+    },
+    "B2": {
+     "aquifer": 1,
+     "Q": 1200.0
+    },
+    "B3": {
+     "aquifer": 1,
+     "Q": 1550.0,
+     "note": "water table falls strongly"
+    },
+    "B4": {
+     "aquifer": 2,
+     "Q": 9000.0,
+     "Kprime1": 0.005,
+     "Ss_prime1": 0.001,
+     "Sy": 0.05,
+     "note": "water table falls below the evaporation depth"
+    }
+   },
+   "reference": "graded column of the tol 0.5 % rule made 2.5 times finer (delta1/2.5, growth exp(2.62 sqrt(tol)/2.5)), steps (400; 1.005); B3 second reference (200; 1.01), difference written",
+   "variants": {
+    "rule_05_05": "graded 0.5 % and (101; 1.02)",
+    "rule_1_1": "graded 1 % and (51; 1.04)",
+    "column_only_decided_before_results": "graded 0.5 % column with the reference steps",
+    "steps_only_decided_before_results": "(101; 1.02) with the reference column",
+    "M10": "M = 10 with (5; 1.2)",
+    "M1": "M = 1 with (5; 1.2)"
+   },
+   "error": "largest |error| over all cells and output times t >= 1 d in % U, U_i = Q/(4 pi sqrt(T_i T_j)) with the initial T (T1 = 20 K1), j: pumped aquifer; time of the largest",
+   "table": "smallest saturated thickness of the water table, area where evaporation stopped (depth >= Delta), largest |error| in three aquifers (% U) and its time"
+  },
+  "C1": {
+   "file": "experiments/example/c1_ten_fields.py",
+   "variant": "linear",
+   "output_times_d": [
+    10,
+    20,
+    60,
+    365
+   ],
+   "wells": "every well separately (Q = 2500)",
+   "order": "seeds 1-10 (trial), compare with section 7; if a trial value differs by more than 5 %, find the reason BEFORE the blind set; commit '18 trial set'; then seeds 11-20 (blind) and C2 seed 11; afterwards neither code nor threshold changes (if one does, the reason is written in the report)",
+   "blind_variants": "none, M = 1, 10, 20, 30, local, graded and the time variants",
+   "columns_trial": [
+    "none",
+    "uniform 1, 2, 3, 5, 7, 10, 14, 20, 30",
+    "local 1 %",
+    "graded 1 %"
+   ],
+   "per_field": "error (three forms), place and time; uniform M needed for 1 % U^m (linear interpolation in ln error and ln M, error = largest over the three aquifers of error/U_i^m); mean and largest M of local (inner domain and whole grid); graded cell counts; M of the uniform rule with the largest t_c",
+   "column_error": "s_column(exact in t) - s_exact (exact in z and t), largest |.| over all cells, three aquifers, t in output times (t >= 10 d)",
+   "time": {
+    "columns": "graded 1 %",
+    "steps": [
+     "(51; 1.04)",
+     "(101; 1.02)",
+     "mf_steps 20, f = 1.2 over the whole period"
+    ],
+    "time_error": "stepped (GradedSolver, linear variant) minus the exact-in-time solution of the same column",
+    "total_error": "stepped minus exact",
+    "sign": "all with sign"
+   },
+   "T3": "leading term of the time error 1/2 (sum over steps up to t of tau_j^2) d2s/dt2, d2s/dt2 = L^-1{p^2 s_bar} of the same column; in the well cells at 10 and 20 d: error/leading term and kappa = max t^2 |d2s/dt2|/U^m",
+   "T1": "|s_M - s| <= [0.66 eps/t + 0.35 (eps/t)^2] sqrt(s_ff s_gg) for all pairs of the 18 sources, eps = largest delta^2 S'_s/K' over all cells and the column; error/bound for every column; for none and M = 1-3 also error/sqrt(s_ff s_gg)",
+   "T2": "time error <= rho_tau sqrt(s_ff s_gg) for the pairs of the four wells, rho_tau = sup_lambda [prod(1 + lambda tau_j)^-1 - exp(-lambda t)]/(1 - exp(-lambda t)) (log grid of lambda t in [1e-6, 1e6], 2001 nodes, largest node refined by golden section)",
+   "s_ff": "drawdown of the source in its own cell at the same time (T1: exact solution; T2: exact-in-time solution of the same column)"
+  },
+  "C2": {
+   "file": "experiments/example/c2_example.py",
+   "seed": 4,
+   "wells": "four wells together",
+   "output_times_d": [
+    10,
+    20,
+    30,
+    60,
+    100,
+    200,
+    365
+   ],
+   "note": "the water table changes little here [up to 0.20 m at 365 d]; strong changes are tested in part B; the reports say both",
+   "reference_1": "column 2.5 times finer than the tol 1 % rule [60 and 74 cells], steps (400; 1.005)",
+   "reference_2": "same column, (200; 1.01)",
+   "comparison_reference": "variants are compared with reference 1 (section 7 values were obtained with (200; 1.01))",
+   "column_only": [
+    "none",
+    "M = 1, 2, 3, 5, 10, 20, 40"
+   ],
+   "rules": [
+    "0.5 + 0.5",
+    "1 + 0.5",
+    "1 + 1",
+    "2 + 2",
+    "5 + 5"
+   ],
+   "rules_note": "rule 'a + b': graded column of tol a % and steps of tol b %",
+   "steps_only": [
+    "daily",
+    "mf_steps 20, f = 1.2"
+   ],
+   "both_coarse": "M = 1 with mf_steps 20",
+   "table": "largest error in three aquifers (cm, % U^m, % U^w); day of 2 cm drawdown in aquifer 3 at the six points (difference); difference of the aquitard water (% of the total pumped volume) at 10, 30, 365 d; area with aquifer-3 drawdown >= 5 cm at 60 d; numbers of cells and steps; computing time is not written",
+   "reference_table": "largest drawdown of every aquifer and the share of the aquitard water",
+   "short_blind": {
+    "seed": 11,
+    "reference": "(200; 1.01)",
+    "variants": [
+     "1 + 1",
+     "1 + 0.5",
+     "M = 1",
+     "M = 10",
+     "mf_steps 20"
+    ]
+   }
+  },
+  "C2b": {
+   "file": "experiments/example/c2b_water_table_wells.py",
+   "seed": 4,
+   "wells_aquifer": 1,
+   "Q_m3_d": [
+    2500.0,
+    2200.0,
+    1600.0,
+    1400.0
+   ],
+   "Q_note": "chosen in advance from T1 = 245, 110, 72, 57 m2/d",
+   "reference": "(200; 1.01), column of C2",
+   "variants": [
+    "1 + 1",
+    "1 + 0.5",
+    "M = 1",
+    "mf_steps 20"
+   ],
+   "table": "thickness in the well cells at 10, 60, 365 d; largest error in three aquifers (sign, place, time); area where evaporation stopped",
+   "dry_rule": "if a cell dries in the reference: stop and write, rate not changed; if only in a coarse variant: written as a result"
+  },
+  "C3": {
+   "file": "experiments/example/c3_modflow.py",
+   "mf6": "path of experiments/t3_modflow.py: the mf6 executable on PATH (.venv/Scripts/mf6.exe)",
+   "columns_steps": "as the '1 + 1 %' rule of C2; second run with M = 1",
+   "layers": "every aquitard cell one layer (thickness frac b', K33 = K', horizontal K = 1e-12, SS = S'_s); aquifers K33 = 1e6; layer 1 icelltype = 1, iconvert = 1, sy = S_y, ss = 0, top 21.5 m, bottom 0; aquifers 2 and 3 thickness 20 and 25 m, K = T/b, SS = S/b",
+   "packages": "RCH = W; EVT: surface 21.5 m, rate E0, depth 3 m; WEL; every step its own period (nstp = 1); no Newton, outer_dvclose 1e-8, inner_dvclose 1e-10",
+   "timing": "first 5 steps timed",
+   "comparison": "three aquifers, all cells, all output times",
+   "rule": "if L7 fails, find the reason; the tolerance is not loosened"
+  },
+  "C4": {
+   "file": "experiments/example/c4_seasonal.py",
+   "pumping_d": 180.0,
+   "stopped_d": 185.0,
+   "outputs_after_each_change_d": [
+    10,
+    20,
+    30,
+    60,
+    120
+   ],
+   "plus": "end of each period",
+   "reference": "column of the C2 reference, (200; 1.01) restarted in every period",
+   "variants": [
+    "1 + 1 % rule, count restarted",
+    "same rule, count NOT restarted (steps keep growing over 0-365 d)",
+    "M = 1 with the fine steps",
+    "fine column and 20 steps (f = 1.2) in every period"
+   ]
+  },
+  "C5": {
+   "file": "experiments/example/c5_plan_grid.py",
+   "variant": "linear",
+   "seed": 4,
+   "inner_d_m": 83.33333333333333,
+   "outer_rule_decided_before_results": "same expansion rule (growth 1.4 from the inner cell) until > 30 km per side; fields at the new cell centres; wells stay at cell centres",
+   "output_times_d": [
+    10,
+    60
+   ],
+   "talbot_nodes_decided_before_results": 12,
+   "talbot_check": "one time (10 d) against 16 nodes, exact column",
+   "columns": [
+    "exact",
+    "M = 1",
+    "M = 10",
+    "M = 20",
+    "local",
+    "graded"
+   ],
+   "question": "does the column error depend on the plan grid",
+   "compare": "same quantities on the 250 m grid at the same two times"
+  },
+  "D": {
+   "D1": {
+    "file": "experiments/example/d1_thick_storage.py",
+    "base": "experiments/refresh/e1_thick.py example itself (functions called), only S'_s of both aquitards changed",
+    "Ss_prime_values": [
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "why": "Zhuang et al. 2024 (10.1016/j.jhydrol.2024.132066): geometric mean of S_s at 0-50 m depth 9.89e-5 1/m (all methods), field tests only 4.47e-5 (45 values); elastic compression 1.61e-5 (36 values, all depths). 4e-4 is 9 times the field mean and 1.6 times the inelastic-compression mean (2.45e-4, 41 values, all depths); laboratory mean 6.63e-4 (16 values, 0-50 m, table 2; the paper text says 3e-4). K from field tests 1.09e-9 m/s (0-50 m, 151 values); K' of the example (1.2e-9 and 5.8e-10 m/s) is close to it.",
+    "grid": "80 x 40, steps as in the recomputation stage (setting_steps rule1, rule05)",
+    "M_rule": "rule of the recomputation stage at the largest t_c of each aquitard [t_c 225; 1600, 112.5; 800 and 36; 256 d]",
+    "expected_M": {
+     "rule1": [
+      [
+       38,
+       100
+      ],
+      [
+       27,
+       71
+      ],
+      [
+       15,
+       40
+      ]
+     ],
+     "rule05": [
+      [
+       53,
+       141
+      ],
+      [
+       38,
+       100
+      ],
+      [
+       22,
+       57
+      ]
+     ]
+    },
+    "from_recomputation_stage": "the 4e-4 row and 'none' (independent of S'_s) from results/refresh/e1_thick.json (results.pairs.rule05, results.runs.rule05_none), with file and key",
+    "control": "this script with S'_s = 4e-4, rule1 reproduces the drawdown of the recomputation stage at the five points (difference <= 1e-9 m)",
+    "table": "for four S'_s: 1 cm time at five points (d) and its ratio to 'none'; largest model difference in aquifer 2 at t >= 1 d with its TIME, at mid and well_762 ('value in the pumped 25 m cell'); share of the aquitards in the well water at 1 d (rate of the step ending at 1 d) and 0-1, 0-365 d (cumulative). Every number from rule05, with u_ct and the relative u_xy of the recomputation stage (found at S'_s = 4e-4, written so)",
+    "P8_e": "not a threshold here: with smaller S'_s the largest difference at mid moves before 1 d [5e-5: 0.99, 1.6e-5: 0.92 d]; the table also gives the largest at 0.5-1 d of rule05",
+    "report_rule": "4e-4 is not called 'wrong' and 1e-4 not 'true': only sensitivity to S'_s; ratios for 1 cm and this domain"
+   },
+   "D2": {
+    "file": "experiments/example/d2_kernel.py",
+    "imports": "nothing from multiaquifer; fields rewritten from the formulas of t5 (and the scaling of t6/t12)",
+    "steady": "steady state H0 without wells (flow through the aquitards K'/b'), Newton, residual <= 1e-9 m3/d",
+    "linearisation": "exact linearisation around H0: full derivative of the face flux (harmonic mean of T1 = K1 h1 differentiated with respect to both heads, so the term with the slope of H0 is present) and derivative of evaporation",
+    "kernel": "kappa = sqrt(p S'_s/K'); diagonal K' kappa coth(kappa b'), opposite aquifer -K' kappa/sinh(kappa b'), 'none' +-K'/b'; aquifer term p S_k; well Q/p; fixed-head cells drawdown 0; aquitard water sum A K' kappa tanh(kappa b'/2) (s_top + s_bot), cumulative with 1/p",
+    "inversion": "Talbot of experiments/bounds/core.py (columns.talbot_fixed), 24 nodes; check at one time (1 d) with 28 nodes: relative difference in aquifer 2 <= 1e-6",
+    "times": "0.5-1.5 d every 0.1 d, then 40 times log-uniform up to 365 d, plus 2, 5, 10, 30, 365 d; between them cubic spline in ln t",
+    "Ss_values": [
+     0.0004,
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "control_Ss": 0.00011,
+    "table": "difference of rule1 and rule05 from this solution, with u_ct; ratio of the two settings' errors [about 2]; one core about 20 min",
+    "blind_spots": "second-order terms of the aquifer-1 drawdown [365 d at window 0.09 cm of 9.9 cm] and the plan grid (same grid); written in the report"
+   },
+   "D3": {
+    "file": "experiments/example/d3_wide_storage.py",
+    "base": "experiments/refresh/e2_domains.py functions, domain B 10 km",
+    "Ss_prime_values": [
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "settings": [
+     "rule1",
+     "rule05"
+    ],
+    "M": "as D1",
+    "from_recomputation_stage": "4e-4 and 'none' from results/refresh/e2_domains.json results.B10_full.rule05 and results.runs.B10_rule05(_none) (not results.tables.B10, that is rule1); a number not stored is computed in this script",
+    "spin_up": "e2_domains.spinup called with its output folder moved to results/example/d3_spinup (the folder of the recomputation stage is not written); compared with results/refresh/e2_spinup/B10_n1.npz",
+    "redraw": "if wide_drawdown_sources and threshold_delay of the recomputation stage were drawn from rule1, redrawn from rule05 into results/example/fig",
+    "control": "S'_s = 4e-4, rule1 reproduces the drawdown of the recomputation stage at the five points (<= 1e-9 m)",
+    "table": "four S'_s and 'none': 1 cm time at five points, ratio and drawdown at 365 d; largest model difference in aquifer 2 at mid for t >= 1 d with its time; shares of aquitards, aquifers and boundaries at 0-1, 0-30, 0-365 d; annual evaporation reduction; u_ct and relative u_xy of the recomputation stage",
+    "D2_on_this_grid": "L12; H0 by time marching (as e2)"
+   }
+  },
+  "reproducibility": {
+   "rule": "every script twice; all keys except time, date and worker keys agree to < 1e-12 (relative)",
+   "long": "scripts longer than 30 min: the second run covers a subset chosen with seed 18099 (numpy.random.default_rng(18099), at least 25 % of the jobs and at least 2; the list is written in the result file)",
+   "skip_keys": [
+    "started",
+    "finished",
+    "wall_time_s",
+    "elapsed_s",
+    "seconds",
+    "workers",
+    "time_s",
+    "wall_s",
+    "date",
+    "timing"
+   ]
+  },
+  "workers": "free logical cores minus one, OMP_NUM_THREADS = 1 in every process",
+  "expected": {
+   "note": "obtained with another code; only for comparison; differences above 5 % written with both values and the reason, the result is not adjusted",
+   "D1_rule05": {
+    "Ss": [
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "points": [
+     "window",
+     "well_762",
+     "well_1262",
+     "west",
+     "mid"
+    ],
+    "t_1cm_d": [
+     [
+      5.87,
+      69.3,
+      24.2,
+      181.2,
+      52.0
+     ],
+     [
+      4.68,
+      53.2,
+      20.4,
+      164.1,
+      40.7
+     ],
+     [
+      3.8,
+      40.8,
+      16.0,
+      153.1,
+      31.4
+     ]
+    ],
+    "t_1cm_none_d": [
+     3.23,
+     34.7,
+     13.3,
+     148.1,
+     26.7
+    ],
+    "ratio_range": [
+     [
+      1.22,
+      1.99
+     ],
+     [
+      1.11,
+      1.53
+     ],
+     [
+      1.03,
+      1.2
+     ]
+    ],
+    "ratio_range_4e-4": [
+     1.94,
+     3.91
+    ],
+    "model_diff_mid_pct": [
+     20.78,
+     14.46,
+     7.73
+    ],
+    "model_diff_mid_time_d": [
+     1.01,
+     1.0,
+     1.0
+    ],
+    "model_diff_mid_0.5_1d_pct": [
+     20.77,
+     14.46,
+     7.75
+    ],
+    "model_diff_well762_pct": [
+     12.46,
+     8.84,
+     4.83
+    ],
+    "aquitard_share_1d_pct": [
+     18.7,
+     13.94,
+     8.15
+    ],
+    "aquitard_share_0_1d_pct": [
+     17.91,
+     13.4,
+     7.94
+    ],
+    "aquitard_share_annual_pct": [
+     0.93,
+     0.47,
+     0.15
+    ],
+    "rule1_difference": "times <= 0.3 %, the rest <= 0.15 percentage points",
+    "P8e_shift_d": {
+     "5e-05": 0.99,
+     "1.6e-05": 0.92
+    }
+   },
+   "D2_kernel": {
+    "Ss": [
+     0.0004,
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "t_1cm_d": [
+     [
+      11.84,
+      136.1,
+      34.2,
+      287.3,
+      91.9
+     ],
+     [
+      5.86,
+      69.2,
+      24.2,
+      180.9,
+      52.0
+     ],
+     [
+      4.67,
+      53.1,
+      20.4,
+      163.8,
+      40.7
+     ],
+     [
+      3.79,
+      40.7,
+      16.0,
+      152.9,
+      31.4
+     ]
+    ],
+    "t_1cm_none_d": [
+     3.23,
+     34.7,
+     13.3,
+     147.9,
+     26.7
+    ],
+    "model_diff_mid_pct": [
+     41.85,
+     20.91,
+     14.55,
+     7.78
+    ],
+    "model_diff_well762_pct": [
+     23.54,
+     12.53,
+     8.89,
+     4.86
+    ],
+    "share_1d_pct": [
+     30.92,
+     18.69,
+     13.93,
+     8.14
+    ],
+    "share_0_1d_pct": [
+     30.06,
+     18.04,
+     13.51,
+     8.01
+    ],
+    "share_annual_pct": [
+     2.94,
+     0.93,
+     0.47,
+     0.15
+    ],
+    "rule05_error": {
+     "times_pct_max": 0.27,
+     "mid_difference_pp": [
+      0.23,
+      0.13,
+      0.1,
+      0.06
+     ],
+     "u_ct_4e-4_pp": 0.23,
+     "rule1": "about twice"
+    },
+    "control_1.1e-4": {
+     "mid_pct": 21.96,
+     "share_pct": 19.41,
+     "fails_L12b_by_pp": [
+      1.18,
+      0.71
+     ]
+    }
+   },
+   "D3_kernel": {
+    "ratio_1cm_ranges": [
+     [
+      2.8,
+      4.5
+     ],
+     [
+      1.8,
+      2.2
+     ],
+     [
+      1.4,
+      1.7
+     ],
+     [
+      1.18,
+      1.23
+     ]
+    ],
+    "mid_pct": [
+     35.7,
+     19.5,
+     13.8,
+     7.1
+    ],
+    "annual_share_pct": [
+     72.7,
+     38.9,
+     22.5,
+     7.5
+    ],
+    "Ss": [
+     0.0004,
+     0.0001,
+     5e-05,
+     1.6e-05
+    ]
+   },
+   "B_rule_05_05_pct_U": {
+    "B1": [
+     0.013,
+     0.144,
+     0.118
+    ],
+    "B2": [
+     0.56,
+     0.014,
+     0.002
+    ],
+    "B3": [
+     0.887,
+     0.015,
+     0.002
+    ],
+    "B4": [
+     0.11,
+     0.199,
+     0.024
+    ]
+   },
+   "B_largest_pct_U": {
+    "M10_f1.2": [
+     5.7,
+     13.5,
+     15.3,
+     3.5
+    ],
+    "M1_f1.2": [
+     80.6,
+     13.3,
+     15.0,
+     68.8
+    ],
+    "cases": [
+     "B1",
+     "B2",
+     "B3",
+     "B4"
+    ]
+   },
+   "B_other": {
+    "min_thickness_m": {
+     "B2": 11.1,
+     "B3": 6.4
+    },
+    "B4_evaporation_stopped_km2": 0.66,
+    "cells_rule_05": [
+     [
+      22,
+      30
+     ],
+     [
+      22,
+      30
+     ],
+     [
+      22,
+      30
+     ],
+     [
+      14,
+      30
+     ]
+    ],
+    "cells_reference": [
+     [
+      52,
+      74
+     ],
+     [
+      52,
+      74
+     ],
+     [
+      52,
+      74
+     ],
+     [
+      34,
+      74
+     ]
+    ],
+    "rule_1_1": "no number in advance"
+   },
+   "C1_trial_min_max_pct_Um": {
+    "layers": [
+     1,
+     2,
+     3
+    ],
+    "none": [
+     [
+      1.5,
+      4.0
+     ],
+     [
+      85,
+      196
+     ],
+     [
+      24,
+      53
+     ]
+    ],
+    "M1": [
+     [
+      0.57,
+      1.45
+     ],
+     [
+      47,
+      119
+     ],
+     [
+      3.1,
+      9.5
+     ]
+    ],
+    "M3": [
+     [
+      0.13,
+      0.41
+     ],
+     [
+      12,
+      44
+     ],
+     [
+      0.77,
+      2.6
+     ]
+    ],
+    "M10": [
+     [
+      0.02,
+      0.07
+     ],
+     [
+      2.1,
+      6.3
+     ],
+     [
+      0.09,
+      0.42
+     ]
+    ],
+    "M20": [
+     [
+      0.01,
+      0.02
+     ],
+     [
+      0.44,
+      1.45
+     ],
+     [
+      0.02,
+      0.12
+     ]
+    ],
+    "local": [
+     [
+      0.0,
+      0.08
+     ],
+     [
+      0.35,
+      0.7
+     ],
+     [
+      0.03,
+      0.1
+     ]
+    ],
+    "graded": [
+     [
+      0.0,
+      0.01
+     ],
+     [
+      0.26,
+      0.76
+     ],
+     [
+      0.03,
+      0.06
+     ]
+    ]
+   },
+   "C1_trial_Uw_largest_pct": {
+    "none": [
+     100,
+     257
+    ],
+    "M1": [
+     74,
+     191
+    ],
+    "M10": [
+     2.2,
+     14.6
+    ],
+    "M20": [
+     0.48,
+     3.6
+    ],
+    "local": [
+     0.37,
+     1.06
+    ],
+    "graded": [
+     0.38,
+     0.88
+    ]
+   },
+   "C1_trial_required_uniform_M": [
+    13.9,
+    17.1,
+    18.4,
+    23.5,
+    17.4,
+    18.4,
+    20.4,
+    21.4,
+    15.5,
+    20.2
+   ],
+   "C1_trial_local": {
+    "mean": [
+     [
+      11.6,
+      16.2
+     ],
+     [
+      27,
+      33
+     ]
+    ],
+    "max": [
+     [
+      63,
+      90
+     ],
+     [
+      163,
+      196
+     ]
+    ]
+   },
+   "C1_trial_graded_cells": {
+    "all": [
+     24,
+     30
+    ],
+    "seed8": [
+     22,
+     30
+    ]
+   },
+   "C1_trial_time_error_aq2_pct_Um_51_104": [
+    -1.52,
+    -1.38,
+    -1.0,
+    -0.96,
+    -1.18,
+    -0.95,
+    -0.93,
+    -1.79,
+    -0.64,
+    -0.9
+   ],
+   "C1_trial_time_error_above_1pct_seeds": [
+    1,
+    2,
+    3,
+    5,
+    8
+   ],
+   "C1_trial_time_error_101_102": {
+    "note": "half of (51; 1.04)",
+    "range": [
+     -0.9,
+     -0.32
+    ]
+   },
+   "C1_trial_graded_column_error_sign": "positive in all",
+   "C1_trial_total_error_abs_range": {
+    "51_104": [
+     0.37,
+     1.13
+    ],
+    "101_102": [
+     0.09,
+     0.35
+    ]
+   },
+   "C1_trial_L4b_sum": {
+    "51_104": [
+     2.28,
+     2.03,
+     1.5,
+     1.55,
+     1.6,
+     1.47,
+     1.35,
+     2.46,
+     0.89,
+     1.19
+    ],
+    "101_102_range": [
+     0.58,
+     1.57
+    ]
+   },
+   "C1_trial_time_error_Uw_range": {
+    "51_104": [
+     0.64,
+     1.71
+    ],
+    "101_102": [
+     0.32,
+     0.86
+    ]
+   },
+   "C1_trial_T3": {
+    "ratio": [
+     0.998,
+     1.012
+    ],
+    "kappa": [
+     0.65,
+     1.83
+    ]
+   },
+   "C1_trial_20_steps_time_error_pct": [
+    8.5,
+    25
+   ],
+   "C1_blind": "no number in advance",
+   "C1_T1_seeds_1_4_8_9": {
+    "local_eps_d": 1.63,
+    "local_error_over_bound": [
+     0.0015,
+     0.006
+    ],
+    "other_columns": "eps/t >> 1, bound meaningless",
+    "statement": "T1 proves the order, gives no useful number; written so in the report",
+    "max_error_over_sqrt_10d_pct": {
+     "none": [
+      13.6,
+      21
+     ],
+     "M1": [
+      7.7,
+      14.5
+     ],
+     "M10": [
+      0.5,
+      1.1
+     ],
+     "local": [
+      0.05,
+      0.07
+     ],
+     "graded": [
+      0.04,
+      0.07
+     ]
+    }
+   },
+   "C1_T2": {
+    "rho_tau_51_104_pct": [
+     0.63,
+     0.47,
+     0.52,
+     0.59
+    ],
+    "times_d": [
+     10,
+     20,
+     60,
+     365
+    ],
+    "error_over_bound_10d": [
+     0.16,
+     0.19
+    ],
+    "error_over_bound_365d": [
+     0.035,
+     0.07
+    ],
+    "rho_tau_20_steps_pct": [
+     7.4,
+     4.9,
+     3.4,
+     2.9
+    ],
+    "error_over_bound_20_steps_10d": [
+     0.18,
+     0.22
+    ]
+   },
+   "C2_table": {
+    "reference": "(200; 1.01)",
+    "columns": [
+     "cm_l1",
+     "cm_l2",
+     "cm_l3",
+     "day_2cm_aq3",
+     "aquitard_water_pct_10d",
+     "aquitard_water_pct_30d",
+     "aquitard_water_pct_365d",
+     "area_5cm_60d_km2"
+    ],
+    "rows": {
+     "none": [
+      6.3,
+      180,
+      61,
+      -20.4,
+      -71,
+      -74,
+      -41,
+      980
+     ],
+     "M1": [
+      2.1,
+      107,
+      11.1,
+      -9.8,
+      -28.5,
+      -17.4,
+      -5.9,
+      396
+     ],
+     "M2": [
+      0.9,
+      60,
+      4.8,
+      -6.3,
+      -14.0,
+      -7.6,
+      -2.2,
+      298
+     ],
+     "M3": [
+      0.49,
+      39,
+      2.7,
+      -4.4,
+      -8.4,
+      -4.3,
+      -1.1,
+      252
+     ],
+     "M5": [
+      0.21,
+      20,
+      1.24,
+      -2.6,
+      -4.1,
+      -2.0,
+      -0.42,
+      226
+     ],
+     "M10": [
+      0.06,
+      6.6,
+      0.36,
+      -0.97,
+      -1.3,
+      -0.59,
+      -0.1,
+      210
+     ],
+     "M20": [
+      0.02,
+      1.75,
+      0.09,
+      -0.28,
+      -0.35,
+      -0.15,
+      -0.02,
+      206
+     ],
+     "M40": [
+      0.0,
+      0.35,
+      0.02,
+      -0.06,
+      -0.07,
+      -0.03,
+      0.0,
+      203
+     ],
+     "rule_5_5": [
+      0.34,
+      2.34,
+      1.37,
+      -1.08,
+      -0.49,
+      -0.77,
+      -0.78,
+      211
+     ],
+     "rule_2_2": [
+      0.15,
+      1.04,
+      0.59,
+      -0.43,
+      -0.19,
+      -0.33,
+      -0.33,
+      207
+     ],
+     "rule_1_1": [
+      0.08,
+      0.52,
+      0.28,
+      -0.2,
+      -0.09,
+      -0.15,
+      -0.15,
+      206
+     ],
+     "rule_05_05": [
+      0.03,
+      0.18,
+      0.1,
+      -0.07,
+      -0.04,
+      -0.06,
+      -0.06,
+      204
+     ],
+     "daily": [
+      0.03,
+      3.7,
+      0.12,
+      -0.38,
+      0.02,
+      -0.19,
+      0.02,
+      204
+     ],
+     "mf20": [
+      0.5,
+      10.0,
+      1.9,
+      -1.6,
+      0.05,
+      -0.8,
+      -0.76,
+      208
+     ],
+     "M1_mf20": [
+      1.9,
+      95,
+      10.2,
+      -11.1,
+      -27,
+      -18,
+      -6.5,
+      390
+     ]
+    },
+    "steps": {
+     "rule_5_5": 39,
+     "rule_2_2": 86,
+     "rule_1_1": 165,
+     "rule_05_05": 321
+    },
+    "reference_values": {
+     "day_2cm_aq3": [
+      11.6,
+      23.8,
+      22.3,
+      12.4,
+      18.0,
+      20.1
+     ],
+     "area_5cm_60d_km2": 203,
+     "largest_drawdown_m": {
+      "10": [
+       0.007,
+       7.12,
+       0.018
+      ],
+      "30": [
+       0.029,
+       8.04,
+       0.103
+      ],
+      "365": [
+       0.2,
+       9.76,
+       0.78
+      ]
+     },
+     "aquitard_share_pct": {
+      "10": 71,
+      "365": 41
+     },
+     "reference_1_steps": 1261
+    },
+    "rule_1_05_and_seed11": "no number in advance"
+   },
+   "C2b": {
+    "errors": "no number in advance",
+    "thickness_well_cells_rule_5_5_m": {
+     "10": [
+      17.7,
+      17.6,
+      18.0,
+      18.3
+     ],
+     "365": [
+      13.6,
+      10.9,
+      8.6,
+      11.6
+     ]
+    },
+    "aquifer2_drawdown_m": 0.03
+   },
+   "C3": "no number in advance",
+   "C4_aq2_largest_cm": {
+    "restarted": [
+     0.51,
+     0.51
+    ],
+    "not_restarted": [
+     0.51,
+     19.9
+    ],
+    "M1": [
+     107,
+     95
+    ],
+    "mf20_per_period": [
+     6.3,
+     3.4
+    ],
+    "columns": [
+     "pumping",
+     "after stop"
+    ]
+   },
+   "C5_pct_Um": {
+    "grid_83": {
+     "M1": [
+      1.19,
+      115,
+      9.4
+     ],
+     "M10": [
+      0.03,
+      5.66,
+      0.3
+     ],
+     "M20": [
+      0.01,
+      1.42,
+      0.1
+     ],
+     "local": [
+      0.01,
+      0.66,
+      0.07
+     ],
+     "graded": [
+      0.01,
+      0.59,
+      0.06
+     ]
+    },
+    "grid_250": {
+     "M1": [
+      1.46,
+      117,
+      9.5
+     ],
+     "M10": [
+      0.04,
+      5.75,
+      0.32
+     ],
+     "M20": [
+      0.01,
+      1.45,
+      0.1
+     ],
+     "local": [
+      0.01,
+      0.67,
+      0.07
+     ],
+     "graded": [
+      0.01,
+      0.6,
+      0.06
+     ]
+    },
+    "aquifer2_difference_lt_pct": 3
+   }
+  },
+  "outputs": {
+   "scripts_dir": "experiments/example",
+   "dir": "results/example",
+   "fig_dir": "results/example/fig",
+   "csv_dir_figures": "results_csv",
+   "log_dir": "results/log",
+   "files": [
+    "common.py",
+    "graded_solver.py",
+    "exact.py",
+    "b1_water_table.py",
+    "c1_ten_fields.py",
+    "c2_example.py",
+    "c2b_water_table_wells.py",
+    "c3_modflow.py",
+    "c4_seasonal.py",
+    "c5_plan_grid.py",
+    "d1_thick_storage.py",
+    "d2_kernel.py",
+    "d3_wide_storage.py",
+    "figures_example.py",
+    "report18.py",
+    "sha18.py"
+   ],
+   "results": "results/example/<script>.json/.csv (+ _repro), results/example/fig/ (ten_fields, example_maps, example_curves, seasonal; *_sources.json; 16-question table), numbers results_csv/example_<figure>.csv",
+   "reports": [
+    "results/example/summary_example.md",
+    "results/example/check_example.md",
+    "results/example/numbers_catalogue.csv"
+   ],
+   "tests": "tests/test_example.py"
+  },
+  "figures": {
+   "style": "q1_style.py: own colour, line style and marker per series; 600 dpi PNG + PDF; English and Uzbek",
+   "ten_fields": "(a) error against M, % U^m: trial and blind set in two colours, fields thin, median thick, 1 % line, local and graded markers; (b) required M per field, local mean, graded, rule with the largest t_c (log axis); (c) blind set: column, time and total error, (51; 1.04) and (101; 1.02)",
+   "example_maps": "t_c1 and t_c2 (log) with the wells; aquifer-3 drawdown contours 2, 5, 10 cm at 30 d: reference and M = 1",
+   "example_curves": "(a) aquifer-3 drawdown at point 1 against time: reference, none, M = 1, 3, 10, rule; (b) share of the aquitard water, same variants",
+   "seasonal": "aquifer-2 error (cm) at well 1 against time: restarted, not restarted, M = 1"
+  },
+  "report_statements": [
+   "graded is not cheaper: 24 + 30 = 54 cells in every plan node, while a sufficient uniform M is 28-47 in total over the two aquitards; its use is that the number is known before the computation, while the uniform rule with the largest t_c needs 90 and 196 in seed 4",
+   "1 % U = 0.8 cm when the drawdown is 7-10 m, therefore the 5 + 5 % row stays in the main table and every sentence like 'M = 10 is not enough' states the tol",
+   "in C2 the water table changes up to 0.2 m, strongly in C2b and B"
+  ]
+ },
+ "git": {
+  "commit": "7c00b50290c930f72d1c27fc8274b6e9115d063a",
+  "tracked_code_clean": false
+ },
+ "hashes_start": {
+  "configs/example.json": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+  "configs/bounds.json": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778",
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_end": {
+  "configs/example.json": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+  "configs/bounds.json": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778",
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_equal": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mpmath": "1.4.1"
+ },
+ "started": "2026-12-26 02:57:27",
+ "wall_time_s": 1018.53,
+ "seeds": [
+  4
+ ],
+ "workers": 5,
+ "rule_constants": {
+  "C_computed": 0.0613,
+  "delta1_coefficient": 2.48,
+  "rho_coefficient": 2.62,
+  "source": "configs/bounds.json: b5.part2.C_values.computed, b5.part3.delta1, b5.part3.rho"
+ },
+ "balance": {
+  "max_relative": 2.022641990876935e-12,
+  "picard_all": true
+ },
+ "results": {
+  "seed": 4,
+  "U_m": [
+   1.1486018654620669,
+   0.7957747154594768,
+   0.5931354528476475
+  ],
+  "reference": {
+   "n_steps": 1265,
+   "cells": [
+    60,
+    74
+   ],
+   "largest_drawdown_m": {
+    "10": [
+     0.007328421318504752,
+     7.125210628603291,
+     0.0183770179623437
+    ],
+    "20": [
+     0.01807339490186166,
+     7.696063088384911,
+     0.0600938148665513
+    ],
+    "30": [
+     0.02939708773549654,
+     8.03849817347303,
+     0.10320166872971015
+    ],
+    "60": [
+     0.06527166415477126,
+     8.619454459965153,
+     0.2231722830109959
+    ],
+    "100": [
+     0.10646189383646387,
+     9.019697507673499,
+     0.35548162438962905
+    ],
+    "200": [
+     0.16688456871480994,
+     9.477736380651079,
+     0.5815456698589365
+    ],
+    "365": [
+     0.20253625497663563,
+     9.761392417768622,
+     0.7798064328531673
+    ]
+   },
+   "aquitard_share_pct": {
+    "10": 70.88831681989369,
+    "30": 74.13992110875873,
+    "365": 41.198675515352896
+   },
+   "day_2cm_aq3_d": [
+    11.57258527670805,
+    23.855520068568953,
+    22.359493744192907,
+    12.449297572425454,
+    17.981299943618485,
+    20.070039957389472
+   ],
+   "area_5cm_60d_km2": 202.88291040000001,
+   "evaporation_stopped_km2": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dry_cells": 0,
+   "balance_max": 1.3810781042721899e-12,
+   "picard_all": true
+  },
+  "variants": {
+   "none": {
+    "errors": [
+     {
+      "cm": 6.306473550899838,
+      "abs_cm": 6.306473550899838,
+      "pct_Um": 5.490565304247377,
+      "signed_pct_Um": 5.490565304247377,
+      "pct_Uw": 5.325981362652899,
+      "nearest_well": 1,
+      "t_d": 100.0,
+      "x_m": 1875.0,
+      "y_m": -175.0
+     },
+     {
+      "cm": 179.6405153350779,
+      "abs_cm": 179.6405153350779,
+      "pct_Um": 225.74292930550612,
+      "signed_pct_Um": 225.74292930550612,
+      "pct_Uw": 212.4121321286584,
+      "nearest_well": 1,
+      "t_d": 20.0,
+      "x_m": 3875.0,
+      "y_m": 3125.0
+     },
+     {
+      "cm": 60.99255455250301,
+      "abs_cm": 60.99255455250301,
+      "pct_Um": 102.8307349690148,
+      "signed_pct_Um": 102.8307349690148,
+      "pct_Uw": 99.74830415534875,
+      "nearest_well": 1,
+      "t_d": 60.0,
+      "x_m": 3625.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 225.74292930550612,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 0.9257097963458107,
+      "difference_d": -10.64687548036224
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 3.500088107948071,
+      "difference_d": -20.355431960620884
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 2.3551667498563438,
+      "difference_d": -20.004326994336562
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 0.937960313796716,
+      "difference_d": -11.511337258628739
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 2.6259096237502564,
+      "difference_d": -15.355390319868228
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 3.0056692602114143,
+      "difference_d": -17.064370697178056
+     }
+    ],
+    "day_2cm_largest_difference_d": -20.355431960620884,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -70.88831681989367,
+     "30d": -74.13992110875873,
+     "365d": -41.19867551535289
+    },
+    "area_5cm_60d_km2": 980.3154624044334,
+    "n_steps": 1265,
+    "cells": [
+     0,
+     0
+    ],
+    "balance_max": 2.022641990876935e-12,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000075,
+      "n_e": 400.0000000000058,
+      "c_tau": 0.0012505208330075845,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000075,
+      "n_e": 534.591609079502,
+      "c_tau": 0.00093558498428159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000075,
+      "n_e": 517.2481511275535,
+      "c_tau": 0.0009669654842676678,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.00000000000007,
+      "n_e": 470.60451881128523,
+      "c_tau": 0.0010628395120164669,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000007,
+      "n_e": 446.1410253002715,
+      "c_tau": 0.0011211405329660806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000006,
+      "n_e": 426.121108623712,
+      "c_tau": 0.001173834274636576,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.00000000000006,
+      "n_e": 418.49039850098615,
+      "c_tau": 0.0011952463667066482,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 6.312011452880384,
+       "abs_cm": 6.312011452880384,
+       "pct_Um": 5.4953867329312995,
+       "signed_pct_Um": 5.4953867329312995,
+       "pct_Uw": 5.330658265282955,
+       "nearest_well": 1,
+       "t_d": 100.0,
+       "x_m": 1875.0,
+       "y_m": -175.0
+      },
+      {
+       "cm": 179.70101305903262,
+       "abs_cm": 179.70101305903262,
+       "pct_Um": 225.81895298756012,
+       "signed_pct_Um": 225.81895298756012,
+       "pct_Uw": 212.48366638422533,
+       "nearest_well": 1,
+       "t_d": 20.0,
+       "x_m": 3875.0,
+       "y_m": 3125.0
+      },
+      {
+       "cm": 60.996879921096436,
+       "abs_cm": 60.996879921096436,
+       "pct_Um": 102.83802734813774,
+       "signed_pct_Um": 102.83802734813774,
+       "pct_Uw": 99.7553779397673,
+       "nearest_well": 1,
+       "t_d": 60.0,
+       "x_m": 3625.0,
+       "y_m": 3625.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -20.33693492288528,
+     "aquitard_water_difference_pct": {
+      "10d": -70.88894177726041,
+      "30d": -74.12717908850753,
+      "365d": -41.177485566294955
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 225.74292930550612,
+     "b_value_d": -20.355431960620884,
+     "c_value_pct": -74.13992110875873
+    }
+   },
+   "M1": {
+    "errors": [
+     {
+      "cm": 2.1343361407463846,
+      "abs_cm": 2.1343361407463846,
+      "pct_Um": 1.858203616870995,
+      "signed_pct_Um": 1.858203616870995,
+      "pct_Uw": 1.8025025262541217,
+      "nearest_well": 1,
+      "t_d": 100.0,
+      "x_m": 1875.0,
+      "y_m": -175.0
+     },
+     {
+      "cm": 107.25461820929479,
+      "abs_cm": 107.25461820929479,
+      "pct_Um": 134.7801282519594,
+      "signed_pct_Um": 134.7801282519594,
+      "pct_Uw": 126.8209573546738,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 2625.0,
+      "y_m": 2375.0
+     },
+     {
+      "cm": 11.132500612903584,
+      "abs_cm": 11.132500612903584,
+      "pct_Um": 18.768901031722805,
+      "signed_pct_Um": 18.768901031722805,
+      "pct_Uw": 23.768716424617224,
+      "nearest_well": 2,
+      "t_d": 100.0,
+      "x_m": 4125.0,
+      "y_m": 3875.0
+     }
+    ],
+    "largest_pct_Um": 134.7801282519594,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 6.808920776878319,
+      "difference_d": -4.763664499829732
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 14.033609994471485,
+      "difference_d": -9.821910074097469
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 13.174207632192928,
+      "difference_d": -9.185286111999979
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 8.184319426685946,
+      "difference_d": -4.264978145739509
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 10.376684235533677,
+      "difference_d": -7.604615708084808
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 12.310662643258066,
+      "difference_d": -7.759377314131406
+     }
+    ],
+    "day_2cm_largest_difference_d": -9.821910074097469,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -28.48685659488719,
+     "30d": -17.418344590871097,
+     "365d": -5.880992909929715
+    },
+    "area_5cm_60d_km2": 395.7614505894399,
+    "n_steps": 1265,
+    "cells": [
+     1,
+     1
+    ],
+    "balance_max": 1.6065983450513242e-12,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000075,
+      "n_e": 400.0000000000058,
+      "c_tau": 0.0012505208330075845,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000075,
+      "n_e": 534.591609079502,
+      "c_tau": 0.00093558498428159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000075,
+      "n_e": 517.2481511275535,
+      "c_tau": 0.0009669654842676678,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.00000000000007,
+      "n_e": 470.60451881128523,
+      "c_tau": 0.0010628395120164669,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000007,
+      "n_e": 446.1410253002715,
+      "c_tau": 0.0011211405329660806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000006,
+      "n_e": 426.121108623712,
+      "c_tau": 0.001173834274636576,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.00000000000006,
+      "n_e": 418.49039850098615,
+      "c_tau": 0.0011952463667066482,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 2.1398740427269303,
+       "abs_cm": 2.1398740427269303,
+       "pct_Um": 1.8630250455549173,
+       "signed_pct_Um": 1.8630250455549173,
+       "pct_Uw": 1.807179428884178,
+       "nearest_well": 1,
+       "t_d": 100.0,
+       "x_m": 1875.0,
+       "y_m": -175.0
+      },
+      {
+       "cm": 107.3447466323577,
+       "abs_cm": 107.3447466323577,
+       "pct_Um": 134.89338696866903,
+       "signed_pct_Um": 134.89338696866903,
+       "pct_Uw": 126.92752780439933,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 2625.0,
+       "y_m": 2375.0
+      },
+      {
+       "cm": 11.145749504486702,
+       "abs_cm": 11.145749504486702,
+       "pct_Um": 18.791238073825937,
+       "signed_pct_Um": 18.791238073825937,
+       "pct_Uw": 23.79700379310069,
+       "nearest_well": 2,
+       "t_d": 100.0,
+       "x_m": 4125.0,
+       "y_m": 3875.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -9.803413036361865,
+     "aquitard_water_difference_pct": {
+      "10d": -28.48748155225421,
+      "30d": -17.405602570620044,
+      "365d": -5.859802960871797
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 134.7801282519594,
+     "b_value_d": -9.821910074097469,
+     "c_value_pct": -28.48685659488719
+    }
+   },
+   "M2": {
+    "errors": [
+     {
+      "cm": 0.9012680390362959,
+      "abs_cm": 0.9012680390362959,
+      "pct_Um": 0.7846653101801537,
+      "signed_pct_Um": 0.7846653101801537,
+      "pct_Uw": 0.7611443606192768,
+      "nearest_well": 1,
+      "t_d": 60.0,
+      "x_m": 1875.0,
+      "y_m": -175.0
+     },
+     {
+      "cm": 60.36963737970211,
+      "abs_cm": 60.36963737970211,
+      "pct_Um": 75.86272371678076,
+      "signed_pct_Um": 75.86272371678076,
+      "pct_Uw": 71.3828023023519,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 4125.0,
+      "y_m": 3125.0
+     },
+     {
+      "cm": 4.7906383783740125,
+      "abs_cm": 4.7906383783740125,
+      "pct_Um": 8.076803292357798,
+      "signed_pct_Um": 8.076803292357798,
+      "pct_Uw": 7.834694866780709,
+      "nearest_well": 1,
+      "t_d": 60.0,
+      "x_m": 3375.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 75.86272371678076,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 8.723507515203861,
+      "difference_d": -2.849077761504189
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 17.59977947647901,
+      "difference_d": -6.255740592089943
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 16.832023828653742,
+      "difference_d": -5.5274699155391644
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 10.15023601032582,
+      "difference_d": -2.2990615620996344
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 13.123026798589827,
+      "difference_d": -4.858273145028658
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 15.402672490655254,
+      "difference_d": -4.667367466734218
+     }
+    ],
+    "day_2cm_largest_difference_d": -6.255740592089943,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -14.013472768113935,
+     "30d": -7.556894133851583,
+     "365d": -2.151041263475519
+    },
+    "area_5cm_60d_km2": 297.559865248,
+    "n_steps": 1265,
+    "cells": [
+     2,
+     2
+    ],
+    "balance_max": 1.267132070614883e-12,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000075,
+      "n_e": 400.0000000000058,
+      "c_tau": 0.0012505208330075845,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000075,
+      "n_e": 534.591609079502,
+      "c_tau": 0.00093558498428159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000075,
+      "n_e": 517.2481511275535,
+      "c_tau": 0.0009669654842676678,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.00000000000007,
+      "n_e": 470.60451881128523,
+      "c_tau": 0.0010628395120164669,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000007,
+      "n_e": 446.1410253002715,
+      "c_tau": 0.0011211405329660806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000006,
+      "n_e": 426.121108623712,
+      "c_tau": 0.001173834274636576,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.00000000000006,
+      "n_e": 418.49039850098615,
+      "c_tau": 0.0011952463667066482,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 0.902519809822877,
+       "abs_cm": 0.902519809822877,
+       "pct_Um": 0.7857551314874502,
+       "signed_pct_Um": 0.7857551314874502,
+       "pct_Uw": 0.7622015136899803,
+       "nearest_well": 1,
+       "t_d": 60.0,
+       "x_m": 1875.0,
+       "y_m": -175.0
+      },
+      {
+       "cm": 60.42614732318263,
+       "abs_cm": 60.42614732318263,
+       "pct_Um": 75.93373620609803,
+       "signed_pct_Um": 75.93373620609803,
+       "pct_Uw": 71.44962129114614,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 4125.0,
+       "y_m": 3125.0
+      },
+      {
+       "cm": 4.795985268750158,
+       "abs_cm": 4.795985268750158,
+       "pct_Um": 8.085817911784904,
+       "signed_pct_Um": 8.085817911784904,
+       "pct_Uw": 7.843439266018258,
+       "nearest_well": 1,
+       "t_d": 60.0,
+       "x_m": 3375.0,
+       "y_m": 3625.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -6.23724355435434,
+     "aquitard_water_difference_pct": {
+      "10d": -14.014097725481053,
+      "30d": -7.54415211360055,
+      "365d": -2.1298513144176043
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 75.86272371678076,
+     "b_value_d": -6.255740592089943,
+     "c_value_pct": -14.013472768113935
+    }
+   },
+   "M3": {
+    "errors": [
+     {
+      "cm": 0.4935689891638617,
+      "abs_cm": 0.4935689891638617,
+      "pct_Um": 0.4297128570005462,
+      "signed_pct_Um": 0.4297128570005462,
+      "pct_Uw": 0.41683188175665575,
+      "nearest_well": 1,
+      "t_d": 60.0,
+      "x_m": 1875.0,
+      "y_m": -175.0
+     },
+     {
+      "cm": 38.831852895423324,
+      "abs_cm": 38.831852895423324,
+      "pct_Um": 48.79754551261658,
+      "signed_pct_Um": 48.79754551261658,
+      "pct_Uw": 45.9159040633895,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 4125.0,
+      "y_m": 3125.0
+     },
+     {
+      "cm": 2.7476943315399183,
+      "abs_cm": 2.7476943315399183,
+      "pct_Um": 4.632490467983693,
+      "signed_pct_Um": 4.632490467983693,
+      "pct_Uw": 4.493627983271998,
+      "nearest_well": 1,
+      "t_d": 60.0,
+      "x_m": 3375.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 48.79754551261658,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 9.603994747171104,
+      "difference_d": -1.9685905295369466
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 19.428728626470985,
+      "difference_d": -4.426791442097969
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 18.6065728630745,
+      "difference_d": -3.7529208811184063
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 10.971736471895,
+      "difference_d": -1.4775611005304548
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 14.530714879316877,
+      "difference_d": -3.450585064301608
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 16.88011992520751,
+      "difference_d": -3.1899200321819627
+     }
+    ],
+    "day_2cm_largest_difference_d": -4.426791442097969,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -8.432561152277511,
+     "30d": -4.322968120029654,
+     "365d": -1.081678009316052
+    },
+    "area_5cm_60d_km2": 251.81801088,
+    "n_steps": 1265,
+    "cells": [
+     3,
+     3
+    ],
+    "balance_max": 1.2895426283632585e-12,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000075,
+      "n_e": 400.0000000000058,
+      "c_tau": 0.0012505208330075845,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000075,
+      "n_e": 534.591609079502,
+      "c_tau": 0.00093558498428159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000075,
+      "n_e": 517.2481511275535,
+      "c_tau": 0.0009669654842676678,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.00000000000007,
+      "n_e": 470.60451881128523,
+      "c_tau": 0.0010628395120164669,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000007,
+      "n_e": 446.1410253002715,
+      "c_tau": 0.0011211405329660806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000006,
+      "n_e": 426.121108623712,
+      "c_tau": 0.001173834274636576,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.00000000000006,
+      "n_e": 418.49039850098615,
+      "c_tau": 0.0011952463667066482,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 0.49482075995044283,
+       "abs_cm": 0.49482075995044283,
+       "pct_Um": 0.4308026783078427,
+       "signed_pct_Um": 0.4308026783078427,
+       "pct_Uw": 0.4178890348273593,
+       "nearest_well": 1,
+       "t_d": 60.0,
+       "x_m": 1875.0,
+       "y_m": -175.0
+      },
+      {
+       "cm": 38.888362838903845,
+       "abs_cm": 38.888362838903845,
+       "pct_Um": 48.86855800193385,
+       "signed_pct_Um": 48.86855800193385,
+       "pct_Uw": 45.982723052183744,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 4125.0,
+       "y_m": 3125.0
+      },
+      {
+       "cm": 2.753041221916064,
+       "abs_cm": 2.753041221916064,
+       "pct_Um": 4.641505087410799,
+       "signed_pct_Um": 4.641505087410799,
+       "pct_Uw": 4.502372382509547,
+       "nearest_well": 1,
+       "t_d": 60.0,
+       "x_m": 3375.0,
+       "y_m": 3625.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -4.4082944043623655,
+     "aquitard_water_difference_pct": {
+      "10d": -8.433186109644666,
+      "30d": -4.310226099778628,
+      "365d": -1.0604880602581381
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 48.79754551261658,
+     "b_value_d": -4.426791442097969,
+     "c_value_pct": -8.432561152277511
+    }
+   },
+   "M5": {
+    "errors": [
+     {
+      "cm": 0.20810056992068837,
+      "abs_cm": 0.20810056992068837,
+      "pct_Um": 0.181177287081083,
+      "signed_pct_Um": 0.181177287081083,
+      "pct_Uw": 0.17574635777183106,
+      "nearest_well": 1,
+      "t_d": 60.0,
+      "x_m": 1875.0,
+      "y_m": -175.0
+     },
+     {
+      "cm": 19.983388309508854,
+      "abs_cm": 19.983388309508854,
+      "pct_Um": 25.111866362794068,
+      "signed_pct_Um": 25.111866362794068,
+      "pct_Uw": 23.628935321523368,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 4125.0,
+      "y_m": 3375.0
+     },
+     {
+      "cm": 1.236651057611482,
+      "abs_cm": 1.236651057611482,
+      "pct_Um": 2.084938695999896,
+      "signed_pct_Um": 2.084938695999896,
+      "pct_Uw": 2.02244104602111,
+      "nearest_well": 1,
+      "t_d": 60.0,
+      "x_m": 3625.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 25.111866362794068,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 10.434626651747287,
+      "difference_d": -1.1379586249607634
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 21.287349389026325,
+      "difference_d": -2.5681706795426287
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 20.293643819976083,
+      "difference_d": -2.065849924216824
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 11.671427357742504,
+      "difference_d": -0.7778702146829506
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 15.952930762478935,
+      "difference_d": -2.0283691811395492
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 18.279964942601275,
+      "difference_d": -1.7900750147881972
+     }
+    ],
+    "day_2cm_largest_difference_d": -2.5681706795426287,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -4.096905992241126,
+     "30d": -1.9723577510020651,
+     "365d": -0.4206668383515674
+    },
+    "area_5cm_60d_km2": 225.55249776,
+    "n_steps": 1265,
+    "cells": [
+     5,
+     5
+    ],
+    "balance_max": 1.064930928643815e-12,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000075,
+      "n_e": 400.0000000000058,
+      "c_tau": 0.0012505208330075845,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000075,
+      "n_e": 534.591609079502,
+      "c_tau": 0.00093558498428159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000075,
+      "n_e": 517.2481511275535,
+      "c_tau": 0.0009669654842676678,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.00000000000007,
+      "n_e": 470.60451881128523,
+      "c_tau": 0.0010628395120164669,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000007,
+      "n_e": 446.1410253002715,
+      "c_tau": 0.0011211405329660806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000006,
+      "n_e": 426.121108623712,
+      "c_tau": 0.001173834274636576,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.00000000000006,
+      "n_e": 418.49039850098615,
+      "c_tau": 0.0011952463667066482,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 0.2093523407072695,
+       "abs_cm": 0.2093523407072695,
+       "pct_Um": 0.18226710838837956,
+       "signed_pct_Um": 0.18226710838837956,
+       "pct_Uw": 0.1768035108425346,
+       "nearest_well": 1,
+       "t_d": 60.0,
+       "x_m": 1875.0,
+       "y_m": -175.0
+      },
+      {
+       "cm": 20.03814436021152,
+       "abs_cm": 20.03814436021152,
+       "pct_Um": 25.180674845444898,
+       "signed_pct_Um": 25.180674845444898,
+       "pct_Uw": 23.693680456856583,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 4125.0,
+       "y_m": 3375.0
+      },
+      {
+       "cm": 1.2409764262049094,
+       "abs_cm": 1.2409764262049094,
+       "pct_Um": 2.0922310751228457,
+       "signed_pct_Um": 2.0922310751228457,
+       "pct_Uw": 2.0295148304396626,
+       "nearest_well": 1,
+       "t_d": 60.0,
+       "x_m": 3625.0,
+       "y_m": 3625.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -2.5496736418070256,
+     "aquitard_water_difference_pct": {
+      "10d": -4.097530949608309,
+      "30d": -1.9596157307510447,
+      "365d": -0.3994768892936538
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 25.111866362794068,
+     "b_value_d": -2.5681706795426287,
+     "c_value_pct": -4.096905992241126
+    }
+   },
+   "M10": {
+    "errors": [
+     {
+      "cm": 0.06260852176218634,
+      "abs_cm": 0.06260852176218634,
+      "pct_Um": 0.05450846254459093,
+      "signed_pct_Um": 0.05450846254459093,
+      "pct_Uw": 0.06902887850356618,
+      "nearest_well": 2,
+      "t_d": 30.0,
+      "x_m": 7125.0,
+      "y_m": 7125.0
+     },
+     {
+      "cm": 6.58730061498396,
+      "abs_cm": 6.58730061498396,
+      "pct_Um": 8.277846087608452,
+      "signed_pct_Um": 8.277846087608452,
+      "pct_Uw": 7.789014443602765,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 4125.0,
+      "y_m": 3375.0
+     },
+     {
+      "cm": 0.35960591000900877,
+      "abs_cm": 0.35960591000900877,
+      "pct_Um": 0.6062795745601418,
+      "signed_pct_Um": 0.6062795745601418,
+      "pct_Uw": 0.5881058753943852,
+      "nearest_well": 1,
+      "t_d": 30.0,
+      "x_m": 2375.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 8.277846087608452,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.115703806839297,
+      "difference_d": -0.4568814698687529
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 22.883650845495765,
+      "difference_d": -0.9718692230731882
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 21.614522483829827,
+      "difference_d": -0.74497126036308
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.179615882343795,
+      "difference_d": -0.26968169008165965
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.170717195771108,
+      "difference_d": -0.810582747847377
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 19.397618151379408,
+      "difference_d": -0.672421806010064
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.9718692230731882,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -1.3091029857168566,
+     "30d": -0.5859049741195841,
+     "365d": -0.10462393977796057
+    },
+    "area_5cm_60d_km2": 210.04921919999998,
+    "n_steps": 1265,
+    "cells": [
+     10,
+     10
+    ],
+    "balance_max": 9.075177551788555e-13,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000075,
+      "n_e": 400.0000000000058,
+      "c_tau": 0.0012505208330075845,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000075,
+      "n_e": 534.591609079502,
+      "c_tau": 0.00093558498428159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000075,
+      "n_e": 517.2481511275535,
+      "c_tau": 0.0009669654842676678,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.00000000000007,
+      "n_e": 470.60451881128523,
+      "c_tau": 0.0010628395120164669,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000007,
+      "n_e": 446.1410253002715,
+      "c_tau": 0.0011211405329660806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000006,
+      "n_e": 426.121108623712,
+      "c_tau": 0.001173834274636576,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.00000000000006,
+      "n_e": 418.49039850098615,
+      "c_tau": 0.0011952463667066482,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 0.062235145604461195,
+       "abs_cm": 0.062235145604461195,
+       "pct_Um": 0.05418339241458993,
+       "signed_pct_Um": 0.05418339241458993,
+       "pct_Uw": 0.06861721349851085,
+       "nearest_well": 2,
+       "t_d": 30.0,
+       "x_m": 7125.0,
+       "y_m": 7125.0
+      },
+      {
+       "cm": 6.642056665686624,
+       "abs_cm": 6.642056665686624,
+       "pct_Um": 8.346654570259286,
+       "signed_pct_Um": 8.346654570259286,
+       "pct_Uw": 7.853759578935978,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 4125.0,
+       "y_m": 3375.0
+      },
+      {
+       "cm": 0.36067651163449455,
+       "abs_cm": 0.36067651163449455,
+       "pct_Um": 0.6080845612968911,
+       "signed_pct_Um": 0.6080845612968911,
+       "pct_Uw": 0.5898567562576591,
+       "nearest_well": 1,
+       "t_d": 30.0,
+       "x_m": 2375.0,
+       "y_m": 3625.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -0.9533721853375852,
+     "aquitard_water_difference_pct": {
+      "10d": -1.309727943084058,
+      "30d": -0.5731629538685667,
+      "365d": -0.08343399072004716
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 8.277846087608452,
+     "b_value_d": -0.9718692230731882,
+     "c_value_pct": -1.3091029857168566
+    }
+   },
+   "M20": {
+    "errors": [
+     {
+      "cm": 0.01574370532892999,
+      "abs_cm": 0.01574370532892999,
+      "pct_Um": 0.013706842903825959,
+      "signed_pct_Um": 0.013706842903825959,
+      "pct_Uw": 0.017358185303826042,
+      "nearest_well": 2,
+      "t_d": 30.0,
+      "x_m": 7125.0,
+      "y_m": 7125.0
+     },
+     {
+      "cm": 1.7443592496213967,
+      "abs_cm": 1.7443592496213967,
+      "pct_Um": 2.1920264815327934,
+      "signed_pct_Um": 2.1920264815327934,
+      "pct_Uw": 2.062580741985194,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 4375.0,
+      "y_m": 3375.0
+     },
+     {
+      "cm": 0.09363405091882271,
+      "abs_cm": 0.09363405091882271,
+      "pct_Um": 0.1578628464531752,
+      "signed_pct_Um": 0.1578628464531752,
+      "pct_Uw": 0.1531307855339673,
+      "nearest_well": 1,
+      "t_d": 30.0,
+      "x_m": 2625.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 2.1920264815327934,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.4271933046513,
+      "difference_d": -0.1453919720567498
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 23.573927882048583,
+      "difference_d": -0.28159218652037055
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 22.147919053601612,
+      "difference_d": -0.21157469059129497
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.376574198981366,
+      "difference_d": -0.07272337344408797
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.728979053606068,
+      "difference_d": -0.25232089001241675
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 19.871153492259506,
+      "difference_d": -0.19888646512996644
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.28159218652037055,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -0.34683240211071353,
+     "30d": -0.14761410098628686,
+     "365d": -0.021375366924100973
+    },
+    "area_5cm_60d_km2": 205.8457248,
+    "n_steps": 1265,
+    "cells": [
+     20,
+     20
+    ],
+    "balance_max": 1.0393530171285177e-12,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000075,
+      "n_e": 400.0000000000058,
+      "c_tau": 0.0012505208330075845,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000075,
+      "n_e": 534.591609079502,
+      "c_tau": 0.00093558498428159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000075,
+      "n_e": 517.2481511275535,
+      "c_tau": 0.0009669654842676678,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.00000000000007,
+      "n_e": 470.60451881128523,
+      "c_tau": 0.0010628395120164669,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000007,
+      "n_e": 446.1410253002715,
+      "c_tau": 0.0011211405329660806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000006,
+      "n_e": 426.121108623712,
+      "c_tau": 0.001173834274636576,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.00000000000006,
+      "n_e": 418.49039850098615,
+      "c_tau": 0.0011952463667066482,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 0.015370329171204844,
+       "abs_cm": 0.015370329171204844,
+       "pct_Um": 0.013381772773824957,
+       "signed_pct_Um": 0.013381772773824957,
+       "pct_Uw": 0.016946520298770706,
+       "nearest_well": 2,
+       "t_d": 30.0,
+       "x_m": 7125.0,
+       "y_m": 7125.0
+      },
+      {
+       "cm": 1.7946015319942887,
+       "abs_cm": 1.7946015319942887,
+       "pct_Um": 2.255162795613698,
+       "signed_pct_Um": 2.255162795613698,
+       "pct_Uw": 2.121988667318351,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 4375.0,
+       "y_m": 3375.0
+      },
+      {
+       "cm": 0.09441765822977288,
+       "abs_cm": 0.09441765822977288,
+       "pct_Um": 0.15918397353669056,
+       "signed_pct_Um": 0.15918397353669056,
+       "pct_Uw": 0.15441231081134735,
+       "nearest_well": 1,
+       "t_d": 30.0,
+       "x_m": 2625.0,
+       "y_m": 3625.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -0.2630951487847675,
+     "aquitard_water_difference_pct": {
+      "10d": -0.3474573594779215,
+      "30d": -0.13487208073527052,
+      "365d": -0.00018541786618760401
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": true,
+     "c": true,
+     "a_value_pct_Um": 2.1920264815327934,
+     "b_value_d": -0.28159218652037055,
+     "c_value_pct": -0.34683240211071353
+    }
+   },
+   "M40": {
+    "errors": [
+     {
+      "cm": 0.0033682959116987377,
+      "abs_cm": 0.0033682959116987377,
+      "pct_Um": 0.002932518231932105,
+      "signed_pct_Um": 0.002932518231932105,
+      "pct_Uw": 0.0037137067400486,
+      "nearest_well": 2,
+      "t_d": 20.0,
+      "x_m": 7125.0,
+      "y_m": 7125.0
+     },
+     {
+      "cm": 0.3523190773911722,
+      "abs_cm": 0.3523190773911722,
+      "pct_Um": 0.4427372101006561,
+      "signed_pct_Um": 0.4427372101006561,
+      "pct_Uw": 0.4165922496863797,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 4375.0,
+      "y_m": 3375.0
+     },
+     {
+      "cm": 0.01916804517207993,
+      "abs_cm": 0.01916804517207993,
+      "pct_Um": 0.032316471861619483,
+      "signed_pct_Um": 0.032316471861619483,
+      "pct_Uw": 0.03134776062285178,
+      "nearest_well": 1,
+      "t_d": 20.0,
+      "x_m": 2375.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 0.4427372101006561,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.539435730646971,
+      "difference_d": -0.033149546061078894
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 23.79377412512063,
+      "difference_d": -0.061745943448322294
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 22.31653336876154,
+      "difference_d": -0.04296037543136677
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.436311886995622,
+      "difference_d": -0.012985685429832472
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.923113701318215,
+      "difference_d": -0.0581862423002697
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 20.027131174999933,
+      "difference_d": -0.04290878238953866
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.061745943448322294,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -0.07455647293418644,
+     "30d": -0.026674849592459773,
+     "365d": -0.0003586353005280033
+    },
+    "area_5cm_60d_km2": 203.0544104,
+    "n_steps": 1265,
+    "cells": [
+     40,
+     40
+    ],
+    "balance_max": 1.1070198026487027e-12,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000075,
+      "n_e": 400.0000000000058,
+      "c_tau": 0.0012505208330075845,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000075,
+      "n_e": 534.591609079502,
+      "c_tau": 0.00093558498428159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000075,
+      "n_e": 517.2481511275535,
+      "c_tau": 0.0009669654842676678,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.00000000000007,
+      "n_e": 470.60451881128523,
+      "c_tau": 0.0010628395120164669,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000007,
+      "n_e": 446.1410253002715,
+      "c_tau": 0.0011211405329660806,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000006,
+      "n_e": 426.121108623712,
+      "c_tau": 0.001173834274636576,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.00000000000006,
+      "n_e": 418.49039850098615,
+      "c_tau": 0.0011952463667066482,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 0.01347643164670842,
+       "abs_cm": 0.01347643164670842,
+       "pct_Um": 0.011732900713413898,
+       "signed_pct_Um": 0.011732900713413898,
+       "pct_Uw": 0.014858408034864363,
+       "nearest_well": 2,
+       "t_d": 200.0,
+       "x_m": 7125.0,
+       "y_m": 6875.0
+      },
+      {
+       "cm": 0.40256135976406426,
+       "abs_cm": 0.40256135976406426,
+       "pct_Um": 0.5058735241815607,
+       "signed_pct_Um": 0.5058735241815607,
+       "pct_Uw": 0.4760001750195365,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 4375.0,
+       "y_m": 3375.0
+      },
+      {
+       "cm": 0.04897282532887459,
+       "abs_cm": 0.04897282532887459,
+       "pct_Um": 0.08256600594983105,
+       "signed_pct_Um": 0.08256600594983105,
+       "pct_Uw": 0.08009102606198155,
+       "nearest_well": 1,
+       "t_d": 365.0,
+       "x_m": 3625.0,
+       "y_m": 3375.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -0.04576939677683356,
+     "aquitard_water_difference_pct": {
+      "10d": -0.07518143030139623,
+      "30d": -0.013932829341443726,
+      "365d": 0.020831313757385356
+     }
+    },
+    "L5": {
+     "a": true,
+     "b": true,
+     "c": true,
+     "a_value_pct_Um": 0.4427372101006561,
+     "b_value_d": -0.061745943448322294,
+     "c_value_pct": -0.07455647293418644
+    }
+   },
+   "reference_2": {
+    "errors": [
+     {
+      "cm": -0.0144862069952012,
+      "abs_cm": 0.0144862069952012,
+      "pct_Um": 0.012612035058269383,
+      "signed_pct_Um": -0.012612035058269383,
+      "pct_Uw": 0.015971733471803577,
+      "nearest_well": 2,
+      "t_d": 200.0,
+      "x_m": 7125.0,
+      "y_m": 6875.0
+     },
+     {
+      "cm": -0.10725201024683884,
+      "abs_cm": 0.10725201024683884,
+      "pct_Um": 0.13477685098968242,
+      "signed_pct_Um": -0.13477685098968242,
+      "pct_Uw": 0.12681787362456565,
+      "nearest_well": 1,
+      "t_d": 100.0,
+      "x_m": 4125.0,
+      "y_m": 3375.0
+     },
+     {
+      "cm": -0.05340078905149426,
+      "abs_cm": 0.05340078905149426,
+      "pct_Um": 0.09003135589875245,
+      "signed_pct_Um": -0.09003135589875245,
+      "pct_Uw": 0.08733259637221527,
+      "nearest_well": 1,
+      "t_d": 365.0,
+      "x_m": 3875.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 0.13477685098968242,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.565238505912316,
+      "difference_d": -0.007346770795734869
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 23.83702303083335,
+      "difference_d": -0.018497037735603072
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 22.342113615275963,
+      "difference_d": -0.01738012891694396
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.444897956156126,
+      "difference_d": -0.004399616269328277
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.96888309809505,
+      "difference_d": -0.012416845523436137
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 20.055627950074648,
+      "difference_d": -0.014412007314824393
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.018497037735603072,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": 0.0006249573672103044,
+     "30d": -0.012742020251016012,
+     "365d": -0.021189949057913368
+    },
+    "area_5cm_60d_km2": 203.0544104,
+    "n_steps": 638,
+    "cells": [
+     60,
+     74
+    ],
+    "balance_max": 2.7460740875991397e-13,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000007,
+      "n_e": 200.0000000000002,
+      "c_tau": 0.002502083328125515,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000007,
+      "n_e": 267.5441666193982,
+      "c_tau": 0.0018700145136376634,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000007,
+      "n_e": 260.2005973187896,
+      "c_tau": 0.001922825198746203,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.0,
+      "n_e": 237.86746298231594,
+      "c_tau": 0.002103483714239296,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.0,
+      "n_e": 227.61452921446727,
+      "c_tau": 0.002198304814171159,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.0,
+      "n_e": 216.45522342270772,
+      "c_tau": 0.0023117251797408755,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 213.39207452845864,
+      "c_tau": 0.002344934870329496,
+      "exact_mark": true
+     }
+    ],
+    "L5": {
+     "a": true,
+     "b": true,
+     "c": true,
+     "a_value_pct_Um": 0.13477685098968242,
+     "b_value_d": -0.018497037735603072,
+     "c_value_pct": -0.021189949057913368
+    }
+   },
+   "rule_05_05": {
+    "errors": [
+     {
+      "cm": -0.03989807552464697,
+      "abs_cm": 0.03989807552464697,
+      "pct_Um": 0.03473620992997127,
+      "signed_pct_Um": -0.03473620992997127,
+      "pct_Uw": 0.043989529386722695,
+      "nearest_well": 2,
+      "t_d": 200.0,
+      "x_m": 7125.0,
+      "y_m": 6875.0
+     },
+     {
+      "cm": -0.27368502493381186,
+      "abs_cm": 0.27368502493381186,
+      "pct_Um": 0.34392274549184104,
+      "signed_pct_Um": -0.34392274549184104,
+      "pct_Uw": 0.3236130756441019,
+      "nearest_well": 1,
+      "t_d": 200.0,
+      "x_m": 4375.0,
+      "y_m": 2875.0
+     },
+     {
+      "cm": -0.14708267096104066,
+      "abs_cm": 0.14708267096104066,
+      "pct_Um": 0.24797484327550431,
+      "signed_pct_Um": -0.24797484327550431,
+      "pct_Uw": 0.24054160555570445,
+      "nearest_well": 1,
+      "t_d": 365.0,
+      "x_m": 3625.0,
+      "y_m": 3375.0
+     }
+    ],
+    "largest_pct_Um": 0.34392274549184104,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.527269814073989,
+      "difference_d": -0.045315462634061277
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 23.764393370973686,
+      "difference_d": -0.09112669759526781
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 22.269986063985623,
+      "difference_d": -0.08950768020728361
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.418232031349067,
+      "difference_d": -0.03106554107638715
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.913938408312436,
+      "difference_d": -0.06736153530604838
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 19.99764714354312,
+      "difference_d": -0.07239281384635277
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.09112669759526781,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -0.037701861741181626,
+     "30d": -0.06878425940953718,
+     "365d": -0.07566972876950621
+    },
+    "area_5cm_60d_km2": 204.06969039999998,
+    "n_steps": 325,
+    "cells": [
+     34,
+     42
+    ],
+    "balance_max": 2.7228484304751343e-13,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000007,
+      "n_e": 101.00000000000009,
+      "c_tau": 0.004958664103171806,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000007,
+      "n_e": 136.16445572658958,
+      "c_tau": 0.003676524824845373,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000007,
+      "n_e": 133.7656579002407,
+      "c_tau": 0.0037425373926698313,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.0,
+      "n_e": 120.92404462418888,
+      "c_tau": 0.004140525853814303,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.0,
+      "n_e": 116.0223495754765,
+      "c_tau": 0.004315705111268109,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.0,
+      "n_e": 110.65593571000797,
+      "c_tau": 0.00452531602312245,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 110.03627571765527,
+      "c_tau": 0.004550838498365017,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": -0.02541186852944577,
+       "abs_cm": 0.02541186852944577,
+       "pct_Um": 0.022124174871701884,
+       "signed_pct_Um": -0.022124174871701884,
+       "pct_Uw": 0.028017795914919114,
+       "nearest_well": 2,
+       "t_d": 200.0,
+       "x_m": 7125.0,
+       "y_m": 6875.0
+      },
+      {
+       "cm": -0.16850428756534086,
+       "abs_cm": 0.16850428756534086,
+       "pct_Um": 0.2117487327654627,
+       "signed_pct_Um": -0.2117487327654627,
+       "pct_Uw": 0.19924433487519375,
+       "nearest_well": 1,
+       "t_d": 200.0,
+       "x_m": 4375.0,
+       "y_m": 2875.0
+      },
+      {
+       "cm": -0.09369690977685252,
+       "abs_cm": 0.09369690977685252,
+       "pct_Um": 0.1579688236928226,
+       "signed_pct_Um": -0.1579688236928226,
+       "pct_Uw": 0.1532335860238897,
+       "nearest_well": 1,
+       "t_d": 365.0,
+       "x_m": 3625.0,
+       "y_m": 3375.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -0.07262965985966474,
+     "aquitard_water_difference_pct": {
+      "10d": -0.038326819108391676,
+      "30d": -0.05604223915852104,
+      "365d": -0.05447977971159282
+     }
+    },
+    "L5": {
+     "a": true,
+     "b": true,
+     "c": true,
+     "a_value_pct_Um": 0.34392274549184104,
+     "b_value_d": -0.09112669759526781,
+     "c_value_pct": -0.07566972876950621
+    }
+   },
+   "rule_1_05": {
+    "errors": [
+     {
+      "cm": -0.0361786566696054,
+      "abs_cm": 0.0361786566696054,
+      "pct_Um": 0.03149799574376559,
+      "signed_pct_Um": -0.03149799574376559,
+      "pct_Uw": 0.03988869287082838,
+      "nearest_well": 2,
+      "t_d": 200.0,
+      "x_m": 7125.0,
+      "y_m": 6875.0
+     },
+     {
+      "cm": 0.24290737784795624,
+      "abs_cm": 0.24290737784795624,
+      "pct_Um": 0.30524641349995973,
+      "signed_pct_Um": 0.30524641349995973,
+      "pct_Uw": 0.2872206970806376,
+      "nearest_well": 1,
+      "t_d": 20.0,
+      "x_m": 4375.0,
+      "y_m": 3125.0
+     },
+     {
+      "cm": -0.13523242079322983,
+      "abs_cm": 0.13523242079322983,
+      "pct_Um": 0.22799584840861903,
+      "signed_pct_Um": -0.22799584840861903,
+      "pct_Uw": 0.22116149651242356,
+      "nearest_well": 1,
+      "t_d": 365.0,
+      "x_m": 3625.0,
+      "y_m": 3375.0
+     }
+    ],
+    "largest_pct_Um": 0.30524641349995973,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.494141602733018,
+      "difference_d": -0.07844367397503227
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 23.712916146960445,
+      "difference_d": -0.142603921608508
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 22.2160561396361,
+      "difference_d": -0.14343760455680865
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.39250662402898,
+      "difference_d": -0.056790948396473695
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.870896077981204,
+      "difference_d": -0.11040386563728077
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 19.953224012576833,
+      "difference_d": -0.11681594481263957
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.14343760455680865,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -0.09527045817171235,
+     "30d": -0.11495005758650981,
+     "365d": -0.09588094146209715
+    },
+    "area_5cm_60d_km2": 205.72322480000003,
+    "n_steps": 325,
+    "cells": [
+     24,
+     30
+    ],
+    "balance_max": 3.0699411457532107e-13,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000007,
+      "n_e": 101.00000000000009,
+      "c_tau": 0.004958664103171806,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000007,
+      "n_e": 136.16445572658958,
+      "c_tau": 0.003676524824845373,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000007,
+      "n_e": 133.7656579002407,
+      "c_tau": 0.0037425373926698313,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.0,
+      "n_e": 120.92404462418888,
+      "c_tau": 0.004140525853814303,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.0,
+      "n_e": 116.0223495754765,
+      "c_tau": 0.004315705111268109,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.0,
+      "n_e": 110.65593571000797,
+      "c_tau": 0.00452531602312245,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 110.03627571765527,
+      "c_tau": 0.004550838498365017,
+      "exact_mark": true,
+      "n_e_required": 100.16666666666667,
+      "passed": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": -0.0216924496744042,
+       "abs_cm": 0.0216924496744042,
+       "pct_Um": 0.01888596068549621,
+       "signed_pct_Um": -0.01888596068549621,
+       "pct_Uw": 0.0239169593990248,
+       "nearest_well": 2,
+       "t_d": 200.0,
+       "x_m": 7125.0,
+       "y_m": 6875.0
+      },
+      {
+       "cm": 0.2998556172823186,
+       "abs_cm": 0.2998556172823186,
+       "pct_Um": 0.3768096817567058,
+       "signed_pct_Um": 0.3768096817567058,
+       "pct_Uw": 0.3545579396657138,
+       "nearest_well": 1,
+       "t_d": 20.0,
+       "x_m": 4125.0,
+       "y_m": 3125.0
+      },
+      {
+       "cm": -0.0818466596090417,
+       "abs_cm": 0.0818466596090417,
+       "pct_Um": 0.13798982882593733,
+       "signed_pct_Um": -0.13798982882593733,
+       "pct_Uw": 0.13385347698060882,
+       "nearest_well": 1,
+       "t_d": 365.0,
+       "x_m": 3625.0,
+       "y_m": 3375.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -0.1260574756398647,
+     "aquitard_water_difference_pct": {
+      "10d": -0.09589541553892202,
+      "30d": -0.10220803733549357,
+      "365d": -0.07469099240418374
+     }
+    },
+    "L5": {
+     "a": true,
+     "b": true,
+     "c": true,
+     "a_value_pct_Um": 0.30524641349995973,
+     "b_value_d": -0.14343760455680865,
+     "c_value_pct": -0.11495005758650981
+    }
+   },
+   "rule_1_1": {
+    "errors": [
+     {
+      "cm": -0.08591814735652292,
+      "abs_cm": 0.08591814735652292,
+      "pct_Um": 0.07480237490469269,
+      "signed_pct_Um": -0.07480237490469269,
+      "pct_Uw": 0.09472885141183705,
+      "nearest_well": 2,
+      "t_d": 200.0,
+      "x_m": 7125.0,
+      "y_m": 6875.0
+     },
+     {
+      "cm": -0.5863136290710003,
+      "abs_cm": 0.5863136290710003,
+      "pct_Um": 0.7367834359156101,
+      "signed_pct_Um": -0.7367834359156101,
+      "pct_Uw": 0.6932741637640133,
+      "nearest_well": 1,
+      "t_d": 200.0,
+      "x_m": 4375.0,
+      "y_m": 2875.0
+     },
+     {
+      "cm": -0.314667531086954,
+      "abs_cm": 0.314667531086954,
+      "pct_Um": 0.5305154658623641,
+      "signed_pct_Um": -0.5305154658623641,
+      "pct_Uw": 0.514612854453496,
+      "nearest_well": 1,
+      "t_d": 365.0,
+      "x_m": 3625.0,
+      "y_m": 3375.0
+     }
+    ],
+    "largest_pct_Um": 0.7367834359156101,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.464742870811712,
+      "difference_d": -0.10784240589633853
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 23.643039571439356,
+      "difference_d": -0.21248049712959727
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 22.147647677905372,
+      "difference_d": -0.211846066287535
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.374655824023796,
+      "difference_d": -0.0746417484016586
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.821472153299155,
+      "difference_d": -0.15982779031932992
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 19.897565543430424,
+      "difference_d": -0.17247441395904772
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.21248049712959727,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -0.09279949943085444,
+     "30d": -0.16181758441031993,
+     "365d": -0.16737200322048756
+    },
+    "area_5cm_60d_km2": 205.8457248,
+    "n_steps": 169,
+    "cells": [
+     24,
+     30
+    ],
+    "balance_max": 1.8148409770371776e-13,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 9.999999999999998,
+      "n_e": 50.999999999999986,
+      "c_tau": 0.00983595929643366,
+      "exact_mark": true,
+      "n_e_required": 50.166666666666664,
+      "passed": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.0,
+      "n_e": 68.57705494823806,
+      "c_tau": 0.007308787940986328,
+      "exact_mark": true,
+      "n_e_required": 50.166666666666664,
+      "passed": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.0,
+      "n_e": 68.76039429412805,
+      "c_tau": 0.00728925302849337,
+      "exact_mark": true,
+      "n_e_required": 50.166666666666664,
+      "passed": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.0,
+      "n_e": 64.40906038180805,
+      "c_tau": 0.007782969968483933,
+      "exact_mark": true,
+      "n_e_required": 50.166666666666664,
+      "passed": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.0,
+      "n_e": 62.82767895279505,
+      "c_tau": 0.007979386698124813,
+      "exact_mark": true,
+      "n_e_required": 50.166666666666664,
+      "passed": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.0,
+      "n_e": 58.91784659107779,
+      "c_tau": 0.008510398582132872,
+      "exact_mark": true,
+      "n_e_required": 50.166666666666664,
+      "passed": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 59.124258984653494,
+      "c_tau": 0.008480603887996097,
+      "exact_mark": true,
+      "n_e_required": 50.166666666666664,
+      "passed": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": -0.07143194036132172,
+       "abs_cm": 0.07143194036132172,
+       "pct_Um": 0.06219033984642331,
+       "signed_pct_Um": -0.06219033984642331,
+       "pct_Uw": 0.07875711794003348,
+       "nearest_well": 2,
+       "t_d": 200.0,
+       "x_m": 7125.0,
+       "y_m": 6875.0
+      },
+      {
+       "cm": -0.48113289170252926,
+       "abs_cm": 0.48113289170252926,
+       "pct_Um": 0.6046094231892317,
+       "signed_pct_Um": -0.6046094231892317,
+       "pct_Uw": 0.568905422995105,
+       "nearest_well": 1,
+       "t_d": 200.0,
+       "x_m": 4375.0,
+       "y_m": 2875.0
+      },
+      {
+       "cm": -0.26128176990276586,
+       "abs_cm": 0.26128176990276586,
+       "pct_Um": 0.4405094462796824,
+       "signed_pct_Um": -0.4405094462796824,
+       "pct_Uw": 0.42730483492168125,
+       "nearest_well": 1,
+       "t_d": 365.0,
+       "x_m": 3625.0,
+       "y_m": 3375.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -0.19446593737059104,
+     "aquitard_water_difference_pct": {
+      "10d": -0.09342445679806413,
+      "30d": -0.14907556415930356,
+      "365d": -0.14618205416257413
+     }
+    },
+    "L5": {
+     "a": true,
+     "b": true,
+     "c": true,
+     "a_value_pct_Um": 0.7367834359156101,
+     "b_value_d": -0.21248049712959727,
+     "c_value_pct": -0.16737200322048756
+    }
+   },
+   "rule_2_2": {
+    "errors": [
+     {
+      "cm": -0.16418547753858093,
+      "abs_cm": 0.16418547753858093,
+      "pct_Um": 0.14294376709246537,
+      "signed_pct_Um": -0.14294376709246537,
+      "pct_Uw": 0.18102231233170263,
+      "nearest_well": 2,
+      "t_d": 200.0,
+      "x_m": 7125.0,
+      "y_m": 6875.0
+     },
+     {
+      "cm": -1.1163111036182727,
+      "abs_cm": 1.1163111036182727,
+      "pct_Um": 1.402797904899152,
+      "signed_pct_Um": -1.402797904899152,
+      "pct_Uw": 1.3199584803915982,
+      "nearest_well": 1,
+      "t_d": 200.0,
+      "x_m": 4375.0,
+      "y_m": 2875.0
+     },
+     {
+      "cm": -0.5925697512800809,
+      "abs_cm": 0.5925697512800809,
+      "pct_Um": 0.9990462523107486,
+      "signed_pct_Um": -0.9990462523107486,
+      "pct_Uw": 0.9690990681996153,
+      "nearest_well": 1,
+      "t_d": 365.0,
+      "x_m": 3625.0,
+      "y_m": 3375.0
+     }
+    ],
+    "largest_pct_Um": 1.402797904899152,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.35062577471028,
+      "difference_d": -0.2219595019977696
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 23.428279818594348,
+      "difference_d": -0.42724024997460575
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 21.928292023159187,
+      "difference_d": -0.43120172103371956
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.290094974666754,
+      "difference_d": -0.15920259775869994
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.645502005845486,
+      "difference_d": -0.33579793777299827
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 19.716296813774647,
+      "difference_d": -0.3537431436148246
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.43120172103371956,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -0.19358307560807006,
+     "30d": -0.32593238941817826,
+     "365d": -0.3260898299725819
+    },
+    "area_5cm_60d_km2": 206.88060480000001,
+    "n_steps": 91,
+    "cells": [
+     18,
+     22
+    ],
+    "balance_max": 5.6215938555546203e-14,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.000000000000005,
+      "n_e": 26.000000000000025,
+      "c_tau": 0.019354025169508127,
+      "exact_mark": true,
+      "n_e_required": 25.166666666666668,
+      "passed": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.000000000000007,
+      "n_e": 36.148387889063656,
+      "c_tau": 0.013895644192036816,
+      "exact_mark": true,
+      "n_e_required": 25.166666666666668,
+      "passed": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.000000000000007,
+      "n_e": 37.88773046217122,
+      "c_tau": 0.013254932967465827,
+      "exact_mark": true,
+      "n_e_required": 25.166666666666668,
+      "passed": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.000000000000014,
+      "n_e": 35.260693567374766,
+      "c_tau": 0.014247115084910167,
+      "exact_mark": true,
+      "n_e_required": 25.166666666666668,
+      "passed": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.00000000000003,
+      "n_e": 35.23650666453932,
+      "c_tau": 0.014256940560542386,
+      "exact_mark": true,
+      "n_e_required": 25.166666666666668,
+      "passed": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.00000000000003,
+      "n_e": 32.40117798367201,
+      "c_tau": 0.015510907607532154,
+      "exact_mark": true,
+      "n_e_required": 25.166666666666668,
+      "passed": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 33.106770894830504,
+      "c_tau": 0.015178673888553096,
+      "exact_mark": true,
+      "n_e_required": 25.166666666666668,
+      "passed": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": -0.14969927054337973,
+       "abs_cm": 0.14969927054337973,
+       "pct_Um": 0.13033173203419599,
+       "signed_pct_Um": -0.13033173203419599,
+       "pct_Uw": 0.16505057885989904,
+       "nearest_well": 2,
+       "t_d": 200.0,
+       "x_m": 7125.0,
+       "y_m": 6875.0
+      },
+      {
+       "cm": -1.0111303662498017,
+       "abs_cm": 1.0111303662498017,
+       "pct_Um": 1.2706238921727735,
+       "signed_pct_Um": -1.2706238921727735,
+       "pct_Uw": 1.19558973962269,
+       "nearest_well": 1,
+       "t_d": 200.0,
+       "x_m": 4375.0,
+       "y_m": 2875.0
+      },
+      {
+       "cm": -0.5391839900958928,
+       "abs_cm": 0.5391839900958928,
+       "pct_Um": 0.9090402327280669,
+       "signed_pct_Um": -0.9090402327280669,
+       "pct_Uw": 0.8817910486678006,
+       "nearest_well": 1,
+       "t_d": 365.0,
+       "x_m": 3625.0,
+       "y_m": 3375.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -0.4138215921167756,
+     "aquitard_water_difference_pct": {
+      "10d": -0.19420803297527905,
+      "30d": -0.31319036916716153,
+      "365d": -0.30489988091466835
+     }
+    },
+    "L5": {
+     "a": true,
+     "b": false,
+     "c": true,
+     "a_value_pct_Um": 1.402797904899152,
+     "b_value_d": -0.43120172103371956,
+     "c_value_pct": -0.3260898299725819
+    }
+   },
+   "rule_5_5": {
+    "errors": [
+     {
+      "cm": -0.2962627976724974,
+      "abs_cm": 0.2962627976724974,
+      "pct_Um": 0.25793341155102073,
+      "signed_pct_Um": -0.25793341155102073,
+      "pct_Uw": 0.32664385118916883,
+      "nearest_well": 2,
+      "t_d": 200.0,
+      "x_m": 7125.0,
+      "y_m": 6875.0
+     },
+     {
+      "cm": -1.9831848476687952,
+      "abs_cm": 1.9831848476687952,
+      "pct_Um": 2.492143579258752,
+      "signed_pct_Um": -2.492143579258752,
+      "pct_Uw": 2.344975024775609,
+      "nearest_well": 1,
+      "t_d": 365.0,
+      "x_m": 3875.0,
+      "y_m": 2875.0
+     },
+     {
+      "cm": -1.156088332492189,
+      "abs_cm": 1.156088332492189,
+      "pct_Um": 1.9491135236341053,
+      "signed_pct_Um": -1.9491135236341053,
+      "pct_Uw": 1.8906873382490323,
+      "nearest_well": 1,
+      "t_d": 365.0,
+      "x_m": 3625.0,
+      "y_m": 3375.0
+     }
+    ],
+    "largest_pct_Um": 2.492143579258752,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.034744190868171,
+      "difference_d": -0.5378410858398794
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 22.79314374759409,
+      "difference_d": -1.0623763209748631
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 21.29607071432617,
+      "difference_d": -1.0634230298667369
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.043699531998087,
+      "difference_d": -0.4055980404273676
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.143850436657385,
+      "difference_d": -0.8374495069611001
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 19.176590796608192,
+      "difference_d": -0.8934491607812802
+     }
+    ],
+    "day_2cm_largest_difference_d": -1.0634230298667369,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -0.48782058570771547,
+     "30d": -0.7746278559257161,
+     "365d": -0.688991578404888
+    },
+    "area_5cm_60d_km2": 210.8929992,
+    "n_steps": 43,
+    "cells": [
+     12,
+     14
+    ],
+    "balance_max": 4.44684179836443e-14,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 9.999999999999998,
+      "n_e": 10.999999999999998,
+      "c_tau": 0.0461426837316492,
+      "exact_mark": true,
+      "n_e_required": 10.166666666666666,
+      "passed": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.0,
+      "n_e": 15.036236285610425,
+      "c_tau": 0.03362142701547732,
+      "exact_mark": true,
+      "n_e_required": 10.166666666666666,
+      "passed": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.0,
+      "n_e": 17.406342657084164,
+      "c_tau": 0.02900011559902005,
+      "exact_mark": true,
+      "n_e_required": 10.166666666666666,
+      "passed": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.0,
+      "n_e": 17.176910821810182,
+      "c_tau": 0.029391188986320316,
+      "exact_mark": true,
+      "n_e_required": 10.166666666666666,
+      "passed": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.0,
+      "n_e": 18.71610181394831,
+      "c_tau": 0.02695279336377876,
+      "exact_mark": true,
+      "n_e_required": 10.166666666666666,
+      "passed": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.0,
+      "n_e": 17.75155822380844,
+      "c_tau": 0.028430908977953973,
+      "exact_mark": true,
+      "n_e_required": 10.166666666666666,
+      "passed": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 16.962241438494896,
+      "c_tau": 0.02976677167577302,
+      "exact_mark": true,
+      "n_e_required": 10.166666666666666,
+      "passed": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": -0.2817765906772962,
+       "abs_cm": 0.2817765906772962,
+       "pct_Um": 0.24532137649275132,
+       "signed_pct_Um": -0.24532137649275132,
+       "pct_Uw": 0.31067211771736525,
+       "nearest_well": 2,
+       "t_d": 200.0,
+       "x_m": 7125.0,
+       "y_m": 6875.0
+      },
+      {
+       "cm": -1.8988262570406533,
+       "abs_cm": 1.8988262570406533,
+       "pct_Um": 2.386135447824928,
+       "signed_pct_Um": -2.386135447824928,
+       "pct_Uw": 2.2452269915144654,
+       "nearest_well": 1,
+       "t_d": 365.0,
+       "x_m": 3875.0,
+       "y_m": 2875.0
+      },
+      {
+       "cm": -1.1027025713080008,
+       "abs_cm": 1.1027025713080008,
+       "pct_Um": 1.8591075040514236,
+       "signed_pct_Um": -1.8591075040514236,
+       "pct_Uw": 1.8033793187172176,
+       "nearest_well": 1,
+       "t_d": 365.0,
+       "x_m": 3625.0,
+       "y_m": 3375.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -1.046042900949793,
+     "aquitard_water_difference_pct": {
+      "10d": -0.48844554307492255,
+      "30d": -0.7618858356746984,
+      "365d": -0.6678016293469743
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 2.492143579258752,
+     "b_value_d": -1.0634230298667369,
+     "c_value_pct": -0.7746278559257161
+    }
+   },
+   "daily": {
+    "errors": [
+     {
+      "cm": 0.03136773993901443,
+      "abs_cm": 0.03136773993901443,
+      "pct_Um": 0.02730949764424735,
+      "signed_pct_Um": 0.02730949764424735,
+      "pct_Uw": 0.03458442793788259,
+      "nearest_well": 2,
+      "t_d": 10.0,
+      "x_m": 7125.0,
+      "y_m": 7125.0
+     },
+     {
+      "cm": -3.776347504659938,
+      "abs_cm": 3.776347504659938,
+      "pct_Um": 4.7454982312167235,
+      "signed_pct_Um": -4.7454982312167235,
+      "pct_Uw": 4.465262324745314,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 2125.0,
+      "y_m": 2125.0
+     },
+     {
+      "cm": 0.12220480522380228,
+      "abs_cm": 0.12220480522380228,
+      "pct_Um": 0.206031867825631,
+      "signed_pct_Um": 0.206031867825631,
+      "pct_Uw": 0.19985590323513905,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 2875.0,
+      "y_m": 2875.0
+     }
+    ],
+    "largest_pct_Um": 4.7454982312167235,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 11.27892501115466,
+      "difference_d": -0.29366026555339
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 23.45484332955522,
+      "difference_d": -0.4006767390137327
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 21.964608131525267,
+      "difference_d": -0.39488561266763966
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 12.27073752519389,
+      "difference_d": -0.1785600472315636
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 17.61920247259093,
+      "difference_d": -0.3620974710275533
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 19.698935040968184,
+      "difference_d": -0.37110491642128807
+     }
+    ],
+    "day_2cm_largest_difference_d": -0.4006767390137327,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": 0.02363461876024684,
+     "30d": -0.20752939148517963,
+     "365d": -0.0032531226457364584
+    },
+    "area_5cm_60d_km2": 204.14515039999998,
+    "n_steps": 365,
+    "cells": [
+     60,
+     74
+    ],
+    "balance_max": 5.138123241338481e-14,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.0,
+      "n_e": 10.0,
+      "c_tau": 0.05083250392732497,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.0,
+      "n_e": 20.0,
+      "c_tau": 0.02520828131184194,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.0,
+      "n_e": 30.0,
+      "c_tau": 0.016759248976630392,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.0,
+      "n_e": 60.0,
+      "c_tau": 0.008356480838562774,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.0,
+      "n_e": 100.0,
+      "c_tau": 0.005008333250003716,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.0,
+      "n_e": 200.0,
+      "c_tau": 0.002502083328125515,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 365.0,
+      "c_tau": 0.0013704885214540496,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 0.030530265171790916,
+       "abs_cm": 0.030530265171790916,
+       "pct_Um": 0.02658037226807829,
+       "signed_pct_Um": 0.02658037226807829,
+       "pct_Uw": 0.033661072101818276,
+       "nearest_well": 2,
+       "t_d": 10.0,
+       "x_m": 7125.0,
+       "y_m": 7125.0
+      },
+      {
+       "cm": -3.681344632532735,
+       "abs_cm": 3.681344632532735,
+       "pct_Um": 4.626114101158822,
+       "signed_pct_Um": -4.626114101158822,
+       "pct_Uw": 4.352928185705216,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 2125.0,
+       "y_m": 2125.0
+      },
+      {
+       "cm": 0.11888818780185773,
+       "abs_cm": 0.11888818780185773,
+       "pct_Um": 0.2004401983241344,
+       "signed_pct_Um": 0.2004401983241344,
+       "pct_Uw": 0.1944318483517471,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 2875.0,
+       "y_m": 2875.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -0.3821797012781296,
+     "aquitard_water_difference_pct": {
+      "10d": 0.023009661393036385,
+      "30d": -0.19478737123416318,
+      "365d": 0.0179368264121769
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": true,
+     "a_value_pct_Um": 4.7454982312167235,
+     "b_value_d": -0.4006767390137327,
+     "c_value_pct": -0.20752939148517963
+    }
+   },
+   "mf20": {
+    "errors": [
+     {
+      "cm": -0.5183021961162382,
+      "abs_cm": 0.5183021961162382,
+      "pct_Um": 0.45124617302247916,
+      "signed_pct_Um": -0.45124617302247916,
+      "pct_Uw": 0.5714528680255163,
+      "nearest_well": 2,
+      "t_d": 200.0,
+      "x_m": 7125.0,
+      "y_m": 6875.0
+     },
+     {
+      "cm": -10.061464116780527,
+      "abs_cm": 10.061464116780527,
+      "pct_Um": 12.643608701454008,
+      "signed_pct_Um": -12.643608701454008,
+      "pct_Uw": 11.896965678343388,
+      "nearest_well": 1,
+      "t_d": 10.0,
+      "x_m": 2125.0,
+      "y_m": 2125.0
+     },
+     {
+      "cm": -1.9484895507368094,
+      "abs_cm": 1.9484895507368094,
+      "pct_Um": 3.285066743830768,
+      "signed_pct_Um": -3.285066743830768,
+      "pct_Uw": 3.1865943273962776,
+      "nearest_well": 1,
+      "t_d": 365.0,
+      "x_m": 3625.0,
+      "y_m": 3625.0
+     }
+    ],
+    "largest_pct_Um": 12.643608701454008,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 10.806469411241801,
+      "difference_d": -0.766115865466249
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 22.22919852969597,
+      "difference_d": -1.6263215388729826
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 20.886612640295343,
+      "difference_d": -1.4728811038975635
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 11.792501390869472,
+      "difference_d": -0.6567961815559826
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 16.60641349120502,
+      "difference_d": -1.3748864524134632
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 18.76118324998533,
+      "difference_d": -1.3088567074041428
+     }
+    ],
+    "day_2cm_largest_difference_d": -1.6263215388729826,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": 0.05118896401648855,
+     "30d": -0.8165617928739737,
+     "365d": -0.7837304182645797
+    },
+    "area_5cm_60d_km2": 207.7038048,
+    "n_steps": 26,
+    "cells": [
+     60,
+     74
+    ],
+    "balance_max": 3.54562478254301e-14,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.0,
+      "n_e": 3.911299940098202,
+      "c_tau": 0.13324741030076592,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.0,
+      "n_e": 6.036859938705166,
+      "c_tau": 0.0851049543332425,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.0,
+      "n_e": 7.7328262192534085,
+      "c_tau": 0.06605071332151957,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.0,
+      "n_e": 9.48767480602176,
+      "c_tau": 0.05362468983432134,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.0,
+      "n_e": 10.7598791057544,
+      "c_tau": 0.04718809136532087,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.0,
+      "n_e": 11.24300500557792,
+      "c_tau": 0.045130832370014584,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 11.009555497993691,
+      "c_tau": 0.04610203946140068,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": -0.503815989121037,
+       "abs_cm": 0.503815989121037,
+       "pct_Um": 0.4386341379642098,
+       "signed_pct_Um": -0.4386341379642098,
+       "pct_Uw": 0.5554811345537127,
+       "nearest_well": 2,
+       "t_d": 200.0,
+       "x_m": 7125.0,
+       "y_m": 6875.0
+      },
+      {
+       "cm": -9.966461244653324,
+       "abs_cm": 9.966461244653324,
+       "pct_Um": 12.524224571396108,
+       "signed_pct_Um": -12.524224571396108,
+       "pct_Uw": 11.78463153930329,
+       "nearest_well": 1,
+       "t_d": 10.0,
+       "x_m": 2125.0,
+       "y_m": 2125.0
+      },
+      {
+       "cm": -1.8951104621947934,
+       "abs_cm": 1.8951104621947934,
+       "pct_Um": 3.1950719740260927,
+       "signed_pct_Um": -3.1950719740260927,
+       "pct_Uw": 3.0992972204216724,
+       "nearest_well": 1,
+       "t_d": 365.0,
+       "x_m": 3625.0,
+       "y_m": 3625.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -1.6078245011373795,
+     "aquitard_water_difference_pct": {
+      "10d": 0.05056400664927791,
+      "30d": -0.8038197726229558,
+      "365d": -0.7625404692066658
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 12.643608701454008,
+     "b_value_d": -1.6263215388729826,
+     "c_value_pct": -0.8165617928739737
+    }
+   },
+   "M1_mf20": {
+    "errors": [
+     {
+      "cm": 1.9184581891828145,
+      "abs_cm": 1.9184581891828145,
+      "pct_Um": 1.6702551570478643,
+      "signed_pct_Um": 1.6702551570478643,
+      "pct_Uw": 1.6201879668802532,
+      "nearest_well": 1,
+      "t_d": 60.0,
+      "x_m": 1875.0,
+      "y_m": -175.0
+     },
+     {
+      "cm": 95.18683077175787,
+      "abs_cm": 95.18683077175787,
+      "pct_Um": 119.61529930841975,
+      "signed_pct_Um": 119.61529930841975,
+      "pct_Uw": 112.55165705289427,
+      "nearest_well": 1,
+      "t_d": 20.0,
+      "x_m": 4125.0,
+      "y_m": 3125.0
+     },
+     {
+      "cm": 10.170706275382813,
+      "abs_cm": 10.170706275382813,
+      "pct_Um": 17.14735854441541,
+      "signed_pct_Um": 17.14735854441541,
+      "pct_Uw": 21.715214011975426,
+      "nearest_well": 2,
+      "t_d": 100.0,
+      "x_m": 4625.0,
+      "y_m": 3875.0
+     }
+    ],
+    "largest_pct_Um": 119.61529930841975,
+    "day_2cm": [
+     {
+      "point": 1,
+      "reference_d": 11.57258527670805,
+      "variant_d": 6.0215376244079195,
+      "difference_d": -5.551047652300131
+     },
+     {
+      "point": 2,
+      "reference_d": 23.855520068568953,
+      "variant_d": 12.72845467230917,
+      "difference_d": -11.127065396259784
+     },
+     {
+      "point": 3,
+      "reference_d": 22.359493744192907,
+      "variant_d": 11.998249593263482,
+      "difference_d": -10.361244150929425
+     },
+     {
+      "point": 4,
+      "reference_d": 12.449297572425454,
+      "variant_d": 7.593112398228947,
+      "difference_d": -4.856185174196507
+     },
+     {
+      "point": 5,
+      "reference_d": 17.981299943618485,
+      "variant_d": 9.431571479905193,
+      "difference_d": -8.549728463713292
+     },
+     {
+      "point": 6,
+      "reference_d": 20.070039957389472,
+      "variant_d": 11.264983273190657,
+      "difference_d": -8.805056684198815
+     }
+    ],
+    "day_2cm_largest_difference_d": -11.127065396259784,
+    "day_2cm_points_not_counted": 0,
+    "aquitard_water_difference_pct": {
+     "10d": -26.948885869256806,
+     "30d": -18.21594400439137,
+     "365d": -6.54705262041585
+    },
+    "area_5cm_60d_km2": 389.86100499839995,
+    "n_steps": 26,
+    "cells": [
+     1,
+     1
+    ],
+    "balance_max": 3.405571800724374e-14,
+    "picard_all": true,
+    "n_e": [
+     {
+      "t_mark_d": 10.0,
+      "t_step_d": 10.0,
+      "n_e": 3.911299940098202,
+      "c_tau": 0.13324741030076592,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 20.0,
+      "t_step_d": 20.0,
+      "n_e": 6.036859938705166,
+      "c_tau": 0.0851049543332425,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 30.0,
+      "t_step_d": 30.0,
+      "n_e": 7.7328262192534085,
+      "c_tau": 0.06605071332151957,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 60.0,
+      "t_step_d": 60.0,
+      "n_e": 9.48767480602176,
+      "c_tau": 0.05362468983432134,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 100.0,
+      "t_step_d": 100.0,
+      "n_e": 10.7598791057544,
+      "c_tau": 0.04718809136532087,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 200.0,
+      "t_step_d": 200.0,
+      "n_e": 11.24300500557792,
+      "c_tau": 0.045130832370014584,
+      "exact_mark": true
+     },
+     {
+      "t_mark_d": 365.0,
+      "t_step_d": 365.0,
+      "n_e": 11.009555497993691,
+      "c_tau": 0.04610203946140068,
+      "exact_mark": true
+     }
+    ],
+    "against_reference_2": {
+     "errors": [
+      {
+       "cm": 1.9197099599693956,
+       "abs_cm": 1.9197099599693956,
+       "pct_Um": 1.6713449783551608,
+       "signed_pct_Um": 1.6713449783551608,
+       "pct_Uw": 1.6212451199509568,
+       "nearest_well": 1,
+       "t_d": 60.0,
+       "x_m": 1875.0,
+       "y_m": -175.0
+      },
+      {
+       "cm": 95.24538079780385,
+       "abs_cm": 95.24538079780385,
+       "pct_Um": 119.68887544109715,
+       "signed_pct_Um": 119.68887544109715,
+       "pct_Uw": 112.62088829421762,
+       "nearest_well": 1,
+       "t_d": 20.0,
+       "x_m": 4125.0,
+       "y_m": 3125.0
+      },
+      {
+       "cm": 10.182914360542838,
+       "abs_cm": 10.182914360542838,
+       "pct_Um": 17.1679408331682,
+       "signed_pct_Um": 17.1679408331682,
+       "pct_Uw": 21.741279181369613,
+       "nearest_well": 2,
+       "t_d": 100.0,
+       "x_m": 4625.0,
+       "y_m": 3875.0
+      }
+     ],
+     "day_2cm_largest_difference_d": -11.108568358524181,
+     "aquitard_water_difference_pct": {
+      "10d": -26.949510826623836,
+      "30d": -18.20320198414031,
+      "365d": -6.525862671357934
+     }
+    },
+    "L5": {
+     "a": false,
+     "b": false,
+     "c": false,
+     "a_value_pct_Um": 119.61529930841975,
+     "b_value_d": -11.127065396259784,
+     "c_value_pct": -26.948885869256806
+    }
+   }
+  },
+  "L5": {
+   "rule_1_1": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "a_value_pct_Um": 0.7367834359156101,
+    "b_value_d": -0.21248049712959727,
+    "c_value_pct": -0.16737200322048756,
+    "passed": true
+   },
+   "rule_1_05": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "a_value_pct_Um": 0.30524641349995973,
+    "b_value_d": -0.14343760455680865,
+    "c_value_pct": -0.11495005758650981,
+    "passed": true
+   }
+  },
+  "controls": {
+   "M1": {
+    "L5a_value_pct_Um": 134.7801282519594,
+    "fails_L5a": true,
+    "note": "threshold separates"
+   },
+   "M10": {
+    "L5a_value_pct_Um": 8.277846087608452,
+    "fails_L5a": true,
+    "note": "threshold separates"
+   },
+   "mf20": {
+    "L5a_value_pct_Um": 12.643608701454008,
+    "fails_L5a": true,
+    "note": "threshold separates"
+   },
+   "daily": {
+    "L5a_value_pct_Um": 4.7454982312167235,
+    "fails_L5a": true,
+    "note": "threshold separates"
+   }
+  },
+  "L6": {
+   "value_cm": 0.10725201024683884,
+   "threshold_cm": 0.2,
+   "passed": true,
+   "aquifer": 2,
+   "t_d": 100.0,
+   "x_m": 4125.0,
+   "y_m": 3375.0
+  }
+ },
+ "comparison_with_main_run": {
+  "max_rel_difference": 0.0,
+  "where": null,
+  "n_numbers": 2175,
+  "keys_compared": [
+   "L5",
+   "L6",
+   "U_m",
+   "controls",
+   "reference",
+   "seed",
+   "variants"
+  ],
+  "passed": true
+ }
+}

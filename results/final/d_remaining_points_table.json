@@ -1,0 +1,259 @@
+{
+ "counts": {
+  "blocks_total": 17,
+  "blocks_done": 17,
+  "complete": true,
+  "n_list": 83236,
+  "n_points": 600000,
+  "accepted": 502885,
+  "flagged": 86907,
+  "flagged_40_A1": 524,
+  "ill": 10208,
+  "ill_40_A1": 6000,
+  "ill_40_n1": 4208,
+  "flagged_sample_n1": 3147,
+  "d_40": 83236,
+  "not_computed": 0,
+  "violations_d_1e-12": {
+   "S1": 0,
+   "S2": 0,
+   "S3": 0,
+   "S4": 0
+  },
+  "violations_d_1e-7": {
+   "S1": 0,
+   "S2": 0,
+   "S3": 0,
+   "S4": 0
+  },
+  "n_points_breaking_1e-12": 0,
+  "points_breaking": [],
+  "n1_violations_1e-12": {
+   "ill": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0
+   },
+   "flagged": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0
+   }
+  },
+  "A1_violations_40": 0,
+  "largest_d": {
+   "S1_min_D": {
+    "value": -1.0458297059379242e-36,
+    "index": "450614",
+    "aquifer_i": 3,
+    "j": 3
+   },
+   "S2_max": {
+    "value": 0.9999999930339344,
+    "index": "549696",
+    "j": 1,
+    "one_minus_ratio": 6.966065613234207e-09
+   },
+   "S3_max": {
+    "value": 0.9999759404888099,
+    "index": "255124",
+    "j": 2
+   },
+   "S4_max": {
+    "value": 0.2177201987385806,
+    "index": "322400",
+    "j": 3,
+    "aquifer_i": 1
+   }
+  },
+  "from_result_file": {
+   "complete": true,
+   "d_40": 83236,
+   "not_computed": 0
+  }
+ },
+ "table": [
+  {
+   "id": "7-004",
+   "place": "7 | proof we drew ",
+   "printed": "20 000",
+   "value_in_check": 20000.0,
+   "new": 20000,
+   "key": "A1 sample: systems",
+   "note": "input, not changed by D"
+  },
+  {
+   "id": "7-006",
+   "place": "7 | curred at the ",
+   "printed": "509 409",
+   "value_in_check": 509409.0,
+   "new": 509409,
+   "key": "accepted + flagged_40_A1 + ill_40_A1",
+   "note": "after D in total 600000"
+  },
+  {
+   "id": "7-007",
+   "place": "7 | he 509 409 of ",
+   "printed": "600 000",
+   "value_in_check": 600000.0,
+   "new": 600000,
+   "key": "a1.counts.n_points",
+   "note": ""
+  },
+  {
+   "id": "C.3-083",
+   "place": "C.3 | rem 7 we drew ",
+   "printed": "20 000",
+   "value_in_check": 20000.0,
+   "new": 20000,
+   "key": "A1 sample: systems",
+   "note": "input, not changed by D"
+  },
+  {
+   "id": "C.3-087",
+   "place": "C.3 | , which gives ",
+   "printed": "600 000",
+   "value_in_check": 600000.0,
+   "new": 600000,
+   "key": "a1.counts.n_points",
+   "note": ""
+  },
+  {
+   "id": "C.3-088",
+   "place": "C.3 | binations. At ",
+   "printed": "502 885",
+   "value_in_check": 502885.0,
+   "new": 502885,
+   "key": "a1.counts.n_accepted",
+   "note": ""
+  },
+  {
+   "id": "C.3-091",
+   "place": "C.3 | eforehand. Of ",
+   "printed": "86 907",
+   "value_in_check": 86907.0,
+   "new": 86907,
+   "key": "a1.counts.n_flagged",
+   "note": ""
+  },
+  {
+   "id": "C.3-092",
+   "place": "C.3 | 07 others the ",
+   "printed": "524",
+   "value_in_check": 524.0,
+   "new": 524,
+   "key": "a1.counts.n_flagged_40",
+   "note": ""
+  },
+  {
+   "id": "C.3-094",
+   "place": "C.3 | es of the other ",
+   "printed": "86 383",
+   "value_in_check": 86383.0,
+   "new": 86383,
+   "key": "n_flagged - n_flagged_40",
+   "note": "of them computed in D: 83236"
+  },
+  {
+   "id": "C.3-095",
+   "place": "C.3 | ed. A further ",
+   "printed": "10 208",
+   "value_in_check": 10208.0,
+   "new": 10208,
+   "key": "a1.counts.n_ill",
+   "note": ""
+  },
+  {
+   "id": "C.3-096",
+   "place": "C.3 | very widely; ",
+   "printed": "6000",
+   "value_in_check": 6000.0,
+   "new": 6000,
+   "key": "a1.counts.n_ill_40",
+   "note": ""
+  },
+  {
+   "id": "C.3-098",
+   "place": "C.3 | its. In total ",
+   "printed": "509 409",
+   "value_in_check": 509409.0,
+   "new": 509409,
+   "key": "accepted + flagged_40_A1 + ill_40_A1",
+   "note": "after D in total 600000"
+  },
+  {
+   "id": "C.3-099",
+   "place": "C.3 | binations, or ",
+   "printed": "85",
+   "value_in_check": 84.9015,
+   "new": 84.9015,
+   "key": "100 x evaluated / n_points",
+   "note": "after D 100.0000 %"
+  },
+  {
+   "id": "C.3-101",
+   "place": "C.3 | the remaining ",
+   "printed": "4208",
+   "value_in_check": 4208.0,
+   "new": 4208,
+   "key": "n1.combined_table.ill_conditioned.n1_40_digits",
+   "note": ""
+  },
+  {
+   "id": "C.3-102",
+   "place": "C.3 | ied sample of ",
+   "printed": "3147",
+   "value_in_check": 3147.0,
+   "new": 3147,
+   "key": "n1.combined_table.flagged_well_conditioned.n1_40_digits_sample",
+   "note": ""
+  },
+  {
+   "id": "C.3-103",
+   "place": "C.3 | f 3147 of the ",
+   "printed": "86 383",
+   "value_in_check": 86383.0,
+   "new": 86383,
+   "key": "n_flagged - n_flagged_40",
+   "note": ""
+  },
+  {
+   "id": "C.3-104",
+   "place": "C.3 | ence level of ",
+   "printed": "95",
+   "value_in_check": 95.0,
+   "new": 95,
+   "key": "confidence level of the sample estimate",
+   "note": "after a complete D no estimate is needed"
+  },
+  {
+   "id": "C.3-105",
+   "place": "C.3 | ons among the ",
+   "printed": "86 383",
+   "value_in_check": 86383.0,
+   "new": 86383,
+   "key": "n_flagged - n_flagged_40",
+   "note": ""
+  },
+  {
+   "id": "C.3-106",
+   "place": "C.3 | erefore below ",
+   "printed": "0.1",
+   "value_in_check": 0.09998144597555562,
+   "new": 0.0,
+   "key": "100 x points of D breaking 1e-12 / 86 383",
+   "note": "share counted over the computed points of D"
+  },
+  {
+   "id": "C.3-107",
+   "place": "C.3 | e below 0.1%; ",
+   "printed": "83 236",
+   "value_in_check": 83236.0,
+   "new": 0,
+   "key": "points of the list not computed in D",
+   "note": "0 when D is complete"
+  }
+ ]
+}

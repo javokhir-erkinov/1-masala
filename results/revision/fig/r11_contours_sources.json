@@ -1,0 +1,13 @@
+{
+ "figure": "results/revision/fig/r11_contours.png",
+ "figure_pdf": "results/revision/fig/r11_contours.pdf",
+ "source_json": "results/revision/r11_h1_contours.json",
+ "source_sha256": "05484b8bb8b5147935837a04674297995dfade2414239f0b2be0446e348f02b4",
+ "data_csv": "results_csv/r11_contours.csv",
+ "script": "experiments/revision/r11_contours_fast.py",
+ "git": {
+  "commit": "55fe4a52294b7e29d16dc5a0d9729a474b91d20c",
+  "tracked_code_clean": true
+ },
+ "selection": "contours with general r/B, 1 mm limit, levels 5% and 1%"
+}

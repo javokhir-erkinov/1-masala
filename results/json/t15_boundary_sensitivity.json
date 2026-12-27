@@ -1,0 +1,212 @@
+{
+ "base": {
+  "extra_cells_each_side": 0,
+  "balance_rel_max": 9.892354801565093e-12,
+  "no_well_water_table_drift_obs_points_max_m": 2.618349981275969e-12,
+  "points": {
+   "window": {
+    "s_365_with_storage_m": 0.09171769005466501,
+    "s_365_no_storage_m": 0.09901881501563636,
+    "reduction_365_rel": 0.07373472364639394,
+    "t_1cm_with_storage": 11.71568694660374,
+    "t_1cm_no_storage": 3.274899071476468,
+    "t_1cm_ratio": 3.5774192397696685
+   },
+   "well_762": {
+    "s_365_with_storage_m": 0.03747661519064849,
+    "s_365_no_storage_m": 0.04458368575337701,
+    "reduction_365_rel": 0.15940966841643853,
+    "t_1cm_with_storage": 135.69688274655198,
+    "t_1cm_no_storage": 34.84698507458316,
+    "t_1cm_ratio": 3.8940781377820586
+   },
+   "well_1262": {
+    "s_365_with_storage_m": 0.06667440375824896,
+    "s_365_no_storage_m": 0.07460499899311301,
+    "reduction_365_rel": 0.10630112381070003,
+    "t_1cm_with_storage": 34.49370425660281,
+    "t_1cm_no_storage": 13.428625149937762,
+    "t_1cm_ratio": 2.5686698281813816
+   },
+   "edge": {
+    "s_365_with_storage_m": 0.012418435671865069,
+    "s_365_no_storage_m": 0.015149828835756551,
+    "reduction_365_rel": 0.18029201474836876,
+    "t_1cm_with_storage": 288.5106159583606,
+    "t_1cm_no_storage": 148.54094457852588,
+    "t_1cm_ratio": 1.9422968985217406
+   }
+  },
+  "diff_365_max_m": 0.008585458593941553,
+  "s1_365_max_with_storage": 0.09171769005466501,
+  "time_s": 495
+ },
+ "far_1km": {
+  "extra_cells_each_side": 12,
+  "balance_rel_max": 8.890811187121196e-12,
+  "no_well_water_table_drift_obs_points_max_m": 2.9096725029376103e-12,
+  "points": {
+   "window": {
+    "s_365_with_storage_m": 0.23553351588224913,
+    "s_365_no_storage_m": 0.26981221629192476,
+    "reduction_365_rel": 0.12704650990519867,
+    "t_1cm_with_storage": 9.743647554364337,
+    "t_1cm_no_storage": 2.3971235662253756,
+    "t_1cm_ratio": 4.064724777499537
+   },
+   "well_762": {
+    "s_365_with_storage_m": 0.09044806035556263,
+    "s_365_no_storage_m": 0.12057392571229286,
+    "reduction_365_rel": 0.249853898168788,
+    "t_1cm_with_storage": 103.84436927256782,
+    "t_1cm_no_storage": 16.665332588035778,
+    "t_1cm_ratio": 6.231160927872439
+   },
+   "well_1262": {
+    "s_365_with_storage_m": 0.1619961603505793,
+    "s_365_no_storage_m": 0.19511187840080524,
+    "reduction_365_rel": 0.16972681684811908,
+    "t_1cm_with_storage": 23.925968907076243,
+    "t_1cm_no_storage": 8.196495195598066,
+    "t_1cm_ratio": 2.9190487319416354
+   },
+   "edge": {
+    "s_365_with_storage_m": 0.058514918296154406,
+    "s_365_no_storage_m": 0.0828004827826696,
+    "reduction_365_rel": 0.2933022087595634,
+    "t_1cm_with_storage": 141.0712589306697,
+    "t_1cm_no_storage": 24.583875672302725,
+    "t_1cm_ratio": 5.738365293215617
+   }
+  },
+  "diff_365_max_m": 0.03430684555787167,
+  "s1_365_max_with_storage": 0.23999152654025835,
+  "time_s": 1329
+ },
+ "far_3km": {
+  "extra_cells_each_side": 17,
+  "balance_rel_max": 8.017318311952446e-12,
+  "no_well_water_table_drift_obs_points_max_m": 3.204547738278052e-12,
+  "points": {
+   "window": {
+    "s_365_with_storage_m": 0.3644646690519089,
+    "s_365_no_storage_m": 0.4724911897541091,
+    "reduction_365_rel": 0.2286318201158813,
+    "t_1cm_with_storage": 9.666045632399666,
+    "t_1cm_no_storage": 2.38119515379922,
+    "t_1cm_ratio": 4.05932525814921
+   },
+   "well_762": {
+    "s_365_with_storage_m": 0.1310026554922139,
+    "s_365_no_storage_m": 0.2108919546442074,
+    "reduction_365_rel": 0.37881624876005116,
+    "t_1cm_with_storage": 98.51625655053448,
+    "t_1cm_no_storage": 13.752112118565405,
+    "t_1cm_ratio": 7.16371824932529
+   },
+   "well_1262": {
+    "s_365_with_storage_m": 0.24290524489747156,
+    "s_365_no_storage_m": 0.338315139391149,
+    "reduction_365_rel": 0.2820148535634038,
+    "t_1cm_with_storage": 23.14925732869139,
+    "t_1cm_no_storage": 7.71161899872486,
+    "t_1cm_ratio": 3.001867355288065
+   },
+   "edge": {
+    "s_365_with_storage_m": 0.09249228354768135,
+    "s_365_no_storage_m": 0.16215922024977303,
+    "reduction_365_rel": 0.4296205704170509,
+    "t_1cm_with_storage": 129.65801005725217,
+    "t_1cm_no_storage": 17.252899443351303,
+    "t_1cm_ratio": 7.515143207260625
+   }
+  },
+  "diff_365_max_m": 0.10876922869502792,
+  "s1_365_max_with_storage": 0.37416988870633006,
+  "time_s": 589
+ },
+ "head_+0.5": {
+  "extra_cells_each_side": 0,
+  "balance_rel_max": 9.110569956141111e-12,
+  "no_well_water_table_drift_obs_points_max_m": 2.3945290195115376e-12,
+  "points": {
+   "window": {
+    "s_365_with_storage_m": 0.08675940794579162,
+    "s_365_no_storage_m": 0.09308551062329684,
+    "reduction_365_rel": 0.06796012220533452,
+    "t_1cm_with_storage": 11.766208762608713,
+    "t_1cm_no_storage": 3.2885037223566598,
+    "t_1cm_ratio": 3.577982497820202
+   },
+   "well_762": {
+    "s_365_with_storage_m": 0.035561526078002004,
+    "s_365_no_storage_m": 0.041951648601337155,
+    "reduction_365_rel": 0.15232113007190554,
+    "t_1cm_with_storage": 137.0756436984394,
+    "t_1cm_no_storage": 35.144836271125165,
+    "t_1cm_ratio": 3.900306794459592
+   },
+   "well_1262": {
+    "s_365_with_storage_m": 0.06279919591306538,
+    "s_365_no_storage_m": 0.06976159017765937,
+    "reduction_365_rel": 0.09980268865522006,
+    "t_1cm_with_storage": 34.76397140820858,
+    "t_1cm_no_storage": 13.472646651824508,
+    "t_1cm_ratio": 2.5803372051994504
+   },
+   "edge": {
+    "s_365_with_storage_m": 0.011683697132802706,
+    "s_365_no_storage_m": 0.014120920790674063,
+    "reduction_365_rel": 0.1725966524421681,
+    "t_1cm_with_storage": 303.366892211479,
+    "t_1cm_no_storage": 157.9316177068984,
+    "t_1cm_ratio": 1.9208749749812006
+   }
+  },
+  "diff_365_max_m": 0.0076767412902292165,
+  "s1_365_max_with_storage": 0.08675940794579162,
+  "time_s": 136
+ },
+ "head_-0.5": {
+  "extra_cells_each_side": 0,
+  "balance_rel_max": 9.307751779815566e-12,
+  "no_well_water_table_drift_obs_points_max_m": 2.3376856006507296e-12,
+  "points": {
+   "window": {
+    "s_365_with_storage_m": 0.09843805105184344,
+    "s_365_no_storage_m": 0.10715353094795077,
+    "reduction_365_rel": 0.08133637612316127,
+    "t_1cm_with_storage": 11.65490636735592,
+    "t_1cm_no_storage": 3.258917467884229,
+    "t_1cm_ratio": 3.5763122209175116
+   },
+   "well_762": {
+    "s_365_with_storage_m": 0.04004012589262729,
+    "s_365_no_storage_m": 0.04815153199280431,
+    "reduction_365_rel": 0.16845582610723947,
+    "t_1cm_with_storage": 134.0145523221209,
+    "t_1cm_no_storage": 34.501664892641465,
+    "t_1cm_ratio": 3.8842923302145804
+   },
+   "well_1262": {
+    "s_365_with_storage_m": 0.07198720140144843,
+    "s_365_no_storage_m": 0.0813185238851517,
+    "reduction_365_rel": 0.11475026891636828,
+    "t_1cm_with_storage": 34.12760782227071,
+    "t_1cm_no_storage": 13.366422969461652,
+    "t_1cm_ratio": 2.553234167453945
+   },
+   "edge": {
+    "s_365_with_storage_m": 0.013382922571146594,
+    "s_365_no_storage_m": 0.016521146222430616,
+    "reduction_365_rel": 0.18995193245268197,
+    "t_1cm_with_storage": 273.864888427859,
+    "t_1cm_no_storage": 139.36643422554064,
+    "t_1cm_ratio": 1.9650706423661217
+   }
+  },
+  "diff_365_max_m": 0.009899452185521795,
+  "s1_365_max_with_storage": 0.09847696677538664,
+  "time_s": 156
+ }
+}

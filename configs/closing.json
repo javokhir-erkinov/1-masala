@@ -1,0 +1,331 @@
+{
+ "name": "closing",
+ "work_stage": 21,
+ "written_before_computation": true,
+ "after_results_of_extrapolation_stage": "the second-order explanation of the two problems where L30 did not pass (g1_s11, g1_s20) was given AFTER the results of the extrapolation stage; section 3.1 is an analysis after the results, the test is section 3.2; thresholds of the extrapolation stage that did not pass stay not passed",
+ "base_configs": [
+  "configs/example.json",
+  "configs/numbers.json",
+  "configs/final.json"
+ ],
+ "unchanged": "article text, multiaquifer/, R1-R10, r11, results/ and experiments/ aplus, bounds, refresh, criteria, example, numbers, final and the public repo; results/final/cache/n1_rest is written by the running D process only",
+ "stop_rules": [
+  "L37",
+  "L38"
+ ],
+ "workers": {
+  "n": 8,
+  "rule": "8 worker processes (all logical cores), NORMAL priority, OMP/MKL/OPENBLAS = 1; workers_all() not used (the IDLE D process of the extrapolation stage shows the cores busy); memory: 8 x one process <= 70 % of the free memory [one run 140-200 MB]",
+  "queue": "one common queue for sections 3 and 4 with their repro runs: first s800 of g1_s20 and the two controls of L38, then the rate selection of 3.2 (ten fields, each sequential), free cores take section 4 longest first; after the rates are committed ('21 rates') the runs of 3.2 join the queue; a free core takes the next job at once",
+  "load_check": "after the first 10 minutes the CPU load and the remaining time are measured and written; below 90 % the reason is looked for"
+ },
+ "method": {
+  "s_star_1": "from (51; 1.04) and (101; 1.02)",
+  "s_star_2": "from (101; 1.02) and (200; 1.01)",
+  "estimate": "e = (s' - s'')/(n_e''/n_e' - 1), n_e = t^2/sum tau_j^2 from the actual steps; s* = s'' - e",
+  "reference": "E = 2 s400 - s200; check E' = 2 s800 - s400",
+  "units": "U^m of the extrapolation stage (group 1: U^m of C2b; group 2 and section 4: U^m of C2)",
+  "after_a_rate_change": "n_e', n_e'' and t counted from the LAST change (from the stop)"
+ },
+ "thresholds": {
+  "L37": {
+   "what": "control: steps-only error of s*_1 and the new ratio in the 19 problems reproduce results/final/b_blind_fields.json (errors.s_star_steps_only.largest_pct_U, ratios_reference_column.new_ratio)",
+   "relative": 1e-09
+  },
+  "L38": {
+   "what": "control: the script of section 4 reproduces C4_s200 and C4_rule_1_1_restarted of the reference stage (results/numbers/cache/c)",
+   "abs_m": 1e-12
+  },
+  "L39": {
+   "what": "reference, g1_s20: max|E' - E|",
+   "pct_Um": 0.05
+  },
+  "L40": {
+   "what": "third run, g1_s11 and g1_s20, against E', reference column: max|s*_2 - E'| / max|s*_1 - E'|",
+   "ratio_max": 0.3333333333333333
+  },
+  "L41": {
+   "what": "third run, all 19 problems, reference column: |s*_2 - E| (E' where s800 exists)",
+   "pct_Um": 0.1
+  },
+  "L42": {
+   "what": "pump stop, 9 problems, steps only: |s* - E|, before and after the stop (each)",
+   "pct_Um": 0.1
+  },
+  "L43": {
+   "what": "pump stop, 9 problems, graded 1 % column: |s* - E|",
+   "pct_Um": 1.0
+  },
+  "L44": {
+   "what": "pump stop, accuracy of the reference: max|E' - E| in the problem with the largest |s200 - s400|",
+   "pct_Um": 0.05
+  },
+  "L45": {
+   "what": "new 10 problems (3.2), graded 1 % column: |s*_1 - E|; a problem not computed (dry cell in the reference) counts as not passed",
+   "pct_Um": 1.0
+  },
+  "L46": {
+   "what": "new 10 problems, steps only: |s*_1 - E|",
+   "pct_Um": 0.1
+  },
+  "L47": {
+   "what": "new 10 problems, steps only: |s*_2 - E|",
+   "pct_Um": 0.1
+  },
+  "L48": {
+   "what": "new 10 problems: |s*_1 - s*_2| / |s*_1 - E| at every place (cell, aquifer, output time) where the steps-only error of s*_1 exceeds 0.1 % U^m",
+   "range": [
+    0.6,
+    1.2
+   ],
+   "none": "no such place: not applicable"
+  },
+  "L49": {
+   "what": "new 10 problems, accuracy of the reference: max|E' - E| in the problem with the largest |s200 - s400|",
+   "pct_Um": 0.05
+  },
+  "L50": {
+   "what": "figures: PNG SHA-256 equal when drawn twice; 16 questions (yes + n.a. >= 14, no 'no'); sizes of section 5",
+   "count": "eleven figures, English and Uzbek"
+  }
+ },
+ "judgement": "where s800 exists the threshold is judged against E' (the value against E written next to it); where it does not, if |value - threshold| is smaller than max|E' - E| measured in the same group, the table says 'not decided at the reference accuracy' instead of passed / not passed",
+ "predicted": {
+  "3.1": "L40 ratio about 0.25; error of s*_2 0.12 % in g1_s20, 0.03 % in g1_s11 (against E'), elsewhere at most 0.02 %; so L41 is expected not to pass in g1_s20",
+  "3.2": "steps-only error of s*_1 exceeds 0.1 % exactly in the problems where the drawdown of some well starts to accelerate before 365 d, not in the others (L46 fails there); s*_2 below 0.1 % in all ten; L48 ratio about 0.75 (1 - 51/200)",
+  "4": "after the stop the step error of s* at most 0.08 %, the total error at most 0.7 %, thresholds pass"
+ },
+ "acceleration": "(101; 1.02) with the reference column: in the well cell (aquifer 1) the drawdown rate from consecutive steps starts to grow at t >= 10 d and keeps growing to 365 d (d2s/dt2 > 0): the first day of that interval; none: 'none'",
+ "A_third_run": {
+  "file": "experiments/closing/a_third_run.py",
+  "what": "3.1, analysis after the results (not a test): 19 problems of the extrapolation stage from results/final/cache/b (r51, r101, s200, s400; s800 of g1_s11 and g2_s19); new run: s800 of g1_s20 (first in the queue); B2, B3 and C2b of the reference stage from results/numbers/cache (b, c)",
+  "tables": [
+   "third_run.csv",
+   "third_run_wells_g1_s11_g1_s20.csv",
+   "wells_group1.csv"
+  ]
+ },
+ "A_third_blind": {
+  "file": "experiments/closing/a_third_blind.py",
+  "what": "3.2, test: fields 21-30, four wells in the unconfined aquifer 1, every setting and U^m of group 1 of the extrapolation stage",
+  "seeds": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "rates": {
+   "runs": "only (51; 1.04) with the graded 1 % column, no error looked at",
+   "step1": "rule of the extrapolation stage unchanged: Q_w = 10 round(q_w T1w/10) m3/d, q_w = 20 m at the start; q_w of the wells thinner than 6 m reduced by 2 m until all four stay above 6 m; dry cell or Picard not converged: the same rule (wells below 6 m at the last step, or all four)",
+   "step2": "the well with the smallest thickness is marked and not changed; only its q_w changes in steps of 0.5 m (thickness > 6.5 m: up; < 6.0 m: down) until its smallest thickness is in 6.0-6.5 m; jumping over the interval halves the step; another well falling below 6 m: its q_w down by 0.5 m; a dry cell or Picard not converged counts as below 6 m for the marked well",
+   "step3": "at most 15 runs per field (step 1 included); outside the interval: among the runs with all four wells above 6 m the smallest thickness of the marked well, written so; field not replaced",
+   "file": "results/closing/rates_group3.json, committed ('21 rates') before any other run of 3.2; rates not changed afterwards"
+  },
+  "runs_per_problem": {
+   "g51": "graded 1 %, (51; 1.04)",
+   "g101": "graded 1 %, (101; 1.02)",
+   "r51": "reference column, (51; 1.04)",
+   "r101": "reference column, (101; 1.02)",
+   "s200": "reference column, (200; 1.01)",
+   "s400": "reference column, (400; 1.005)"
+  },
+  "s800": "one: (800; 1.0025) in the problem with the largest max|s200 - s400| (L49)",
+  "tables": [
+   "third_blind.csv",
+   "wells_group3.csv",
+   "2 x 2: acceleration yes/no vs steps-only error of s*_1 above/below 0.1 % (problems; wells)"
+  ],
+  "dry_reference": "a dry cell in the reference runs: 'not computed' with the reason, L45 not passed"
+ },
+ "B_stop": {
+  "file": "experiments/closing/b_stop_blind.py",
+  "what": "section 4: fields 12-20, wells, rates (2500 m3/d each, aquifer 2) and every setting of group 2 of the extrapolation stage; the four wells stop at 180 d, the step sequence restarts at the stop (c4_seasonal.step_plan(restarted=True))",
+  "seeds": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "marks_d": [
+   10,
+   20,
+   30,
+   60,
+   120,
+   180,
+   190,
+   200,
+   210,
+   240,
+   300,
+   365
+  ],
+  "runs_per_problem": {
+   "g51": "graded 1 %, (51; 1.04) restarted",
+   "g101": "graded 1 %, (101; 1.02) restarted",
+   "r51": "reference column, (51; 1.04) restarted",
+   "r101": "reference column, (101; 1.02) restarted",
+   "s200": "reference column, (200; 1.01) restarted",
+   "s400": "reference column, (400; 1.005) restarted"
+  },
+  "s800": "one: (800; 1.0025) restarted in the problem with the largest max|s200 - s400| (L44)",
+  "controls_L38": [
+   "C4_s200 (seed 4)",
+   "C4_rule_1_1_restarted (seed 4)"
+  ],
+  "table": "stop_group.csv: two rows per problem (before the stop; after); after the stop also the steps-only error of s* with n_e counted from the pump start (no threshold); old and new ratio written, no threshold",
+  "scope": "wells in aquifer 2, one stop, steps restarted at the stop"
+ },
+ "C_figures": {
+  "file": "experiments/closing/figures_closing.py",
+  "dir": "results/figures",
+  "from": "experiments/final/figures_final.py copied and corrected, data unchanged",
+  "names": [
+   "fig01_system",
+   "fig02_bounds",
+   "fig03_time_steps",
+   "fig04_rules",
+   "fig05_verification",
+   "fig06_ten_fields",
+   "fig07_example",
+   "fig08_no_storage",
+   "fig09_water_sources",
+   "fig10_threshold",
+   "figD1_beta"
+  ],
+  "width_mm": {
+   "default": 160,
+   "fig08_no_storage": 84,
+   "figD1_beta": 84
+  },
+  "bbox_tight": false,
+  "min_font_pt": 6,
+  "mathtext_scale": 0.8,
+  "not_on_figures": [
+   "equation numbers",
+   "the word seed",
+   "U^m",
+   "E"
+  ],
+  "words": {
+   "U": "U_ij",
+   "seed": "field",
+   "E": "reference",
+   "percent": "% of U_ij",
+   "column": "only in 'refined column'"
+  }
+ },
+ "expected": {
+  "C4_one_core_s": {
+   "C4_s200": 370,
+   "C4_s400": 728,
+   "51_104": 96
+  },
+  "C2b_problem_one_core_min": 26,
+  "one_run_mb": [
+   140,
+   200
+  ],
+  "3.1": {
+   "L40_ratio": 0.25,
+   "s_star_2_g1_s20_pct": 0.12,
+   "s_star_2_g1_s11_pct": 0.03,
+   "s_star_2_others_max_pct": 0.02
+  },
+  "3.2": {
+   "L48_ratio": 0.75
+  },
+  "4": {
+   "s_star_steps_after_stop_max_pct": 0.08,
+   "s_star_total_max_pct": 0.7
+  },
+  "pytest_start": 92,
+  "wall_h": 3
+ },
+ "reproducibility": {
+  "skip_keys": [
+   "started",
+   "finished",
+   "wall_time_s",
+   "elapsed_s",
+   "seconds",
+   "workers",
+   "time_s",
+   "wall_s",
+   "date",
+   "timing",
+   "peak_mb",
+   "elapsed_here_s",
+   "workers_info",
+   "load"
+  ],
+  "repro": "every script twice (difference < 1e-12 except time and date keys); 3.2: field 21 again (with the rate selection), section 4: fields 12 and 17, s800 not repeated; repro runs are in the same queue, without the cache (results/closing/cache/repro)"
+ },
+ "outputs": {
+  "scripts_dir": "experiments/closing",
+  "dir": "results/closing",
+  "cache_dir": "results/closing/cache (not in git)",
+  "fig_dir": "results/closing/fig",
+  "log_dir": "results/log",
+  "results": [
+   "closing_queue.json",
+   "rates_group3.json",
+   "a_third_run.json",
+   "a_third_blind.json",
+   "b_stop_blind.json",
+   "third_run.csv",
+   "wells_group1.csv",
+   "third_blind.csv",
+   "wells_group3.csv",
+   "stop_group.csv",
+   "fig/"
+  ],
+  "reports": [
+   "results/closing/summary_closing.md",
+   "results/closing/check_closing.md",
+   "results/closing/numbers_catalogue.csv"
+  ]
+ },
+ "sha_dirs": [
+  "multiaquifer",
+  "experiments/revision",
+  "experiments/aplus",
+  "experiments/bounds",
+  "experiments/refresh",
+  "experiments/criteria",
+  "experiments/example",
+  "experiments/numbers",
+  "experiments/final",
+  "results/for_article",
+  "results/revision",
+  "results/aplus",
+  "results/bounds",
+  "results/refresh",
+  "results/criteria",
+  "results/example",
+  "results/numbers",
+  "results/final"
+ ],
+ "sha_exclude": [
+  "results/final/cache/n1_rest",
+  "results/final/d_remaining_points"
+ ],
+ "commits": [
+  "21 config",
+  "21 code",
+  "21 rates",
+  "21 third run, pump stop, figures of the article",
+  "20 part D (only when all 17 blocks are done)"
+ ]
+}

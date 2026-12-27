@@ -1,0 +1,3187 @@
+{
+ "script": "experiments/refresh/v4_manufactured.py",
+ "name": "v4_manufactured",
+ "config_file": "configs/refresh.json",
+ "config_sha256": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41",
+ "config": {
+  "work_stage": "recomputation: every experiment and figure checked, recomputed and redrawn",
+  "written": "before any computation of the recomputation stage; not changed afterwards (its SHA-256 is stored in every JSON and in the reports)",
+  "language": "code, file names, JSON keys and figure labels in English; reports in Uzbek",
+  "excluded": [
+   "time and memory measurements (r9, t17 timings)",
+   "closed formula for the late-time drift",
+   "new random-field 2D example"
+  ],
+  "general": {
+   "C_rule": {
+    "value": 0.0613132402,
+    "definition": "1/(6e)",
+    "source": "the bounds stage, B7; largest value found 0.061280 (results/bounds/b3_confirm40.json cases.a_prime.task1|M=1|pumped.max_40_all) and 0.061255 (b5.json part1.pumped.c), both below 0.0613, so 1/(6e) is kept"
+   },
+   "rule_M": "M_j = ceil(sqrt(C * t_c_j / (tol * t_min))), t_c_j = max over the plan of b'_j^2 S's_j / K'_j (computed from the arrays and asserted against the expected M)",
+   "rule_steps": {
+    "tol_0.01": {
+     "n0": 51,
+     "f": 1.04
+    },
+    "tol_0.005": {
+     "n0": 101,
+     "f": 1.02
+    }
+   },
+   "steps": "steps(t_min, t_end, n0, f, marks, tau_max): n0 equal steps t_min/n0 up to t_min; afterwards the nominal step h grows by f per step and is capped by tau_max; with R the residual to the next output time: h >= R -> R; h(1+f) > R -> R/2 (never above tau_max); otherwise h. A shortened step does not advance h: after an output time the stepping continues from the unshortened h. At every output time n_e = t^2 / sum(tau_j^2) and ln n_e - psi(n_e) are stored.",
+   "legacy_steps": "Solver.simulate stepping (tau0, growth f, tau_max, last step cut at t_end), used for the settings 'old' and for the plan-grid study; values at output times by linear interpolation in time, as in the old scripts; n_e at an output time uses the last step ending at or before it",
+   "error_measures": {
+    "e": "computed minus reference, with sign",
+    "i": "max|e| / max s at the same point (over the stated time window)",
+    "ii": "pointwise |e|/s where s exceeds 1 %, 5 % and 20 % of its own maximum",
+    "iii": "|e| / U_ij, U_ij = Q / (4 pi sqrt(T_i T_j)), j = pumped aquifer",
+    "fractions_ii": [
+     0.01,
+     0.05,
+     0.2
+    ]
+   },
+   "u_num": {
+    "definition": "u_num = u_ct + u_xy (added, not combined in quadrature)",
+    "u_ct": "|rule05 - rule1|; the printed value is taken from rule05",
+    "u_xy": "|s1 - s2| / (1 - 2^-p), s1, s2 on the 25 m and 12.5 m plan grids; p from three grids (25, 12.5, 6.25 m); p = 1.4 for quantities with two grids only; if the three values are not monotone or p is outside [1, 2.5]: u_xy = 3 x largest difference, with sign",
+    "laplace": "difference between the 24- and 28-node Talbot values",
+    "print_value": "last printed digit at the position of the first significant digit of u_num, followed by +- u_num",
+    "note_en": "+- estimated numerical error from the aquitard columns, the time step and the plan grid; parameter uncertainty not included"
+   },
+   "plan_grid": {
+    "blocks": "K and K' are given as constant in 25 m x 25 m blocks (the 80 x 40 arrays of t5 k_fields evaluated at the 25 m cell centres)",
+    "refined_n": "refined(n), n = 1, 2, 4: K and K' by np.repeat in both directions; the two fixed-head columns are not split in x (25 m wide, heads stay at x = 12.5 and 1987.5 m), they are split in y; a well rate is divided equally over the n^2 sub-cells of its 25 m cell; a point value is the mean of the n^2 sub-cells",
+    "not_used": "rcommon.Case(refine=2) is not used: it re-evaluates the fields at the new centres and moves the fixed-head line by 18.75 m",
+    "B_domain": "in e2 domain B every cell (added cells and the old edge columns too) is split by n; only the two new outer fixed-head columns stay whole in x",
+    "cheap_setting_365": {
+     "M": 16,
+     "legacy_steps": {
+      "tau0": 0.5,
+      "f": 1.25,
+      "tau_max": 25.0
+     },
+     "n_steps_expected": 29,
+     "n": [
+      1,
+      2,
+      4
+     ]
+    },
+    "cheap_setting_times_shares": {
+     "M": 16,
+     "steps": "old",
+     "n": [
+      1,
+      2
+     ]
+    }
+   },
+   "drawdown": "always run without wells minus run with wells; where the no-well run is shown to be stationary (max change <= 1e-8 m over the year) the drawdown is H0 - H",
+   "repeat": {
+    "rule": "every script is run twice; for scripts longer than 30 min the second run covers the subset below; all keys except time and date keys must agree to < 1e-12 (relative)",
+    "skip_keys": [
+     "started",
+     "finished",
+     "wall_time_s",
+     "elapsed_s",
+     "seconds",
+     "workers",
+     "time_s",
+     "wall_s",
+     "date"
+    ],
+    "subsets": {
+     "v3_convergence": [
+      "dx n = 20, 40, 80",
+      "delta M = 2, 4, 8",
+      "tau 0.5, 0.25, 0.125",
+      "together smooth stages 1-3"
+     ],
+     "v6_horizontal_flow": [
+      "base, K'h/K' = 10"
+     ],
+     "v8_solver": [
+      "(a) M = 8",
+      "(b) t16 base and t21 base"
+     ],
+     "v9_well_cell": [
+      "well cell 10 m and 5 m"
+     ],
+     "e1_thick": [
+      "rule1 both models",
+      "old both models",
+      "grid study n = 1, 2"
+     ],
+     "e2_domains": [
+      "B 3 km rule1 both models",
+      "A 1 km rule1 both models"
+     ],
+     "e3_thin": [
+      "heterogeneous rule1 both models"
+     ],
+     "e4_no_window": [
+      "rule1 both models"
+     ]
+    }
+   },
+   "workers": "free logical cores minus one (experiments/bounds/core.py workers()), each with OMP_NUM_THREADS=1; processes of the problem 3 project are not touched",
+   "picard": {
+    "maxit": 50,
+    "tol_m": 1e-08
+   },
+   "run_metadata": "each JSON: config copy and SHA-256, git commit, SHA-256 of the script, refresh/common.py and multiaquifer/*.py at start and end (unequal -> run invalid), versions, start time, wall time, seed; per run the largest relative balance residual and the Picard flag"
+  },
+  "examples": {
+   "heterogeneous": {
+    "source": "experiments/t5_heterogeneous.py (parameter part executed as in t6, t12, t15 via rcommon.t5_namespace)",
+    "Lx_m": 2000.0,
+    "Ly_m": 1000.0,
+    "nx": 80,
+    "ny": 40,
+    "dx_m": 25.0,
+    "N": 3,
+    "b": [
+     0.0,
+     15.0,
+     25.0
+    ],
+    "S": [
+     0.1,
+     0.0003,
+     0.0004
+    ],
+    "unconfined_top": true,
+    "z_bottom_m": 0.0,
+    "z_ground_m": 20.0,
+    "E0_m_d": 0.0015,
+    "Delta_m": 3.0,
+    "nE": 1.5,
+    "K_fields": "t5 k_fields(True): K1 = 8 (x0.25 ellipse (800,600,300,150), 20 on the band |y-(350+100 sin(2 pi x/2000))|<60), K2 = 12(1+0.4 sin(2 pi x/L)cos(pi y/H)) with 3.6 in ellipse (1300,400,250,180), K3 = 16 / 30 (x > 1100)",
+    "fixed_heads_m": {
+     "west_column_i0": [
+      18.0,
+      17.0,
+      16.5
+     ],
+     "east_column_i79": [
+      16.0,
+      15.5,
+      15.0
+     ],
+     "source": "t5 hd"
+    },
+    "wells": {
+     "list_k_j_i_Q": [
+      [
+       1,
+       20,
+       30,
+       800.0
+      ],
+      [
+       1,
+       20,
+       50,
+       800.0
+      ],
+      [
+       1,
+       12,
+       40,
+       600.0
+      ],
+      [
+       2,
+       28,
+       40,
+       1000.0
+      ]
+     ],
+     "source": "t5 well_positions"
+    },
+    "initial_guess_m": [
+     17.0,
+     16.5,
+     16.0
+    ],
+    "points_j_i": {
+     "window": [
+      26,
+      56
+     ],
+     "well_762": [
+      20,
+      30
+     ],
+     "well_1262": [
+      20,
+      50
+     ],
+     "west": [
+      32,
+      10
+     ],
+     "mid": [
+      20,
+      40
+     ]
+    },
+    "points_xy_m": {
+     "window": [
+      1412.5,
+      662.5
+     ],
+     "well_762": [
+      762.5,
+      512.5
+     ],
+     "well_1262": [
+      1262.5,
+      512.5
+     ],
+     "west": [
+      262.5,
+      812.5
+     ],
+     "mid": [
+      1012.5,
+      512.5
+     ]
+    }
+   },
+   "thick": {
+    "source": "experiments/t6_thick_aquitard.py, t12_water_table_delay.py",
+    "Kv": "t5 K'1 / 1e-3 * 1e-4 and K'2 / 5e-4 * 5e-5 (window x20 in aquitard 1)",
+    "bq_m": [
+     15.0,
+     20.0
+    ],
+    "Ss_1_m": [
+     0.0004,
+     0.0004
+    ],
+    "W_m_d": 0.0006,
+    "t_c_max_d_expected": [
+     900.0,
+     6395.0
+    ],
+    "initial_state": "steady_state() of the storage-free model without wells (as t6/t12); e2 uses its own spin-up"
+   },
+   "thin": {
+    "source": "experiments/t5_heterogeneous.py",
+    "Kv": "t5 k_fields: K'1 = 1e-3 (x20 window), K'2 = 5e-4(1+0.5 cos(2 pi x/L)); homogeneous K = 8, 12, 20, K' = 1e-3, 5e-4",
+    "bq_m": [
+     6.0,
+     8.0
+    ],
+    "Ss_1_m": [
+     0.0003,
+     0.0002
+    ],
+    "W": "6e-4 (1 + cos(2 pi (t - 60)/365)) m/d"
+   },
+   "three_aquifer_t1": {
+    "source": "experiments/t1 (three aquifers against the analytical solution), t3_modflow.py, t11_ttim.py, r5_fv_analytic.py",
+    "T": [
+     200.0,
+     100.0,
+     300.0
+    ],
+    "S": [
+     0.0002,
+     0.0001,
+     0.0003
+    ],
+    "b_m": 10.0,
+    "Kv": [
+     0.002,
+     0.001
+    ],
+    "bq_m": [
+     5.0,
+     8.0
+    ],
+    "Ss_1_m": [
+     0.0001,
+     0.0001
+    ],
+    "Q_m3_d": 500.0,
+    "pumped_aquifer": 2,
+    "grid": {
+     "L_m": 20000.0,
+     "d0_m": 2.0,
+     "growth": 1.15
+    },
+    "grid_fine": {
+     "L_m": 20000.0,
+     "d0_m": 1.0,
+     "growth": "sqrt(1.15)"
+    },
+    "radii_m": [
+     10.0,
+     30.0,
+     100.0
+    ],
+    "times_d": [
+     0.01,
+     0.03,
+     0.1,
+     0.3,
+     1.0,
+     3.0,
+     10.0
+    ]
+   },
+   "theis": {
+    "source": "r5_fv_analytic.py run_theis",
+    "T": 100.0,
+    "S": 0.0001,
+    "Q": 500.0
+   },
+   "hantush_jacob": {
+    "source": "r5_fv_analytic.py run_hj",
+    "T": 100.0,
+    "S": 0.0001,
+    "Q": 500.0,
+    "c_d": 2000.0
+   }
+  },
+  "settings_2d": {
+   "output_times_d": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    30,
+    60,
+    120,
+    200,
+    365
+   ],
+   "rule1": {
+    "t_min_d": 1.0,
+    "tol": 0.01,
+    "M_thick": [
+     75,
+     199
+    ],
+    "n_steps_expected": 334,
+    "tau_max_d": 2.0
+   },
+   "rule05": {
+    "t_min_d": 1.0,
+    "tol": 0.005,
+    "M_thick": [
+     106,
+     281
+    ],
+    "n_steps_expected": 656,
+    "tau_max_d": 1.0
+   },
+   "old": {
+    "M": 16,
+    "legacy_steps": {
+     "tau0": 0.02,
+     "f": 1.12,
+     "tau_max": 2.0
+    },
+    "n_steps_expected": 215,
+    "n_e_1d_expected": 13
+   },
+   "none": "storage-free aquitards (M = 0), same steps as the setting it accompanies",
+   "mixed": "rule05 columns (106, 281) with rule1 steps (e1 only)"
+  },
+  "runs": {
+   "inventory": {
+    "script": "inventory.py",
+    "outputs": [
+     "inventory.json",
+     "inventory.csv",
+     "inventory.md"
+    ]
+   },
+   "v1_analytic": {
+    "replaces": [
+     "t1",
+     "r5"
+    ],
+    "reference": "Talbot of experiments/bounds/core.py (columns.talbot_fixed), 24 and 28 nodes; Stehfest 12 of multiaquifer/analytical.py beside it",
+    "points": "cell centres nearest to r = 10, 30, 100 m; reference at the true r of each centre on each grid",
+    "settings": {
+     "old": {
+      "M": [
+       20,
+       20
+      ],
+      "legacy_steps": {
+       "tau0": 0.0001,
+       "f": 1.05,
+       "tau_max": null
+      },
+      "window_t_min_d": 0.001
+     },
+     "rule": {
+      "t_min_d": 0.01,
+      "tol": 0.005,
+      "M": [
+       40,
+       89
+      ],
+      "steps": {
+       "n0": 101,
+       "f": 1.02,
+       "tau_max": null
+      },
+      "n_steps_expected": 494
+     },
+     "rule_fine": {
+      "as": "rule",
+      "grid": "grid_fine"
+     },
+     "rule_1pct": {
+      "t_min_d": 0.01,
+      "tol": 0.01,
+      "M": [
+       28,
+       63
+      ],
+      "steps": {
+       "n0": 51,
+       "f": 1.04,
+       "tau_max": null
+      },
+      "n_steps_expected": 255
+     }
+    },
+    "theis_hj_settings": [
+     "old",
+     "rule"
+    ],
+    "P1b": "e_xy = 4/3 (e(rule) - e(rule_fine)) with each error at its own r; e_ct = e(rule) - e_xy; for rule_1pct the same e_xy is subtracted at the output times",
+    "expected": {
+     "rule_i_pct": [
+      0.13,
+      0.375,
+      0.07
+     ],
+     "rule_iii_pct_U_pumped": [
+      3.05,
+      1.71,
+      0.92
+     ],
+     "rule_r_m": 10.7,
+     "e_ct_rule_pct_U_max": 0.29,
+     "e_ct_rule_1pct_pct_U_max": 0.56
+    }
+   },
+   "v2_column": {
+    "replaces": [
+     "t0"
+    ],
+    "source": "t0 (one aquitard column)",
+    "Kv": 0.01,
+    "bq": 2.0,
+    "Ss": 0.01,
+    "t_d": 0.5,
+    "M": [
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "tau_d": [
+     0.0001,
+     1e-05
+    ],
+    "faces": [
+     "top",
+     "bottom"
+    ],
+    "expected_order_tau_1e-5": {
+     "top": [
+      2.21,
+      2.03,
+      1.99,
+      1.94
+     ],
+     "bottom": [
+      1.68,
+      1.93,
+      1.97,
+      1.93
+     ]
+    }
+   },
+   "v3_convergence": {
+    "replaces": [
+     "t8",
+     "t9",
+     "t14",
+     "t20"
+    ],
+    "problem": "t8 solution (smooth K') and t20 discontinuous solution (K'1 x20 on the square 400-600 m)",
+    "dx": {
+     "n": [
+      20,
+      40,
+      80,
+      160
+     ],
+     "M": 16,
+     "tau": 0.125,
+     "reference_old": "n = 160"
+    },
+    "delta": {
+     "M": [
+      2,
+      4,
+      8,
+      16
+     ],
+     "n": 40,
+     "tau": 0.125,
+     "reference_old": "M = 128"
+    },
+    "tau": {
+     "tau": [
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+     ],
+     "n": 40,
+     "M": 16,
+     "reference_old": "tau = 1/256"
+    },
+    "together": {
+     "stages_n_M_tau": [
+      [
+       20,
+       4,
+       0.5
+      ],
+      [
+       40,
+       8,
+       0.125
+      ],
+      [
+       80,
+       16,
+       0.03125
+      ],
+      [
+       160,
+       32,
+       0.0078125
+      ]
+     ],
+     "fields": [
+      "smooth",
+      "jump"
+     ]
+    },
+    "orders": "(1) against the finest-grid reference of the old scripts; (2) without reference: p = log2(||u_4h - u_2h|| / ||u_2h - u_h||), all fields averaged to the coarsest grid of the triple; (2) goes into the paper",
+    "gci": "Roache, Fs = 1.25, three finest stages, at the points of t20 (475,575), (275,275), (725,725), aquifers 1-3"
+   },
+   "v4_manufactured": {
+    "new": true,
+    "L_m": 1000.0,
+    "H_m": 10.0,
+    "lambda_1_d": 0.2,
+    "t_end_d": 5.0,
+    "g": [
+     "1.5 cos(pi x/L) cos(pi y/L)",
+     "cos(2 pi x/L) cos(pi y/L)",
+     "0.8 cos(pi x/L) cos(2 pi y/L)"
+    ],
+    "K1": "10 exp[0.5 sin(2 pi x/L) cos(pi y/L)], unconfined, bottom 0",
+    "T2": "50 exp[0.4 cos(2 pi x/L) sin(pi y/L)]",
+    "T3": 100.0,
+    "Sy": 0.1,
+    "S2": 0.0003,
+    "S3": 0.0004,
+    "z_ground_m": 13.0,
+    "Delta_m": 6.0,
+    "E0": 0.005,
+    "nE": 1.5,
+    "bq_m": [
+     4.0,
+     6.0
+    ],
+    "Ss": [
+     0.002,
+     0.001
+    ],
+    "Kv1": "2e-3 [1 + 0.5 sin(pi x/L)]",
+    "Kv2": "3e-3 [1 + 0.5 cos(pi y/L)]",
+    "stages_n_M_tau": [
+     [
+      10,
+      2,
+      1.0
+     ],
+     [
+      20,
+      4,
+      0.25
+     ],
+     [
+      40,
+      8,
+      0.0625
+     ],
+     [
+      80,
+      16,
+      0.015625
+     ]
+    ],
+    "derivative_check": "20 random points, mpmath numerical derivatives, relative difference <= 1e-8",
+    "R": "R = (4 ebar_fine - e_coarse)/3 per aquifer, rms; ebar = 2x2 average of the fine-grid signed error",
+    "deliberate_errors": {
+     "x1.01": [
+      "E0",
+      "Sy",
+      "K1",
+      "T2",
+      "T3",
+      "Kv1",
+      "Kv2",
+      "nE",
+      "Delta",
+      "bq1"
+     ],
+     "x1.05": [
+      "Ss1",
+      "Ss2"
+     ],
+     "x1.1": [
+      "S2",
+      "S3"
+     ],
+     "edge_conductance": "K'/delta instead of 2K'/delta (subclass of Solver with the edge term halved)",
+     "stages": "(20; 40)"
+    },
+    "expected": {
+     "head_rms": [
+      0.02645,
+      0.00697,
+      0.001767,
+      0.0004433
+     ],
+     "orders": [
+      1.92,
+      1.98,
+      1.99
+     ],
+     "aquitard_flux_order_last": [
+      2.0,
+      1.99
+     ],
+     "R_20_40_m": [
+      2.8e-05,
+      5.6e-05,
+      1.8e-05
+     ],
+     "R_40_80_m": [
+      1.8e-06,
+      3.5e-06,
+      1.1e-06
+     ],
+     "deliberate_R_max_m": [
+      0.00025,
+      0.0042
+     ],
+     "power": "with the P2b limit 1e-4 m: S2, S3 tested to about 2.5 and 4 %, the other coefficients better than 1 %"
+    }
+   },
+   "v4b_dirichlet": {
+    "g_added": [
+     "0.6 (2x/L - 1)",
+     "0.5 (2x/L - 1)",
+     "0.4 (2x/L - 1)"
+    ],
+    "boundary": "the two edge columns in all three aquifers are fixed-head cells; before every step y.hfix = exact solution at the column CENTRE at the end of the step",
+    "deliberate_error": "boundary value from x = 0 and x = L instead of the centre",
+    "expected": {
+     "head_rms": [
+      0.01896,
+      0.005644,
+      0.0015,
+      0.0003842
+     ],
+     "orders": [
+      1.75,
+      1.91,
+      1.97
+     ],
+     "deliberate_stage3": 0.00326,
+     "deliberate_order": 1.4
+    }
+   },
+   "v5_codes": {
+    "replaces": [
+     "t3",
+     "t11"
+    ],
+    "modflow": "43 layers (3 + 2 x 20), t3 steps (175, multiplier 1.05, 10 d), IMS complex BiCGSTAB, outer_dvclose 1e-10",
+    "ttim": "ModelMaq as t11, tmin 1e-4, tmax 20, M = 20, rw = 0.1",
+    "deliberate_error": "the two aquitards' K' swapped in MODFLOW: difference > 1e-3 m"
+   },
+   "v6_horizontal_flow": {
+    "replaces": [
+     "t19"
+    ],
+    "cases": "t19 _case_run: a0 (K'h = 1e-12), base a = 1, 10, 100; b' = 20, 30 m with a = 1, 10; window x20 with a = 1, 10",
+    "first": "no window and K'h ~ 0 against the code (must be <= 1e-8 m as in t19), then compare with t19 JSON"
+   },
+   "v7_published": {
+    "replaces": [
+     "t7",
+     "r10(c)"
+    ],
+    "maas": "Olsthoorn (2003) Stromingen 9(3) p. 49-50, 18 times x 2 aquifers, columns N = 8, 10, 12 (r10_housekeeping.MAAS)",
+    "methods": [
+     "Stehfest 10",
+     "Stehfest 12",
+     "mpmath Talbot dps 30",
+     "finite-volume code (t7 grid, M = 20)"
+    ],
+    "mlu": "Hemker and Randall two-aquifer example as t7",
+    "expected": {
+     "fv_at_t_1e-4_rel_pct": 16
+    }
+   },
+   "v8_solver": {
+    "replaces": [
+     "t16",
+     "t17",
+     "t18",
+     "t21"
+    ],
+    "a": "condensed scheme against the full system with every sublayer as a layer (r9_timing.full_layers), t3 setting, M = 8; no timing",
+    "b": "all cases of t16 (variants list) and t21 (cases list): iterations, the three residuals (dh_inf, normalised nonlinear residual, balance), cells that switch evaporation mode, picard_converged",
+    "c": "annual balance in m3, both models, from e1 rule1",
+    "d": "largest relative balance residual of every run of the recomputation stage"
+   },
+   "v9_well_cell": {
+    "replaces": [
+     "t22"
+    ],
+    "well_cell_m": [
+     40.0,
+     20.0,
+     10.0,
+     5.0,
+     2.5
+    ],
+    "steps": {
+     "tau0": 1e-05,
+     "f": 1.05,
+     "tau_max": 2.0
+    },
+    "peaceman_factor": 0.198
+   },
+   "v10_dalem": {
+    "replaces": [
+     "t4",
+     "r6"
+    ],
+    "data": "data/dalem.csv (Kruseman and de Ridder 1990, Table 4.2, p. 84), Q = 761 m3/d, 4 piezometers (r = 30, 60, 90, 120 m)",
+    "inversion": "Talbot 24 nodes, double; one point checked with mpmath dps 30",
+    "starts": 8,
+    "profile_log10_Sp": [
+     -5.0,
+     -4.5,
+     -4.0,
+     -3.75,
+     -3.5,
+     -3.25,
+     -3.0,
+     -2.75,
+     -2.5,
+     -2.25,
+     -2.0,
+     -1.5,
+     -1.0
+    ],
+    "leave_one_out": "each piezometer removed in turn and both models refitted",
+    "offset_model": "one free constant per piezometer added to both models, F(1; 43)",
+    "expected": {
+     "RMSE_mm": [
+      1.299,
+      1.275
+     ],
+     "F": 1.69,
+     "p": 0.2,
+     "no_storage": {
+      "T": 1875,
+      "S": 0.00041,
+      "c": 2922
+     },
+     "storage": {
+      "T": 1814,
+      "S": 0.00031,
+      "c": 2782,
+      "Sp": 0.00011
+     }
+    }
+   },
+   "e1_thick": {
+    "replaces": [
+     "t6",
+     "t10",
+     "t12",
+     "t18",
+     "r2"
+    ],
+    "grid_80x40": [
+     "rule1",
+     "rule1_none",
+     "rule05",
+     "rule05_none",
+     "old",
+     "old_none",
+     "mixed"
+    ],
+    "refined_2": [
+     "rule1",
+     "rule1_none",
+     "old",
+     "old_none"
+    ],
+    "grid_study": "refined(1, 2, 4), M = 16 and none, 29 legacy steps (0.5 d, x1.25, <= 25 d)",
+    "no_well_check": "one run without wells per grid (80x40 rule1 steps; refined grids 29 steps): max change <= 1e-8 m, then s = H0 - H",
+    "outputs": [
+     "(1) max |s - s0|/s in aquifer 2 where s > 5 % of its maximum, at mid first; well_762 = pumped 25 m cell value, no +-",
+     "(2) sources (aquitards, aquifers, boundaries, evaporation reduction) per step, share at 1 d, sums 0-1, 0-30, 0-365 d",
+     "(3) times to 1, 2, 5 mm, 1, 2, 3, 5 cm of water-table drawdown, s at 365 d, largest difference between the models and its place",
+     "(4) aquitard head drawdown in the well_762 and window columns at 1, 5, 30, 120, 365 d and both face fluxes",
+     "(5) fields of the three aquifers at 30 and 365 d (.npz)"
+    ],
+    "no_peak_flux": true,
+    "expected": {
+     "old_to_rule1_mid_pct": [
+      29.54,
+      41.4
+     ],
+     "t_1cm_rule1_d": {
+      "window": 11.85,
+      "well_762": 135.8,
+      "well_1262": 34.3,
+      "west": 288.1
+     },
+     "t_1cm_none_d": {
+      "window": 3.24,
+      "well_762": 34.8,
+      "well_1262": 13.35,
+      "west": 148.4
+     },
+     "s365_rule1_cm": {
+      "window": 9.17,
+      "well_762": 3.75,
+      "well_1262": 6.67,
+      "west": 1.24
+     },
+     "s365_none_cm": {
+      "window": 9.9,
+      "well_762": 4.46,
+      "well_1262": 7.46,
+      "west": 1.52
+     },
+     "u_xy_window_cm": 0.033,
+     "u_xy_relative_times_shares_annual_max": 0.006,
+     "boundary_share_annual_pct": 95.9,
+     "t_1mm_none_window_d": 0.62,
+     "max_difference_time_d": [
+      1.34,
+      1.06
+     ],
+     "refined_window_365_cm": [
+      9.044,
+      9.02,
+      9.014
+     ],
+     "refined_order": 1.85,
+     "Case_refine_window_365_cm": [
+      9.044,
+      8.739
+     ]
+    },
+    "report_conditions": [
+     "(a) beside every e1 number: in this domain [95.9] % of the pumped water comes from the fixed-head boundaries",
+     "(b) 1 % U is 3.5-4 mm per well here, larger than 1 and 2 mm: the rule does not promise such times, they rest on P8 (b) only; the 1 mm time at window in the storage-free model is before t_min = 1 d",
+     "(c) the largest model difference lies near t_min; rule05 (M = 106, 281, 101 steps per day = the 1 % rule for t_min = 0.5 d) must show no larger value between 0.5 and 1 d (P8 e)"
+    ]
+   },
+   "e2_domains": {
+    "replaces": [
+     "t15",
+     "r3"
+    ],
+    "A_x_only_km": [
+     0,
+     1,
+     3
+    ],
+    "B_all_sides_km": [
+     3,
+     10,
+     20,
+     40
+    ],
+    "growth": 1.2,
+    "first_added_cell_m": 30.0,
+    "properties": "continued with the edge values; fixed heads 18/17/16.5 and 16/15.5/15 at the new outer columns",
+    "settings": {
+     "rule1": "all domains, both models",
+     "rule05": "A 0 km and B 10 km",
+     "old": "B 10 km",
+     "u_ct_other": "2 x the relative rule05 - rule1 difference found at B 10 km",
+     "u_xy": "365 d and annual quantities: B 10 km refined(1, 2), M = 16, 29 steps, p = 1.4, relative value used for all domains; times and 1, 30 d shares: relative u_xy of e1"
+    },
+    "spin_up": "uniform heads (17, 16.5, 16 m); 100 years without wells in the storage-free model (legacy steps tau0 = 1 d, f = 1.2, tau_max = 200 d as t15), continued with steps growing by 1.2 without cap until 1e6 years; check year (365 d, legacy steps 1 d, 1.2, 10 d): max change <= 1e-9 m; steady_state() not used",
+    "no_well_run": "only at B 3 km (difference <= 1e-8 m); elsewhere s = initial minus current head",
+    "corridor_note": "in A the 1-3 km extension is a 1 km wide corridor, which itself raises the drawdown; stated in tables and captions",
+    "table": "five points: times to 1, 2, 5 mm, 1, 2, 3, 5 cm (or 'not reached in 365 d'), ratio and difference in days; s at 365 d; annual evaporation reduction; sources 0-1, 0-30, 0-365 d",
+    "B10_full": "all e1 outputs (1)-(5), also with old",
+    "placement_before_results": "main example = 0 km domain, A and B = sensitivity table; B 10 km given in full as a second example (order chosen by the author after the results, both stay); abstract and conclusions: a quantity enters only if in B there is a smallest domain after which it changes by less than 2 % in every larger domain (for times at all five points); value from that domain; otherwise text only, with the domain size",
+    "expected": {
+     "M16_aquitard_share_pct": {
+      "main": [
+       19.6,
+       11.7,
+       2.9
+      ],
+      "B10": [
+       26.3,
+       76.9,
+       72.6
+      ]
+     },
+     "boundary_share_year_pct": {
+      "main": 95.9,
+      "B10": 12.5
+     },
+     "window_365_cm": {
+      "A3": 36.45,
+      "B3": 9.16,
+      "B10": 9.26
+     },
+     "B10_t1cm_d": {
+      "window": 13.49,
+      "well_762": 148.0,
+      "well_1262": 38.6,
+      "west": 219.6
+     },
+     "B10_t1cm_none_d": {
+      "window": 4.03,
+      "well_762": 33.3,
+      "well_1262": 13.8,
+      "west": 56.1
+     },
+     "evaporation_reduction_m3": {
+      "B3": [
+       32024,
+       96965
+      ],
+      "B10": [
+       44021,
+       282701
+      ]
+     }
+    }
+   },
+   "e3_thin": {
+    "replaces": [
+     "t5",
+     "r4"
+    ],
+    "fields": [
+     "heterogeneous",
+     "homogeneous"
+    ],
+    "initial_state": "years without wells repeated (same model, same steps) from steady_state(t_recharge = 60 + 365/4) until max |H(365) - H(0)| and max |u(365) - u(0)| <= 1e-6 m, at most 40 years; closure error and number of years stored",
+    "rule1": {
+     "M_het": [
+      9,
+      18
+     ],
+     "M_hom": [
+      9,
+      13
+     ],
+     "tau_max": 2.0
+    },
+    "rule05": {
+     "M_het": [
+      12,
+      26
+     ],
+     "M_hom": [
+      12,
+      18
+     ],
+     "tau_max": 1.0
+    },
+    "u_xy": "refined(1, 2), rule1, p = 1.4",
+    "old": {
+     "M": 12,
+     "legacy_steps": {
+      "tau0": 0.05,
+      "f": 1.15,
+      "tau_max": 5.0
+     }
+    },
+    "outputs": "well effect at 365 d (water table and aquifer 2), fields stored"
+   },
+   "e4_no_window": {
+    "replaces": [
+     "r7"
+    ],
+    "K1_aquitard": "1e-4 everywhere",
+    "settings": [
+     "rule1",
+     "rule05",
+     "old on refined(1, 2)"
+    ],
+    "models": "both",
+    "outputs": "s at 365 d, maximum and place, 1 cm times at the five points"
+   },
+   "c1_ratio": {
+    "replaces": [
+     "r1 (criterion part)",
+     "t2",
+     "t23",
+     "r8"
+    ],
+    "method": "r11_contours_fast.time_max: continuous search in time, s >= 1 mm, t = t_c 10^[-3, 3]",
+    "base": {
+     "T": [
+      200.0,
+      100.0,
+      300.0
+     ],
+     "Kv": 0.001,
+     "bq": 5.0,
+     "r_over_B1": 0.1,
+     "Q": 500.0
+    },
+    "items": {
+     "1": "sum S = 6e-4, S'/sum S = 0.03, S2/sum S = 2/3, 1/6, 1/30, 1/120, 1/300; rest split S1:S3 = 1:1 and 2:3",
+     "2": "S2 = 1e-4, S'/S2 = 0.18, S1 = 2e-4, S3 = 3e-4 multiplied together by 0.1-1000",
+     "3": "324 combinations as r1 rejection test (S1/S2, S3/S2 = 0.01-1000; T1/T2, T3/T2 = 0.1, 1, 10)",
+     "4": "early time Hantush H(u, beta) with S'/S2 and with S'/sum S at 0.056 t_c",
+     "5": "homogeneous thick variant: T = 136, 180, 500; S = 0.10, 3e-4, 4e-4; K' = 1e-4, 5e-5; b' = 15, 20; S's = 4e-4; r/B1 = 0.01, 0.03, 0.1",
+     "6": "12 random r11 contours (seed 16) recomputed, difference <= 1e-6"
+    },
+    "expected": {
+     "1": [
+      2.14,
+      4.7,
+      12.8,
+      28.37,
+      45.54
+     ],
+     "2": [
+      4.71,
+      4.7
+     ],
+     "3": [
+      4.7,
+      5.37
+     ],
+     "4": {
+      "exact": 0.39526,
+      "H_Sp_S2": 0.39526,
+      "H_Sp_sumS": 0.40845
+     },
+     "5": [
+      21.3,
+      31.0,
+      60.1
+     ]
+    }
+   }
+  },
+  "thresholds": {
+   "chosen": "after the preliminary test computations of these examples (stated in the reports)",
+   "P1": {
+    "what": "v1 rule, t >= 0.01 d, measure (i), all points",
+    "limit_pct": 0.5
+   },
+   "P1b": {
+    "what": "v1, |e_ct| / U, all three aquifers, t >= 0.01 d",
+    "rule_pct": 1.0,
+    "rule_1pct_pct": 2.0
+   },
+   "P2": {
+    "what": "v2 (tau = 1e-5, from M >= 8), v3 (dx, delta, together; without reference), v4 and v4b last pair",
+    "order_range": [
+     1.8,
+     2.2
+    ]
+   },
+   "P2b": {
+    "what": "v4 R in each aquifer",
+    "min_decrease_per_stage": 8.0,
+    "max_at_20_40_m": 0.0001
+   },
+   "P3": {
+    "what": "v3 order in tau, without reference",
+    "order_range": [
+     0.95,
+     1.1
+    ]
+   },
+   "P4": {
+    "what": "v5: MODFLOW 6 vs code; TTim vs reference",
+    "modflow_m": 1e-07,
+    "ttim_rel": 0.0002
+   },
+   "P5": {
+    "what": "v8 (a)",
+    "limit_m": 1e-10
+   },
+   "P6": {
+    "what": "every run of our code: relative balance; Picard",
+    "balance": 1e-10,
+    "picard": "converged in every step"
+   },
+   "P7": {
+    "what": "c1 items 1-5: difference from expected",
+    "limit_pct": 1.0
+   },
+   "P8": {
+    "what": "e1 rule1 vs rule05, t >= 1 d",
+    "a_water_table_mm": 0.2,
+    "b_times_pct": 1.5,
+    "c_aquifer2_pct": 0.3,
+    "d_difference_and_shares_pp": 0.5,
+    "e": "in rule05 the model difference between 0.5 and 1 d does not exceed the largest value at t >= 1 d",
+    "control": "old must FAIL (d)"
+   },
+   "P9": {
+    "what": "deliberate errors (15 in v4, 1 in v4b, v5, figures)",
+    "limit": "all detected"
+   },
+   "stop_rule": "a failing threshold is reported with value, place and reason, never changed; with correct code a failure of P2b, P4-P6 or P9 stops the work (code error)"
+  },
+  "figures": {
+   "rules": "only from JSON/NPZ via tools/q1_style.py; _en and _uz; 600 dpi PNG and PDF; width 85 or 160 mm; *_sources.json (file, SHA-256, commit); no internal names; symbols as symbols.md; every series its own colour, line style and marker; at most 4 series per panel; maps of one quantity on one scale; grey-scale check; first five for the main text",
+   "list": {
+    "system_scheme": "(a) three aquifers, two aquitards, well, recharge, evaporation, h1-h3, zeta, face fluxes; (b) one aquitard column: uniform and two-sided graded sublayers, nodes, delta_c, 2K'/delta",
+    "verification_analytic": "(a) r = 30 m drawdown of three aquifers, reference line and code markers; (b) pumped aquifer error / U vs time: total, fine plan grid, columns and time step only, promised 1 % line; (c) Theis and Hantush-Jacob: old and rule steps",
+    "convergence_orders": "(a) column: both face flux errors vs M; (b) dx, delta, tau separately; (c) together: smooth K', jump K', manufactured solution closed and fixed-head; slopes 1 and 2",
+    "thick_drawdown_sources": "(a) window and well_762, (b) well_1262 and west: water-table drawdown, two models; (c) sources of pumped water (rule); (d) aquitard share: rule and M = 16",
+    "threshold_delay": "delay ratio (a) window, (b) well_762, days (c), (d) vs drawdown threshold: main domain, A 3 km, B 10 km",
+    "wide_drawdown_sources": "panels of thick_drawdown_sources for B 10 km",
+    "conductivity_fields": "K1, K2, K3, K'1, K'2, wells, window",
+    "thick_maps": "drawdown of three aquifers at 365 d (top row) and model difference (bottom row)",
+    "aquitard_profile": "(a) drawdown inside the aquitard at 1, 5, 30, 365 d; (b) both face fluxes, t >= 1 d",
+    "dalem_fit": "four panels, one piezometer each: observation and two models",
+    "dalem_profile": "(a) residuals per piezometer, two models; (b) RMSE and (c) c vs S'",
+    "thin_well_effect": "water table and aquifer 2: heterogeneous and homogeneous field",
+    "window_control": "water-table drawdown at 365 d with and without window",
+    "storage_ratio": "largest difference: S'/sum S fixed and S'/S2 fixed",
+    "picard_residuals": "the three residuals vs iteration in the hardest step"
+   },
+   "not_redrawn": "r11 contour figure and the figures of the bounds stage: only their source hashes are checked",
+   "files": [
+    "captions_refresh.md",
+    "figures_checklist.md",
+    "symbols.md"
+   ],
+   "checks": [
+    "second drawing from JSON gives identical PNG",
+    "one JSON value changed deliberately -> source hash mismatch detected"
+   ]
+  },
+  "criticism_matrix": {
+   "files": [
+    "criticism_matrix.md",
+    "criticism_matrix.csv"
+   ],
+   "states": [
+    "closed",
+    "partial",
+    "text",
+    "not_here"
+   ]
+  },
+  "numbers_catalogue": {
+   "file": "numbers_catalogue.csv",
+   "columns": [
+    "name",
+    "value",
+    "print_value",
+    "unit",
+    "u_num",
+    "measure",
+    "denominator",
+    "condition",
+    "json_file",
+    "json_key",
+    "commit",
+    "sha256"
+   ]
+  },
+  "outputs": {
+   "scripts_dir": "experiments/refresh",
+   "results_dir": "results/refresh",
+   "fig_dir": "results/refresh/fig",
+   "csv_dir": "results_csv",
+   "log_dir": "results/log",
+   "files": [
+    "common.py",
+    "inventory.py",
+    "v1_analytic.py",
+    "v2_column.py",
+    "v3_convergence.py",
+    "v4_manufactured.py",
+    "v5_codes.py",
+    "v6_horizontal_flow.py",
+    "v7_published.py",
+    "v8_solver.py",
+    "v9_well_cell.py",
+    "v10_dalem.py",
+    "e1_thick.py",
+    "e2_domains.py",
+    "e3_thin.py",
+    "e4_no_window.py",
+    "c1_ratio.py",
+    "figures_refresh.py",
+    "old_new.csv",
+    "criticism_matrix.md",
+    "criticism_matrix.csv",
+    "numbers_catalogue.csv",
+    "summary_16.md",
+    "check_16.md"
+   ],
+   "tests": "tests/test_refresh.py"
+  }
+ },
+ "git": {
+  "commit": "72a0573e89c26ad97061f2e9219252af86f70d27",
+  "tracked_code_clean": false
+ },
+ "hashes_start": {
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_end": {
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_equal": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mpmath": "1.4.1"
+ },
+ "started": "2026-12-24 23:10:29",
+ "wall_time_s": 551.3,
+ "seed": 20261224,
+ "balance": {
+  "max_relative": 2.5155311761294777e-12,
+  "picard_all": true
+ },
+ "results": {
+  "seed": 20261224,
+  "derivative_check": {
+   "v4": {
+    "n_points": 20,
+    "seed": 20261224,
+    "rows": [
+     {
+      "x": 702.8317076838645,
+      "y": 865.87275364066,
+      "t": 4.966118768314884,
+      "W": 2.156694192962744e-16,
+      "Q2A": 3.3344705721522123e-16,
+      "Q3A": 1.8729334832536778e-16,
+      "qt1": 6.336895318097062e-16,
+      "qb1": 0.0,
+      "qt2": 6.074869921788208e-16,
+      "qb2": 1.2991673607170066e-15,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 617.2033976787546,
+      "y": 147.06529399850055,
+      "t": 1.8368218885539283,
+      "W": 1.2956669349428875e-16,
+      "Q2A": 0.0,
+      "Q3A": 4.570588015863609e-16,
+      "qt1": 4.656774050168734e-16,
+      "qb1": 1.7077681702940209e-16,
+      "qt2": 1.2826886769436224e-14,
+      "qb2": 1.3118928761648751e-16,
+      "aquitard_pde_residual": 1.7557936409791167e-41
+     },
+     {
+      "x": 538.9513074602827,
+      "y": 418.40008345333024,
+      "t": 4.721420525139501,
+      "W": 2.475587055823871e-16,
+      "Q2A": 7.083623360914751e-16,
+      "Q3A": 0.0,
+      "qt1": 5.255287343814223e-16,
+      "qb1": 1.7974313443007346e-15,
+      "qt2": 5.618577042594802e-16,
+      "qb2": 4.94573201603132e-16,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 58.085557414103484,
+      "y": 230.25299607235016,
+      "t": 2.24986067290604,
+      "W": 1.2302114420060757e-16,
+      "Q2A": 7.530087648441088e-17,
+      "Q3A": 1.6768537962026951e-16,
+      "qt1": 0.0,
+      "qb1": 1.4955597014889466e-16,
+      "qt2": 9.003126323492918e-16,
+      "qb2": 1.341483036962156e-16,
+      "aquitard_pde_residual": 3.589686373583781e-41
+     },
+     {
+      "x": 341.84887886814795,
+      "y": 738.1809339503557,
+      "t": 4.966275477877837,
+      "W": 0.0,
+      "Q2A": 0.0,
+      "Q3A": 2.4272519652631303e-15,
+      "qt1": 3.3159412762961096e-16,
+      "qb1": 2.6345087424197016e-16,
+      "qt2": 2.03883268443444e-15,
+      "qb2": 0.0,
+      "aquitard_pde_residual": 2.4891762899661573e-41
+     },
+     {
+      "x": 684.345481488127,
+      "y": 1.0678269698936038,
+      "t": 4.312113911999455,
+      "W": 5.005633296717179e-16,
+      "Q2A": 7.128532889968698e-16,
+      "Q3A": 1.1887154348409586e-16,
+      "qt1": 3.4913313609559866e-16,
+      "qb1": 1.5158587913440982e-16,
+      "qt2": 6.105970701681118e-16,
+      "qb2": 4.797318296090384e-16,
+      "aquitard_pde_residual": 1.7937882078079336e-41
+     },
+     {
+      "x": 302.75360185592115,
+      "y": 721.4871737690273,
+      "t": 4.758439016790405,
+      "W": 2.0115090497201864e-16,
+      "Q2A": 0.0,
+      "Q3A": 2.233838987970118e-15,
+      "qt1": 1.3554813121211305e-16,
+      "qb1": 0.0,
+      "qt2": 1.0273523038509009e-14,
+      "qb2": 4.28257675813039e-16,
+      "aquitard_pde_residual": 2.0181707936048342e-41
+     },
+     {
+      "x": 2.261176976521617,
+      "y": 435.48183554789057,
+      "t": 1.2368557828362952,
+      "W": 2.759046725084445e-16,
+      "Q2A": 0.0,
+      "Q3A": 3.061894476213403e-16,
+      "qt1": 2.849350898676984e-16,
+      "qb1": 4.390001671919355e-16,
+      "qt2": 3.3837439255396643e-16,
+      "qb2": 4.718364118244945e-16,
+      "aquitard_pde_residual": 1.1668447630573663e-41
+     },
+     {
+      "x": 906.4227242518084,
+      "y": 93.53057394506715,
+      "t": 2.3851361421015884,
+      "W": 2.0341241121408008e-16,
+      "Q2A": 3.278379216293014e-16,
+      "Q3A": 0.0,
+      "qt1": 4.141244218550627e-16,
+      "qb1": 0.0,
+      "qt2": 0.0,
+      "qb2": 0.0,
+      "aquitard_pde_residual": 1.926645418620015e-41
+     },
+     {
+      "x": 441.850296143524,
+      "y": 724.2938377736658,
+      "t": 4.667606710277608,
+      "W": 0.0,
+      "Q2A": 3.772346711059311e-16,
+      "Q3A": 6.890053583408368e-16,
+      "qt1": 4.0245977872153866e-16,
+      "qb1": 2.608137802248257e-16,
+      "qt2": 6.314737472992512e-16,
+      "qb2": 3.445026791704185e-16,
+      "aquitard_pde_residual": 3.405911852053811e-41
+     },
+     {
+      "x": 59.74439108214335,
+      "y": 450.2326694241342,
+      "t": 0.746405781181847,
+      "W": 1.0971164054101416e-16,
+      "Q2A": 2.055322039616859e-16,
+      "Q3A": 1.3643491281740507e-16,
+      "qt1": 1.883543730379078e-16,
+      "qb1": 1.3344466449212684e-16,
+      "qt2": 2.0553220396168588e-16,
+      "qb2": 3.832254971519045e-16,
+      "aquitard_pde_residual": 1.169460540361641e-41
+     },
+     {
+      "x": 510.1099223331451,
+      "y": 120.5649821881134,
+      "t": 2.277832420939054,
+      "W": 1.49285989127143e-15,
+      "Q2A": 1.7842768677242387e-16,
+      "Q3A": 5.686301716421016e-16,
+      "qt1": 1.6821200802788322e-16,
+      "qb1": 3.703318110079957e-15,
+      "qt2": 5.300008439305052e-16,
+      "qb2": 1.895433905473672e-16,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 95.97840847254635,
+      "y": 649.6546495125142,
+      "t": 2.3232359909315314,
+      "W": 2.1273111683586742e-16,
+      "Q2A": 4.240438989611083e-16,
+      "Q3A": 1.5527820938134708e-16,
+      "qt1": 0.0,
+      "qb1": 1.3065521852041831e-16,
+      "qt2": 4.77265236484652e-16,
+      "qb2": 1.356077382707077e-16,
+      "aquitard_pde_residual": 1.5678935679618353e-41
+     },
+     {
+      "x": 784.2458391964569,
+      "y": 24.633283463503798,
+      "t": 4.308790524551601,
+      "W": 0.0,
+      "Q2A": 0.0,
+      "Q3A": 0.0,
+      "qt1": 5.57611149488754e-16,
+      "qb1": 2.14530752909705e-16,
+      "qt2": 0.0,
+      "qb2": 3.2440039937370176e-16,
+      "aquitard_pde_residual": 1.850592663922209e-41
+     },
+     {
+      "x": 273.0407544633324,
+      "y": 3.540318503429285,
+      "t": 1.98931964838901,
+      "W": 2.632092270392044e-16,
+      "Q2A": 0.0,
+      "Q3A": 0.0,
+      "qt1": 4.0325102509050513e-16,
+      "qb1": 1.5542060955119567e-16,
+      "qt2": 0.0,
+      "qb2": 1.3439215318549506e-16,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 477.9390502342825,
+      "y": 359.8053240467224,
+      "t": 0.1566817037013135,
+      "W": 4.803097338573047e-16,
+      "Q2A": 3.290596476688408e-16,
+      "Q3A": 7.765083678995262e-17,
+      "qt1": 3.566660522995512e-16,
+      "qb1": 9.820852660081136e-16,
+      "qt2": 2.272927947523184e-15,
+      "qb2": 3.106033471598104e-16,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 452.09839024758,
+      "y": 479.7913762353374,
+      "t": 2.305577720378324,
+      "W": 2.4422749646007783e-16,
+      "Q2A": 1.380128971399765e-15,
+      "Q3A": 4.392913029155277e-16,
+      "qt1": 1.2583676094515e-15,
+      "qb1": 1.1764438485952274e-15,
+      "qt2": 1.1741001918994703e-16,
+      "qb2": 1.7311932530048184e-15,
+      "aquitard_pde_residual": 1.5261383768122468e-41
+     },
+     {
+      "x": 437.4817022869072,
+      "y": 553.438805045733,
+      "t": 1.8397612209384395,
+      "W": 2.4953902704872836e-16,
+      "Q2A": 9.087844460724577e-16,
+      "Q3A": 2.1534965060296825e-16,
+      "qt1": 1.0060812318432137e-15,
+      "qb1": 4.1045123001034657e-16,
+      "qt2": 5.648897004648102e-16,
+      "qb2": 1.0738174897457415e-15,
+      "aquitard_pde_residual": 1.6515433247747607e-41
+     },
+     {
+      "x": 199.3843275586461,
+      "y": 704.374569188249,
+      "t": 4.120390315603492,
+      "W": 0.0,
+      "Q2A": 0.0,
+      "Q3A": 1.0932371992250941e-15,
+      "qt1": 8.03908486276609e-16,
+      "qb1": 5.006083325160277e-16,
+      "qt2": 9.743092035507369e-16,
+      "qb2": 1.9249648967881463e-16,
+      "aquitard_pde_residual": 1.593610249951734e-41
+     },
+     {
+      "x": 366.1217001951185,
+      "y": 949.2576762425319,
+      "t": 1.4267291856113418,
+      "W": 1.908074561202598e-16,
+      "Q2A": 0.0,
+      "Q3A": 1.8844396824685822e-16,
+      "qt1": 1.8703216604386424e-16,
+      "qb1": 2.007792378437875e-16,
+      "qt2": 4.70688752294001e-16,
+      "qb2": 2.575399279996909e-16,
+      "aquitard_pde_residual": 1.2408796713480626e-41
+     }
+    ],
+    "max_rel": 1.2826886769436224e-14,
+    "limit": 1e-08,
+    "passed": true,
+    "note": "relative to the largest term of each source sum; fluxes relative to themselves; aquitard PDE residual S's du/dt - K' u_zz relative to S's du/dt at a random zeta"
+   },
+   "v4b": {
+    "n_points": 20,
+    "seed": 20261224,
+    "rows": [
+     {
+      "x": 702.8317076838645,
+      "y": 865.87275364066,
+      "t": 4.966118768314884,
+      "W": 2.2139064627057637e-16,
+      "Q2A": 1.3398617338793238e-16,
+      "Q3A": 1.8729334832536778e-16,
+      "qt1": 5.097564949558488e-16,
+      "qb1": 0.0,
+      "qt2": 1.3339150232854342e-15,
+      "qb2": 2.825357360722894e-16,
+      "aquitard_pde_residual": 1.7708972706195107e-41
+     },
+     {
+      "x": 617.2033976787546,
+      "y": 147.06529399850055,
+      "t": 1.8368218885539283,
+      "W": 0.0,
+      "Q2A": 1.0077235062015762e-16,
+      "Q3A": 4.570588015863609e-16,
+      "qt1": 5.599568191622294e-16,
+      "qb1": 0.0,
+      "qt2": 1.800039525708534e-15,
+      "qb2": 3.079713375307686e-16,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 538.9513074602827,
+      "y": 418.40008345333024,
+      "t": 4.721420525139501,
+      "W": 2.453118395716773e-16,
+      "Q2A": 5.052885827415689e-16,
+      "Q3A": 1.659484058850094e-16,
+      "qt1": 7.644346643802172e-16,
+      "qb1": 4.356118959459391e-15,
+      "qt2": 1.5120088512323246e-16,
+      "qb2": 9.57275799749193e-16,
+      "aquitard_pde_residual": 1.6721674473071897e-41
+     },
+     {
+      "x": 58.085557414103484,
+      "y": 230.25299607235016,
+      "t": 2.24986067290604,
+      "W": 3.545954328239123e-16,
+      "Q2A": 1.481081272982557e-16,
+      "Q3A": 2.654222621940938e-16,
+      "qt1": 1.32587383239541e-16,
+      "qb1": 1.472194334101711e-16,
+      "qt2": 1.4174769257035814e-16,
+      "qb2": 1.4104051347501998e-16,
+      "aquitard_pde_residual": 2.0413722898835805e-41
+     },
+     {
+      "x": 341.84887886814795,
+      "y": 738.1809339503557,
+      "t": 4.966275477877837,
+      "W": 3.4631239684588163e-16,
+      "Q2A": 2.769546467661651e-16,
+      "Q3A": 3.9314116355259235e-15,
+      "qt1": 5.092080144397592e-16,
+      "qb1": 3.922429566171961e-16,
+      "qt2": 2.2742461604780447e-15,
+      "qb2": 1.6948061964579833e-16,
+      "aquitard_pde_residual": 1.1717650343610276e-41
+     },
+     {
+      "x": 684.345481488127,
+      "y": 1.0678269698936038,
+      "t": 4.312113911999455,
+      "W": 1.7129948457639502e-16,
+      "Q2A": 5.992113754948769e-16,
+      "Q3A": 1.1887154348409586e-16,
+      "qt1": 5.14441597284752e-16,
+      "qb1": 2.0563721781375794e-16,
+      "qt2": 2.866699590478534e-16,
+      "qb2": 8.746398226131647e-16,
+      "aquitard_pde_residual": 1.3284894775153047e-41
+     },
+     {
+      "x": 302.75360185592115,
+      "y": 721.4871737690273,
+      "t": 4.758439016790405,
+      "W": 0.0,
+      "Q2A": 0.0,
+      "Q3A": 2.0620052196647245e-15,
+      "qt1": 2.6979257801362844e-16,
+      "qb1": 0.0,
+      "qt2": 8.835024673159339e-16,
+      "qb2": 1.4853257508451767e-15,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 2.261176976521617,
+      "y": 435.48183554789057,
+      "t": 1.2368557828362952,
+      "W": 5.641642249891326e-16,
+      "Q2A": 0.0,
+      "Q3A": 3.061894476213403e-16,
+      "qt1": 4.212163376840049e-16,
+      "qb1": 4.2224903719930055e-16,
+      "qt2": 1.5387492701159223e-16,
+      "qb2": 8.956422903003748e-16,
+      "aquitard_pde_residual": 3.437646286238125e-41
+     },
+     {
+      "x": 906.4227242518084,
+      "y": 93.53057394506715,
+      "t": 2.3851361421015884,
+      "W": 0.0,
+      "Q2A": 0.0,
+      "Q3A": 0.0,
+      "qt1": 1.6310807664676102e-16,
+      "qb1": 2.3737184585195594e-16,
+      "qt2": 1.3359764602950075e-16,
+      "qb2": 1.3705958032701228e-16,
+      "aquitard_pde_residual": 1.8547753406504186e-41
+     },
+     {
+      "x": 441.850296143524,
+      "y": 724.2938377736658,
+      "t": 4.667606710277608,
+      "W": 2.2392710610923423e-16,
+      "Q2A": 2.4572316928270436e-16,
+      "Q3A": 9.80096572616234e-16,
+      "qt1": 4.3811392708206097e-16,
+      "qb1": 4.1254562884914943e-16,
+      "qt2": 1.0440556291504448e-15,
+      "qb2": 1.9601931452324684e-16,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 59.74439108214335,
+      "y": 450.2326694241342,
+      "t": 0.746405781181847,
+      "W": 0.0,
+      "Q2A": 0.0,
+      "Q3A": 1.3643491281740507e-16,
+      "qt1": 1.976845520543905e-16,
+      "qb1": 1.9595687454253343e-16,
+      "qt2": 1.4490690316716095e-16,
+      "qb2": 7.465839502093752e-16,
+      "aquitard_pde_residual": 1.452803570628978e-41
+     },
+     {
+      "x": 510.1099223331451,
+      "y": 120.5649821881134,
+      "t": 2.277832420939054,
+      "W": 9.913882020189558e-16,
+      "Q2A": 1.7819107669501527e-16,
+      "Q3A": 3.8231794896434686e-16,
+      "qt1": 1.6982803919945587e-16,
+      "qb1": 2.825996432967685e-15,
+      "qt2": 6.921401199303122e-16,
+      "qb2": 0.0,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 95.97840847254635,
+      "y": 649.6546495125142,
+      "t": 2.3232359909315314,
+      "W": 2.4351424996036246e-16,
+      "Q2A": 1.4804064156467989e-16,
+      "Q3A": 2.329173140720206e-16,
+      "qt1": 2.0161201597431823e-16,
+      "qb1": 1.480406415646799e-16,
+      "qt2": 2.700606732143617e-16,
+      "qb2": 2.6921594610221983e-16,
+      "aquitard_pde_residual": 1.6515722169614279e-41
+     },
+     {
+      "x": 784.2458391964569,
+      "y": 24.633283463503798,
+      "t": 4.308790524551601,
+      "W": 0.0,
+      "Q2A": 3.020886615713134e-16,
+      "Q3A": 0.0,
+      "qt1": 3.715807513144648e-16,
+      "qb1": 3.020886615713133e-16,
+      "qt2": 2.4006264537451804e-16,
+      "qb2": 0.0,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 273.0407544633324,
+      "y": 3.540318503429285,
+      "t": 1.98931964838901,
+      "W": 9.108769144248744e-17,
+      "Q2A": 4.2284902541420245e-16,
+      "Q3A": 0.0,
+      "qt1": 1.8977344847420806e-16,
+      "qb1": 2.1142451270710118e-16,
+      "qt2": 0.0,
+      "qb2": 1.7110528196665624e-16,
+      "aquitard_pde_residual": 2.2526754269983075e-41
+     },
+     {
+      "x": 477.9390502342825,
+      "y": 359.8053240467224,
+      "t": 0.1566817037013135,
+      "W": 3.6483675182174525e-16,
+      "Q2A": 1.6722922887424737e-16,
+      "Q3A": 7.423312895482419e-17,
+      "qt1": 4.551315231006372e-16,
+      "qb1": 7.644778816744537e-16,
+      "qt2": 5.116751068862838e-15,
+      "qb2": 2.969325158192967e-16,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 452.09839024758,
+      "y": 479.7913762353374,
+      "t": 2.305577720378324,
+      "W": 2.4870790934551296e-16,
+      "Q2A": 1.1642735657855515e-15,
+      "Q3A": 4.392913029155277e-16,
+      "qt1": 9.408469482539554e-16,
+      "qb1": 4.641392591448916e-16,
+      "qt2": 1.791190101208541e-16,
+      "qb2": 1.0772627015331882e-15,
+      "aquitard_pde_residual": 1.9853821984545086e-41
+     },
+     {
+      "x": 437.4817022869072,
+      "y": 553.438805045733,
+      "t": 1.8397612209384395,
+      "W": 2.52783616638849e-16,
+      "Q2A": 5.37381193927882e-16,
+      "Q3A": 2.1534965060296825e-16,
+      "qt1": 1.5299101971232026e-15,
+      "qb1": 2.669357412769755e-16,
+      "qt2": 6.831056573810802e-16,
+      "qb2": 1.9186288470644166e-15,
+      "aquitard_pde_residual": 1.4014569860231924e-41
+     },
+     {
+      "x": 199.3843275586461,
+      "y": 704.374569188249,
+      "t": 4.120390315603492,
+      "W": 1.816661667818683e-16,
+      "Q2A": 0.0,
+      "Q3A": 1.1615645241766626e-15,
+      "qt1": 4.955684189703651e-16,
+      "qb1": 3.345512141449195e-16,
+      "qt2": 3.279364958063758e-16,
+      "qb2": 1.513955432788153e-16,
+      "aquitard_pde_residual": 0.0
+     },
+     {
+      "x": 366.1217001951185,
+      "y": 949.2576762425319,
+      "t": 1.4267291856113418,
+      "W": 1.5075463822356762e-16,
+      "Q2A": 1.7766210856287236e-16,
+      "Q3A": 1.8844396824685822e-16,
+      "qt1": 4.496959368409832e-16,
+      "qb1": 1.639669610084916e-16,
+      "qt2": 2.142346073061076e-16,
+      "qb2": 1.6798821620453548e-16,
+      "aquitard_pde_residual": 1.5742343898507728e-41
+     }
+    ],
+    "max_rel": 5.116751068862838e-15,
+    "limit": 1e-08,
+    "passed": true,
+    "note": "relative to the largest term of each source sum; fluxes relative to themselves; aquitard PDE residual S's du/dt - K' u_zz relative to S's du/dt at a random zeta"
+   }
+  },
+  "v4": {
+   "stages": [
+    {
+     "kind": "v4",
+     "stage": 0,
+     "n": 10,
+     "M": 2,
+     "tau_d": 1.0,
+     "err": null,
+     "n_steps": 5,
+     "t_end": 5.0,
+     "head_rms_m": 0.02645451924376715,
+     "head_rms_all_cells_m": 0.02645451924376715,
+     "head_max_m": 0.08124870156114206,
+     "head_rms_per_aquifer_m": [
+      0.04080896826692497,
+      0.019473036183472518,
+      0.007413078715541966
+     ],
+     "head_max_per_aquifer_m": [
+      0.08124870156114206,
+      0.054023523229989934,
+      0.021687199147551794
+     ],
+     "aquitard_rms_m": 0.04497877053485238,
+     "aquitard_max_m": 0.15238815559701635,
+     "flux_bottom_aquitard1_rms_m_d": 3.076795779557645e-05,
+     "flux_bottom_aquitard1_max_m_d": 7.19938318056592e-05,
+     "flux_scale_rms_m_d": 0.00027418289116907813,
+     "balance_max": 1.2661911927134631e-14,
+     "picard_all": true,
+     "iter_max": 4
+    },
+    {
+     "kind": "v4",
+     "stage": 1,
+     "n": 20,
+     "M": 4,
+     "tau_d": 0.25,
+     "err": null,
+     "n_steps": 20,
+     "t_end": 5.0,
+     "head_rms_m": 0.006970316210001985,
+     "head_rms_all_cells_m": 0.006970316210001985,
+     "head_max_m": 0.021414362643245255,
+     "head_rms_per_aquifer_m": [
+      0.010582215440675592,
+      0.005439500775432611,
+      0.0020455981725266735
+     ],
+     "head_max_per_aquifer_m": [
+      0.021414362643245255,
+      0.01570973005483367,
+      0.005979615273318473
+     ],
+     "aquitard_rms_m": 0.011624497343417488,
+     "aquitard_max_m": 0.04210933141450113,
+     "flux_bottom_aquitard1_rms_m_d": 8.518723258460233e-06,
+     "flux_bottom_aquitard1_max_m_d": 2.2118123594717042e-05,
+     "flux_scale_rms_m_d": 0.00027407852554103,
+     "balance_max": 6.117063892667524e-14,
+     "picard_all": true,
+     "iter_max": 4
+    },
+    {
+     "kind": "v4",
+     "stage": 2,
+     "n": 40,
+     "M": 8,
+     "tau_d": 0.0625,
+     "err": null,
+     "n_steps": 80,
+     "t_end": 5.0,
+     "head_rms_m": 0.0017670669762347012,
+     "head_rms_all_cells_m": 0.0017670669762347012,
+     "head_max_m": 0.005425841066127646,
+     "head_rms_per_aquifer_m": [
+      0.002670465351064385,
+      0.0014011583842833161,
+      0.000522443381061421
+     ],
+     "head_max_per_aquifer_m": [
+      0.005425841066127646,
+      0.0040846063540591615,
+      0.0015321091157591837
+     ],
+     "aquitard_rms_m": 0.0029226023830631162,
+     "aquitard_max_m": 0.010846818071874154,
+     "flux_bottom_aquitard1_rms_m_d": 2.183719544456424e-06,
+     "flux_bottom_aquitard1_max_m_d": 5.881446637778201e-06,
+     "flux_scale_rms_m_d": 0.0002740527641671222,
+     "balance_max": 5.924124902574102e-13,
+     "picard_all": true,
+     "iter_max": 3
+    },
+    {
+     "kind": "v4",
+     "stage": 3,
+     "n": 80,
+     "M": 16,
+     "tau_d": 0.015625,
+     "err": null,
+     "n_steps": 320,
+     "t_end": 5.0,
+     "head_rms_m": 0.0004433194686009947,
+     "head_rms_all_cells_m": 0.0004433194686009947,
+     "head_max_m": 0.0013610179757019836,
+     "head_rms_per_aquifer_m": [
+      0.0006691881582059274,
+      0.000352912313682166,
+      0.00013128808586640298
+     ],
+     "head_max_per_aquifer_m": [
+      0.0013610179757019836,
+      0.0010311959424331718,
+      0.0003854400625371568
+     ],
+     "aquitard_rms_m": 0.0007316094066034674,
+     "aquitard_max_m": 0.0027501718072802106,
+     "flux_bottom_aquitard1_rms_m_d": 5.492244180746113e-07,
+     "flux_bottom_aquitard1_max_m_d": 1.4974886299605385e-06,
+     "flux_scale_rms_m_d": 0.00027404634471243564,
+     "balance_max": 2.4679082620064316e-12,
+     "picard_all": true,
+     "iter_max": 3
+    }
+   ],
+   "head_rms_m": [
+    0.02645451924376715,
+    0.006970316210001985,
+    0.0017670669762347012,
+    0.0004433194686009947
+   ],
+   "head_rms_m_orders": [
+    1.9242181890976,
+    1.9798673831142595,
+    1.9949380969602388
+   ],
+   "head_rms_all_cells_m": [
+    0.02645451924376715,
+    0.006970316210001985,
+    0.0017670669762347012,
+    0.0004433194686009947
+   ],
+   "head_rms_all_cells_m_orders": [
+    1.9242181890976,
+    1.9798673831142595,
+    1.9949380969602388
+   ],
+   "head_max_m": [
+    0.08124870156114206,
+    0.021414362643245255,
+    0.005425841066127646,
+    0.0013610179757019836
+   ],
+   "head_max_m_orders": [
+    1.9237660185808807,
+    1.9806600449706402,
+    1.9951606673564546
+   ],
+   "aquitard_rms_m": [
+    0.04497877053485238,
+    0.011624497343417488,
+    0.0029226023830631162,
+    0.0007316094066034674
+   ],
+   "aquitard_rms_m_orders": [
+    1.9520758927503592,
+    1.9918428632974932,
+    1.9981080357300511
+   ],
+   "aquitard_max_m": [
+    0.15238815559701635,
+    0.04210933141450113,
+    0.010846818071874154,
+    0.0027501718072802106
+   ],
+   "aquitard_max_m_orders": [
+    1.8555388988024153,
+    1.9568680812087929,
+    1.9796782344272654
+   ],
+   "flux_bottom_aquitard1_rms_m_d": [
+    3.076795779557645e-05,
+    8.518723258460233e-06,
+    2.183719544456424e-06,
+    5.492244180746113e-07
+   ],
+   "flux_bottom_aquitard1_rms_m_d_orders": [
+    1.8527195606430664,
+    1.9638496405521204,
+    1.991319909457118
+   ],
+   "flux_bottom_aquitard1_max_m_d": [
+    7.19938318056592e-05,
+    2.2118123594717042e-05,
+    5.881446637778201e-06,
+    1.4974886299605385e-06
+   ],
+   "flux_bottom_aquitard1_max_m_d_orders": [
+    1.702644307691755,
+    1.9109860405887082,
+    1.97362600404857
+   ],
+   "per_aquifer_head_rms_orders": [
+    [
+     1.9472445421907867,
+     1.8399316872184317,
+     1.8575500538466465
+    ],
+    [
+     1.9864786239378298,
+     1.9568542059043055,
+     1.9691761757489714
+    ],
+    [
+     1.996607344446297,
+     1.9892383704197323,
+     1.99253869551746
+    ]
+   ],
+   "R": {
+    "(10; 20)": [
+     0.00042222833941364923,
+     0.0008404121650217492,
+     0.00029342721312072183
+    ],
+    "(20; 40)": [
+     2.7923939437284393e-05,
+     5.618103297524717e-05,
+     1.7977350168630187e-05
+    ],
+    "(40; 80)": [
+     1.7648691658653057e-06,
+     3.513257706666542e-06,
+     1.1107545848765404e-06
+    ]
+   }
+  },
+  "v4b": {
+   "stages": [
+    {
+     "kind": "v4b",
+     "stage": 0,
+     "n": 10,
+     "M": 2,
+     "tau_d": 1.0,
+     "err": null,
+     "n_steps": 5,
+     "t_end": 5.0,
+     "head_rms_m": 0.0211994073392701,
+     "head_rms_all_cells_m": 0.018961326357326353,
+     "head_max_m": 0.07860501621721383,
+     "head_rms_per_aquifer_m": [
+      0.03326709379570485,
+      0.014575657592473224,
+      0.005394005074492489
+     ],
+     "head_max_per_aquifer_m": [
+      0.07860501621721383,
+      0.03298244526629368,
+      0.009128106451091966
+     ],
+     "aquitard_rms_m": 0.043733307378064946,
+     "aquitard_max_m": 0.14679586289341628,
+     "flux_bottom_aquitard1_rms_m_d": 4.339244920261062e-05,
+     "flux_bottom_aquitard1_max_m_d": 0.00013644009854803143,
+     "flux_scale_rms_m_d": 0.00030420319269685133,
+     "balance_max": 1.5730160999944204e-14,
+     "picard_all": true,
+     "iter_max": 5
+    },
+    {
+     "kind": "v4b",
+     "stage": 1,
+     "n": 20,
+     "M": 4,
+     "tau_d": 0.25,
+     "err": null,
+     "n_steps": 20,
+     "t_end": 5.0,
+     "head_rms_m": 0.005949648305356134,
+     "head_rms_all_cells_m": 0.005644331976565908,
+     "head_max_m": 0.022993029891873462,
+     "head_rms_per_aquifer_m": [
+      0.009227355536688485,
+      0.004332155522095259,
+      0.0015110536735024526
+     ],
+     "head_max_per_aquifer_m": [
+      0.022993029891873462,
+      0.009880814888056477,
+      0.0026425210110758712
+     ],
+     "aquitard_rms_m": 0.011588008133635726,
+     "aquitard_max_m": 0.04377520128005585,
+     "flux_bottom_aquitard1_rms_m_d": 1.2275539973678577e-05,
+     "flux_bottom_aquitard1_max_m_d": 4.1761451511247846e-05,
+     "flux_scale_rms_m_d": 0.0003043981467283532,
+     "balance_max": 8.013639193811806e-14,
+     "picard_all": true,
+     "iter_max": 4
+    },
+    {
+     "kind": "v4b",
+     "stage": 2,
+     "n": 40,
+     "M": 8,
+     "tau_d": 0.0625,
+     "err": null,
+     "n_steps": 80,
+     "t_end": 5.0,
+     "head_rms_m": 0.001538754769672814,
+     "head_rms_all_cells_m": 0.0014997926287094803,
+     "head_max_m": 0.006078198774535082,
+     "head_rms_per_aquifer_m": [
+      0.0023784302780038825,
+      0.0011376277526277605,
+      0.0003900913132818925
+     ],
+     "head_max_per_aquifer_m": [
+      0.006078198774535082,
+      0.0026056509159015917,
+      0.0007113980463184788
+     ],
+     "aquitard_rms_m": 0.0029660882641129064,
+     "aquitard_max_m": 0.011385755406969622,
+     "flux_bottom_aquitard1_rms_m_d": 3.136927898104208e-06,
+     "flux_bottom_aquitard1_max_m_d": 1.0908242644154672e-05,
+     "flux_scale_rms_m_d": 0.0003044477014450563,
+     "balance_max": 6.192103166528144e-13,
+     "picard_all": true,
+     "iter_max": 3
+    },
+    {
+     "kind": "v4b",
+     "stage": 3,
+     "n": 80,
+     "M": 16,
+     "tau_d": 0.015625,
+     "err": null,
+     "n_steps": 320,
+     "t_end": 5.0,
+     "head_rms_m": 0.00038910023129309803,
+     "head_rms_all_cells_m": 0.0003842056939225834,
+     "head_max_m": 0.0015452550598613612,
+     "head_rms_per_aquifer_m": [
+      0.0006008743941011603,
+      0.00028886005634299927,
+      9.852309546553007e-05
+     ],
+     "head_max_per_aquifer_m": [
+      0.0015452550598613612,
+      0.0006605223686904083,
+      0.00018342576047203352
+     ],
+     "aquitard_rms_m": 0.0007497644003002953,
+     "aquitard_max_m": 0.002913069389165912,
+     "flux_bottom_aquitard1_rms_m_d": 7.868028064191769e-07,
+     "flux_bottom_aquitard1_max_m_d": 2.7685380876330424e-06,
+     "flux_scale_rms_m_d": 0.00030446014194613973,
+     "balance_max": 2.5155311761294777e-12,
+     "picard_all": true,
+     "iter_max": 3
+    }
+   ],
+   "head_rms_m": [
+    0.0211994073392701,
+    0.005949648305356134,
+    0.001538754769672814,
+    0.00038910023129309803
+   ],
+   "head_rms_m_orders": [
+    1.8331476369836284,
+    1.951041061952718,
+    1.9835495856276777
+   ],
+   "head_rms_all_cells_m": [
+    0.018961326357326353,
+    0.005644331976565908,
+    0.0014997926287094803,
+    0.0003842056939225834
+   ],
+   "head_rms_all_cells_m_orders": [
+    1.7481851362624716,
+    1.9120398059520818,
+    1.9648122329183464
+   ],
+   "head_max_m": [
+    0.07860501621721383,
+    0.022993029891873462,
+    0.006078198774535082,
+    0.0015452550598613612
+   ],
+   "head_max_m_orders": [
+    1.7734247929016032,
+    1.9194808277929174,
+    1.9757988668124966
+   ],
+   "aquitard_rms_m": [
+    0.043733307378064946,
+    0.011588008133635726,
+    0.0029660882641129064,
+    0.0007497644003002953
+   ],
+   "aquitard_rms_m_orders": [
+    1.9160998555472255,
+    1.9659991674483028,
+    1.9840522982901125
+   ],
+   "aquitard_max_m": [
+    0.14679586289341628,
+    0.04377520128005585,
+    0.011385755406969622,
+    0.002913069389165912
+   ],
+   "aquitard_max_m_orders": [
+    1.745625592330928,
+    1.9428837995778723,
+    1.966618040740095
+   ],
+   "flux_bottom_aquitard1_rms_m_d": [
+    4.339244920261062e-05,
+    1.2275539973678577e-05,
+    3.136927898104208e-06,
+    7.868028064191769e-07
+   ],
+   "flux_bottom_aquitard1_rms_m_d_orders": [
+    1.8216575316962413,
+    1.9683622123692464,
+    1.9952783607610345
+   ],
+   "flux_bottom_aquitard1_max_m_d": [
+    0.00013644009854803143,
+    4.1761451511247846e-05,
+    1.0908242644154672e-05,
+    2.7685380876330424e-06
+   ],
+   "flux_bottom_aquitard1_max_m_d_orders": [
+    1.7080239401586248,
+    1.9367531596330168,
+    1.978222422472171
+   ],
+   "per_aquifer_head_rms_orders": [
+    [
+     1.8501066873250878,
+     1.7504040322584427,
+     1.8358019720344139
+    ],
+    [
+     1.9559075115015163,
+     1.929056470569123,
+     1.9536711294867284
+    ],
+    [
+     1.9848743856208453,
+     1.9775859388015258,
+     1.9852780109434605
+    ]
+   ]
+  },
+  "deliberate_v4": {
+   "E0": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.026365481832845636,
+     0.00689246650280293,
+     0.0017419489625049933
+    ],
+    "head_orders": [
+     1.9355581065040495,
+     1.9843179958700266
+    ],
+    "flux_rms_m_d": [
+     3.0728472813601e-05,
+     8.478894297546513e-06,
+     2.1474840195145233e-06
+    ],
+    "flux_orders": [
+     1.8576280222097246,
+     1.9812287447247645
+    ],
+    "R_10_20_m": [
+     0.000871850051784019,
+     0.0008401936077632934,
+     0.0002937989788890511
+    ],
+    "R_20_40_m": [
+     0.0008544281730241443,
+     0.0001240738388521655,
+     2.0751777635987997e-05
+    ],
+    "R_20_40_max_m": 0.0008544281730241443,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.11703733930736658,
+    "balance_max": 5.844212414098633e-13,
+    "picard_all": true
+   },
+   "Sy": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.028497742329279856,
+     0.009170608437558566,
+     0.0040731465772585575
+    ],
+    "head_orders": [
+     1.6357582696337758,
+     1.1708737222730754
+    ],
+    "flux_rms_m_d": [
+     3.166542079850228e-05,
+     9.490368070497802e-06,
+     3.1930725996923535e-06
+    ],
+    "flux_orders": [
+     1.7383723050288276,
+     1.5715186859211763
+    ],
+    "R_10_20_m": [
+     0.004538045877509708,
+     0.001098180904512544,
+     0.0002908978174508982
+    ],
+    "R_20_40_m": [
+     0.0041776553048595896,
+     0.0004994598057803844,
+     3.507252370451243e-05
+    ],
+    "R_20_40_max_m": 0.0041776553048595896,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.02393687192997391,
+    "balance_max": 5.918626363182385e-13,
+    "picard_all": true
+   },
+   "K1": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.026239033974522846,
+     0.006750102446454723,
+     0.0015499730634657215
+    ],
+    "head_orders": [
+     1.9587333029101859,
+     2.122666254607431
+    ],
+    "flux_rms_m_d": [
+     3.0671334022487666e-05,
+     8.415892056055256e-06,
+     2.0795409783232764e-06
+    ],
+    "flux_orders": [
+     1.865702811150402,
+     2.0168510862066786
+    ],
+    "R_10_20_m": [
+     0.00011133704621819426,
+     0.0008281128548027733,
+     0.00029378501005315153
+    ],
+    "R_20_40_m": [
+     0.0004263735091135293,
+     6.0351774323637604e-05,
+     1.839841750558609e-05
+    ],
+    "R_20_40_max_m": 0.0004263735091135293,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.2345361469757104,
+    "balance_max": 5.908871126153411e-13,
+    "picard_all": true
+   },
+   "T2": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.02626970560855745,
+     0.006786631090391921,
+     0.0017333440583412803
+    ],
+    "head_orders": [
+     1.952632535056428,
+     1.96913754364469
+    ],
+    "flux_rms_m_d": [
+     3.096925488629965e-05,
+     8.692750832988457e-06,
+     2.381723045729618e-06
+    ],
+    "flux_orders": [
+     1.8329519752540833,
+     1.8678071303029629
+    ],
+    "R_10_20_m": [
+     0.00042288652873980696,
+     0.0007824407408988016,
+     0.0002823643635982077
+    ],
+    "R_20_40_m": [
+     4.0319686563643155e-05,
+     0.0014285782468898898,
+     0.00015504677912637113
+    ],
+    "R_20_40_max_m": 0.0014285782468898898,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.06999966590399005,
+    "balance_max": 5.756815957851867e-13,
+    "picard_all": true
+   },
+   "T3": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.02632571673961289,
+     0.006870428293578818,
+     0.0018188676173478513
+    ],
+    "head_orders": [
+     1.9380008676675058,
+     1.9173594944532109
+    ],
+    "flux_rms_m_d": [
+     3.0817176263547e-05,
+     8.563075303883577e-06,
+     2.229257339246883e-06
+    ],
+    "flux_orders": [
+     1.847533757971524,
+     1.94156584571554
+    ],
+    "R_10_20_m": [
+     0.00042148974555990335,
+     0.00080783683562938,
+     0.0012604648867766792
+    ],
+    "R_20_40_m": [
+     2.7232401039395485e-05,
+     0.00022941301257014553,
+     0.00143792114144571
+    ],
+    "R_20_40_max_m": 0.00143792114144571,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.06954484298037264,
+    "balance_max": 5.792050434590873e-13,
+    "picard_all": true
+   },
+   "Kv1": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.02656413728909479,
+     0.007077113586332196,
+     0.0019361314007020046
+    ],
+    "head_orders": [
+     1.9082468802691943,
+     1.8699842061988825
+    ],
+    "flux_rms_m_d": [
+     3.1790583921722795e-05,
+     9.379503197404453e-06,
+     3.208732192429508e-06
+    ],
+    "flux_orders": [
+     1.7610161009041267,
+     1.547508125507519
+    ],
+    "R_10_20_m": [
+     0.000346308443717906,
+     0.0012587922082541512,
+     0.00030517077585081736
+    ],
+    "R_20_40_m": [
+     0.00010666987399376216,
+     0.000994493151187168,
+     0.0002092565423260445
+    ],
+    "R_20_40_max_m": 0.000994493151187168,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.10055373421187057,
+    "balance_max": 6.05993943118927e-13,
+    "picard_all": true
+   },
+   "Kv2": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.026434303719827638,
+     0.006946907685995223,
+     0.0017544299228503103
+    ],
+    "head_orders": [
+     1.9279684952851042,
+     1.985368602841103
+    ],
+    "flux_rms_m_d": [
+     3.080488712412441e-05,
+     8.533254404211935e-06,
+     2.1944615893299077e-06
+    ],
+    "flux_orders": [
+     1.8519912840852557,
+     1.9592290418487535
+    ],
+    "R_10_20_m": [
+     0.0004226030198739754,
+     0.0007282216643712059,
+     0.00035835268831086196
+    ],
+    "R_20_40_m": [
+     2.9064384094319692e-05,
+     0.00033100927739628536,
+     0.00021242097671670532
+    ],
+    "R_20_40_max_m": 0.00033100927739628536,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.30210633607190346,
+    "balance_max": 5.993083265556043e-13,
+    "picard_all": true
+   },
+   "nE": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.026462194803218684,
+     0.00699098900936195,
+     0.0018367677413595788
+    ],
+    "head_orders": [
+     1.920364253264064,
+     1.9283273572008894
+    ],
+    "flux_rms_m_d": [
+     3.076823977648564e-05,
+     8.519603907002413e-06,
+     2.1887674535291175e-06
+    ],
+    "flux_orders": [
+     1.8525836473202222,
+     1.960667675353756
+    ],
+    "R_10_20_m": [
+     0.0009427929279669016,
+     0.0008497875519813023,
+     0.00029359568185820484
+    ],
+    "R_20_40_m": [
+     0.0008380786620872616,
+     0.0001263814467192494,
+     2.0903412344554185e-05
+    ],
+    "R_20_40_max_m": 0.0008380786620872616,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.1193205417626872,
+    "balance_max": 5.728811247240919e-13,
+    "picard_all": true
+   },
+   "Delta": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.026512718592575438,
+     0.007054891173948626,
+     0.0019499998930126885
+    ],
+    "head_orders": [
+     1.9099888769196318,
+     1.8551497837115893
+    ],
+    "flux_rms_m_d": [
+     3.079171148974858e-05,
+     8.546038141727164e-06,
+     2.2199902552673387e-06
+    ],
+    "flux_orders": [
+     1.8492143976288868,
+     1.944702412085604
+    ],
+    "R_10_20_m": [
+     0.001321094450604587,
+     0.0008581166042715953,
+     0.0002937235816534226
+    ],
+    "R_20_40_m": [
+     0.0012255000874372745,
+     0.00017451976303805872,
+     2.3159988570780076e-05
+    ],
+    "R_20_40_max_m": 0.0012255000874372745,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.08159934138325263,
+    "balance_max": 5.790261605513005e-13,
+    "picard_all": true
+   },
+   "bq1": {
+    "factor": 1.01,
+    "head_rms_m": [
+     0.02656092671448753,
+     0.007150651896441169,
+     0.002009311468055241
+    ],
+    "head_orders": [
+     1.8931588056391857,
+     1.8313735557170876
+    ],
+    "flux_rms_m_d": [
+     3.0919596294550426e-05,
+     9.274059381507882e-06,
+     3.5693895994260404e-06
+    ],
+    "flux_orders": [
+     1.7372486132781881,
+     1.3775235839045266
+    ],
+    "R_10_20_m": [
+     0.0006338734193146287,
+     0.00160092787713069,
+     0.0003763216674570946
+    ],
+    "R_20_40_m": [
+     0.00024547282205356384,
+     0.0009261107413164721,
+     0.00015533005536691905
+    ],
+    "R_20_40_max_m": 0.0009261107413164721,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.10797844743475223,
+    "balance_max": 5.820320215039158e-13,
+    "picard_all": true
+   },
+   "Ss1": {
+    "factor": 1.05,
+    "head_rms_m": [
+     0.02751624157082084,
+     0.00836268043770764,
+     0.0035012156623577045
+    ],
+    "head_orders": [
+     1.718246086959019,
+     1.2561095051008841
+    ],
+    "flux_rms_m_d": [
+     3.6374413741382444e-05,
+     1.533627719270858e-05,
+     9.596593401511359e-06
+    ],
+    "flux_orders": [
+     1.245975677729476,
+     0.6763540441068074
+    ],
+    "R_10_20_m": [
+     0.0010578717248984895,
+     0.004335678945818841,
+     0.0005313588671248817
+    ],
+    "R_20_40_m": [
+     0.0006847994628942435,
+     0.003714736516361414,
+     0.0004695644386728385
+    ],
+    "R_20_40_max_m": 0.003714736516361414,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.1345990483572037,
+    "balance_max": 6.402253665065402e-13,
+    "picard_all": true
+   },
+   "Ss2": {
+    "factor": 1.05,
+    "head_rms_m": [
+     0.02677315403405667,
+     0.007459410075626646,
+     0.0025132249899405086
+    ],
+    "head_orders": [
+     1.8436536617386539,
+     1.5695217095218668
+    ],
+    "flux_rms_m_d": [
+     3.081993119233749e-05,
+     8.593467514564836e-06,
+     2.5077933439929916e-06
+    ],
+    "flux_orders": [
+     1.842551351068507,
+     1.776821917749657
+    ],
+    "R_10_20_m": [
+     0.00042321290811420825,
+     0.0026803449458174347,
+     0.0015059943120111286
+    ],
+    "R_20_40_m": [
+     3.725401815489351e-05,
+     0.0019803279494474565,
+     0.0012644708405222334
+    ],
+    "R_20_40_max_m": 0.0019803279494474565,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 0.25248343343308793,
+    "balance_max": 5.915578962776479e-13,
+    "picard_all": true
+   },
+   "S2": {
+    "factor": 1.1,
+    "head_rms_m": [
+     0.02649485143102011,
+     0.007027539264261113,
+     0.0018362851874278896
+    ],
+    "head_orders": [
+     1.9146205231752478,
+     1.936229472866491
+    ],
+    "flux_rms_m_d": [
+     3.075615454026517e-05,
+     8.489732752120824e-06,
+     2.1565244825134664e-06
+    ],
+    "flux_orders": [
+     1.8570840885030127,
+     1.9770110452252825
+    ],
+    "R_10_20_m": [
+     0.00042240559927890855,
+     0.0011700742105113693,
+     0.0003084694551420879
+    ],
+    "R_20_40_m": [
+     2.905011708025098e-05,
+     0.0004092536832331978,
+     4.960531389403313e-05
+    ],
+    "R_20_40_max_m": 0.0004092536832331978,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 2.443472205551754,
+    "balance_max": 6.037109699052611e-13,
+    "picard_all": true
+   },
+   "S3": {
+    "factor": 1.1,
+    "head_rms_m": [
+     0.02647966076416646,
+     0.006996897838591966,
+     0.0017974247423447577
+    ],
+    "head_orders": [
+     1.9200973074403163,
+     1.960784060373361
+    ],
+    "flux_rms_m_d": [
+     3.0760326449858394e-05,
+     8.511917181210346e-06,
+     2.1777671164787353e-06
+    ],
+    "flux_orders": [
+     1.8535147952943918,
+     1.9666344287888418
+    ],
+    "R_10_20_m": [
+     0.0004223489054548643,
+     0.0008518954502525447,
+     0.0004789822075261054
+    ],
+    "R_20_40_m": [
+     2.804386163070537e-05,
+     7.9127975794264e-05,
+     0.00024511820181955196
+    ],
+    "R_20_40_max_m": 0.00024511820181955196,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": 4.079664392839208,
+    "balance_max": 4.637178829073567e-13,
+    "picard_all": true
+   },
+   "edge": {
+    "factor": null,
+    "head_rms_m": [
+     0.029900746384898313,
+     0.012159511448817634,
+     0.0059601908495995285
+    ],
+    "head_orders": [
+     1.2980962329521142,
+     1.028654831920418
+    ],
+    "flux_rms_m_d": [
+     2.703392883983033e-05,
+     1.7477899521134657e-05,
+     9.770194540449469e-06
+    ],
+    "flux_orders": [
+     0.6292393805114429,
+     0.8390726194175614
+    ],
+    "R_10_20_m": [
+     0.0017379437676092527,
+     0.012934079144094673,
+     0.003835242627465774
+    ],
+    "R_20_40_m": [
+     0.000819766576029226,
+     0.006886336347254336,
+     0.001982612346103941
+    ],
+    "R_20_40_max_m": 0.006886336347254336,
+    "fails_P2b": true,
+    "detectable_pct_linear_estimate": null,
+    "balance_max": 5.245259697797909e-13,
+    "picard_all": true
+   }
+  },
+  "deliberate_v4b_boundary_value": {
+   "stages": [
+    {
+     "kind": "v4b",
+     "stage": 0,
+     "n": 10,
+     "M": 2,
+     "tau_d": 1.0,
+     "err": "bvalue",
+     "n_steps": 5,
+     "t_end": 5.0,
+     "head_rms_m": 0.02460041353176721,
+     "head_rms_all_cells_m": 0.02379913665604688,
+     "head_max_m": 0.08881835617420997,
+     "head_rms_per_aquifer_m": [
+      0.035979652419821956,
+      0.019961493779140155,
+      0.011069978123556277
+     ],
+     "head_max_per_aquifer_m": [
+      0.08881835617420997,
+      0.04479549309733066,
+      0.020537433354409274
+     ],
+     "aquitard_rms_m": 0.05209701837406699,
+     "aquitard_max_m": 0.17300082048190468,
+     "flux_bottom_aquitard1_rms_m_d": 4.4702872610980916e-05,
+     "flux_bottom_aquitard1_max_m_d": 0.00014453529091881063,
+     "flux_scale_rms_m_d": 0.00030420319269685133,
+     "balance_max": 1.3742986370080687e-14,
+     "picard_all": true,
+     "iter_max": 4
+    },
+    {
+     "kind": "v4b",
+     "stage": 1,
+     "n": 20,
+     "M": 4,
+     "tau_d": 0.25,
+     "err": "bvalue",
+     "n_steps": 20,
+     "t_end": 5.0,
+     "head_rms_m": 0.008479603927256335,
+     "head_rms_all_cells_m": 0.00859076069361784,
+     "head_max_m": 0.027653843585849103,
+     "head_rms_per_aquifer_m": [
+      0.011051397139621359,
+      0.008181832014533187,
+      0.005160939298010763
+     ],
+     "head_max_per_aquifer_m": [
+      0.027653843585849103,
+      0.01738250381878359,
+      0.008805720250720128
+     ],
+     "aquitard_rms_m": 0.015547719506655512,
+     "aquitard_max_m": 0.05752901426560264,
+     "flux_bottom_aquitard1_rms_m_d": 1.338671979502753e-05,
+     "flux_bottom_aquitard1_max_m_d": 5.0410725258844056e-05,
+     "flux_scale_rms_m_d": 0.0003043981467283532,
+     "balance_max": 8.627563467007794e-14,
+     "picard_all": true,
+     "iter_max": 4
+    },
+    {
+     "kind": "v4b",
+     "stage": 2,
+     "n": 40,
+     "M": 8,
+     "tau_d": 0.0625,
+     "err": "bvalue",
+     "n_steps": 80,
+     "t_end": 5.0,
+     "head_rms_m": 0.0031720215759775865,
+     "head_rms_all_cells_m": 0.003264474094860881,
+     "head_max_m": 0.009054577819158638,
+     "head_rms_per_aquifer_m": [
+      0.003571282300692917,
+      0.003388432623121178,
+      0.0024391862829082215
+     ],
+     "head_max_per_aquifer_m": [
+      0.009054577819158638,
+      0.006556447951171052,
+      0.0039620811333804795
+     ],
+     "aquitard_rms_m": 0.005028579221888913,
+     "aquitard_max_m": 0.018522772783136077,
+     "flux_bottom_aquitard1_rms_m_d": 3.7237111741139277e-06,
+     "flux_bottom_aquitard1_max_m_d": 1.528483524803454e-05,
+     "flux_scale_rms_m_d": 0.0003044477014450563,
+     "balance_max": 6.174984532499562e-13,
+     "picard_all": true,
+     "iter_max": 3
+    },
+    {
+     "kind": "v4b",
+     "stage": 3,
+     "n": 80,
+     "M": 16,
+     "tau_d": 0.015625,
+     "err": "bvalue",
+     "n_steps": 320,
+     "t_end": 5.0,
+     "head_rms_m": 0.0013623173081743123,
+     "head_rms_all_cells_m": 0.0013948455756545922,
+     "head_max_m": 0.0034646351995561986,
+     "head_rms_per_aquifer_m": [
+      0.0013611476119757995,
+      0.0015207364177527818,
+      0.0011842141996222337
+     ],
+     "head_max_per_aquifer_m": [
+      0.0034646351995561986,
+      0.00269539391834428,
+      0.0018936209965385586
+     ],
+     "aquitard_rms_m": 0.0018702350679403522,
+     "aquitard_max_m": 0.006423469569934781,
+     "flux_bottom_aquitard1_rms_m_d": 1.140794595003513e-06,
+     "flux_bottom_aquitard1_max_m_d": 4.903927473922428e-06,
+     "flux_scale_rms_m_d": 0.00030446014194613973,
+     "balance_max": 2.4587213881331702e-12,
+     "picard_all": true,
+     "iter_max": 3
+    }
+   ],
+   "head_rms_m": [
+    0.02460041353176721,
+    0.008479603927256335,
+    0.0031720215759775865,
+    0.0013623173081743123
+   ],
+   "head_rms_m_orders": [
+    1.5366137825872657,
+    1.4185942954671744,
+    1.219339812153534
+   ],
+   "head_rms_all_cells_m": [
+    0.02379913665604688,
+    0.00859076069361784,
+    0.003264474094860881,
+    0.0013948455756545922
+   ],
+   "head_rms_all_cells_m_orders": [
+    1.4700514491697874,
+    1.3959352915589434,
+    1.2267451839419345
+   ]
+  },
+  "P2_v4": {
+   "v4_last_order": 1.9949380969602388,
+   "v4b_last_order": 1.9835495856276777,
+   "v4_aquitard_last_order": 1.9981080357300511,
+   "v4_flux_last_order": 1.991319909457118,
+   "passed": true
+  },
+  "P2b": {
+   "R_m": {
+    "(10; 20)": [
+     0.00042222833941364923,
+     0.0008404121650217492,
+     0.00029342721312072183
+    ],
+    "(20; 40)": [
+     2.7923939437284393e-05,
+     5.618103297524717e-05,
+     1.7977350168630187e-05
+    ],
+    "(40; 80)": [
+     1.7648691658653057e-06,
+     3.513257706666542e-06,
+     1.1107545848765404e-06
+    ]
+   },
+   "decrease_factors": [
+    [
+     15.120658041890918,
+     14.95900165082452,
+     16.322050267048894
+    ],
+    [
+     15.822101704402229,
+     15.991150569069127,
+     16.184808429693188
+    ]
+   ],
+   "R_20_40_m": [
+    2.7923939437284393e-05,
+    5.618103297524717e-05,
+    1.7977350168630187e-05
+   ],
+   "passed": true
+  },
+  "P9_v4": {
+   "detected": {
+    "E0": true,
+    "Sy": true,
+    "K1": true,
+    "T2": true,
+    "T3": true,
+    "Kv1": true,
+    "Kv2": true,
+    "nE": true,
+    "Delta": true,
+    "bq1": true,
+    "Ss1": true,
+    "Ss2": true,
+    "S2": true,
+    "S3": true,
+    "edge": true,
+    "v4b_boundary_value": true
+   },
+   "all_detected": true
+  },
+  "balance_table": [
+   {
+    "run": "v4_n10",
+    "balance_max": 1.2661911927134631e-14,
+    "picard_all": true,
+    "iter_max": 4
+   },
+   {
+    "run": "v4_n20",
+    "balance_max": 6.117063892667524e-14,
+    "picard_all": true,
+    "iter_max": 4
+   },
+   {
+    "run": "v4_n40",
+    "balance_max": 5.924124902574102e-13,
+    "picard_all": true,
+    "iter_max": 3
+   },
+   {
+    "run": "v4_n80",
+    "balance_max": 2.4679082620064316e-12,
+    "picard_all": true,
+    "iter_max": 3
+   },
+   {
+    "run": "v4b_n10",
+    "balance_max": 1.5730160999944204e-14,
+    "picard_all": true,
+    "iter_max": 5
+   },
+   {
+    "run": "v4b_n20",
+    "balance_max": 8.013639193811806e-14,
+    "picard_all": true,
+    "iter_max": 4
+   },
+   {
+    "run": "v4b_n40",
+    "balance_max": 6.192103166528144e-13,
+    "picard_all": true,
+    "iter_max": 3
+   },
+   {
+    "run": "v4b_n80",
+    "balance_max": 2.5155311761294777e-12,
+    "picard_all": true,
+    "iter_max": 3
+   },
+   {
+    "run": "v4_deliberate_E0",
+    "balance_max": 5.844212414098633e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_Sy",
+    "balance_max": 5.918626363182385e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_K1",
+    "balance_max": 5.908871126153411e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_T2",
+    "balance_max": 5.756815957851867e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_T3",
+    "balance_max": 5.792050434590873e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_Kv1",
+    "balance_max": 6.05993943118927e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_Kv2",
+    "balance_max": 5.993083265556043e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_nE",
+    "balance_max": 5.728811247240919e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_Delta",
+    "balance_max": 5.790261605513005e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_bq1",
+    "balance_max": 5.820320215039158e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_Ss1",
+    "balance_max": 6.402253665065402e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_Ss2",
+    "balance_max": 5.915578962776479e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_S2",
+    "balance_max": 6.037109699052611e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_S3",
+    "balance_max": 4.637178829073567e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4_deliberate_edge",
+    "balance_max": 5.245259697797909e-13,
+    "picard_all": true
+   },
+   {
+    "run": "v4b_deliberate_boundary_value",
+    "balance_max": 2.4587213881331702e-12,
+    "picard_all": true
+   }
+  ]
+ }
+}

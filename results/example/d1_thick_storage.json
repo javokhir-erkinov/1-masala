@@ -1,0 +1,3911 @@
+{
+ "script": "experiments/example/d1_thick_storage.py",
+ "name": "d1_thick_storage",
+ "config_file": "configs/example.json",
+ "config_sha256": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+ "config": {
+  "name": "example",
+  "work_stage": "example: rules on an unconfined aquifer and on a synthetic 2D example that is not homogeneous in plan (B, C), thick-aquitard example at published S'_s (D)",
+  "written_before_computation": "2026-12-26; written and committed ('18 config') before any computation of the example stage; not changed afterwards (SHA-256 in the reports)",
+  "stop_rules": {
+   "stop": "L1 or L7 not passed (error in a proof or in the code); test of section 1.7 (well-cell parameters of seed 4) not passed",
+   "L0": "not passed -> 'the test is not hard enough' for that part",
+   "other": "not passed -> written as 'failed' with value, place and time, no stop",
+   "blind": "not passed on the blind set -> 'failed'"
+  },
+  "rule_constants": {
+   "source": "configs/bounds.json: b5.part2.C_values.computed (C of M = ceil(sqrt(C t_c/(tol t_min)))), b5.part3.delta1 (2.48), b5.part3.rho (2.62); read by experiments/criteria/criteria_common.rule_constants(), never typed by hand",
+   "note": "0.0613 is proved/computed for a domain infinite in plan; here the outer boundaries are 30 km away and the constant is tested there",
+   "C2_C3_D_rule_of_recomputation_stage": "D1 and D3 take the layer counts of the recomputation stage (configs/refresh.json general.C_rule = 1/(6e) and settings_2d, through experiments/refresh/common.rule_M)"
+  },
+  "example": {
+   "kind": "synthetic, not homogeneous in plan (the reports do not call it 'realistic'); three aquifers, two aquitards; units m, d",
+   "grid": {
+    "inner_x_m": 12000.0,
+    "inner_y_m": 8000.0,
+    "d_m": 250.0,
+    "outer_growth": 1.4,
+    "outer_rule": "outside the inner domain cells grow by 1.4 per step (first outer cell 350 m) until the outer cells of one side exceed 30 km in total",
+    "expected_cells": [
+     70,
+     54
+    ],
+    "origin": "corner of the inner domain (x, y >= 0 inside it)",
+    "outer_boundaries": "closed"
+   },
+   "fields": {
+    "count": 7,
+    "rng": "numpy.random.default_rng(100*seed + i), i = 1..7, then in this order u = r.random(400); a = r.uniform(0, 2 pi, 400); phi = r.uniform(0, 2 pi, 400)",
+    "k": "min(sqrt(1/(1-u)^2 - 1)/ell_i, 2 pi/300)",
+    "f": "sqrt(2/400) sum cos(k (x cos a + y sin a) + phi), clipped to [-2.5, 2.5], evaluated at cell centres",
+    "ell_m": [
+     1200.0,
+     1500.0,
+     1500.0,
+     2500.0,
+     2500.0,
+     1200.0,
+     1200.0
+    ]
+   },
+   "parameters": {
+    "K1": "6 exp(0.8 f1) m/d",
+    "T2": "250 exp(0.7 f2) m2/d",
+    "T3": "450 exp(0.6 f3) m2/d",
+    "b1_prime": "12 + 4 f4, clipped to [4, 25] m",
+    "b2_prime": "18 + 5 f5, clipped to [6, 32] m",
+    "K1_prime": "1.5e-4 exp(1.2 f6) m/d",
+    "K2_prime": "6e-5 exp(1.2 f7) m/d",
+    "Ss_prime_1_m": [
+     0.0002,
+     0.0002
+    ],
+    "Sy": 0.1,
+    "S2": 0.0003,
+    "S3": 0.0004
+   },
+   "aquifer1": {
+    "unconfined": true,
+    "bottom_z_m": 0.0,
+    "initial_head_m": 20.0,
+    "ground_z_m": 21.5,
+    "E0_m_d": 0.003,
+    "Delta_m": 3.0,
+    "nE": 1.0,
+    "W": "E0 (1 - 1.5/3) = 0.0015 m/d: initial state in equilibrium",
+    "W_m_d": 0.0015
+   },
+   "initial_head_all_m": 20.0,
+   "wells": {
+    "aquifer": 2,
+    "Q_m3_d": 2500.0,
+    "xy_m": [
+     [
+      2375.0,
+      2125.0
+     ],
+     [
+      5125.0,
+      5625.0
+     ],
+     [
+      8375.0,
+      2625.0
+     ],
+     [
+      9875.0,
+      6125.0
+     ]
+    ]
+   },
+   "points_xy_m": [
+    [
+     2375.0,
+     2125.0
+    ],
+    [
+     5125.0,
+     5625.0
+    ],
+    [
+     8375.0,
+     2625.0
+    ],
+    [
+     9875.0,
+     6125.0
+    ],
+    [
+     3875.0,
+     3875.0
+    ],
+    [
+     7125.0,
+     4375.0
+    ]
+   ],
+   "points_note": "points 1-4 are the wells; all are cell centres",
+   "seeds": {
+    "main": 4,
+    "trial": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "blind": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "C2_short_blind": 11
+   },
+   "t_min_d": 10.0,
+   "t_end_d": 365.0,
+   "expected_tc": {
+    "inner_tc1_d": [
+     3,
+     12962
+    ],
+    "inner_tc1_median_d": 307,
+    "inner_tc2_d": [
+     17,
+     30978
+    ],
+    "inner_tc2_median_d": 758,
+    "grid_max_d": [
+     12962,
+     62282
+    ],
+    "Kprime_ratio_seed4": 403,
+    "Kprime_ratio_seeds_1_10_at_least": 290
+   },
+   "eps_and_tc_rule": "eps and 'the rule with the largest t_c' are taken over the whole grid",
+   "linear_variant": {
+    "T1": "20 K1, constant (aquifer 1 confined, b = 20 m)",
+    "evaporation": "(E0/Delta) s1, i.e. Averyanov with nE = 1 inside 0 < depth < Delta (initial depth 1.5 m); the reports say that the linear variant is exactly linear only while 0 < depth < 3 m, checked after every run",
+    "rest": "as the example"
+   }
+  },
+  "units": {
+   "T_m_m2_d": [
+    120.0,
+    250.0,
+    450.0
+   ],
+   "T_m_note": "medians of the field distributions, fixed before the results",
+   "U_m": "U_i^m = Q/(4 pi sqrt(T_i^m T_2^m)) [Q = 2500: 1.149, 0.796, 0.593 m]; a scale, not a bound",
+   "U_w": "U_2^w = Q/(4 pi T_2^w), U_i^w = Q/(4 pi sqrt(T_i^m T_2^w)) for i = 1, 3; T_2^w: T2 in the well cell",
+   "U_w_multi_well_decided_before_results": "C2, C3, C4 (four wells together): T_2^w of the well nearest to the place of the error",
+   "every_error": "kept in % U^m, in % U^w and in cm; the errors of neglected storage, of M and of the time step are given at the same points and times and in the same units",
+   "C2b_U": "U_i^m = 2500/(4 pi sqrt(T_i^m T_1^m)), T_1^m = 120 [1.658, 1.149, 0.856 m]; second column Q_k/(4 pi T_1^w) per well"
+  },
+  "columns": {
+   "none": "storage neglected (Laplace: Y11 = Y12 = 1 in units K'/b'; time marching: Solver mode M = 0)",
+   "uniform": "M equal cells",
+   "local": "M(x) = ceil(b' sqrt(C S'_s/(K' tol t_min))) in every plan cell, equal cells inside the column (C = 0.0613)",
+   "graded": "same fractions in every plan cell; rule of the bounds stage, b5 part 3: delta1 = 2.48 sqrt(tol) sqrt(K' t_min/S'_s), growth rho = exp(2.62 sqrt(tol)), from both faces, m = smallest with delta1 (rho^m - 1)/(rho - 1) >= b'/2, M = 2m, cells delta1 rho^(i-1) scaled to b'; computed with the smallest delta1/b' over the plan, separately for each aquitard [seed 4, tol 1 %: 24 and 30 cells]",
+   "reference_fine": "graded with delta1/2.5 and growth exp(2.62 sqrt(tol)/2.5) (2.5 times finer)",
+   "uniform_M_C1": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    14,
+    20,
+    30
+   ],
+   "uniform_M_C1_blind": [
+    1,
+    10,
+    20,
+    30
+   ],
+   "uniform_M_C2": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    40
+   ],
+   "tol_local_graded": 0.01
+  },
+  "steps": {
+   "rule": "steps(t_min, t_end, n0, f, marks) of experiments/refresh/common.py, without tau_max: n0 equal steps up to t_min, then every step grows by f; output times hit exactly (remainder <= h: remainder; h(1+f) > remainder: half of it; after an output time the unshortened h, then growth again)",
+   "mf_steps": "first step t_end (f - 1)/(f^n - 1), then growth f; output times are extra nodes that split a step [365 d, n = 20, f = 1.2: 1.955 d; C1: 23, C2: 26 steps]",
+   "mf_steps_n_f": [
+    20,
+    1.2
+   ],
+   "pairs_n0_f": {
+    "0.005": [
+     101,
+     1.02
+    ],
+    "0.01": [
+     51,
+     1.04
+    ],
+    "0.02": [
+     26,
+     1.08
+    ],
+    "0.05": [
+     11,
+     1.2
+    ]
+   },
+   "rule_1_1": "graded 1 % and (51; 1.04)",
+   "rule_1_05": "graded 1 % and (101; 1.02), for media not homogeneous in plan",
+   "n_e_check": "n_e = t^2/sum tau^2 >= 1/(2 tol) + 1/6 at every output time, written for every sequence",
+   "daily": "1 d steps",
+   "reference": [
+    400,
+    1.005
+   ],
+   "reference_2": [
+    200,
+    1.01
+   ]
+  },
+  "graded_solver": {
+   "file": "experiments/example/graded_solver.py",
+   "class": "GradedSolver(model, frac), subclass of multiaquifer.Solver",
+   "rewritten": [
+    "(i) aquitard system with delta_m = frac_m b', face conductance 2K'/delta_1 and 2K'/delta_M, between cells 2K'/(delta_m + delta_m+1), storage S'_s delta_m/tau, thomas_solve imported",
+    "(ii) initial linear profile at the cell centres",
+    "(iii) water from every aquitard sum S'_s delta_m A (u^n - u^n+1) collected separately and put into the budget"
+   ],
+   "picard_tol_m": 1e-08,
+   "picard_maxit": 50
+  },
+  "exact_linear": {
+   "equation": "[L_T + A(p S_i) + A(E0/Delta) delta_i1 + A(K'/b') Y] s_bar = q/p",
+   "L_T": "horizontal operator of multiaquifer (harmonic mean), Solver._operator with zero aquitard terms",
+   "Y": "2 x 2 matrix of every aquitard column: exact (core.exact_port) or of the cells (core.cell_uniform, core.stack_cells 'cell')",
+   "solver": "complex scipy.sparse.linalg.splu, one LU per p, all sources in one right-hand-side matrix",
+   "talbot_nodes": 16,
+   "check_nodes": 20,
+   "check_tolerance_m": 1e-09,
+   "check_rule": "seed 4, exact column and graded column, t = 10 and 365 d, all 18 sources, all cells",
+   "sources": "3 aquifers x 6 points = 18 unit sources (Q = 1 m3/d, results scaled by Q)"
+  },
+  "tests": {
+   "file": "tests/test_example.py",
+   "items": [
+    "GradedSolver against Solver with equal fractions (M = 10): <= 1e-12 m",
+    "budget of every step: relative <= 1e-9",
+    "seed 4, first well cell: K1, T2, T3, b'1, b'2, K'1, K'2 = 12.240, 235.24, 1020.9, 19.282, 10.686, 4.342e-5, 1.190e-4 within relative 1e-3 (if not: stop, section 7 cannot be compared)"
+   ],
+   "well_cell_values": [
+    12.24,
+    235.24,
+    1020.9,
+    19.282,
+    10.686,
+    4.342e-05,
+    0.000119
+   ]
+  },
+  "thresholds": {
+   "L0": {
+    "what": "is the test hard enough",
+    "B2_water_table_drop_min_fraction": 0.4,
+    "B3_water_table_drop_min_fraction": 0.6,
+    "initial_thickness_m": 20.0,
+    "B4_evaporation_stopped_area_km2_gt": 0.0,
+    "C_Kprime_ratio_min_each_seed": 100.0,
+    "C2b_well_cells_thickness_drop_ge_40pct_at_365d_min": 2,
+    "C2b_dry_cells_max": 0
+   },
+   "L1": {
+    "what": "C1 T1 and T2 (both proved)",
+    "threshold": "violations 0",
+    "rounding": "a violation is |e|/sqrt(s_ff s_gg) - bound > 1e-7"
+   },
+   "L2": {
+    "what": "B: four cases, three aquifers, all cells, t >= 1 d",
+    "rule_05_05_pct_U": 1.0,
+    "rule_1_1_pct_U": 2.0,
+    "U": "initial T (T1 = 20 K1)"
+   },
+   "L3": {
+    "what": "C1 blind set: local and graded, tol 1 %, only the column error; 10 fields, every well separately, three aquifers, all cells, t >= 10 d",
+    "pct_Um": 1.0,
+    "cm": [
+     1.15,
+     0.8,
+     0.59
+    ]
+   },
+   "L4": {
+    "what": "C1 blind set: rules '1 + 1 %' and '1 + 0.5 %', each (a) total error, (b) max|column error| + max|time error|",
+    "pct_Um": 2.0,
+    "cm": [
+     2.3,
+     1.59,
+     1.19
+    ]
+   },
+   "L5": {
+    "what": "C2 (seed 4) and C2 short (blind seed 11): '1 + 1 %' and '1 + 0.5 %', t >= 10 d; C2b: only (a), U^m with T of aquifer 1",
+    "a_pct_Um_all_cells": 2.0,
+    "a_cm_C2": [
+     2.3,
+     1.59,
+     1.19
+    ],
+    "a_cm_C2b": [
+     3.32,
+     2.3,
+     1.71
+    ],
+    "a_C2b_also_with_C2_threshold": true,
+    "b": "day on which the aquifer-3 drawdown reaches 2 cm (linear in ln t between steps) at the six points differs by <= 0.3 d; points reaching 2 cm in the reference before 10 d or after 365 d are not counted (their number is written)",
+    "b_days": 0.3,
+    "b_level_m": 0.02,
+    "c": "difference of the water taken from the aquitards <= 0.5 % of the total volume pumped, at 10, 30 and 365 d",
+    "c_pct": 0.5
+   },
+   "L6": {
+    "what": "C2: difference of the two references",
+    "cm": 0.2
+   },
+   "L7": {
+    "what": "C3: MODFLOW 6 against GradedSolver, same columns and steps, three aquifers, all cells, all output times",
+    "mm": 1.0
+   },
+   "L8": {
+    "what": "C4: count restarted after every change of rate, outputs from 10 d after every change",
+    "threshold": "L5 (a)"
+   },
+   "L9": {
+    "what": "C5: plan grid 83.3 m",
+    "threshold": "L3"
+   },
+   "L10": {
+    "what": "C1 blind set: only the time error, graded 1 % column: (a) (51; 1.04); (b) (101; 1.02)",
+    "pct_Um": 1.0,
+    "note": "(a) is expected not to pass and is written as 'failed': in a medium not homogeneous in plan 1 % is not proved for (51; 1.04) (only T2) and failed in five fields of seeds 1-10 in the other code's trial; the doubled rule (101; 1.02) was chosen before the blind run and is tested by (b)"
+   },
+   "L11": {
+    "what": "D1, D3: rule05 against rule1, t >= 1 d: (a) 1 cm times; (b) model difference and shares (P8 (b), (d) of the recomputation stage)",
+    "a_pct": 1.5,
+    "b_pp": 0.5
+   },
+   "L12": {
+    "what": "D2, D3: rule05 against the kernel solution, four values of S'_s, t >= 1 d: (a) 1 cm times; (b) model difference, share at 1 d and annual share",
+    "a_pct": 0.5,
+    "b_pp": 0.5,
+    "control": "kernel with S'_s 10 % larger (1.1e-4 against the rule05 of 1e-4) must NOT pass (b)"
+   },
+   "controls_seed4": {
+    "what": "the threshold must separate: M = 1, M = 10, daily step, 20 steps (f = 1.2) and the seasonal regime without restarted count must NOT pass L5 (a)",
+    "if_passed": "written as 'threshold does not separate'"
+   },
+   "time_error_statement": "In a medium not homogeneous in plan 1 % is not proved for (51; 1.04) (only T2) and failed in five fields of seeds 1-10; L10 (a) is expected to fail and is written as 'failed': this rule keeps the order in such a medium, not 1 %. The error is proportional to 1/n_e, therefore the rule with doubled step count (101; 1.02) was chosen before the blind run and is tested with L10 (b). Column and time errors are often of opposite sign and the total error can be smaller than both; therefore L4 (b) exists and every error is written with its sign."
+  },
+  "deliberate_errors": {
+   "T1_constant_tenfold_small": "C1 T1 with 0.066 and 0.035 instead of 0.66 and 0.35 must be violated (seed 4, graded and local columns)",
+   "T2_rho_tenfold_small": "C1 T2 with rho_tau/10 must be violated (seed 4, (51; 1.04))",
+   "budget_without_aquitard_water": "GradedSolver budget with the aquitard water left out must exceed the 1e-9 relative budget threshold (seed 4, C2 '1 + 1 %', first 10 steps)",
+   "exact_with_wrong_Y": "the exact solution with Y of the 'none' column must differ from the exact column by more than 1 % U^m (seed 4) (the comparison can see a wrong column)"
+  },
+  "B": {
+   "file": "experiments/example/b1_water_table.py",
+   "grid": {
+    "quarter_plane": true,
+    "well_cell_m": 5.0,
+    "corner_cell_m": [
+     2.5,
+     2.5
+    ],
+    "well_rate_factor": 0.25,
+    "growth": 1.3,
+    "extent_m": 20000.0,
+    "expected_cells": [
+     28,
+     28
+    ],
+    "boundaries": "closed (two symmetry planes and the far sides)"
+   },
+   "aquifer1": "unconfined as example.aquifer1 (20 m, ground 21.5 m, E0, Delta, W)",
+   "K1": 8.0,
+   "Sy": 0.1,
+   "T2": 240.0,
+   "T3": 500.0,
+   "S2": 0.0003,
+   "S3": 0.0004,
+   "Kprime": [
+    0.0002,
+    0.0001
+   ],
+   "bprime_m": [
+    10.0,
+    15.0
+   ],
+   "Ss_prime": [
+    0.0002,
+    0.0003
+   ],
+   "t_min_d": 1.0,
+   "output_times_d": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    365
+   ],
+   "cases": {
+    "B1": {
+     "aquifer": 2,
+     "Q": 3000.0
+    },
+    "B2": {
+     "aquifer": 1,
+     "Q": 1200.0
+    },
+    "B3": {
+     "aquifer": 1,
+     "Q": 1550.0,
+     "note": "water table falls strongly"
+    },
+    "B4": {
+     "aquifer": 2,
+     "Q": 9000.0,
+     "Kprime1": 0.005,
+     "Ss_prime1": 0.001,
+     "Sy": 0.05,
+     "note": "water table falls below the evaporation depth"
+    }
+   },
+   "reference": "graded column of the tol 0.5 % rule made 2.5 times finer (delta1/2.5, growth exp(2.62 sqrt(tol)/2.5)), steps (400; 1.005); B3 second reference (200; 1.01), difference written",
+   "variants": {
+    "rule_05_05": "graded 0.5 % and (101; 1.02)",
+    "rule_1_1": "graded 1 % and (51; 1.04)",
+    "column_only_decided_before_results": "graded 0.5 % column with the reference steps",
+    "steps_only_decided_before_results": "(101; 1.02) with the reference column",
+    "M10": "M = 10 with (5; 1.2)",
+    "M1": "M = 1 with (5; 1.2)"
+   },
+   "error": "largest |error| over all cells and output times t >= 1 d in % U, U_i = Q/(4 pi sqrt(T_i T_j)) with the initial T (T1 = 20 K1), j: pumped aquifer; time of the largest",
+   "table": "smallest saturated thickness of the water table, area where evaporation stopped (depth >= Delta), largest |error| in three aquifers (% U) and its time"
+  },
+  "C1": {
+   "file": "experiments/example/c1_ten_fields.py",
+   "variant": "linear",
+   "output_times_d": [
+    10,
+    20,
+    60,
+    365
+   ],
+   "wells": "every well separately (Q = 2500)",
+   "order": "seeds 1-10 (trial), compare with section 7; if a trial value differs by more than 5 %, find the reason BEFORE the blind set; commit '18 trial set'; then seeds 11-20 (blind) and C2 seed 11; afterwards neither code nor threshold changes (if one does, the reason is written in the report)",
+   "blind_variants": "none, M = 1, 10, 20, 30, local, graded and the time variants",
+   "columns_trial": [
+    "none",
+    "uniform 1, 2, 3, 5, 7, 10, 14, 20, 30",
+    "local 1 %",
+    "graded 1 %"
+   ],
+   "per_field": "error (three forms), place and time; uniform M needed for 1 % U^m (linear interpolation in ln error and ln M, error = largest over the three aquifers of error/U_i^m); mean and largest M of local (inner domain and whole grid); graded cell counts; M of the uniform rule with the largest t_c",
+   "column_error": "s_column(exact in t) - s_exact (exact in z and t), largest |.| over all cells, three aquifers, t in output times (t >= 10 d)",
+   "time": {
+    "columns": "graded 1 %",
+    "steps": [
+     "(51; 1.04)",
+     "(101; 1.02)",
+     "mf_steps 20, f = 1.2 over the whole period"
+    ],
+    "time_error": "stepped (GradedSolver, linear variant) minus the exact-in-time solution of the same column",
+    "total_error": "stepped minus exact",
+    "sign": "all with sign"
+   },
+   "T3": "leading term of the time error 1/2 (sum over steps up to t of tau_j^2) d2s/dt2, d2s/dt2 = L^-1{p^2 s_bar} of the same column; in the well cells at 10 and 20 d: error/leading term and kappa = max t^2 |d2s/dt2|/U^m",
+   "T1": "|s_M - s| <= [0.66 eps/t + 0.35 (eps/t)^2] sqrt(s_ff s_gg) for all pairs of the 18 sources, eps = largest delta^2 S'_s/K' over all cells and the column; error/bound for every column; for none and M = 1-3 also error/sqrt(s_ff s_gg)",
+   "T2": "time error <= rho_tau sqrt(s_ff s_gg) for the pairs of the four wells, rho_tau = sup_lambda [prod(1 + lambda tau_j)^-1 - exp(-lambda t)]/(1 - exp(-lambda t)) (log grid of lambda t in [1e-6, 1e6], 2001 nodes, largest node refined by golden section)",
+   "s_ff": "drawdown of the source in its own cell at the same time (T1: exact solution; T2: exact-in-time solution of the same column)"
+  },
+  "C2": {
+   "file": "experiments/example/c2_example.py",
+   "seed": 4,
+   "wells": "four wells together",
+   "output_times_d": [
+    10,
+    20,
+    30,
+    60,
+    100,
+    200,
+    365
+   ],
+   "note": "the water table changes little here [up to 0.20 m at 365 d]; strong changes are tested in part B; the reports say both",
+   "reference_1": "column 2.5 times finer than the tol 1 % rule [60 and 74 cells], steps (400; 1.005)",
+   "reference_2": "same column, (200; 1.01)",
+   "comparison_reference": "variants are compared with reference 1 (section 7 values were obtained with (200; 1.01))",
+   "column_only": [
+    "none",
+    "M = 1, 2, 3, 5, 10, 20, 40"
+   ],
+   "rules": [
+    "0.5 + 0.5",
+    "1 + 0.5",
+    "1 + 1",
+    "2 + 2",
+    "5 + 5"
+   ],
+   "rules_note": "rule 'a + b': graded column of tol a % and steps of tol b %",
+   "steps_only": [
+    "daily",
+    "mf_steps 20, f = 1.2"
+   ],
+   "both_coarse": "M = 1 with mf_steps 20",
+   "table": "largest error in three aquifers (cm, % U^m, % U^w); day of 2 cm drawdown in aquifer 3 at the six points (difference); difference of the aquitard water (% of the total pumped volume) at 10, 30, 365 d; area with aquifer-3 drawdown >= 5 cm at 60 d; numbers of cells and steps; computing time is not written",
+   "reference_table": "largest drawdown of every aquifer and the share of the aquitard water",
+   "short_blind": {
+    "seed": 11,
+    "reference": "(200; 1.01)",
+    "variants": [
+     "1 + 1",
+     "1 + 0.5",
+     "M = 1",
+     "M = 10",
+     "mf_steps 20"
+    ]
+   }
+  },
+  "C2b": {
+   "file": "experiments/example/c2b_water_table_wells.py",
+   "seed": 4,
+   "wells_aquifer": 1,
+   "Q_m3_d": [
+    2500.0,
+    2200.0,
+    1600.0,
+    1400.0
+   ],
+   "Q_note": "chosen in advance from T1 = 245, 110, 72, 57 m2/d",
+   "reference": "(200; 1.01), column of C2",
+   "variants": [
+    "1 + 1",
+    "1 + 0.5",
+    "M = 1",
+    "mf_steps 20"
+   ],
+   "table": "thickness in the well cells at 10, 60, 365 d; largest error in three aquifers (sign, place, time); area where evaporation stopped",
+   "dry_rule": "if a cell dries in the reference: stop and write, rate not changed; if only in a coarse variant: written as a result"
+  },
+  "C3": {
+   "file": "experiments/example/c3_modflow.py",
+   "mf6": "path of experiments/t3_modflow.py: the mf6 executable on PATH (.venv/Scripts/mf6.exe)",
+   "columns_steps": "as the '1 + 1 %' rule of C2; second run with M = 1",
+   "layers": "every aquitard cell one layer (thickness frac b', K33 = K', horizontal K = 1e-12, SS = S'_s); aquifers K33 = 1e6; layer 1 icelltype = 1, iconvert = 1, sy = S_y, ss = 0, top 21.5 m, bottom 0; aquifers 2 and 3 thickness 20 and 25 m, K = T/b, SS = S/b",
+   "packages": "RCH = W; EVT: surface 21.5 m, rate E0, depth 3 m; WEL; every step its own period (nstp = 1); no Newton, outer_dvclose 1e-8, inner_dvclose 1e-10",
+   "timing": "first 5 steps timed",
+   "comparison": "three aquifers, all cells, all output times",
+   "rule": "if L7 fails, find the reason; the tolerance is not loosened"
+  },
+  "C4": {
+   "file": "experiments/example/c4_seasonal.py",
+   "pumping_d": 180.0,
+   "stopped_d": 185.0,
+   "outputs_after_each_change_d": [
+    10,
+    20,
+    30,
+    60,
+    120
+   ],
+   "plus": "end of each period",
+   "reference": "column of the C2 reference, (200; 1.01) restarted in every period",
+   "variants": [
+    "1 + 1 % rule, count restarted",
+    "same rule, count NOT restarted (steps keep growing over 0-365 d)",
+    "M = 1 with the fine steps",
+    "fine column and 20 steps (f = 1.2) in every period"
+   ]
+  },
+  "C5": {
+   "file": "experiments/example/c5_plan_grid.py",
+   "variant": "linear",
+   "seed": 4,
+   "inner_d_m": 83.33333333333333,
+   "outer_rule_decided_before_results": "same expansion rule (growth 1.4 from the inner cell) until > 30 km per side; fields at the new cell centres; wells stay at cell centres",
+   "output_times_d": [
+    10,
+    60
+   ],
+   "talbot_nodes_decided_before_results": 12,
+   "talbot_check": "one time (10 d) against 16 nodes, exact column",
+   "columns": [
+    "exact",
+    "M = 1",
+    "M = 10",
+    "M = 20",
+    "local",
+    "graded"
+   ],
+   "question": "does the column error depend on the plan grid",
+   "compare": "same quantities on the 250 m grid at the same two times"
+  },
+  "D": {
+   "D1": {
+    "file": "experiments/example/d1_thick_storage.py",
+    "base": "experiments/refresh/e1_thick.py example itself (functions called), only S'_s of both aquitards changed",
+    "Ss_prime_values": [
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "why": "Zhuang et al. 2024 (10.1016/j.jhydrol.2024.132066): geometric mean of S_s at 0-50 m depth 9.89e-5 1/m (all methods), field tests only 4.47e-5 (45 values); elastic compression 1.61e-5 (36 values, all depths). 4e-4 is 9 times the field mean and 1.6 times the inelastic-compression mean (2.45e-4, 41 values, all depths); laboratory mean 6.63e-4 (16 values, 0-50 m, table 2; the paper text says 3e-4). K from field tests 1.09e-9 m/s (0-50 m, 151 values); K' of the example (1.2e-9 and 5.8e-10 m/s) is close to it.",
+    "grid": "80 x 40, steps as in the recomputation stage (setting_steps rule1, rule05)",
+    "M_rule": "rule of the recomputation stage at the largest t_c of each aquitard [t_c 225; 1600, 112.5; 800 and 36; 256 d]",
+    "expected_M": {
+     "rule1": [
+      [
+       38,
+       100
+      ],
+      [
+       27,
+       71
+      ],
+      [
+       15,
+       40
+      ]
+     ],
+     "rule05": [
+      [
+       53,
+       141
+      ],
+      [
+       38,
+       100
+      ],
+      [
+       22,
+       57
+      ]
+     ]
+    },
+    "from_recomputation_stage": "the 4e-4 row and 'none' (independent of S'_s) from results/refresh/e1_thick.json (results.pairs.rule05, results.runs.rule05_none), with file and key",
+    "control": "this script with S'_s = 4e-4, rule1 reproduces the drawdown of the recomputation stage at the five points (difference <= 1e-9 m)",
+    "table": "for four S'_s: 1 cm time at five points (d) and its ratio to 'none'; largest model difference in aquifer 2 at t >= 1 d with its TIME, at mid and well_762 ('value in the pumped 25 m cell'); share of the aquitards in the well water at 1 d (rate of the step ending at 1 d) and 0-1, 0-365 d (cumulative). Every number from rule05, with u_ct and the relative u_xy of the recomputation stage (found at S'_s = 4e-4, written so)",
+    "P8_e": "not a threshold here: with smaller S'_s the largest difference at mid moves before 1 d [5e-5: 0.99, 1.6e-5: 0.92 d]; the table also gives the largest at 0.5-1 d of rule05",
+    "report_rule": "4e-4 is not called 'wrong' and 1e-4 not 'true': only sensitivity to S'_s; ratios for 1 cm and this domain"
+   },
+   "D2": {
+    "file": "experiments/example/d2_kernel.py",
+    "imports": "nothing from multiaquifer; fields rewritten from the formulas of t5 (and the scaling of t6/t12)",
+    "steady": "steady state H0 without wells (flow through the aquitards K'/b'), Newton, residual <= 1e-9 m3/d",
+    "linearisation": "exact linearisation around H0: full derivative of the face flux (harmonic mean of T1 = K1 h1 differentiated with respect to both heads, so the term with the slope of H0 is present) and derivative of evaporation",
+    "kernel": "kappa = sqrt(p S'_s/K'); diagonal K' kappa coth(kappa b'), opposite aquifer -K' kappa/sinh(kappa b'), 'none' +-K'/b'; aquifer term p S_k; well Q/p; fixed-head cells drawdown 0; aquitard water sum A K' kappa tanh(kappa b'/2) (s_top + s_bot), cumulative with 1/p",
+    "inversion": "Talbot of experiments/bounds/core.py (columns.talbot_fixed), 24 nodes; check at one time (1 d) with 28 nodes: relative difference in aquifer 2 <= 1e-6",
+    "times": "0.5-1.5 d every 0.1 d, then 40 times log-uniform up to 365 d, plus 2, 5, 10, 30, 365 d; between them cubic spline in ln t",
+    "Ss_values": [
+     0.0004,
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "control_Ss": 0.00011,
+    "table": "difference of rule1 and rule05 from this solution, with u_ct; ratio of the two settings' errors [about 2]; one core about 20 min",
+    "blind_spots": "second-order terms of the aquifer-1 drawdown [365 d at window 0.09 cm of 9.9 cm] and the plan grid (same grid); written in the report"
+   },
+   "D3": {
+    "file": "experiments/example/d3_wide_storage.py",
+    "base": "experiments/refresh/e2_domains.py functions, domain B 10 km",
+    "Ss_prime_values": [
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "settings": [
+     "rule1",
+     "rule05"
+    ],
+    "M": "as D1",
+    "from_recomputation_stage": "4e-4 and 'none' from results/refresh/e2_domains.json results.B10_full.rule05 and results.runs.B10_rule05(_none) (not results.tables.B10, that is rule1); a number not stored is computed in this script",
+    "spin_up": "e2_domains.spinup called with its output folder moved to results/example/d3_spinup (the folder of the recomputation stage is not written); compared with results/refresh/e2_spinup/B10_n1.npz",
+    "redraw": "if wide_drawdown_sources and threshold_delay of the recomputation stage were drawn from rule1, redrawn from rule05 into results/example/fig",
+    "control": "S'_s = 4e-4, rule1 reproduces the drawdown of the recomputation stage at the five points (<= 1e-9 m)",
+    "table": "four S'_s and 'none': 1 cm time at five points, ratio and drawdown at 365 d; largest model difference in aquifer 2 at mid for t >= 1 d with its time; shares of aquitards, aquifers and boundaries at 0-1, 0-30, 0-365 d; annual evaporation reduction; u_ct and relative u_xy of the recomputation stage",
+    "D2_on_this_grid": "L12; H0 by time marching (as e2)"
+   }
+  },
+  "reproducibility": {
+   "rule": "every script twice; all keys except time, date and worker keys agree to < 1e-12 (relative)",
+   "long": "scripts longer than 30 min: the second run covers a subset chosen with seed 18099 (numpy.random.default_rng(18099), at least 25 % of the jobs and at least 2; the list is written in the result file)",
+   "skip_keys": [
+    "started",
+    "finished",
+    "wall_time_s",
+    "elapsed_s",
+    "seconds",
+    "workers",
+    "time_s",
+    "wall_s",
+    "date",
+    "timing"
+   ]
+  },
+  "workers": "free logical cores minus one, OMP_NUM_THREADS = 1 in every process",
+  "expected": {
+   "note": "obtained with another code; only for comparison; differences above 5 % written with both values and the reason, the result is not adjusted",
+   "D1_rule05": {
+    "Ss": [
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "points": [
+     "window",
+     "well_762",
+     "well_1262",
+     "west",
+     "mid"
+    ],
+    "t_1cm_d": [
+     [
+      5.87,
+      69.3,
+      24.2,
+      181.2,
+      52.0
+     ],
+     [
+      4.68,
+      53.2,
+      20.4,
+      164.1,
+      40.7
+     ],
+     [
+      3.8,
+      40.8,
+      16.0,
+      153.1,
+      31.4
+     ]
+    ],
+    "t_1cm_none_d": [
+     3.23,
+     34.7,
+     13.3,
+     148.1,
+     26.7
+    ],
+    "ratio_range": [
+     [
+      1.22,
+      1.99
+     ],
+     [
+      1.11,
+      1.53
+     ],
+     [
+      1.03,
+      1.2
+     ]
+    ],
+    "ratio_range_4e-4": [
+     1.94,
+     3.91
+    ],
+    "model_diff_mid_pct": [
+     20.78,
+     14.46,
+     7.73
+    ],
+    "model_diff_mid_time_d": [
+     1.01,
+     1.0,
+     1.0
+    ],
+    "model_diff_mid_0.5_1d_pct": [
+     20.77,
+     14.46,
+     7.75
+    ],
+    "model_diff_well762_pct": [
+     12.46,
+     8.84,
+     4.83
+    ],
+    "aquitard_share_1d_pct": [
+     18.7,
+     13.94,
+     8.15
+    ],
+    "aquitard_share_0_1d_pct": [
+     17.91,
+     13.4,
+     7.94
+    ],
+    "aquitard_share_annual_pct": [
+     0.93,
+     0.47,
+     0.15
+    ],
+    "rule1_difference": "times <= 0.3 %, the rest <= 0.15 percentage points",
+    "P8e_shift_d": {
+     "5e-05": 0.99,
+     "1.6e-05": 0.92
+    }
+   },
+   "D2_kernel": {
+    "Ss": [
+     0.0004,
+     0.0001,
+     5e-05,
+     1.6e-05
+    ],
+    "t_1cm_d": [
+     [
+      11.84,
+      136.1,
+      34.2,
+      287.3,
+      91.9
+     ],
+     [
+      5.86,
+      69.2,
+      24.2,
+      180.9,
+      52.0
+     ],
+     [
+      4.67,
+      53.1,
+      20.4,
+      163.8,
+      40.7
+     ],
+     [
+      3.79,
+      40.7,
+      16.0,
+      152.9,
+      31.4
+     ]
+    ],
+    "t_1cm_none_d": [
+     3.23,
+     34.7,
+     13.3,
+     147.9,
+     26.7
+    ],
+    "model_diff_mid_pct": [
+     41.85,
+     20.91,
+     14.55,
+     7.78
+    ],
+    "model_diff_well762_pct": [
+     23.54,
+     12.53,
+     8.89,
+     4.86
+    ],
+    "share_1d_pct": [
+     30.92,
+     18.69,
+     13.93,
+     8.14
+    ],
+    "share_0_1d_pct": [
+     30.06,
+     18.04,
+     13.51,
+     8.01
+    ],
+    "share_annual_pct": [
+     2.94,
+     0.93,
+     0.47,
+     0.15
+    ],
+    "rule05_error": {
+     "times_pct_max": 0.27,
+     "mid_difference_pp": [
+      0.23,
+      0.13,
+      0.1,
+      0.06
+     ],
+     "u_ct_4e-4_pp": 0.23,
+     "rule1": "about twice"
+    },
+    "control_1.1e-4": {
+     "mid_pct": 21.96,
+     "share_pct": 19.41,
+     "fails_L12b_by_pp": [
+      1.18,
+      0.71
+     ]
+    }
+   },
+   "D3_kernel": {
+    "ratio_1cm_ranges": [
+     [
+      2.8,
+      4.5
+     ],
+     [
+      1.8,
+      2.2
+     ],
+     [
+      1.4,
+      1.7
+     ],
+     [
+      1.18,
+      1.23
+     ]
+    ],
+    "mid_pct": [
+     35.7,
+     19.5,
+     13.8,
+     7.1
+    ],
+    "annual_share_pct": [
+     72.7,
+     38.9,
+     22.5,
+     7.5
+    ],
+    "Ss": [
+     0.0004,
+     0.0001,
+     5e-05,
+     1.6e-05
+    ]
+   },
+   "B_rule_05_05_pct_U": {
+    "B1": [
+     0.013,
+     0.144,
+     0.118
+    ],
+    "B2": [
+     0.56,
+     0.014,
+     0.002
+    ],
+    "B3": [
+     0.887,
+     0.015,
+     0.002
+    ],
+    "B4": [
+     0.11,
+     0.199,
+     0.024
+    ]
+   },
+   "B_largest_pct_U": {
+    "M10_f1.2": [
+     5.7,
+     13.5,
+     15.3,
+     3.5
+    ],
+    "M1_f1.2": [
+     80.6,
+     13.3,
+     15.0,
+     68.8
+    ],
+    "cases": [
+     "B1",
+     "B2",
+     "B3",
+     "B4"
+    ]
+   },
+   "B_other": {
+    "min_thickness_m": {
+     "B2": 11.1,
+     "B3": 6.4
+    },
+    "B4_evaporation_stopped_km2": 0.66,
+    "cells_rule_05": [
+     [
+      22,
+      30
+     ],
+     [
+      22,
+      30
+     ],
+     [
+      22,
+      30
+     ],
+     [
+      14,
+      30
+     ]
+    ],
+    "cells_reference": [
+     [
+      52,
+      74
+     ],
+     [
+      52,
+      74
+     ],
+     [
+      52,
+      74
+     ],
+     [
+      34,
+      74
+     ]
+    ],
+    "rule_1_1": "no number in advance"
+   },
+   "C1_trial_min_max_pct_Um": {
+    "layers": [
+     1,
+     2,
+     3
+    ],
+    "none": [
+     [
+      1.5,
+      4.0
+     ],
+     [
+      85,
+      196
+     ],
+     [
+      24,
+      53
+     ]
+    ],
+    "M1": [
+     [
+      0.57,
+      1.45
+     ],
+     [
+      47,
+      119
+     ],
+     [
+      3.1,
+      9.5
+     ]
+    ],
+    "M3": [
+     [
+      0.13,
+      0.41
+     ],
+     [
+      12,
+      44
+     ],
+     [
+      0.77,
+      2.6
+     ]
+    ],
+    "M10": [
+     [
+      0.02,
+      0.07
+     ],
+     [
+      2.1,
+      6.3
+     ],
+     [
+      0.09,
+      0.42
+     ]
+    ],
+    "M20": [
+     [
+      0.01,
+      0.02
+     ],
+     [
+      0.44,
+      1.45
+     ],
+     [
+      0.02,
+      0.12
+     ]
+    ],
+    "local": [
+     [
+      0.0,
+      0.08
+     ],
+     [
+      0.35,
+      0.7
+     ],
+     [
+      0.03,
+      0.1
+     ]
+    ],
+    "graded": [
+     [
+      0.0,
+      0.01
+     ],
+     [
+      0.26,
+      0.76
+     ],
+     [
+      0.03,
+      0.06
+     ]
+    ]
+   },
+   "C1_trial_Uw_largest_pct": {
+    "none": [
+     100,
+     257
+    ],
+    "M1": [
+     74,
+     191
+    ],
+    "M10": [
+     2.2,
+     14.6
+    ],
+    "M20": [
+     0.48,
+     3.6
+    ],
+    "local": [
+     0.37,
+     1.06
+    ],
+    "graded": [
+     0.38,
+     0.88
+    ]
+   },
+   "C1_trial_required_uniform_M": [
+    13.9,
+    17.1,
+    18.4,
+    23.5,
+    17.4,
+    18.4,
+    20.4,
+    21.4,
+    15.5,
+    20.2
+   ],
+   "C1_trial_local": {
+    "mean": [
+     [
+      11.6,
+      16.2
+     ],
+     [
+      27,
+      33
+     ]
+    ],
+    "max": [
+     [
+      63,
+      90
+     ],
+     [
+      163,
+      196
+     ]
+    ]
+   },
+   "C1_trial_graded_cells": {
+    "all": [
+     24,
+     30
+    ],
+    "seed8": [
+     22,
+     30
+    ]
+   },
+   "C1_trial_time_error_aq2_pct_Um_51_104": [
+    -1.52,
+    -1.38,
+    -1.0,
+    -0.96,
+    -1.18,
+    -0.95,
+    -0.93,
+    -1.79,
+    -0.64,
+    -0.9
+   ],
+   "C1_trial_time_error_above_1pct_seeds": [
+    1,
+    2,
+    3,
+    5,
+    8
+   ],
+   "C1_trial_time_error_101_102": {
+    "note": "half of (51; 1.04)",
+    "range": [
+     -0.9,
+     -0.32
+    ]
+   },
+   "C1_trial_graded_column_error_sign": "positive in all",
+   "C1_trial_total_error_abs_range": {
+    "51_104": [
+     0.37,
+     1.13
+    ],
+    "101_102": [
+     0.09,
+     0.35
+    ]
+   },
+   "C1_trial_L4b_sum": {
+    "51_104": [
+     2.28,
+     2.03,
+     1.5,
+     1.55,
+     1.6,
+     1.47,
+     1.35,
+     2.46,
+     0.89,
+     1.19
+    ],
+    "101_102_range": [
+     0.58,
+     1.57
+    ]
+   },
+   "C1_trial_time_error_Uw_range": {
+    "51_104": [
+     0.64,
+     1.71
+    ],
+    "101_102": [
+     0.32,
+     0.86
+    ]
+   },
+   "C1_trial_T3": {
+    "ratio": [
+     0.998,
+     1.012
+    ],
+    "kappa": [
+     0.65,
+     1.83
+    ]
+   },
+   "C1_trial_20_steps_time_error_pct": [
+    8.5,
+    25
+   ],
+   "C1_blind": "no number in advance",
+   "C1_T1_seeds_1_4_8_9": {
+    "local_eps_d": 1.63,
+    "local_error_over_bound": [
+     0.0015,
+     0.006
+    ],
+    "other_columns": "eps/t >> 1, bound meaningless",
+    "statement": "T1 proves the order, gives no useful number; written so in the report",
+    "max_error_over_sqrt_10d_pct": {
+     "none": [
+      13.6,
+      21
+     ],
+     "M1": [
+      7.7,
+      14.5
+     ],
+     "M10": [
+      0.5,
+      1.1
+     ],
+     "local": [
+      0.05,
+      0.07
+     ],
+     "graded": [
+      0.04,
+      0.07
+     ]
+    }
+   },
+   "C1_T2": {
+    "rho_tau_51_104_pct": [
+     0.63,
+     0.47,
+     0.52,
+     0.59
+    ],
+    "times_d": [
+     10,
+     20,
+     60,
+     365
+    ],
+    "error_over_bound_10d": [
+     0.16,
+     0.19
+    ],
+    "error_over_bound_365d": [
+     0.035,
+     0.07
+    ],
+    "rho_tau_20_steps_pct": [
+     7.4,
+     4.9,
+     3.4,
+     2.9
+    ],
+    "error_over_bound_20_steps_10d": [
+     0.18,
+     0.22
+    ]
+   },
+   "C2_table": {
+    "reference": "(200; 1.01)",
+    "columns": [
+     "cm_l1",
+     "cm_l2",
+     "cm_l3",
+     "day_2cm_aq3",
+     "aquitard_water_pct_10d",
+     "aquitard_water_pct_30d",
+     "aquitard_water_pct_365d",
+     "area_5cm_60d_km2"
+    ],
+    "rows": {
+     "none": [
+      6.3,
+      180,
+      61,
+      -20.4,
+      -71,
+      -74,
+      -41,
+      980
+     ],
+     "M1": [
+      2.1,
+      107,
+      11.1,
+      -9.8,
+      -28.5,
+      -17.4,
+      -5.9,
+      396
+     ],
+     "M2": [
+      0.9,
+      60,
+      4.8,
+      -6.3,
+      -14.0,
+      -7.6,
+      -2.2,
+      298
+     ],
+     "M3": [
+      0.49,
+      39,
+      2.7,
+      -4.4,
+      -8.4,
+      -4.3,
+      -1.1,
+      252
+     ],
+     "M5": [
+      0.21,
+      20,
+      1.24,
+      -2.6,
+      -4.1,
+      -2.0,
+      -0.42,
+      226
+     ],
+     "M10": [
+      0.06,
+      6.6,
+      0.36,
+      -0.97,
+      -1.3,
+      -0.59,
+      -0.1,
+      210
+     ],
+     "M20": [
+      0.02,
+      1.75,
+      0.09,
+      -0.28,
+      -0.35,
+      -0.15,
+      -0.02,
+      206
+     ],
+     "M40": [
+      0.0,
+      0.35,
+      0.02,
+      -0.06,
+      -0.07,
+      -0.03,
+      0.0,
+      203
+     ],
+     "rule_5_5": [
+      0.34,
+      2.34,
+      1.37,
+      -1.08,
+      -0.49,
+      -0.77,
+      -0.78,
+      211
+     ],
+     "rule_2_2": [
+      0.15,
+      1.04,
+      0.59,
+      -0.43,
+      -0.19,
+      -0.33,
+      -0.33,
+      207
+     ],
+     "rule_1_1": [
+      0.08,
+      0.52,
+      0.28,
+      -0.2,
+      -0.09,
+      -0.15,
+      -0.15,
+      206
+     ],
+     "rule_05_05": [
+      0.03,
+      0.18,
+      0.1,
+      -0.07,
+      -0.04,
+      -0.06,
+      -0.06,
+      204
+     ],
+     "daily": [
+      0.03,
+      3.7,
+      0.12,
+      -0.38,
+      0.02,
+      -0.19,
+      0.02,
+      204
+     ],
+     "mf20": [
+      0.5,
+      10.0,
+      1.9,
+      -1.6,
+      0.05,
+      -0.8,
+      -0.76,
+      208
+     ],
+     "M1_mf20": [
+      1.9,
+      95,
+      10.2,
+      -11.1,
+      -27,
+      -18,
+      -6.5,
+      390
+     ]
+    },
+    "steps": {
+     "rule_5_5": 39,
+     "rule_2_2": 86,
+     "rule_1_1": 165,
+     "rule_05_05": 321
+    },
+    "reference_values": {
+     "day_2cm_aq3": [
+      11.6,
+      23.8,
+      22.3,
+      12.4,
+      18.0,
+      20.1
+     ],
+     "area_5cm_60d_km2": 203,
+     "largest_drawdown_m": {
+      "10": [
+       0.007,
+       7.12,
+       0.018
+      ],
+      "30": [
+       0.029,
+       8.04,
+       0.103
+      ],
+      "365": [
+       0.2,
+       9.76,
+       0.78
+      ]
+     },
+     "aquitard_share_pct": {
+      "10": 71,
+      "365": 41
+     },
+     "reference_1_steps": 1261
+    },
+    "rule_1_05_and_seed11": "no number in advance"
+   },
+   "C2b": {
+    "errors": "no number in advance",
+    "thickness_well_cells_rule_5_5_m": {
+     "10": [
+      17.7,
+      17.6,
+      18.0,
+      18.3
+     ],
+     "365": [
+      13.6,
+      10.9,
+      8.6,
+      11.6
+     ]
+    },
+    "aquifer2_drawdown_m": 0.03
+   },
+   "C3": "no number in advance",
+   "C4_aq2_largest_cm": {
+    "restarted": [
+     0.51,
+     0.51
+    ],
+    "not_restarted": [
+     0.51,
+     19.9
+    ],
+    "M1": [
+     107,
+     95
+    ],
+    "mf20_per_period": [
+     6.3,
+     3.4
+    ],
+    "columns": [
+     "pumping",
+     "after stop"
+    ]
+   },
+   "C5_pct_Um": {
+    "grid_83": {
+     "M1": [
+      1.19,
+      115,
+      9.4
+     ],
+     "M10": [
+      0.03,
+      5.66,
+      0.3
+     ],
+     "M20": [
+      0.01,
+      1.42,
+      0.1
+     ],
+     "local": [
+      0.01,
+      0.66,
+      0.07
+     ],
+     "graded": [
+      0.01,
+      0.59,
+      0.06
+     ]
+    },
+    "grid_250": {
+     "M1": [
+      1.46,
+      117,
+      9.5
+     ],
+     "M10": [
+      0.04,
+      5.75,
+      0.32
+     ],
+     "M20": [
+      0.01,
+      1.45,
+      0.1
+     ],
+     "local": [
+      0.01,
+      0.67,
+      0.07
+     ],
+     "graded": [
+      0.01,
+      0.6,
+      0.06
+     ]
+    },
+    "aquifer2_difference_lt_pct": 3
+   }
+  },
+  "outputs": {
+   "scripts_dir": "experiments/example",
+   "dir": "results/example",
+   "fig_dir": "results/example/fig",
+   "csv_dir_figures": "results_csv",
+   "log_dir": "results/log",
+   "files": [
+    "common.py",
+    "graded_solver.py",
+    "exact.py",
+    "b1_water_table.py",
+    "c1_ten_fields.py",
+    "c2_example.py",
+    "c2b_water_table_wells.py",
+    "c3_modflow.py",
+    "c4_seasonal.py",
+    "c5_plan_grid.py",
+    "d1_thick_storage.py",
+    "d2_kernel.py",
+    "d3_wide_storage.py",
+    "figures_example.py",
+    "report18.py",
+    "sha18.py"
+   ],
+   "results": "results/example/<script>.json/.csv (+ _repro), results/example/fig/ (ten_fields, example_maps, example_curves, seasonal; *_sources.json; 16-question table), numbers results_csv/example_<figure>.csv",
+   "reports": [
+    "results/example/summary_example.md",
+    "results/example/check_example.md",
+    "results/example/numbers_catalogue.csv"
+   ],
+   "tests": "tests/test_example.py"
+  },
+  "figures": {
+   "style": "q1_style.py: own colour, line style and marker per series; 600 dpi PNG + PDF; English and Uzbek",
+   "ten_fields": "(a) error against M, % U^m: trial and blind set in two colours, fields thin, median thick, 1 % line, local and graded markers; (b) required M per field, local mean, graded, rule with the largest t_c (log axis); (c) blind set: column, time and total error, (51; 1.04) and (101; 1.02)",
+   "example_maps": "t_c1 and t_c2 (log) with the wells; aquifer-3 drawdown contours 2, 5, 10 cm at 30 d: reference and M = 1",
+   "example_curves": "(a) aquifer-3 drawdown at point 1 against time: reference, none, M = 1, 3, 10, rule; (b) share of the aquitard water, same variants",
+   "seasonal": "aquifer-2 error (cm) at well 1 against time: restarted, not restarted, M = 1"
+  },
+  "report_statements": [
+   "graded is not cheaper: 24 + 30 = 54 cells in every plan node, while a sufficient uniform M is 28-47 in total over the two aquitards; its use is that the number is known before the computation, while the uniform rule with the largest t_c needs 90 and 196 in seed 4",
+   "1 % U = 0.8 cm when the drawdown is 7-10 m, therefore the 5 + 5 % row stays in the main table and every sentence like 'M = 10 is not enough' states the tol",
+   "in C2 the water table changes up to 0.2 m, strongly in C2b and B"
+  ]
+ },
+ "git": {
+  "commit": "7c00b50290c930f72d1c27fc8274b6e9115d063a",
+  "tracked_code_clean": true
+ },
+ "hashes_start": {
+  "configs/example.json": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+  "configs/bounds.json": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778",
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_end": {
+  "configs/example.json": "37586ea23d6091b2fad8a2692c08a0c61b13f2e508a71715ead670935f2d1b51",
+  "configs/bounds.json": "4d3e453ca8e4125370ce8825cdbcabe00d5a76172c3ed08bbf59332c326a9778",
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_equal": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mpmath": "1.4.1",
+  "matplotlib": "3.11.2"
+ },
+ "started": "2026-12-26 02:13:55",
+ "wall_time_s": 1049.43,
+ "seeds": null,
+ "workers": 1,
+ "rule_constants": {
+  "C_computed": 0.0613,
+  "delta1_coefficient": 2.48,
+  "rho_coefficient": 2.62,
+  "source": "configs/bounds.json: b5.part2.C_values.computed, b5.part3.delta1, b5.part3.rho"
+ },
+ "balance": {
+  "max_relative": 2.3674361654615405e-12,
+  "picard_all": true
+ },
+ "results": {
+  "M_rule": {
+   "0.0001|rule1": {
+    "M": [
+     38,
+     100
+    ],
+    "tc_max_d": [
+     225.00000000000003,
+     1598.7674082687115
+    ]
+   },
+   "0.0001|rule05": {
+    "M": [
+     53,
+     141
+    ],
+    "tc_max_d": [
+     225.00000000000003,
+     1598.7674082687115
+    ]
+   },
+   "5e-05|rule1": {
+    "M": [
+     27,
+     71
+    ],
+    "tc_max_d": [
+     112.50000000000001,
+     799.3837041343558
+    ]
+   },
+   "5e-05|rule05": {
+    "M": [
+     38,
+     100
+    ],
+    "tc_max_d": [
+     112.50000000000001,
+     799.3837041343558
+    ]
+   },
+   "1.6e-05|rule1": {
+    "M": [
+     15,
+     40
+    ],
+    "tc_max_d": [
+     36.0,
+     255.80278532299383
+    ]
+   },
+   "1.6e-05|rule05": {
+    "M": [
+     22,
+     57
+    ],
+    "tc_max_d": [
+     36.0,
+     255.80278532299383
+    ]
+   }
+  },
+  "source_recomputation_stage": {
+   "file": "results/refresh/e1_thick.json",
+   "sha256": "cb06aa4ae79c2b26f052a8cb6ebd265e902de74e0e21723005472418c79edd20",
+   "keys": [
+    "results.runs.rule05_none",
+    "results.runs.rule1_none",
+    "results.runs.rule05",
+    "results.pairs.rule05",
+    "results.uncertainty"
+   ]
+  },
+  "rows": {
+   "0.0004": {
+    "rule05": {
+     "t_1cm_d": {
+      "window": 11.842360604642138,
+      "well_762": 135.9045027906951,
+      "well_1262": 34.24852152095809,
+      "west": 287.4983961584238,
+      "mid": 91.7021109713164
+     },
+     "t_1cm_none_d": {
+      "window": 3.231280257979011,
+      "well_762": 34.72807638459823,
+      "well_1262": 13.33496091033752,
+      "west": 148.07740796977734,
+      "mid": 26.689051902759225
+     },
+     "ratio_1cm": {
+      "window": 3.6649128701850477,
+      "well_762": 3.9133898833212717,
+      "well_1262": 2.5683256029950545,
+      "west": 1.941541252647415,
+      "mid": 3.4359448700324893
+     },
+     "s365_cm": {
+      "window": 9.181732155341038,
+      "well_762": 3.7580059028730517,
+      "well_1262": 6.678692340351233,
+      "west": 1.2456850443907541,
+      "mid": 5.139932812988945
+     },
+     "model_difference_aq2_t_ge_1d": {
+      "window": {
+       "max_rel": 0.5810971098108281,
+       "t_d": 1.0000000000000007,
+       "signed": -0.5810971098108281
+      },
+      "well_762": {
+       "max_rel": 0.23433048523490566,
+       "t_d": 1.323474314036647,
+       "signed": -0.23433048523490566
+      },
+      "well_1262": {
+       "max_rel": 0.12998184146563438,
+       "t_d": 1.40969743355714,
+       "signed": -0.12998184146563438
+      },
+      "west": {
+       "max_rel": 0.7448787493235961,
+       "t_d": 1.0000000000000007,
+       "signed": -0.7448787493235961
+      },
+      "mid": {
+       "max_rel": 0.4161501923597348,
+       "t_d": 1.0416241600000007,
+       "signed": -0.4161501923597348
+      }
+     },
+     "share_at_1d": {
+      "aquitards": 0.3093135792590091,
+      "aquifers": 0.1435196636234193,
+      "boundaries": 0.5471667570912249,
+      "evaporation_reduction": 2.609710725298677e-11
+     },
+     "cumulative": {
+      "0_1d": {
+       "aquitards": 0.29876509766490555,
+       "aquifers": 0.3705739951524873,
+       "boundaries": 0.33066090718040553,
+       "evaporation_reduction": 2.0222681862413924e-12,
+       "Q_m3": 3199.9999999999927
+      },
+      "0_30d": {
+       "aquitards": 0.11886008871582969,
+       "aquifers": 0.02610012324660094,
+       "boundaries": 0.8548830285817339,
+       "evaporation_reduction": 0.0001567594562049087,
+       "Q_m3": 96000.00000000001
+      },
+      "0_365d": {
+       "aquitards": 0.02941631198253018,
+       "aquifers": 0.007834554740707054,
+       "boundaries": 0.9588728036669784,
+       "evaporation_reduction": 0.003876329610958159,
+       "Q_m3": 1168000.0
+      }
+     },
+     "annual": {
+      "Q_total_m3": 1168000.0,
+      "E_total_m3": 155117.93372463455,
+      "evaporation_reduction_m3": 4527.552985599134,
+      "boundary_inflow_change_m3": 1119963.4346830305,
+      "aquitard_storage_m3": 34358.25239559522,
+      "aquifer_storage_m3": 9150.75993714583
+     }
+    },
+    "source": "the recomputation stage"
+   },
+   "0.0001": {
+    "rule05": {
+     "t_1cm_d": {
+      "window": 5.870480110767747,
+      "well_762": 69.25284227450236,
+      "well_1262": 24.22607053139783,
+      "west": 181.1948432332758,
+      "mid": 51.98595213970764
+     },
+     "t_1cm_none_d": {
+      "window": 3.231280257979011,
+      "well_762": 34.72807638459823,
+      "well_1262": 13.33496091033752,
+      "west": 148.07740796977734,
+      "mid": 26.689051902759225
+     },
+     "ratio_1cm": {
+      "window": 1.8167660004952373,
+      "well_762": 1.9941456447963737,
+      "well_1262": 1.8167335243268177,
+      "west": 1.2236494798062494,
+      "mid": 1.9478380996491345
+     },
+     "s365_cm": {
+      "window": 9.808750223666962,
+      "well_762": 4.374770002366546,
+      "well_1262": 7.3625750405163615,
+      "west": 1.4823772030634785,
+      "mid": 5.851103233218424
+     },
+     "model_difference_aq2_t_ge_1d": {
+      "window": {
+       "max_rel": 0.2715022106433054,
+       "t_d": 1.0000000000000007,
+       "signed": -0.2715022106433054
+      },
+      "well_762": {
+       "max_rel": 0.12462863556954024,
+       "t_d": 1.2453793781672888,
+       "signed": -0.12462863556954024
+      },
+      "well_1262": {
+       "max_rel": 0.07088758684578211,
+       "t_d": 1.3072306903290754,
+       "signed": -0.07088758684578211
+      },
+      "west": {
+       "max_rel": 0.34149117449611777,
+       "t_d": 1.0000000000000007,
+       "signed": -0.34149117449611777
+      },
+      "mid": {
+       "max_rel": 0.2077537691132049,
+       "t_d": 1.0100990099009908,
+       "signed": -0.2077537691132049
+      }
+     },
+     "share_at_1d": {
+      "aquitards": 0.1869838871410578,
+      "aquifers": 0.16894646325967347,
+      "boundaries": 0.6440693881297702,
+      "evaporation_reduction": 2.614707147674525e-07
+     },
+     "cumulative": {
+      "0_1d": {
+       "aquitards": 0.17905817972569493,
+       "aquifers": 0.4335811128392693,
+       "boundaries": 0.38736066620961157,
+       "evaporation_reduction": 4.122667808831296e-08,
+       "Q_m3": 3199.9999999999927
+      },
+      "0_30d": {
+       "aquitards": 0.05960387232996261,
+       "aquifers": 0.030344179963199082,
+       "boundaries": 0.9097498553147397,
+       "evaporation_reduction": 0.0003020923926209923,
+       "Q_m3": 96000.00000000001
+      },
+      "0_365d": {
+       "aquitards": 0.009258174941939323,
+       "aquifers": 0.008605500385183993,
+       "boundaries": 0.9767616625378285,
+       "evaporation_reduction": 0.00537466213531593,
+       "Q_m3": 1168000.0
+      }
+     },
+     "annual": {
+      "Q_total_m3": 1168000.0,
+      "E_total_m3": 153367.88133611256,
+      "evaporation_reduction_m3": 6277.605374049004,
+      "boundary_inflow_change_m3": 1140857.6218441827,
+      "aquitard_storage_m3": 10813.548332185137,
+      "aquifer_storage_m3": 10051.224449894906
+     }
+    },
+    "early_late_rule05": {
+     "window": {
+      "max_0.5_1d_pct": 27.67403585481331,
+      "max_ge_1d_pct": 27.150221064330538,
+      "time_of_max_ge_1d_d": 1.0000000000000007,
+      "time_of_max_all_d": 0.742574257425743
+     },
+     "well_762": {
+      "max_0.5_1d_pct": 12.202460366567461,
+      "max_ge_1d_pct": 12.462863556954023,
+      "time_of_max_ge_1d_d": 1.2453793781672888,
+      "time_of_max_all_d": 1.2453793781672888
+     },
+     "well_1262": {
+      "max_0.5_1d_pct": 6.859399380222335,
+      "max_ge_1d_pct": 7.088758684578211,
+      "time_of_max_ge_1d_d": 1.3072306903290754,
+      "time_of_max_all_d": 1.3072306903290754
+     },
+     "west": {
+      "max_0.5_1d_pct": 35.50517244013429,
+      "max_ge_1d_pct": 34.14911744961178,
+      "time_of_max_ge_1d_d": 1.0000000000000007,
+      "time_of_max_all_d": 0.6237623762376241
+     },
+     "mid": {
+      "max_0.5_1d_pct": 20.77226858120225,
+      "max_ge_1d_pct": 20.77537691132049,
+      "time_of_max_ge_1d_d": 1.0100990099009908,
+      "time_of_max_all_d": 1.0100990099009908
+     }
+    },
+    "n_steps": 656,
+    "balance_max": 2.088537167326335e-12,
+    "picard_all": true,
+    "rule1": {
+     "t_1cm_d": {
+      "window": 5.880772392902833,
+      "well_762": 69.26970115181729,
+      "well_1262": 24.240528522958574,
+      "west": 181.69981135997907,
+      "mid": 51.96574522236486
+     },
+     "t_1cm_none_d": {
+      "window": 3.2369143576208925,
+      "well_762": 34.755965392791644,
+      "well_1262": 13.350687786743254,
+      "west": 148.42154557148874,
+      "mid": 26.699298128094732
+     },
+     "ratio_1cm": {
+      "window": 1.8167834373057545,
+      "well_762": 1.993030559472929,
+      "well_1262": 1.8156763838810261,
+      "west": 1.2242145212836468,
+      "mid": 1.9463337565298442
+     },
+     "s365_cm": {
+      "window": 9.80415102314005,
+      "well_762": 4.370688132814848,
+      "well_1262": 7.357715116908636,
+      "west": 1.4808066816137,
+      "mid": 5.846207539505599
+     },
+     "model_difference_aq2_t_ge_1d": {
+      "window": {
+       "max_rel": 0.2698100035722885,
+       "t_d": 1.0000000000000007,
+       "signed": -0.2698100035722885
+      },
+      "well_762": {
+       "max_rel": 0.12398923300553584,
+       "t_d": 1.2750157934155306,
+       "signed": -0.12398923300553584
+      },
+      "well_1262": {
+       "max_rel": 0.07055446637476019,
+       "t_d": 1.339057082158238,
+       "signed": -0.07055446637476019
+      },
+      "west": {
+       "max_rel": 0.33904046554294875,
+       "t_d": 1.0000000000000007,
+       "signed": -0.33904046554294875
+      },
+      "mid": {
+       "max_rel": 0.20644693522880778,
+       "t_d": 1.0203921568627459,
+       "signed": -0.20644693522880778
+      }
+     },
+     "share_at_1d": {
+      "aquitards": 0.18707361189951005,
+      "aquifers": 0.17040729920536907,
+      "boundaries": 0.6425188020638173,
+      "evaporation_reduction": 2.868315863091544e-07
+     },
+     "cumulative": {
+      "0_1d": {
+       "aquitards": 0.17774130182929299,
+       "aquifers": 0.43276719307027317,
+       "boundaries": 0.38949145646913186,
+       "evaporation_reduction": 4.863153291012602e-08,
+       "Q_m3": 3199.9999999999936
+      },
+      "0_30d": {
+       "aquitards": 0.05950050723818209,
+       "aquifers": 0.03036015372742225,
+       "boundaries": 0.9098327317163603,
+       "evaporation_reduction": 0.0003066073185537954,
+       "Q_m3": 95999.99999999999
+      },
+      "0_365d": {
+       "aquitards": 0.009255850113789698,
+       "aquifers": 0.00860016018479617,
+       "boundaries": 0.9767669837796402,
+       "evaporation_reduction": 0.005377005923113238,
+       "Q_m3": 1168000.0
+      }
+     },
+     "annual": {
+      "Q_total_m3": 1168000.0,
+      "E_total_m3": 153365.14379198174,
+      "evaporation_reduction_m3": 6280.342918196262,
+      "boundary_inflow_change_m3": 1140863.8370546198,
+      "aquitard_storage_m3": 10810.832932906367,
+      "aquifer_storage_m3": 10044.987095841936
+     }
+    },
+    "L11": {
+     "a_times_pct": 0.27868791279735794,
+     "a_passed": true,
+     "b_pp": 0.24507089531690696,
+     "b_passed": true
+    }
+   },
+   "5e-05": {
+    "rule05": {
+     "t_1cm_d": {
+      "window": 4.6817171034009375,
+      "well_762": 53.185397744335745,
+      "well_1262": 20.36547776179582,
+      "west": 164.10404391859157,
+      "mid": 40.748322781903646
+     },
+     "t_1cm_none_d": {
+      "window": 3.231280257979011,
+      "well_762": 34.72807638459823,
+      "well_1262": 13.33496091033752,
+      "west": 148.07740796977734,
+      "mid": 26.689051902759225
+     },
+     "ratio_1cm": {
+      "window": 1.448873737225472,
+      "well_762": 1.5314812474877895,
+      "well_1262": 1.5272244064853693,
+      "west": 1.1082314727718983,
+      "mid": 1.526780454036695
+     },
+     "s365_cm": {
+      "window": 9.864683696826404,
+      "well_762": 4.424173480449056,
+      "well_1262": 7.420877491171396,
+      "west": 1.5016055223654234,
+      "mid": 5.9097990807032375
+     },
+     "model_difference_aq2_t_ge_1d": {
+      "window": {
+       "max_rel": 0.18283644353397463,
+       "t_d": 1.0000000000000007,
+       "signed": -0.18283644353397463
+      },
+      "well_762": {
+       "max_rel": 0.08842633865684692,
+       "t_d": 1.202102102760532,
+       "signed": -0.08842633865684692
+      },
+      "well_1262": {
+       "max_rel": 0.05042505310036547,
+       "t_d": 1.2603859756316247,
+       "signed": -0.05042505310036547
+      },
+      "west": {
+       "max_rel": 0.23230717441573517,
+       "t_d": 1.0000000000000007,
+       "signed": -0.23230717441573517
+      },
+      "mid": {
+       "max_rel": 0.1445584017873287,
+       "t_d": 1.0000000000000007,
+       "signed": -0.1445584017873287
+      }
+     },
+     "share_at_1d": {
+      "aquitards": 0.13936511534473986,
+      "aquifers": 0.18023097531997356,
+      "boundaries": 0.6804022895013551,
+      "evaporation_reduction": 1.6198346485826704e-06
+     },
+     "cumulative": {
+      "0_1d": {
+       "aquitards": 0.13401066302130274,
+       "aquifers": 0.4576848512111169,
+       "boundaries": 0.4083041501507008,
+       "evaporation_reduction": 3.356174606736203e-07,
+       "Q_m3": 3199.9999999999927
+      },
+      "0_30d": {
+       "aquitards": 0.03905706886359571,
+       "aquifers": 0.033745412906543766,
+       "boundaries": 0.9267598031974765,
+       "evaporation_reduction": 0.00043771503296403117,
+       "Q_m3": 96000.00000000001
+      },
+      "0_365d": {
+       "aquitards": 0.004739037969578653,
+       "aquifers": 0.008670515968495714,
+       "boundaries": 0.9809169813773339,
+       "evaporation_reduction": 0.0056734646861253835,
+       "Q_m3": 1168000.0
+      }
+     },
+     "annual": {
+      "Q_total_m3": 1168000.0,
+      "E_total_m3": 153018.87995679665,
+      "evaporation_reduction_m3": 6626.606753394446,
+      "boundary_inflow_change_m3": 1145711.034248726,
+      "aquitard_storage_m3": 5535.196348467871,
+      "aquifer_storage_m3": 10127.162651202989
+     }
+    },
+    "early_late_rule05": {
+     "window": {
+      "max_0.5_1d_pct": 18.733632119493098,
+      "max_ge_1d_pct": 18.283644353397463,
+      "time_of_max_ge_1d_d": 1.0000000000000007,
+      "time_of_max_all_d": 0.7128712871287133
+     },
+     "well_762": {
+      "max_0.5_1d_pct": 8.7003459388879,
+      "max_ge_1d_pct": 8.842633865684691,
+      "time_of_max_ge_1d_d": 1.202102102760532,
+      "time_of_max_all_d": 1.202102102760532
+     },
+     "well_1262": {
+      "max_0.5_1d_pct": 4.9144611561637985,
+      "max_ge_1d_pct": 5.042505310036547,
+      "time_of_max_ge_1d_d": 1.2603859756316247,
+      "time_of_max_all_d": 1.2603859756316247
+     },
+     "west": {
+      "max_0.5_1d_pct": 24.189814298953078,
+      "max_ge_1d_pct": 23.230717441573518,
+      "time_of_max_ge_1d_d": 1.0000000000000007,
+      "time_of_max_all_d": 0.6138613861386142
+     },
+     "mid": {
+      "max_0.5_1d_pct": 14.456627019255938,
+      "max_ge_1d_pct": 14.45584017873287,
+      "time_of_max_ge_1d_d": 1.0000000000000007,
+      "time_of_max_all_d": 0.9900990099009908
+     }
+    },
+    "n_steps": 656,
+    "balance_max": 2.3674361654615405e-12,
+    "picard_all": true,
+    "rule1": {
+     "t_1cm_d": {
+      "window": 4.691416548231861,
+      "well_762": 53.23677135655778,
+      "well_1262": 20.37975610329129,
+      "west": 164.53427989913493,
+      "mid": 40.76612262643322
+     },
+     "t_1cm_none_d": {
+      "window": 3.2369143576208925,
+      "well_762": 34.755965392791644,
+      "well_1262": 13.350687786743254,
+      "west": 148.42154557148874,
+      "mid": 26.699298128094732
+     },
+     "ratio_1cm": {
+      "window": 1.4493483700569751,
+      "well_762": 1.5317304743202167,
+      "well_1262": 1.5264948464698307,
+      "west": 1.1085606154120349,
+      "mid": 1.5268612092666387
+     },
+     "s365_cm": {
+      "window": 9.860567501969086,
+      "well_762": 4.420544895393519,
+      "well_1262": 7.416530158582191,
+      "west": 1.5002123958929303,
+      "mid": 5.905429463890144
+     },
+     "model_difference_aq2_t_ge_1d": {
+      "window": {
+       "max_rel": 0.18164387154112002,
+       "t_d": 1.0000000000000007,
+       "signed": -0.18164387154112002
+      },
+      "well_762": {
+       "max_rel": 0.08793134008511415,
+       "t_d": 1.2158060220187967,
+       "signed": -0.08793134008511415
+      },
+      "well_1262": {
+       "max_rel": 0.050162520139764424,
+       "t_d": 1.2750157934155306,
+       "signed": -0.050162520139764424
+      },
+      "west": {
+       "max_rel": 0.23061221994224076,
+       "t_d": 1.0000000000000007,
+       "signed": -0.23061221994224076
+      },
+      "mid": {
+       "max_rel": 0.14357011622781934,
+       "t_d": 1.0000000000000007,
+       "signed": -0.14357011622781934
+      }
+     },
+     "share_at_1d": {
+      "aquitards": 0.1394540247401763,
+      "aquifers": 0.1819335566958434,
+      "boundaries": 0.678610735886403,
+      "evaporation_reduction": 1.6826776680689511e-06
+     },
+     "cumulative": {
+      "0_1d": {
+       "aquitards": 0.13293406718060466,
+       "aquifers": 0.4567310144006753,
+       "boundaries": 0.41033455208127206,
+       "evaporation_reduction": 3.663381150353913e-07,
+       "Q_m3": 3199.9999999999936
+      },
+      "0_30d": {
+       "aquitards": 0.038988805754765335,
+       "aquifers": 0.033746676312026616,
+       "boundaries": 0.926820552954924,
+       "evaporation_reduction": 0.00044396497852032426,
+       "Q_m3": 95999.99999999999
+      },
+      "0_365d": {
+       "aquitards": 0.004738720324280009,
+       "aquifers": 0.008665755744248136,
+       "boundaries": 0.9809199988442774,
+       "evaporation_reduction": 0.005675525088859829,
+       "Q_m3": 1168000.0
+      }
+     },
+     "annual": {
+      "Q_total_m3": 1168000.0,
+      "E_total_m3": 153016.47340640367,
+      "evaporation_reduction_m3": 6629.013303788278,
+      "boundary_inflow_change_m3": 1145714.558650116,
+      "aquitard_storage_m3": 5534.825338759052,
+      "aquifer_storage_m3": 10121.602709281822
+     }
+    },
+    "L11": {
+     "a_times_pct": 0.26217268646761005,
+     "a_passed": true,
+     "b_pp": 0.20304019305712728,
+     "b_passed": true
+    }
+   },
+   "1.6e-05": {
+    "rule05": {
+     "t_1cm_d": {
+      "window": 3.796101654279036,
+      "well_762": 40.768886444340794,
+      "well_1262": 15.996753959898808,
+      "west": 153.06646695329508,
+      "mid": 31.38255035617217
+     },
+     "t_1cm_none_d": {
+      "window": 3.231280257979011,
+      "well_762": 34.72807638459823,
+      "well_1262": 13.33496091033752,
+      "west": 148.07740796977734,
+      "mid": 26.689051902759225
+     },
+     "ratio_1cm": {
+      "window": 1.174798021590764,
+      "well_762": 1.173946002446068,
+      "well_1262": 1.1996101126549095,
+      "west": 1.0336922360535648,
+      "mid": 1.1758585681692093
+     },
+     "s365_cm": {
+      "window": 9.894147776730122,
+      "well_762": 4.451057223005606,
+      "well_1262": 7.452190705610917,
+      "west": 1.5120960682963869,
+      "mid": 5.941626619236473
+     },
+     "model_difference_aq2_t_ge_1d": {
+      "window": {
+       "max_rel": 0.09247687592712446,
+       "t_d": 1.0000000000000007,
+       "signed": -0.09247687592712446
+      },
+      "well_762": {
+       "max_rel": 0.04828754248913046,
+       "t_d": 1.1354488269573257,
+       "signed": -0.04828754248913046
+      },
+      "well_1262": {
+       "max_rel": 0.027356847010712046,
+       "t_d": 1.1882383263328844,
+       "signed": -0.027356847010712046
+      },
+      "west": {
+       "max_rel": 0.12205676787698963,
+       "t_d": 1.0000000000000007,
+       "signed": -0.12205676787698963
+      },
+      "mid": {
+       "max_rel": 0.07729240205937717,
+       "t_d": 1.0000000000000007,
+       "signed": -0.07729240205937717
+      }
+     },
+     "share_at_1d": {
+      "aquitards": 0.0814949417521395,
+      "aquifers": 0.19484881235673773,
+      "boundaries": 0.7236499732185551,
+      "evaporation_reduction": 6.27267569828809e-06
+     },
+     "cumulative": {
+      "0_1d": {
+       "aquitards": 0.07937507033145279,
+       "aquifers": 0.4875337097294972,
+       "boundaries": 0.43308942834628816,
+       "evaporation_reduction": 1.7915953232672256e-06,
+       "Q_m3": 3199.9999999999927
+      },
+      "0_30d": {
+       "aquitards": 0.016531636574309682,
+       "aquifers": 0.03812010869911157,
+       "boundaries": 0.944644742847606,
+       "evaporation_reduction": 0.000703511879765029,
+       "Q_m3": 96000.00000000001
+      },
+      "0_365d": {
+       "aquitards": 0.0015195833253239953,
+       "aquifers": 0.008705249857343769,
+       "boundaries": 0.9838931540884883,
+       "evaporation_reduction": 0.00588201272999802,
+       "Q_m3": 1168000.0
+      }
+     },
+     "annual": {
+      "Q_total_m3": 1168000.0,
+      "E_total_m3": 152775.295841504,
+      "evaporation_reduction_m3": 6870.190868637688,
+      "boundary_inflow_change_m3": 1149187.2039753536,
+      "aquitard_storage_m3": 1774.873323978428,
+      "aquifer_storage_m3": 10167.731833377518
+     }
+    },
+    "early_late_rule05": {
+     "window": {
+      "max_0.5_1d_pct": 9.564568591049232,
+      "max_ge_1d_pct": 9.247687592712445,
+      "time_of_max_ge_1d_d": 1.0000000000000007,
+      "time_of_max_all_d": 0.6633663366336637
+     },
+     "well_762": {
+      "max_0.5_1d_pct": 4.7921947669129334,
+      "max_ge_1d_pct": 4.828754248913046,
+      "time_of_max_ge_1d_d": 1.1354488269573257,
+      "time_of_max_all_d": 1.1354488269573257
+     },
+     "well_1262": {
+      "max_0.5_1d_pct": 2.69384411381695,
+      "max_ge_1d_pct": 2.7356847010712046,
+      "time_of_max_ge_1d_d": 1.1882383263328844,
+      "time_of_max_all_d": 1.1882383263328844
+     },
+     "west": {
+      "max_0.5_1d_pct": 12.883982695529872,
+      "max_ge_1d_pct": 12.205676787698962,
+      "time_of_max_ge_1d_d": 1.0000000000000007,
+      "time_of_max_all_d": 0.5742574257425745
+     },
+     "mid": {
+      "max_0.5_1d_pct": 7.744695925634448,
+      "max_ge_1d_pct": 7.7292402059377165,
+      "time_of_max_ge_1d_d": 1.0000000000000007,
+      "time_of_max_all_d": 0.9207920792079214
+     }
+    },
+    "n_steps": 656,
+    "balance_max": 2.167826186358519e-12,
+    "picard_all": true,
+    "rule1": {
+     "t_1cm_d": {
+      "window": 3.8033603281867223,
+      "well_762": 40.813726603378385,
+      "well_1262": 16.0205527478661,
+      "west": 153.44193038345676,
+      "mid": 31.409133604603344
+     },
+     "t_1cm_none_d": {
+      "window": 3.2369143576208925,
+      "well_762": 34.755965392791644,
+      "well_1262": 13.350687786743254,
+      "west": 148.42154557148874,
+      "mid": 26.699298128094732
+     },
+     "ratio_1cm": {
+      "window": 1.174995661912465,
+      "well_762": 1.1742941432391665,
+      "well_1262": 1.1999795818589902,
+      "west": 1.0338251753991465,
+      "mid": 1.1764029696178648
+     },
+     "s365_cm": {
+      "window": 9.89032191187107,
+      "well_762": 4.447694116822021,
+      "well_1262": 7.448150847402957,
+      "west": 1.5108060560990566,
+      "mid": 5.937569786566499
+     },
+     "model_difference_aq2_t_ge_1d": {
+      "window": {
+       "max_rel": 0.09179704540461112,
+       "t_d": 1.0000000000000007,
+       "signed": -0.09179704540461112
+      },
+      "well_762": {
+       "max_rel": 0.04794733759484359,
+       "t_d": 1.1352606760960007,
+       "signed": -0.04794733759484359
+      },
+      "well_1262": {
+       "max_rel": 0.027182397072591038,
+       "t_d": 1.2158060220187967,
+       "signed": -0.027182397072591038
+      },
+      "west": {
+       "max_rel": 0.12105704972824563,
+       "t_d": 1.0000000000000007,
+       "signed": -0.12105704972824563
+      },
+      "mid": {
+       "max_rel": 0.07668671923937855,
+       "t_d": 1.0000000000000007,
+       "signed": -0.07668671923937855
+      }
+     },
+     "share_at_1d": {
+      "aquitards": 0.08160485551096806,
+      "aquifers": 0.1968387088095329,
+      "boundaries": 0.7215500962554448,
+      "evaporation_reduction": 6.339426245539617e-06
+     },
+     "cumulative": {
+      "0_1d": {
+       "aquitards": 0.07861687868082493,
+       "aquifers": 0.48638322472168494,
+       "boundaries": 0.43499803158047784,
+       "evaporation_reduction": 1.86501898573943e-06,
+       "Q_m3": 3199.9999999999936
+      },
+      "0_30d": {
+       "aquitards": 0.016511427670531785,
+       "aquifers": 0.03810092254328403,
+       "boundaries": 0.9446775889757991,
+       "evaporation_reduction": 0.0007100608114356772,
+       "Q_m3": 95999.99999999999
+      },
+      "0_365d": {
+       "aquitards": 0.0015195774176432347,
+       "aquifers": 0.008700832605947798,
+       "boundaries": 0.9838956902817428,
+       "evaporation_reduction": 0.005883899695120249,
+       "Q_m3": 1168000.0
+      }
+     },
+     "annual": {
+      "Q_total_m3": 1168000.0,
+      "E_total_m3": 152773.09186624605,
+      "evaporation_reduction_m3": 6872.394843900449,
+      "boundary_inflow_change_m3": 1149190.1662490761,
+      "aquitard_storage_m3": 1774.866423807299,
+      "aquifer_storage_m3": 10162.572483747035
+     }
+    },
+    "L11": {
+     "a_times_pct": 0.24529437285323377,
+     "a_passed": true,
+     "b_pp": 0.20998769631103187,
+     "b_passed": true
+    }
+   }
+  },
+  "control_4e-4_rule1": {
+   "max_difference_m": 0.0,
+   "passed": true
+  },
+  "uncertainty_recomputation_stage": {
+   "s365_cm|window|with": {
+    "u_ct": 0.006521652938573652,
+    "u_xy": {
+     "u_xy": 0.033173936368917516,
+     "p": 1.8452503968770428,
+     "rule": "three grids",
+     "values": [
+      9.04425093204324,
+      9.02030953759656,
+      9.013646477613335
+     ]
+    },
+    "value": 9.181732155341038
+   },
+   "s365_cm|window|without": {
+    "u_ct": 0.003695682816484691,
+    "u_xy": {
+     "u_xy": 0.034808860738657584,
+     "p": 1.8322958021061218,
+     "rule": "three grids",
+     "values": [
+      9.824620116318528,
+      9.799586189092935,
+      9.792556226922144
+     ]
+    },
+    "value": 9.906049800527938
+   },
+   "s365_cm|well_762|with": {
+    "u_ct": 0.006716953052432473,
+    "u_xy": {
+     "u_xy": 0.010078154139047718,
+     "p": 1.8556950830067995,
+     "rule": "three grids",
+     "values": [
+      3.6178410926730464,
+      3.6105475276002608,
+      3.608532319132962
+     ]
+    },
+    "value": 3.7580059028730517
+   },
+   "s365_cm|well_762|without": {
+    "u_ct": 0.003241518465912918,
+    "u_xy": {
+     "u_xy": 0.013465732936887645,
+     "p": 1.7963685287532387,
+     "rule": "three grids",
+     "values": [
+      4.391747358859988,
+      4.382158388339619,
+      4.37939773946141
+     ]
+    },
+    "value": 4.462023903893453
+   },
+   "s365_cm|well_1262|with": {
+    "u_ct": 0.007353711296076426,
+    "u_xy": {
+     "u_xy": 0.011716311109753514,
+     "p": 1.5171345466758444,
+     "rule": "three grids",
+     "values": [
+      6.523849308496565,
+      6.516226432298566,
+      6.513563158230085
+     ]
+    },
+    "value": 6.678692340351233
+   },
+   "s365_cm|well_1262|without": {
+    "u_ct": 0.0039002306507995854,
+    "u_xy": {
+     "u_xy": 0.013949358853821706,
+     "p": 1.5359332188315105,
+     "rule": "three grids",
+     "values": [
+      7.379301456522924,
+      7.370162620460974,
+      7.367011036246396
+     ]
+    },
+    "value": 7.464898701110911
+   },
+   "s365_cm|west|with": {
+    "u_ct": 0.002499029440983236,
+    "u_xy": {
+     "u_xy": 0.0007046857106896397,
+     "p": 1.4225118306335913,
+     "rule": "three grids",
+     "values": [
+      1.194071038488076,
+      1.1945128325834276,
+      1.194677649269238
+     ]
+    },
+    "value": 1.2456850443907541
+   },
+   "s365_cm|west|without": {
+    "u_ct": 0.0012426202065540792,
+    "u_xy": {
+     "u_xy": 0.000448112700092669,
+     "p": 1.2657067406239173,
+     "rule": "three grids",
+     "values": [
+      1.4896362349855252,
+      1.4898979795940903,
+      1.4900068380200082
+     ]
+    },
+    "value": 1.5163840076827029
+   },
+   "s365_cm|mid|with": {
+    "u_ct": 0.007736413800429887,
+    "u_xy": {
+     "u_xy": 0.006084291448327434,
+     "p": 1.7352680683320558,
+     "rule": "three grids",
+     "values": [
+      4.977646406876346,
+      4.97338955182407,
+      4.97211099179431
+     ]
+    },
+    "value": 5.139932812988945
+   },
+   "s365_cm|mid|without": {
+    "u_ct": 0.003913883005779439,
+    "u_xy": {
+     "u_xy": 0.009214378023513199,
+     "p": 1.6675142189561303,
+     "rule": "three grids",
+     "values": [
+      5.869127637628679,
+      5.862813902247765,
+      5.860826368196825
+     ]
+    },
+    "value": 5.954581956190097
+   },
+   "t_1mm|window|with": {
+    "u_ct": 0.03962887055055919,
+    "u_xy": {
+     "u_xy": 0.006190126767637196,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      4.671698854305188,
+      4.675543361650198
+     ]
+    },
+    "value": 5.06454255790802
+   },
+   "t_1mm|window|without": {
+    "u_ct": 0.0027294648052859083,
+    "u_xy": {
+     "u_xy": 0.0007116423726920381,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      0.6054486783933503,
+      0.6050066980540882
+     ]
+    },
+    "value": 0.617914513104186
+   },
+   "t_2mm|window|with": {
+    "u_ct": 0.034682238253340714,
+    "u_xy": {
+     "u_xy": 0.011431527457143698,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      5.7934619011234645,
+      5.80056168969378
+     ]
+    },
+    "value": 6.165871564733918
+   },
+   "t_2mm|window|without": {
+    "u_ct": 0.0017124132027078742,
+    "u_xy": {
+     "u_xy": 0.00024005412006593058,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      0.9292978836797992,
+      0.929148793061394
+     ]
+    },
+    "value": 0.9402301740095661
+   },
+   "t_5mm|window|with": {
+    "u_ct": 0.020973701231145725,
+    "u_xy": {
+     "u_xy": 0.027516487155867825,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      8.235783718237181,
+      8.25287340653447
+     ]
+    },
+    "value": 8.52599652512641
+   },
+   "t_5mm|window|without": {
+    "u_ct": 0.0005544429062589451,
+    "u_xy": {
+     "u_xy": 0.004728665332512672,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      1.7718367485823836,
+      1.774773584819403
+     ]
+    },
+    "value": 1.7671098144487716
+   },
+   "t_10mm|window|with": {
+    "u_ct": 0.005872289766777783,
+    "u_xy": {
+     "u_xy": 0.05829329992442681,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      11.715686946636078,
+      11.751891216457501
+     ]
+    },
+    "value": 11.842360604642138
+   },
+   "t_10mm|window|without": {
+    "u_ct": 0.0056340996418815514,
+    "u_xy": {
+     "u_xy": 0.02312504931033929,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      3.274899071467464,
+      3.2892613656925405
+     ]
+    },
+    "value": 3.231280257979011
+   },
+   "t_20mm|window|with": {
+    "u_ct": 0.07097364554703844,
+    "u_xy": {
+     "u_xy": 0.15926905590244955,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      19.48675599600571,
+      19.585673365267205
+     ]
+    },
+    "value": 19.196896404412694
+   },
+   "t_20mm|window|without": {
+    "u_ct": 0.02082181085452639,
+    "u_xy": {
+     "u_xy": 0.09332945662710544,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      7.625196340030987,
+      7.683160545769813
+     ]
+    },
+    "value": 7.49180479618866
+   },
+   "t_30mm|window|with": {
+    "u_ct": 0.14193816186986297,
+    "u_xy": {
+     "u_xy": 0.3314648488282982,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      30.791032854130677,
+      30.996896012312746
+     ]
+    },
+    "value": 30.15331605787943
+   },
+   "t_30mm|window|without": {
+    "u_ct": 0.04358221299949072,
+    "u_xy": {
+     "u_xy": 0.21121629178854295,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      14.836996655729621,
+      14.968176939372967
+     ]
+    },
+    "value": 14.563241571228152
+   },
+   "t_50mm|window|with": {
+    "u_ct": 0.22478944696430858,
+    "u_xy": {
+     "u_xy": 1.1387870272653533,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      79.42665186763615,
+      80.1339193041632
+     ]
+    },
+    "value": 79.02037822300436
+   },
+   "t_50mm|window|without": {
+    "u_ct": 0.11526816350400537,
+    "u_xy": {
+     "u_xy": 0.5666322080946227,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      41.84602604176785,
+      42.197944793630626
+     ]
+    },
+    "value": 41.431095119654096
+   },
+   "t_1mm|well_762|with": {
+    "u_ct": 0.5387366111495524,
+    "u_xy": {
+     "u_xy": 0.17055912104430093,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      59.77566180136023,
+      59.66973250165
+     ]
+    },
+    "value": 61.37502622396977
+   },
+   "t_1mm|well_762|without": {
+    "u_ct": 0.0008023636490928077,
+    "u_xy": {
+     "u_xy": 0.12674728762281204,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      3.04374083281212,
+      3.1224598795323932
+     ]
+    },
+    "value": 3.037798090063064
+   },
+   "t_2mm|well_762|with": {
+    "u_ct": 0.4862789184265779,
+    "u_xy": {
+     "u_xy": 0.13000251142399197,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      73.5132044161757,
+      73.43246364481503
+     ]
+    },
+    "value": 74.75473955211831
+   },
+   "t_2mm|well_762|without": {
+    "u_ct": 0.0028668653191283866,
+    "u_xy": {
+     "u_xy": 0.16830657152291925,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      5.986076695861465,
+      6.09060700270692
+     ]
+    },
+    "value": 5.966747742715339
+   },
+   "t_5mm|well_762|with": {
+    "u_ct": 0.3299633281404937,
+    "u_xy": {
+     "u_xy": 0.04909725548784359,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      101.02985229664615,
+      100.99935942203659
+     ]
+    },
+    "value": 101.72865001437196
+   },
+   "t_5mm|well_762|without": {
+    "u_ct": 0.011272296213640232,
+    "u_xy": {
+     "u_xy": 0.25793274006273165,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      15.8705674040266,
+      16.030761912299706
+     ]
+    },
+    "value": 15.802440635835232
+   },
+   "t_10mm|well_762|with": {
+    "u_ct": 0.11244191305712548,
+    "u_xy": {
+     "u_xy": 0.06151470407321236,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      135.6968827533687,
+      135.73508774342997
+     ]
+    },
+    "value": 135.9045027906951
+   },
+   "t_10mm|well_762|without": {
+    "u_ct": 0.027889008193412224,
+    "u_xy": {
+     "u_xy": 0.34896648315382867,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      34.846985074523324,
+      35.06371798775887
+     ]
+    },
+    "value": 34.72807638459823
+   },
+   "t_20mm|well_762|with": {
+    "u_ct": 0.24761212459168291,
+    "u_xy": {
+     "u_xy": 0.32513715720249337,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      200.13377084062677,
+      200.33570405393928
+     ]
+    },
+    "value": 199.6988722156902
+   },
+   "t_20mm|well_762|without": {
+    "u_ct": 0.14065987862657892,
+    "u_xy": {
+     "u_xy": 0.49807613994098904,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      80.43334365592192,
+      80.74268423168988
+     ]
+    },
+    "value": 80.17695944001619
+   },
+   "t_30mm|well_762|with": {
+    "u_ct": 0.6280107879921388,
+    "u_xy": {
+     "u_xy": 0.8361722857695101,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      278.0838008102012,
+      278.60312304947126
+     ]
+    },
+    "value": 277.0705675958748
+   },
+   "t_30mm|well_762|without": {
+    "u_ct": 0.37614583349707686,
+    "u_xy": {
+     "u_xy": 0.8441093856918118,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      142.27747420126232,
+      142.80172594199414
+     ]
+    },
+    "value": 141.76086024996437
+   },
+   "t_50mm|well_762|with": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   },
+   "t_50mm|well_762|without": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   },
+   "t_1mm|well_1262|with": {
+    "u_ct": 0.06265128568899492,
+    "u_xy": {
+     "u_xy": 0.106297202776502,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      10.582862604760045,
+      10.516844509789058
+     ]
+    },
+    "value": 11.099356549021707
+   },
+   "t_1mm|well_1262|without": {
+    "u_ct": 0.003998737774943528,
+    "u_xy": {
+     "u_xy": 0.04313242699240965,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      2.1571108704806004,
+      2.183899163936461
+     ]
+    },
+    "value": 2.1889905534374545
+   },
+   "t_2mm|well_1262|with": {
+    "u_ct": 0.04529055980807861,
+    "u_xy": {
+     "u_xy": 0.11673279684661879,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      13.712108673151807,
+      13.639609334814066
+     ]
+    },
+    "value": 14.119327070840427
+   },
+   "t_2mm|well_1262|without": {
+    "u_ct": 0.004620903710035762,
+    "u_xy": {
+     "u_xy": 0.017890682021836628,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      3.5918991964718248,
+      3.6030105777119945
+     ]
+    },
+    "value": 3.625327411380309
+   },
+   "t_5mm|well_1262|with": {
+    "u_ct": 0.005139777361943487,
+    "u_xy": {
+     "u_xy": 0.14055706010000626,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      21.36490148022992,
+      21.27760558626331
+     ]
+    },
+    "value": 21.474031500053698
+   },
+   "t_5mm|well_1262|without": {
+    "u_ct": 0.00046994552783186094,
+    "u_xy": {
+     "u_xy": 0.0033474305883411373,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      7.2459648133745755,
+      7.2438858217857325
+     ]
+    },
+    "value": 7.242716271352802
+   },
+   "t_10mm|well_1262|with": {
+    "u_ct": 0.07813260112638432,
+    "u_xy": {
+     "u_xy": 0.15831295797760486,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      34.4937042578487,
+      34.39538069314607
+     ]
+    },
+    "value": 34.24852152095809
+   },
+   "t_10mm|well_1262|without": {
+    "u_ct": 0.015726876405734558,
+    "u_xy": {
+     "u_xy": 0.004015741876825288,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      13.428625149887889,
+      13.426131089633447
+     ]
+    },
+    "value": 13.33496091033752
+   },
+   "t_20mm|well_1262|with": {
+    "u_ct": 0.08392099046699286,
+    "u_xy": {
+     "u_xy": 0.08842289013936762,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      69.70292054754451,
+      69.64800366726588
+     ]
+    },
+    "value": 69.61545066400178
+   },
+   "t_20mm|well_1262|without": {
+    "u_ct": 0.05731162003337076,
+    "u_xy": {
+     "u_xy": 0.03287413298476804,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      28.66718101921748,
+      28.68759818520858
+     ]
+    },
+    "value": 28.386288545487872
+   },
+   "t_30mm|well_1262|with": {
+    "u_ct": 0.07806150220577024,
+    "u_xy": {
+     "u_xy": 0.07927975091505639,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      113.17922191979888,
+      113.22846026275124
+     ]
+    },
+    "value": 113.12021295706484
+   },
+   "t_30mm|well_1262|without": {
+    "u_ct": 0.111432329025412,
+    "u_xy": {
+     "u_xy": 0.10183613221918775,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      49.067949081687026,
+      49.13119653573772
+     ]
+    },
+    "value": 48.72659432128353
+   },
+   "t_50mm|well_1262|with": {
+    "u_ct": 0.4061632075436421,
+    "u_xy": {
+     "u_xy": 0.5126091831668234,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      217.6659879437631,
+      217.9843545691621
+     ]
+    },
+    "value": 217.015612984421
+   },
+   "t_50mm|well_1262|without": {
+    "u_ct": 0.35423216237460053,
+    "u_xy": {
+     "u_xy": 0.37309390528970704,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      112.20420517057208,
+      112.43592292258387
+     ]
+    },
+    "value": 111.66674199526723
+   },
+   "t_1mm|west|with": {
+    "u_ct": 0.567343731975626,
+    "u_xy": {
+     "u_xy": 0.047479963712638754,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      98.80084199952532,
+      98.77135357770682
+     ]
+    },
+    "value": 99.95821977337297
+   },
+   "t_1mm|west|without": {
+    "u_ct": 0.0018096163934195886,
+    "u_xy": {
+     "u_xy": 0.0028543438760195747,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      11.473283114655114,
+      11.475055864456284
+     ]
+    },
+    "value": 11.461110925565393
+   },
+   "t_2mm|west|with": {
+    "u_ct": 0.3590693386436641,
+    "u_xy": {
+     "u_xy": 0.07355120188922677,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      123.82315305857108,
+      123.77747255047942
+     ]
+    },
+    "value": 124.47739846574585
+   },
+   "t_2mm|west|without": {
+    "u_ct": 0.012282015903938515,
+    "u_xy": {
+     "u_xy": 0.0038612765983323176,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      22.55627931632536,
+      22.5586774426967
+     ]
+    },
+    "value": 22.486976290397877
+   },
+   "t_5mm|west|with": {
+    "u_ct": 0.04936099854822373,
+    "u_xy": {
+     "u_xy": 0.13098405957552467,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      182.425804788345,
+      182.34445440603133
+     ]
+    },
+    "value": 182.30399912558494
+   },
+   "t_5mm|west|without": {
+    "u_ct": 0.07848712158315863,
+    "u_xy": {
+     "u_xy": 0.00022725971208395707,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      60.903632842988245,
+      60.9037739873727
+     ]
+    },
+    "value": 60.722761599315604
+   },
+   "t_10mm|west|with": {
+    "u_ct": 0.6289510452480727,
+    "u_xy": {
+     "u_xy": 0.22107214720893334,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      288.51061598952214,
+      288.37331452129285
+     ]
+    },
+    "value": 287.4983961584238
+   },
+   "t_10mm|west|without": {
+    "u_ct": 0.3441376017113953,
+    "u_xy": {
+     "u_xy": 0.08718128419581073,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      148.54094457752933,
+      148.48679882251983
+     ]
+    },
+    "value": 148.07740796977734
+   },
+   "t_20mm|west|with": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   },
+   "t_20mm|west|without": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   },
+   "t_30mm|west|with": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   },
+   "t_30mm|west|without": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   },
+   "t_50mm|west|with": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   },
+   "t_50mm|west|without": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   },
+   "t_1mm|mid|with": {
+    "u_ct": 0.1365733536971483,
+    "u_xy": {
+     "u_xy": 0.2607372830843966,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      30.160105258091267,
+      29.998168929876353
+     ]
+    },
+    "value": 30.970980423828493
+   },
+   "t_1mm|mid|without": {
+    "u_ct": 0.0003073804527624624,
+    "u_xy": {
+     "u_xy": 0.0016704786270465553,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      3.3380569671473577,
+      3.33909445274215
+     ]
+    },
+    "value": 3.3407745516684733
+   },
+   "t_2mm|mid|with": {
+    "u_ct": 0.11434844763279983,
+    "u_xy": {
+     "u_xy": 0.29317574483691916,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      39.65764576839161,
+      39.47556285689178
+     ]
+    },
+    "value": 40.25502397500004
+   },
+   "t_2mm|mid|without": {
+    "u_ct": 0.0005177111155969527,
+    "u_xy": {
+     "u_xy": 0.005036243378724341,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      6.084245069572572,
+      6.0873729335707685
+     ]
+    },
+    "value": 6.088203921850813
+   },
+   "t_5mm|mid|with": {
+    "u_ct": 0.13902714305436348,
+    "u_xy": {
+     "u_xy": 0.3004913413953601,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      61.72289102652889,
+      61.536264611195
+     ]
+    },
+    "value": 62.235707205800374
+   },
+   "t_5mm|mid|without": {
+    "u_ct": 0.005531443384908741,
+    "u_xy": {
+     "u_xy": 0.0030701166690646105,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      14.029777631798359,
+      14.0278708718034
+     ]
+    },
+    "value": 14.06088674179477
+   },
+   "t_10mm|mid|with": {
+    "u_ct": 0.1407201547762753,
+    "u_xy": {
+     "u_xy": 0.2422305637520302,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      91.31210539621006,
+      91.16166305205655
+     ]
+    },
+    "value": 91.7021109713164
+   },
+   "t_10mm|mid|without": {
+    "u_ct": 0.01024622533550712,
+    "u_xy": {
+     "u_xy": 0.01806057651086905,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      26.74115229314767,
+      26.729935395391365
+     ]
+    },
+    "value": 26.689051902759225
+   },
+   "t_20mm|mid|with": {
+    "u_ct": 0.0431849898779717,
+    "u_xy": {
+     "u_xy": 0.12175941569354674,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      142.44222555251204,
+      142.36660432769233
+     ]
+    },
+    "value": 142.40264733177082
+   },
+   "t_20mm|mid|without": {
+    "u_ct": 0.08671789873933733,
+    "u_xy": {
+     "u_xy": 0.0051341900285026285,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      54.330089906376315,
+      54.333278602184365
+     ]
+    },
+    "value": 54.09865463653055
+   },
+   "t_30mm|mid|with": {
+    "u_ct": 0.27687884180014066,
+    "u_xy": {
+     "u_xy": 0.019817800506237614,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      194.88294764985284,
+      194.8952559082243
+     ]
+    },
+    "value": 194.4278381689726
+   },
+   "t_30mm|mid|without": {
+    "u_ct": 0.21596930406067827,
+    "u_xy": {
+     "u_xy": 0.07647804603158817,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      88.46755856942865,
+      88.51505685512413
+     ]
+    },
+    "value": 88.09821956722087
+   },
+   "t_50mm|mid|with": {
+    "u_ct": 0.9433031775511722,
+    "u_xy": {
+     "u_xy": 0.8150117827380519,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      349.127032288612,
+      349.6332123561007
+     ]
+    },
+    "value": 347.67875886614627
+   },
+   "t_50mm|mid|without": {
+    "u_ct": 0.6896025397716414,
+    "u_xy": {
+     "u_xy": 0.6738893693847011,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      205.73304182215168,
+      206.15157487124347
+     ]
+    },
+    "value": 204.88134587847193
+   },
+   "share_pct|0_1d|aquitards": {
+    "u_ct": 0.18463334310736101,
+    "u_xy": {
+     "u_xy": 0.0024826525997435635,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      19.695536575342473,
+      19.69399467216131
+     ]
+    },
+    "value": 29.876509766490557
+   },
+   "share_pct|0_1d|aquifers": {
+    "u_ct": 0.04738866716147783,
+    "u_xy": {
+     "u_xy": 0.020998632071433845,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      40.84373529433851,
+      40.830693655893256
+     ]
+    },
+    "value": 37.057399515248726
+   },
+   "share_pct|0_1d|boundaries": {
+    "u_ct": 0.23202201004932022,
+    "u_xy": {
+     "u_xy": 0.02348128496357643,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      39.46072811434106,
+      39.475311656149074
+     ]
+    },
+    "value": 33.066090718040556
+   },
+   "share_pct|0_1d|evaporation_reduction": {
+    "u_ct": 2.505439467004311e-10,
+    "u_xy": {
+     "u_xy": 6.981815671189382e-11,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      1.6043821350304726e-08,
+      1.608718337282376e-08
+     ]
+    },
+    "value": 2.0222681862413925e-10
+   },
+   "share_pct|0_30d|aquitards": {
+    "u_ct": 0.015080051850471676,
+    "u_xy": {
+     "u_xy": 0.008656280575293072,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      11.5634392196419,
+      11.55806305603469
+     ]
+    },
+    "value": 11.88600887158297
+   },
+   "share_pct|0_30d|aquifers": {
+    "u_ct": 0.0007340570135259128,
+    "u_xy": {
+     "u_xy": 0.001402641172972791,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      2.605892266950781,
+      2.6050211273934942
+     ]
+    },
+    "value": 2.610012324660094
+   },
+   "share_pct|0_30d|boundaries": {
+    "u_ct": 0.015587686472017026,
+    "u_xy": {
+     "u_xy": 0.010064768898630611,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      85.81367492477831,
+      85.8199258594375
+     ]
+    },
+    "value": 85.4883028581734
+   },
+   "share_pct|0_30d|evaporation_reduction": {
+    "u_ct": 0.00022642238948120813,
+    "u_xy": {
+     "u_xy": 5.847220766139547e-06,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      0.016993588615153103,
+      0.016989957076732783
+     ]
+    },
+    "value": 0.01567594562049087
+   },
+   "share_pct|0_365d|aquitards": {
+    "u_ct": 0.0012826105594196946,
+    "u_xy": {
+     "u_xy": 0.0024706459651270226,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      2.9349734402612073,
+      2.9334389940509116
+     ]
+    },
+    "value": 2.941631198253018
+   },
+   "share_pct|0_365d|aquifers": {
+    "u_ct": 0.000818201859880241,
+    "u_xy": {
+     "u_xy": 0.0007857832281478452,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      0.7821997317799508,
+      0.7817117047159504
+     ]
+    },
+    "value": 0.7834554740707054
+   },
+   "share_pct|0_365d|boundaries": {
+    "u_ct": 0.0016133078084408226,
+    "u_xy": {
+     "u_xy": 0.0036585575814916276,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      95.89475013871517,
+      95.89702236221271
+     ]
+    },
+    "value": 95.88728036669784
+   },
+   "share_pct|0_365d|evaporation_reduction": {
+    "u_ct": 0.0004875045408366252,
+    "u_xy": {
+     "u_xy": 0.0004021283888630644,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      0.3880766891643211,
+      0.387826938940674
+     ]
+    },
+    "value": 0.3876329610958159
+   },
+   "annual|evaporation_reduction_m3": {
+    "u_ct": 5.694053036966579,
+    "u_xy": {
+     "u_xy": 4.696859581916271,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      4532.735729439268,
+      4529.818646827072
+     ]
+    },
+    "value": 4527.552985599134
+   },
+   "annual|Q_total_m3": {
+    "u_ct": 0.0,
+    "u_xy": {
+     "u_xy": 0.0,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      1168000.0,
+      1168000.0
+     ]
+    },
+    "value": 1168000.0
+   },
+   "aquifer2_maxrel_pct|mid": {
+    "u_ct": 0.23319087007799055,
+    "u_xy": {
+     "u_xy": 0.006326911426493482,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      29.54172370886597,
+      29.53779424855547
+     ]
+    },
+    "value": 41.615019235973485
+   },
+   "aquifer2_maxrel_pct|well_1262": {
+    "u_ct": 0.05066220786260622,
+    "u_xy": {
+     "u_xy": 2.4330491668349037,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      10.392235644968007,
+      11.903331579476415
+     ]
+    },
+    "value": 12.998184146563437
+   },
+   "aquifer2_maxrel_pct|window": {
+    "u_ct": 0.3502136145522954,
+    "u_xy": {
+     "u_xy": 0.08901692824807825,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      39.32481251442771,
+      39.269526694391004
+     ]
+    },
+    "value": 58.109710981082806
+   },
+   "aquifer2_maxrel_pct|west": {
+    "u_ct": 0.5641802533784244,
+    "u_xy": {
+     "u_xy": 0.04185483978315285,
+     "p": 1.4,
+     "rule": "two grids, p = 1.4",
+     "values": [
+      46.03287113071478,
+      46.00687630944362
+     ]
+    },
+    "value": 74.48787493235962
+   },
+   "u_xy_rule1_vs_old_check": {
+    "u_ct": null,
+    "u_xy": null,
+    "value": null
+   }
+  },
+  "L11": {
+   "0.0001": {
+    "a_times_pct": 0.27868791279735794,
+    "a_passed": true,
+    "b_pp": 0.24507089531690696,
+    "b_passed": true
+   },
+   "5e-05": {
+    "a_times_pct": 0.26217268646761005,
+    "a_passed": true,
+    "b_pp": 0.20304019305712728,
+    "b_passed": true
+   },
+   "1.6e-05": {
+    "a_times_pct": 0.24529437285323377,
+    "a_passed": true,
+    "b_pp": 0.20998769631103187,
+    "b_passed": true
+   }
+  },
+  "timing": {
+   "rule05_0.0001": 286.5,
+   "rule05_5e-05": 218.7,
+   "control_rule1_4e-4": 92.0,
+   "rule05_1.6e-05": 140.3,
+   "rule1_0.0001": 108.2,
+   "rule1_5e-05": 104.1,
+   "rule1_1.6e-05": 96.2
+  }
+ }
+}

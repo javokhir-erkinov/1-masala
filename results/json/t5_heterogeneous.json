@@ -1,0 +1,62 @@
+{
+ "with_storage_heterogeneous": {
+  "totals_m3": {
+   "dV_aquifer": -31849.31992429811,
+   "dV_aquitard": -7479.095777949786,
+   "W": 426367.9808906858,
+   "E": 44284.18059600732,
+   "Q": 1168000.0,
+   "boundary": 746587.7840035951
+  },
+  "balance_rel_max": 2.2045861619629694e-12,
+  "picard_max": 4,
+  "drawdown_aquifer2_max_m": 10.541176530034921,
+  "drawdown_aquifer1_max_m": 0.6748040191745233,
+  "well_water_share_from_aquitard": 0.006403335426326871
+ },
+ "with_storage_homogeneous": {
+  "totals_m3": {
+   "dV_aquifer": 8509.652849393156,
+   "dV_aquitard": -7338.904207441021,
+   "W": 426367.9808906858,
+   "E": 48149.94463147433,
+   "Q": 1168000.0,
+   "boundary": 790952.7123818848
+  },
+  "balance_rel_max": 2.9362142011080263e-12,
+  "picard_max": 4,
+  "drawdown_aquifer2_max_m": 5.64724415985488,
+  "drawdown_aquifer1_max_m": 0.05239189172426251,
+  "well_water_share_from_aquitard": 0.006283308396781696
+ },
+ "no_storage_heterogeneous": {
+  "totals_m3": {
+   "dV_aquifer": -32341.4042765063,
+   "dV_aquitard": 0.0,
+   "W": 426367.9808906858,
+   "E": 43914.34464090824,
+   "Q": 1168000.0,
+   "boundary": 753204.9594745574
+  },
+  "balance_rel_max": 8.833610632504931e-13,
+  "picard_max": 4,
+  "drawdown_aquifer2_max_m": 10.538421982824644,
+  "drawdown_aquifer1_max_m": 0.6775340580930607,
+  "well_water_share_from_aquitard": -0.0
+ },
+ "no_storage_homogeneous": {
+  "totals_m3": {
+   "dV_aquifer": 8089.624152224937,
+   "dV_aquitard": 0.0,
+   "W": 426367.9808906858,
+   "E": 47733.921316171974,
+   "Q": 1168000.0,
+   "boundary": 797455.5645754928
+  },
+  "balance_rel_max": 1.167418731946866e-12,
+  "picard_max": 4,
+  "drawdown_aquifer2_max_m": 5.6440069421788355,
+  "drawdown_aquifer1_max_m": 0.05608131514774328,
+  "well_water_share_from_aquitard": -0.0
+ }
+}

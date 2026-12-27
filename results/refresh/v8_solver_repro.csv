@@ -1,0 +1,3 @@
+case,src,source,n_steps,iterations_max,iterations_mean,dh_inf_at_stop_max_m,normalised_residual_at_stop_max,balance_at_stop_max,mode_switch_cells_total,mode_switch_cells_step_max,non_converged_steps,picard_converged_all,ground_level_m
+base,t16,t16 compute_variant,215,3,2.8883720930232557,8.354991365422393e-09,2.521255411448944e-13,6.79036580465143e-12,29,3,0,True,
+base,t21,t21 build_and_run,215,3,2.953488372093023,9.528946520731552e-09,4.778162050132563e-13,1.4400560743865754e-11,174,7,0,True,20.7

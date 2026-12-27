@@ -1,0 +1,49 @@
+{
+ "figure": "fig08_no_storage_en",
+ "png": "results/figures/fig08_no_storage_en.png",
+ "pdf": "results/figures/fig08_no_storage_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig08_no_storage_en.png",
+ "changes": [
+  "exact width 84 mm, mathtext 0.8"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/criteria/a1_no_storage.json",
+   "commit": "a29968a7cad0d13798b0181d92afadd6950f559e"
+  }
+ ],
+ "data_csv": "results/figures/fig08_no_storage_data.csv",
+ "note": null,
+ "layout": [
+  [
+   15.61,
+   11.97,
+   67.33,
+   53.01
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

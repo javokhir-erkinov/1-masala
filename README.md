@@ -1,131 +1,94 @@
-# 1-masala
+# How many sublayers does an aquitard need? Explicit error bounds for drawdown in multi-aquifer systems with aquitard storage
 
-Code, data and results for the article "A conservative finite-volume model of groundwater flow in a three-aquifer system with elastic storage in both aquitards, spatially variable conductivity and an unconfined upper aquifer" (N. Ravshanov, J. Erkinov).
+Code, parameter files, results and formal proofs for the article by N. Ravshanov, J.D. Erkinov.
 
-## Article
+## What the program does
 
-N. Ravshanov, J. Erkinov. *A conservative finite-volume model of groundwater flow in a three-aquifer system with elastic storage in both aquitards, spatially variable conductivity and an unconfined upper aquifer.*
-Link to the published article: will be added on publication.
+The package `multiaquifer` computes transient groundwater flow in systems of aquifers separated by aquitards with storage. The aquifers are discretised by conservative finite volumes in plan; every aquitard is divided into sublayers, which are eliminated in each implicit time step, and an unconfined upper aquifer with evaporation is solved by Picard iteration. The scripts in `experiments/` compute the error bounds, the rules for the number of sublayers and the time steps, and every test and example of the article; `scripts/` draws the figures and forms the values of Tables 8 and 9 from the stored results.
 
-## Repository layout
+## Installation and tests
 
-Identifiers, file names and figure labels follow the Uzbek naming used during the work
-(`tajribalar` = experiments, `natijalar` = results, `malumotlar` = data, `vositalar` = tools,
-`testlar` = tests, `jadval` = table, `rasm` = figure). Comments and docstrings are in English.
-
-```
-masala1/                 the solver package
-  model.py               problem data (Model, Quduq = well)
-  tor.py                 rectangular grid (Tor)
-  yechuvchi.py           conservative finite-volume solver (Yechuvchi): aquitard condensation,
-                         sparse aquifer system, Picard iteration for the unconfined aquifer, water balance
-  etalon.py              reference solutions: Theis, Hantush-Jacob, multi-layer Laplace-domain solution (Stehfest)
-testlar/test_masala1.py  unit and verification tests (pytest)
-malumotlar/dalem.csv     Dalem pumping-test data (Kruseman and de Ridder 1990, Table 4.2)
-tajribalar/              one script per experiment (t0 ... t20), run from the repository root
-vositalar/               figure style, table builder, collection of article figures, CSV export
-natijalar/
-  json/                  numerical results written by the experiment scripts
-  csv/                   tabular results of t16-t20
-  jadvallar/             article tables (CSV and jadvallar.md)
-  maqola_uchun/          article figures with their article numbers (Rasm_1.png ... Rasm_7.png) and tables
-  grafiklar/, 2D/, 3D/, sxemalar/   figures as 600 dpi PNG and vector PDF
-natijalar_csv/           the data plotted in every figure, and the JSON results as CSV tables
-lean/                    Lean 4 / Mathlib proofs of the discrete properties of the scheme (see below)
-```
-
-## Installation
-
-Tested with Python 3.13.17 on Windows 11 (CPython 3.12 or newer is expected to work).
+Tested with Python 3.13 on Windows 11.
 
 ```
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt   # exact versions used for the results
+pip install -r requirements.txt
 pip install --no-deps -e .
+python -m pytest -q tests
 ```
 
-Main versions: numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, flopy 3.12.0, TTim 0.8.0, pytest 9.2.0.
+The MODFLOW 6 and TTim comparisons of Table D.1 (`experiments/refresh/v5_codes.py`) also need `pip install flopy==3.12.0 ttim==0.8.0` and the MODFLOW 6 program at `.venv/Scripts/mf6.exe` (version 6.8.2 was used; for example `get-modflow .venv/Scripts`, installed with flopy). Item (e) of `experiments/numbers/n3_settings.py` reads `docs/mf6io.pdf` of the same MODFLOW 6.8.2 distribution from `results/numbers/cache/mf6io.pdf` (not included); without it this item reports `"found": false` and the other items are unchanged.
 
-MODFLOW 6 (needed only for `t3_modflow.py` and `t19_gorizontal_oqim.py`; the results were obtained with MODFLOW 6.8.2):
+## Paper to code
 
-```
-get-modflow :python
-```
+All commands are run from this folder. Several commands in one cell are run in the given order: a later script reads the arrays that an earlier one writes under `results/<group>/cache/`. These arrays are not included, except the four arrays that Figure 7 reads (`results/numbers/cache/c/`). The run time is the `wall_time_s` stored in the result JSON (8 logical cores) or, for the figures, in `results/figures/figures.json`; it is left empty where none is stored. A stored run that found its arrays already written is shorter than the first computation (for example `r1_reference_c`).
 
-This places `mf6` next to the Python executable of the active environment. `t3_modflow.py` also accepts the path to `mf6` as its first argument.
+| Item | Content | Command | Result file | Run time |
+|---|---|---|---|---|
+| Table 1 | bounds of Section 3 | no computation | no computation (proved bounds; constants: see the last row) |  |
+| Table 2 | constant C for plan domains | `python experiments/bounds/b3_suprema.py`; `python experiments/criteria/a4_bounded.py`; `python experiments/final/c1_derived.py` | `results/bounds/b3.json`, `results/criteria/a4_bounded.json`, `results/final/derived.json` | b3 42 min, a4_bounded 50 min, derived 0.3 s |
+| Table 3 | sublayers per aquitard | `python experiments/bounds/b5_rules.py` | `results/bounds/b5.json` | b5 14 min |
+| Table 4 | time steps | `python experiments/bounds/b4_time.py`; `python experiments/criteria/a4_bounded.py` | `results/bounds/b4.json`, `results/criteria/a4_bounded.json` | b4 8 min, a4_bounded 50 min |
+| Table 5 | order of work | no computation | no computation |  |
+| Table 6 | unconfined aquifer with evaporation (Section 6.1) | `python experiments/example/b1_water_table.py`; `python experiments/numbers/r1_reference_b.py` | `results/example/b1_water_table.json`, `results/numbers/r1_reference_b.json` | b1_water_table 10 min, r1_reference_b 12 min |
+| Table 7 | four wells, water table (Section 6.3) | `python experiments/example/c2_example.py`; `python experiments/numbers/r1_reference_c.py` | `results/example/c2_example.json`, `results/numbers/r1_reference_c.json` | c2_example 16 min, r1_reference_c 4 s |
+| Table 8 | extrapolation, unit of the sum of the discharges (Section 6.4) | `python experiments/final/b_blind_fields.py`; `python experiments/closing/closing_queue.py`; `python experiments/closing/a_third_blind.py`; `python experiments/check/group_reference.py`; `python scripts/sum_of_discharges.py` | `results/check/sum_of_discharges.json`, `results/check/group_reference.json` | b_blind_fields 97 min, closing_queue 2.8 h, a_third_blind 5 s, group_reference 25 s |
+| Table 9 | limits that were exceeded | `python experiments/example/c1_ten_fields.py --set trial`; `python experiments/example/c1_ten_fields.py --set blind`; `python experiments/final/b_blind_fields.py`; `python experiments/numbers/r1_reference_b.py`; `python experiments/numbers/r1_reference_c.py`; `python experiments/check/group_reference.py`; `python scripts/sum_of_discharges.py` | `results/check/sum_of_discharges.json`, `results/check/group_reference.json`, `results/example/c1_ten_fields_trial.json`, `results/example/c1_ten_fields_blind.json`, `results/final/b_blind_fields.json`, `results/numbers/r1_reference_b.json`, `results/numbers/r1_reference_c.json` | c1_ten_fields_trial 6 s, c1_ten_fields_blind 29 min, b_blind_fields 97 min, r1_reference_b 12 min, r1_reference_c 4 s, group_reference 25 s |
+| Table 10 | time until the water table falls by 1 cm (Section 8) | `python experiments/refresh/e2_domains.py`; `python experiments/example/d3_wide_storage.py` | `results/refresh/e2_domains.json`, `results/example/d3_wide_storage.json` | e2_domains 2.1 h, d3_wide_storage 29 min |
+| Table C.1 | largest errors found and proved constants | `python experiments/bounds/b3_suprema.py`; `python experiments/bounds/b3_confirm40.py`; `python experiments/bounds/b4_time.py`; `python experiments/bounds/b5_rules.py`; `python experiments/check/derived_constants.py` | `results/bounds/b3.json`, `results/bounds/b3_confirm40.json`, `results/bounds/b4.json`, `results/bounds/b5.json`, `results/check_final/derived_constants.json` | b3 42 min, b3_confirm40 56 min, b4 8 min, b5 14 min |
+| Table C.2 | ranges of the parameters of the searches | no computation | no computation (configs/bounds.json) |  |
+| Table C.3 | layers of the two aquitards of the test of the error law | `python experiments/bounds/b2_law.py` | `results/bounds/b2.json` | b2 7 min |
+| Table C.4 | sublayers and sums of exponentials | `python experiments/bounds/b7_kernels.py` | `results/bounds/b7.json` | b7 3 min |
+| Section 7, Appendix C.3 | storage neglected; the 600 000 combinations | `python experiments/criteria/a1_no_storage.py`; `python experiments/numbers/n1_unevaluated_points.py`; `python experiments/final/d_remaining_points.py --resume`; `python experiments/final/d_remaining_points.py --collect`; `python experiments/criteria/a4_b9_confirm40.py`; `python experiments/numbers/n3_settings.py` | `results/criteria/a1_no_storage.json`, `results/numbers/n1_unevaluated_points.json`, `results/final/d_remaining_points.json`, `results/final/d_remaining_points_table.md`, `results/criteria/a4_b9_confirm40.json`, `results/numbers/n3_settings.json` | a1_no_storage 107 min, n1_unevaluated_points 88 min, a4_b9_confirm40 83 s, n3_settings 0.3 s |
+| Table D.1 | tests of the code | `python experiments/refresh/v1_analytic.py`; `python experiments/refresh/v2_column.py`; `python experiments/refresh/v3_convergence.py`; `python experiments/refresh/v4_manufactured.py`; `python experiments/refresh/v5_codes.py`; `python experiments/refresh/v8_solver.py` | `results/refresh/v1_analytic.json`, `results/refresh/v2_column.json`, `results/refresh/v3_convergence.json`, `results/refresh/v4_manufactured.json`, `results/refresh/v5_codes.json`, `results/refresh/v8_solver.json` | v1_analytic 61 min, v2_column 12 min, v3_convergence 54 min, v4_manufactured 9 min, v5_codes 9 min, v8_solver 10 min |
+| Table D.2 | parameters of the random fields | no computation | no computation (configs/example.json) |  |
+| Table D.3 | extrapolation with 51, 101 and 200 steps | `python experiments/final/b_blind_fields.py`; `python experiments/closing/closing_queue.py`; `python experiments/closing/a_third_blind.py`; `python experiments/check/group_reference.py` | `results/check/group_reference.json` | b_blind_fields 97 min, closing_queue 2.8 h, a_third_blind 5 s, group_reference 25 s |
+| Table D.4 | parameters of the example with thick aquitards | no computation | no computation (configs/refresh.json) |  |
+| Table D.5 | thick aquitards: base domain | `python experiments/example/d1_thick_storage.py`; `python experiments/refresh/e1_thick.py` | `results/example/d1_thick_storage.json`, `results/refresh/e1_thick.json` | d1_thick_storage 17 min, e1_thick 29 min |
+| Table D.6 | one aquifer with S'/S = 86 | `python experiments/criteria/a3b_face_nodes.py` | `results/criteria/a3b_face_nodes.json` | a3b_face_nodes 18 s |
+| Table D.7 | published numbers of sublayers | `python experiments/criteria/a3_published.py` | `results/criteria/a3_published.json` | a3_published 25 min |
+| Table D.8 | published criteria for neglecting the storage | `python experiments/criteria/a2_criterion.py` | `results/criteria/a2_criterion.json` | a2_criterion 16 min |
+| Table D.9 | symbols | no computation | no computation |  |
+| Constants of the text | Tables 1, 2, C.1 and Appendix A, 40 digits | `python experiments/check/derived_constants.py` | `results/check_final/derived_constants.json` |  |
+| Figure 1 | system and discretisation | `python scripts/figures.py --only fig01_system` | `results/figures/fig01_system_en.png`, `.pdf` | 1 s |
+| Figure 2 | largest error of the sublayers | `python scripts/figures.py --only fig02_bounds` (data: `experiments/bounds/b3_suprema.py`, `experiments/bounds/b3_confirm40.py`) | `results/figures/fig02_bounds_en.png`, `.pdf` | 2 s |
+| Figure 3 | bound of the time steps | `python scripts/figures.py --only fig03_time_steps` (data: `experiments/bounds/b4_time.py`) | `results/figures/fig03_time_steps_en.png`, `.pdf` | 2 s |
+| Figure 4 | rules for the sublayers | `python scripts/figures.py --only fig04_rules` (data: `experiments/bounds/b5_rules.py`) | `results/figures/fig04_rules_en.png`, `.pdf` | 2 s |
+| Figure 5 | verification of the complete code | `python scripts/figures.py --only fig05_verification` (data: `experiments/refresh/v1_analytic.py`) | `results/figures/fig05_verification_en.png`, `.pdf` | 2 s |
+| Figure 6 | ten random fields | `python scripts/figures.py --only fig06_ten_fields` (data: `experiments/example/c1_ten_fields.py`) | `results/figures/fig06_ten_fields_en.png`, `.pdf` | 5 s |
+| Figure 7 | example with four wells | `python scripts/figures.py --only fig07_example` (data: `experiments/example/c2_example.py`, `experiments/numbers/r1_reference_c.py`) | `results/figures/fig07_example_en.png`, `.pdf` | 3 s |
+| Figure 8 | storage neglected | `python scripts/figures.py --only fig08_no_storage` (data: `experiments/criteria/a1_no_storage.py`) | `results/figures/fig08_no_storage_en.png`, `.pdf` | 1 s |
+| Figure 9 | sources of the withdrawn water | `python scripts/figures.py --only fig09_water_sources` (data: `experiments/refresh/e2_domains.py`) | `results/figures/fig09_water_sources_en.png`, `.pdf` | 4 s |
+| Figure 10 | time until the water table falls | `python scripts/figures.py --only fig10_threshold` (data: `experiments/example/d3_wide_storage.py`) | `results/figures/fig10_threshold_en.png`, `.pdf` | 2 s |
 
-## Running
+All ten figures: `python scripts/figures.py` (25 s).
 
-All commands are run from the repository root.
+## Parameters and seeds
 
-Tests:
+Every script reads its parameters from one file in `configs/` (`bounds.json`, `criteria.json`, `example.json`, `final.json`, `closing.json`, `check.json`, `numbers.json`, `refresh.json`), written before the computations; the result JSON names it under `config_file`. The seeds are stored there as well: the random fields of Sections 6.2 to 6.4 use the seeds 1 to 30 (`example.json` `example.seeds`, `final.json` `B`, `closing.json` `A_third_blind`), the searches of Appendix C the seeds of `bounds.json` (`b3.seeds`) and the random systems of Section 7 those of `criteria.json` (`a1_no_storage.sampling.seed`). Each result JSON repeats the configuration it was computed with and its SHA-256.
 
-```
-python -m pytest testlar/test_masala1.py
-```
+## Work stages named in the results
 
-Experiments (each script writes its own files under `natijalar/`):
+The computations were done in stages; the notes in the result JSON and in the scripts name the stage in which a value was computed or a rule was fixed (for example "the limits of the extrapolation stage"), and the key `work_stage` holds its number or its name. Each stage has its own parameter file:
 
-```
-python tajribalar/t1_etalon.py
-python tajribalar/t12_sath_kechikishi.py        # add "en" for English figure labels
-python vositalar/jadvallar.py                   # tables from natijalar/json
-python vositalar/maqolaga_yigish.py             # collect article figures and tables
-```
-
-`t10`, `t12`, `t15`, `t16` and `t18` reuse the domain of `t5_geterogen.py`; `t14` and `t20` reuse `t8_yaqinlashish.py`; `t13` needs `natijalar/json/t10_maydonlar_365.npz` from `t10`.
-
-## Article figures and tables
-
-| Article item | Script | Output |
+| `work_stage` | name in the notes | parameter file |
 |---|---|---|
-| Figure 1 (system sketch) | `python tajribalar/t0_sxema.py` | `natijalar/sxemalar/rasm1_sxema.png/.pdf` |
-| Figure 2 (Dalem pumping test) | `python tajribalar/t4_dalem.py en` | `natijalar/grafiklar/t4_dalem_en.png/.pdf` |
-| Figure 3 (effect of aquitard storage versus `t/t_c`) | `python tajribalar/t2_tc_mezoni.py en` | `natijalar/grafiklar/t2_tc_mezoni_en.png/.pdf` |
-| Figure 4 (conductivity fields) | `python tajribalar/t10_maydonlar_profil.py en` | `natijalar/2D/t10_K_maydonlar_en.png/.pdf` |
-| Figure 5 (thick clay aquitards: drawdown and sources of pumped water) | `python tajribalar/t6_qalin_ajratuvchi.py en` | `natijalar/grafiklar/t6_qalin_ajratuvchi_en.png/.pdf` |
-| Figure 6 (drawdown maps after one year) | `python tajribalar/t10_maydonlar_profil.py en` | `natijalar/2D/t10_pasayish_xarita_en.png/.pdf` |
-| Figure 7 (profile and fluxes inside aquitard 1) | `python tajribalar/t10_maydonlar_profil.py en` | `natijalar/grafiklar/t10_ajratuvchi_profil_en.png/.pdf` |
-| Figure 8 (delay of the water-table response) | `python tajribalar/t12_sath_kechikishi.py en` | `natijalar/grafiklar/t12_sath_kechikishi_en.png/.pdf` |
-| Table 2 (aquitard subdivision, single column) | `tajribalar/t0_ajratuvchi_ustun.py` | `natijalar/json/t0_ajratuvchi_ustun.json`, `natijalar/jadvallar/jadval_2.csv` |
-| Table 3 (convergence in each parameter) | `tajribalar/t9_alohida_yaqinlashish.py` | `natijalar/json/t9_alohida_yaqinlashish.json`, `jadval_3.csv` |
-| Table 4 (Dalem parameters) | `tajribalar/t4_dalem.py` | `natijalar/json/t4_dalem.json`, `jadval_4.csv` |
-| Table 6 (water-table response at four points) | `tajribalar/t12_sath_kechikishi.py` | `natijalar/json/t12_sath_kechikishi.json`, `jadval_6.csv` |
-| Verification numbers quoted in the text | `t1_etalon.py`, `t3_modflow.py`, `t5_geterogen.py`, `t6_qalin_ajratuvchi.py`, `t7_maas_mlu.py`, `t11_ttim.py` | `natijalar/json/`, `natijalar/jadvallar/jadval_tekshiruv.csv` |
+| 13 | pilot | `configs/aplus_pilot.json`, `configs/r11_h1_contours.json` |
+| 14 | fast contour | `configs/r11_fast.json` |
+| 15 | bounds | `configs/bounds.json` |
+| 16 | recomputation | `configs/refresh.json` |
+| 17 | criteria | `configs/criteria.json` |
+| 18 | example | `configs/example.json` |
+| 19 | reference | `configs/numbers.json` |
+| 20 | extrapolation | `configs/final.json` |
+| 21 | closing | `configs/closing.json` |
+| 22 | check | `configs/check.json` |
+| 23 | final check | `configs/check_final.json` |
 
-Figure files without the `_en` suffix (and `natijalar/sxemalar/rasm1_sxema_uz.*`) are the Uzbek-language versions of the same figures (Uzbek labels, decimal comma); `natijalar/maqola_uchun/Rasm_1.png ... Rasm_7.png` collects these Uzbek-language versions for the Uzbek text. The Uzbek `t12_sath_kechikishi.png` was drawn from the stored data with `python tajribalar/t12_sath_kechikishi.py --plot-csv` (reads `natijalar_csv/t12_sath_kechikishi.csv`).
+## Formal proofs (`lean/`)
 
-Further experiments:
-
-| Script | Content | Output |
-|---|---|---|
-| `t3_modflow.py` | comparison with MODFLOW 6 | `natijalar/json/t3_modflow.json` |
-| `t5_geterogen.py` | heterogeneous domain, four model variants | `natijalar/json/t5_geterogen.json` |
-| `t7_maas_mlu.py` | Maas/Olsthoorn 2003 and MLU "Two-aquifers" examples | `natijalar/json/t7_maas_mlu.json` |
-| `t8_yaqinlashish.py` | order of convergence in space and time | `natijalar/json/t8_yaqinlashish.json` |
-| `t11_ttim.py` | comparison with TTim | `natijalar/json/t11_ttim.json` |
-| `t13_3d_korinish.py` | supplementary 3D view | `natijalar/3D/` |
-| `t14_birgalikda_yaqinlashish.py` | joint refinement of grid, sublayer and time step | `natijalar/json/t14_birgalikda_yaqinlashish.json` |
-| `t15_chegara_sezgirlik.py` | sensitivity to the prescribed-head boundaries | `natijalar/json/t15_chegara_sezgirlik.json` |
-| `t16_pikar_sinov.py` | Picard iteration check | `natijalar/json/t16_pikar_sinov.json`, `natijalar/csv/t16_pikar_sinov.csv` |
-| `t17_tola_tizim.py` | condensed system versus the full coupled system | `natijalar/json/t17_tola_tizim.json`, `natijalar/csv/t17_tola_tizim.csv` |
-| `t18_balans.py` | water balance per time step | `natijalar/json/t18_balans.json`, `natijalar/csv/t18_balans_*.csv` |
-| `t19_gorizontal_oqim.py` | horizontal flow inside the aquitards, checked with MODFLOW 6 | `natijalar/json/t19_gorizontal_oqim.json`, `natijalar/csv/t19_*.csv` |
-| `t20_gci.py` | Roache GCI and the order for a discontinuous `K'` field | `natijalar/json/t20_gci.json`, `natijalar/csv/t20_gci_*.csv` |
-| `t21_pikar_qoldiq.py` | Picard residuals with evaporation regime switching | `natijalar/json/t21_pikar_qoldiq.json`, `natijalar/csv/t21_pikar_qoldiq.csv` |
-| `t22_quduq_tor.py` | well-cell grid sensitivity and Peaceman radius | `natijalar/json/t22_quduq_tor.json`, `natijalar/csv/t22_quduq_tor.csv`, `natijalar/csv/t22_quduq_re.csv` |
-| `t23_zaxira_xaritasi.py` | map of the error of neglecting aquitard storage over epsilon and r/B | `natijalar/json/t23_zaxira_xaritasi.json`, `natijalar/csv/t23_zaxira_xaritasi*.csv` |
-
-In `t22_quduq_tor.py` an extra run puts the well in the centre of a 5 by 5 block of 5 m cells; outside the block the spacing grows by the factor 1.15.
-
-The JSON output of `t2` and the output of `t8` are not stored in `natijalar/`; running the scripts creates them.
-
-`vositalar/rasm_csv.py <figure script>` re-runs a figure script and writes the plotted data to `natijalar_csv/`; `vositalar/json_csv.py` converts `natijalar/json` to CSV.
-
-## Lean proofs
-
-The folder `lean/` contains a Lean 4 project (Lean 4.36.0, Mathlib `v4.36.0`, revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) with machine-checked proofs of the discrete statements of the article: the energy identity and positive semi-definiteness of the discrete operator (A0), the discrete mass balance (Lemma 1), unconditional stability (Theorem 1), monotonicity of the system matrix (M0), the properties of the condensed exchange matrix (Lemma 2), the discrete maximum and comparison principles (Theorem 2) and the decomposition and bounds of the aquitard head (Lemma 3).
+`lean/` is a Lean 4 project (Lean 4.36.0, Mathlib `v4.36.0`, revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`). It proves the properties of the scheme named at the end of Appendix B for any symmetric conductances: the implication (B.2), the balance (B.5) and the maximum principle, and for equal sublayers (B.9) and (B.10). These proofs concern one implicit time step of the scheme (balance, monotonicity, maximum principle, elimination of the sublayers, fluxes through the faces, stability); they do not prove the error bounds, the theorems and the constants of Sections 3 to 7 and Appendix A, the rules for the sublayers and the time steps, or the convergence of the Picard iteration.
 
 ```
 cd lean
@@ -133,4 +96,42 @@ lake exe cache get
 lake build
 ```
 
-[`lean/VERIFICATION.md`](lean/VERIFICATION.md) maps every article statement to its Lean name, file and full statement, lists the differences from the article, and gives the build result. [`lean/axioms_output.txt`](lean/axioms_output.txt) is the `#print axioms` output: every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
+| Appendix B | Lean theorem | file |
+|---|---|---|
+| (B.2) | `m0_nonneg`, `theorem2_picard` | `Problem1/Monotonicity.lean`, `Problem1/Theorem2.lean` |
+| (B.5) | `lemma1_with_BD` | `Problem1/Lemma1.lean` |
+| maximum principle | `theorem2_maxprinciple`, `theorem2_lower`, `theorem2_upper` | `Problem1/Theorem2.lean` |
+| (B.9) with $\alpha_m+\beta_m\le1$, equal sublayers | `lemma2_article` | `Problem1/Lemma2.lean` |
+| (B.10) with $\bar u^\pm$ between the smallest and the largest old head, equal sublayers | `lemma3_flux`, `lemma3_decomposition`, `lemma3_maximum_principle` | `Problem1/Lemma3.lean` |
+
+`#print axioms` of every main theorem gives `propext`, `Classical.choice` and `Quot.sound` only (`Problem1/Axioms.lean`).
+
+| Lean file | content |
+|---|---|
+| `Problem1/Basics.lean` | basic facts: graph Laplacian, energy identity, positive semidefinite |
+| `Problem1/Monotonicity.lean` | monotone matrices: $A x\ge0 \Rightarrow x\ge0$, inverse non-negative |
+| `Problem1/Lemma1.lean` | balance of a time step (B.5) |
+| `Problem1/Theorem1.lean` | stability of a time step in the norm weighted by the storage (a property of the scheme, not one of the numbered theorems of the article) |
+| `Problem1/Theorem2.lean` | maximum principle, comparison, Picard step |
+| `Problem1/Lemma2.lean` | elimination of the sublayers (B.9) |
+| `Problem1/Lemma3.lean` | fluxes through the faces (B.10) |
+| `Problem1/Axioms.lean` | `#print axioms` of every main theorem |
+
+## Folders
+
+| folder | content |
+|---|---|
+| `multiaquifer/` | solver package (`model`, `mesh`, `fv_solver`, `analytical` = reference solutions) |
+| `experiments/<group>/` | one script per computation |
+| `scripts/` | figures and Tables 8 and 9 from the stored results |
+| `configs/` | parameters and seeds |
+| `results/<group>/` | JSON and CSV written by the scripts |
+| `results/figures/` | Figures 1 to 10 (PNG, PDF, data CSV, list of sources) |
+| `tools/` | rules for sublayers and steps (`rule.py`), figure style |
+| `tests/` | pytest tests |
+| `data/` | Dalem pumping-test data (Kruseman and de Ridder 1990) |
+| `lean/` | formal proofs |
+
+## License
+
+MIT License, see `LICENSE`.

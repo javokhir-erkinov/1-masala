@@ -1,0 +1,55 @@
+{
+ "figure": "fig04_rules_en",
+ "png": "results/figures/fig04_rules_en.png",
+ "pdf": "results/figures/fig04_rules_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "config": "configs/closing.json",
+ "base_figure": "results/final/fig/fig04_rules_en.png",
+ "changes": [
+  "(b) legend: smallest sufficient number found; rule, C = 0.0613; rule, proved C = 0.352; refined column (no formula numbers)"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/bounds/b5.json",
+   "commit": "b3a9bbccb53f24dd72dcca93ddfe1358b0c71034"
+  }
+ ],
+ "data_csv": "results/figures/fig04_rules_data.csv",
+ "note": "(b) rule with C = 0.0613 and with the proved C = 0.352; no formula numbers on the figure",
+ "layout": [
+  [
+   13.91,
+   11.29,
+   63.6,
+   57.51
+  ],
+  [
+   95.34,
+   11.29,
+   63.6,
+   57.51
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py"
+  },
+  {
+   "file": "experiments/check/figures_check.py"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py"
+  }
+ ],
+ "config_check_final": "configs/check_final.json"
+}

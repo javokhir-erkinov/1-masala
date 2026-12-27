@@ -1,0 +1,757 @@
+{
+ "name": "final",
+ "work_stage": "extrapolation: removal of the step error by two runs (extrapolation) on problems not computed before, numbers that follow from the printed formulas, final figures; remaining points of n1 in the background",
+ "written_before_computation": "2026-12-26; written and committed ('20 config') before any computation of the extrapolation stage; not changed afterwards (SHA-256 in every JSON and in the reports)",
+ "added_after_reference_stage": "The extrapolation s* = s'' - e was found AFTER the results of the reference stage. Conclusions about it are drawn only from the problems not computed before (part B); part A (arrays of the reference stage) is marked 'after the results' in the JSON and the reports. The thresholds of the reference stage that did not pass stay 'not passed'.",
+ "base_configs": [
+  "configs/example.json (the example stage: grid, fields, parameters, wells, units, columns, step rule, output times)",
+  "configs/numbers.json (the reference stage: reference E, sequences, kappa)"
+ ],
+ "stop_rules": {
+  "stop": "L28 or L33 not passed",
+  "other": "not passed -> written as 'failed' with value, place and time, no stop"
+ },
+ "workers": {
+  "rule": "workers_all() of experiments/final/fcommon.py: all free logical cores (logical - busy over 2 s), NOT minus one; OMP_NUM_THREADS = MKL_NUM_THREADS = OPENBLAS_NUM_THREADS = 1 in every process; workers x peak memory of one process <= 70 % of the free memory (the memory of one process is measured first and written)",
+  "order": "longest runs first (by number of steps x cells), the next run goes to the first free core",
+  "not_reduced": "steps, grid, tolerances, number of points and second runs are not reduced for speed",
+  "other_processes": "not touched"
+ },
+ "method": {
+  "runs": "s' = (51; 1.04), s'' = (101; 1.02), same column; step rule of section 1.4 of the example stage (experiments/refresh/common.steps without tau_max, as configs/example.json steps.rule)",
+  "n_e": "n_e = t^2/sum tau_j^2 of the actual steps up to t; at output times from the step ends; for a time t inside a step (2 cm day): the steps ending before t plus the partial step (t - t_k)",
+  "ratio": "r = n_e''/n_e' (fine over coarse) at every output time",
+  "estimate": "e = (s' - s'')/(r - 1): estimate of the error of s''",
+  "extrapolation": "s* = s'' - e at every cell, aquifer and output time; aquitard water V* = V'' - (V' - V'')/(r - 1) with r at that time",
+  "day_2cm": "t* = t'' - (t' - t'')/(r(t'') - 1), r with n_e at t'' (aquifer 3, six points, level 0.02 m, day found with common.reach_day of the example stage)",
+  "simple": "2 s'' - s' written next to s* (the extrapolation of the reference stage)",
+  "reference": "E = 2 s400 - s200, check E' = 2 s800 - s400, reference column of the example stage (graded 1 % made 2.5 times finer for C; graded 0.5 % made 2.5 times finer for B)",
+  "old_ratio": "|s' - s''|/|s'' - E| at the place of the largest |s'' - E| (the reference stage)",
+  "new_ratio": "e/(s'' - E) at the same place; over the places with |s'' - E| > 0.1 % U also its smallest and largest",
+  "units": {
+   "B1_B4": "U_ij of the case (b1_water_table.U)",
+   "C2_seed11_group2": "U^m of C2 (example.json units: Q = 2500, T^m = 120, 250, 450, pumped aquifer 2) [1.149, 0.796, 0.593 m]",
+   "C2b_group1": "U^m of C2b (Q = 2500, T_1 = 120 m2/d, pumped aquifer 1) [1.658, 1.149, 0.856 m], independent of the chosen rates",
+   "C1": "U^m of C2 (every well separately, Q = 2500)"
+  },
+  "errors_with_sign": "every error with sign (+ more drawdown, - less), place (aquifer, cell, x, y) and time"
+ },
+ "thresholds": {
+  "L28": {
+   "what": "control: part A recomputes max|s' - s''| and max|s'' - E| (% U, per aquifer) of the reference stage (results/numbers/r2_two_runs.json results.cases.<c>.per_aquifer[k].e_largest_pct_U and error_largest_pct_U; C1: results.C1.<set>.<seed>[w]) and the two recomputed runs (B2, B3 rule_1_05) reproduce the cache arrays of the reference stage",
+   "relative": 1e-09
+  },
+  "L29": {
+   "what": "B: total error of s* (graded 1 % column) against E, all cells, three aquifers, all output times, every one of the 19 problems",
+   "pct_Um": 1.0,
+   "not_computed": "a problem not computed (cell dried in the reference) counts as not passed"
+  },
+  "L30": {
+   "what": "B: steps only, reference column: |s* - E|, all cells, three aquifers, all output times",
+   "pct_Um": 0.1
+  },
+  "L31": {
+   "what": "B: e over the true step error s'' - E, reference column: (a) at the place of the largest error; (b) at every place with |s'' - E| > 0.1 % U^m",
+   "a_range": [
+    0.95,
+    1.05
+   ],
+   "b_range": [
+    0.9,
+    1.1
+   ],
+   "if_failed": "first look at the cells where the second time derivative of the drawdown changes sign (the leading term is zero there); written, threshold not changed"
+  },
+  "L32": {
+   "what": "B: graded 1 % column: (a) day of 2 cm in aquifer 3 (t*) against the day of E (2 t400 - t200) at the six points; (b) aquitard water at 365 d (V*) against 2 V400 - V200",
+   "a_days": 0.3,
+   "b_pct": 1.0,
+   "b_definition": "100 |V* - V_E|/V_E (relative to the aquitard water of E); the same difference in % of the pumped volume is written next to it",
+   "a_note": "points reaching 2 cm in E before 10 d or after 365 d are not counted (their number is written)"
+  },
+  "L33": {
+   "what": "B: accuracy of the reference: max|E' - E| in every group, in the problem with the largest max|s200 - s400| (% U^m)",
+   "pct_Um": 0.05
+  },
+  "L34": {
+   "what": "c1: every printed number reproduced with its rule (round, ceil, floor) to the printed digits",
+   "rule": "all equal"
+  },
+  "L35": {
+   "what": "tools/rule.py: step counts 1265; 325; 169; 91; 43 (C2 output times, (400; 1.005), (101; 1.02), (51; 1.04), (26; 1.08), (11; 1.2)) and items 1, 2, 5 of c1",
+   "rule": "exactly equal"
+  },
+  "L36": {
+   "what": "figures: PNG SHA-256 equal when drawn twice; 16-question table with at least 14 'yes'",
+   "count": "eleven figures, English and Uzbek"
+  }
+ },
+ "predicted": {
+  "group1": "without extrapolation (101 steps) 1-3 %, step error of s* at most 0.08 %",
+  "group2": "total error of s* 0.3-0.8 %",
+  "all_thresholds": "pass"
+ },
+ "A": {
+  "file": "experiments/final/a_corrected.py",
+  "cases": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "C2 (seed 4)",
+   "C2_short (seed 11)",
+   "C2b (seed 4)",
+   "C1: 20 fields x 4 wells"
+  ],
+  "arrays": "results/numbers/cache/b, results/numbers/cache/c (the reference stage), results/example/cache/c1/89ed6cc1ff35 (the example stage), read only",
+  "B_runs": {
+   "step_only": [
+    "steps_only_51",
+    "steps_only_101"
+   ],
+   "graded1": [
+    "rule_1_1 (graded 1 %, (51; 1.04))",
+    "rule_1_05 (graded 1 %, (101; 1.02))"
+   ],
+   "reference": [
+    "s200",
+    "s400"
+   ]
+  },
+  "recomputed": "B2 and B3 rule_1_05 (graded 1 %, (101; 1.02)) recomputed with b1_water_table.job (they are already in the cache of the reference stage: the recomputation is the control of the new script, difference < 1e-12)",
+  "extra_runs": "C2_short and C2b: graded 0.5 % column with (101; 1.02) (column-only error of the 0.5 % column; not computed in the reference stage)",
+  "C1": "E = exact-in-time solution of the same graded 1 % column (step error); total error against the exact solution (aquitards not split into sublayers)",
+  "column_only_error": "difference of two runs with the same steps (101; 1.02): graded column minus reference column (1 %: rule_1_05 - steps_only_101; 0.5 %: rule_05_05 - steps_only_101 for B and C2, the extra runs for seed 11 and C2b); B also the column_only run of the reference stage (graded 0.5 % with s400 steps, against s400)",
+  "sum": "largest over the aquifers of max|column error (1 %)| + max|step error (101)| (as L4 (b) of the example stage)",
+  "expected": {
+   "columns": [
+    "old_ratio",
+    "new_ratio",
+    "s_star_steps_only_pct",
+    "s_star_total_pct"
+   ],
+   "B1": [
+    0.984,
+    1.004,
+    0.002,
+    0.57
+   ],
+   "B2": [
+    0.901,
+    1.002,
+    0.007,
+    0.01
+   ],
+   "B3": [
+    0.865,
+    1.008,
+    0.01,
+    0.01
+   ],
+   "B4": [
+    0.984,
+    1.004,
+    0.002,
+    0.73
+   ],
+   "C2": [
+    0.85,
+    1.004,
+    0.003,
+    0.54
+   ],
+   "C2_short": [
+    0.983,
+    1.003,
+    0.003,
+    0.41
+   ],
+   "C2b": [
+    0.877,
+    1.018,
+    0.029,
+    0.03
+   ],
+   "C2_short_t_star_error_d": -0.14
+  }
+ },
+ "B": {
+  "file": "experiments/final/b_blind_fields.py",
+  "group1": {
+   "what": "four wells in the unconfined aquifer 1 (as C2b)",
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "units": "U^m of C2b"
+  },
+  "group2": {
+   "what": "four wells in aquifer 2, rates (2500 each) and every setting of C2",
+   "seeds": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "units": "U^m of C2",
+   "note": "seed 11 computed in the example and reference stages"
+  },
+  "wells_points_times": "well places, points, output times (10, 20, 30, 60, 100, 200, 365 d) and t_min = 10 d as C2 and C2b",
+  "rates_group1": {
+   "rule": "Q_w = 10 round(q_w T1w/10) m3/d, T1w = initial T1 in the well cell (20 K1, m2/d), q_w = 20 m at the start",
+   "selection_runs": "only (51; 1.04) with the graded 1 % column",
+   "reduction": "if the saturated thickness of a well cell falls below 6 m at any step: q_w of only those wells is reduced by 2 m and the run repeated, until all four stay above 6 m; if a cell dries (thickness <= b_min at an output time) or Picard does not converge: the wells below 6 m at the last step, or all four if there is none",
+   "file": "results/final/rates_group1.json (q_w, Q_w, T1w, smallest thickness of every well and field), committed ('20 rates') before any other computation of part B; rates not changed afterwards",
+   "errors_not_looked_at": "rates are chosen without computing any error",
+   "dry_reference": "if a cell dries in the reference runs: the problem is not replaced, written 'not computed' with the reason, L29 counts as not passed"
+  },
+  "runs_per_problem": {
+   "g51": "graded 1 %, (51; 1.04)",
+   "g101": "graded 1 %, (101; 1.02)",
+   "r51": "reference column, (51; 1.04)",
+   "r101": "reference column, (101; 1.02)",
+   "s200": "reference column, (200; 1.01)",
+   "s400": "reference column, (400; 1.005)"
+  },
+  "s800": "one per group: (800; 1.0025) with the reference column, in the problem with the largest max|s200 - s400| (% U^m) (L33)",
+  "timing": "after the first problem the time is measured and the expected time of the rest written [C2b one problem 26 min on one core, C2 17 min]",
+  "table_rows": "group1.csv, group2.csv: seed; Q_w; smallest thickness; kappa (largest, all cells, three aquifers, t >= 10 d, U^m); largest error against E (% U^m, sign, place, time): 1 + 1 %, 1 + 0.5 % (g101), s* total, s* steps only, simple 2 s'' - s'; old and new ratio, range of the new ratio; 2 cm day error (g51, g101, t*); aquitard water error at 365 d (g51, g101, s*); 'aquifer 3 does not reach 2 cm in a year' written so",
+  "summary": "per group: in how many problems the step rule alone is enough (1 + 1 % <= 2 %, 1 + 0.5 % <= 1.5 %), in how many s* is enough (L29)",
+  "repro": "second run: group1 seed 11 and group2 seed 12, all six runs without cache"
+ },
+ "C": {
+  "c1": {
+   "file": "experiments/final/c1_derived.py",
+   "output": "results/final/derived.json (key, value, printed, rule round/ceil/floor, equal)",
+   "printed_constants": [
+    0.0613,
+    0.075,
+    0.14,
+    0.352,
+    0.673,
+    2.48,
+    2.62,
+    1.36,
+    1.05,
+    4.7
+   ],
+   "items": {
+    "1": {
+     "formula": "M >= sqrt(C t_c/(tol t_min)), C = 0.0613, tol = 1 %",
+     "expected": {
+      "tc100_tmin1": 25,
+      "tc100_tmin30": 5,
+      "one_sublayer_time_over_tc": "6.13 t_c [613 d]",
+      "tc910.6_tmin1": 75,
+      "tc910.6_tmin30": 14,
+      "tc422.5y_tmin1y": 51,
+      "tc422.5y_tmin25y": 11,
+      "tc422.5y_tmin30d": 178,
+      "C0.352_tmin_over_tc_1e-4": 594,
+      "C0.352_tmin_over_tc_1e-3": 188,
+      "sqrt_C_over_0.01": {
+       "0.0613": 2.476,
+       "0.075": 2.739,
+       "0.14": 3.742
+      }
+     }
+    },
+    "2": {
+     "formula": "delta1 = 2.48 sqrt(tol) sqrt(K' t_min/S'_s), rho = exp(2.62 sqrt(tol)), M = 2 ceil(ln[1 + (rho - 1) b'/(2 delta1)]/ln rho)",
+     "expected": {
+      "tc910.6_tmin1": 24,
+      "tc422.5y_tmin30d": 30,
+      "table4_third": {
+       "tmin_over_tc": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1
+       ],
+       "0.005": [
+        46,
+        32,
+        22,
+        12
+       ],
+       "0.01": [
+        32,
+        24,
+        16,
+        10
+       ],
+       "0.02": [
+        24,
+        18,
+        12,
+        6
+       ],
+       "0.05": [
+        16,
+        12,
+        8,
+        6
+       ]
+      }
+     }
+    },
+    "3": {
+     "formula": "proved bound 1.36 eps1/t + 1.05 omega^2 + 4.7 (eps1^2/t^2 + omega^4), eps1 = delta1^2 S'_s/K', omega = rho - 1",
+     "expected": {
+      "refined_1pct_at_tmin_pct": 23.3,
+      "smallest_M_guaranteeing_1pct": {
+       "tmin_over_tc": [
+        0.0001,
+        0.001
+       ],
+       "M": [
+        116,
+        88
+       ]
+      }
+     },
+     "search": "best over delta1 and rho (both free) for the smallest M with the bound <= 1 % at t = t_min"
+    },
+    "4": {
+     "formula": "ln n - psi(n); c_tau = int_0^inf [prod_k 1/(1 + x tau_k) - exp(-x t_n)] dx/x",
+     "expected": {
+      "ln_n_minus_psi_pct": {
+       "n": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        10,
+        51
+       ],
+       "value": [
+        57.72,
+        27.04,
+        17.58,
+        10.33,
+        8.56,
+        5.08,
+        0.9836
+       ]
+      },
+      "ratio_0.1123_over_n51": 11.4,
+      "c_tau_limit_growth_from_first_step_pct": {
+       "f": [
+        1.2,
+        1.5,
+        2.0
+       ],
+       "value": [
+        4.44,
+        9.57,
+        15.67
+       ]
+      },
+      "not_this": "ln n_e - psi(n_e) gives 4.61; 10.33; 17.58"
+     }
+    },
+    "5": {
+     "formula": "n_min = 1/(2 tol) + 1/6; (n_min + 1)/(n_min - 1); longest next step 2/(n_e - 1) (floor); equal steps then tau_k = 4 tol t_(k-1); table of the time steps",
+     "expected": {
+      "growth_tol": {
+       "tol": [
+        0.005,
+        0.01,
+        0.02,
+        0.05
+       ],
+       "value": [
+        1.02,
+        1.04,
+        1.082,
+        1.218
+       ]
+      },
+      "longest_next_step_pct_floor": {
+       "n_e": [
+        151,
+        77,
+        40,
+        18
+       ],
+       "value": [
+        1.3,
+        2.6,
+        5.1,
+        11.7
+       ]
+      },
+      "equal_then_4tol_1_365": {
+       "0.01": [
+        51,
+        151
+       ],
+       "0.05": [
+        11,
+        33
+       ]
+      },
+      "table5": {
+       "tol": [
+        0.005,
+        0.01,
+        0.02,
+        0.05
+       ],
+       "equal": [
+        101,
+        51,
+        26,
+        11
+       ],
+       "f1.01": [
+        [
+         110,
+         0.005
+        ],
+        [
+         52,
+         0.015
+        ],
+        [
+         26,
+         0.034
+        ],
+        [
+         11,
+         0.086
+        ]
+       ],
+       "f1.02": [
+        [
+         278,
+         8.2e-05
+        ],
+        [
+         56,
+         0.0098
+        ],
+        [
+         26,
+         0.03
+        ],
+        [
+         11,
+         0.082
+        ]
+       ],
+       "f1.04": [
+        null,
+        [
+         123,
+         0.00032
+        ],
+        [
+         28,
+         0.02
+        ],
+        [
+         11,
+         0.074
+        ]
+       ],
+       "f1.1": [
+        null,
+        null,
+        null,
+        [
+         12,
+         0.047
+        ]
+       ],
+       "f1.2": [
+        null,
+        null,
+        null,
+        [
+         18,
+         0.0078
+        ]
+       ],
+       "note": "smallest n with n_e >= n_min, steps proportional to f^(k-1); in brackets the first step over t_min, two significant digits"
+      }
+     }
+    },
+    "6": {
+     "expected": {
+      "sqrt_tol_over_0.0613": {
+       "0.01": 0.404,
+       "0.05": 0.903
+      },
+      "sqrt_0.352_over_0.0613": 2.396,
+      "sqrt_0.673_over_0.14": 2.193,
+      "sqrt_0.673_over_0.075": 2.996,
+      "sqrt_0.0613_over_0.0025": 4.95,
+      "root_ln1px_eq_x_over_3": 5.71,
+      "ln3": 1.099,
+      "2x0.01_over_pi": 0.00637,
+      "0.0001_plus_0.00025_over_3": 0.000183,
+      "sqrt_0.14chi_over_0.0613": {
+       "chi": [
+        1.147,
+        1.85
+       ],
+       "value": [
+        1.62,
+        2.06
+       ]
+      },
+      "0.0613_over_0.01x19sq": 0.017
+     }
+    }
+   }
+  },
+  "c2": {
+   "what": "Florida, variant of the text: results/numbers/n4_florida.csv, without the Ocala limestone (9 layers), S'_s of table 4 (ss_table4_per_ft): t_c smallest, median, largest; M of (29) at t_min = 1 and 30 d for every layer; also without Lakeland",
+   "expected": {
+    "t_c_d": [
+     0.0194,
+     1.749,
+     571
+    ],
+    "M": "eight layers 1-4 and 1; the ninth 60 and 11; ROMP 22 Middle with the site table 38 and 7",
+    "without_Lakeland_t_c_min_d": 0.022
+   }
+  },
+  "c3": {
+   "file": "experiments/final/c3_second_order.py",
+   "what": "second-order terms of the water-table drawdown: thick example (e1_thick base domain, e2_domains domain B 10 km), rule05, S'_s = 4e-4 and 1e-4",
+   "runs": "per case: full rates (taken from a stored result if the drawdown series at the points is stored, otherwise computed) and all rates / 100 (WELLS of experiments/refresh/common.py replaced in memory); the no-well run with the same steps and column; linear part = 100 (H_no_well - H_small)",
+   "second_order": "s_full - 100 s_small at window, above well (1262.5, 512.5), above well (762.5, 512.5), between the wells (mid) and west, aquifer 1, 30 and 365 d, cm; next to it the drawdown s_full",
+   "functions": "experiments/example/d1_thick_storage.job (e1) and d3_wide_storage.job (e2, spin-up of results/example/d3_spinup read only)",
+   "expected": {
+    "base_window_365d": "0.09 cm of 9.9 cm"
+   }
+  },
+  "rule_py": {
+   "file": "tools/rule.py",
+   "functions": [
+    "aquitard_rule(K_aquitard, Ss_aquitard, b_aquitard, t_min, tol, C, form)",
+    "step_rule(t_min, t_end, tol, marks)",
+    "extrapolate_two_runs(s_coarse, s_fine, ne_coarse, ne_fine)"
+   ],
+   "calls": "graded_fracs, local_M, steps (the example stage common.py)",
+   "test": "tests/test_rule.py (L35; the third function with U(t) = ln t solved by hand)",
+   "step_rule_pairs": {
+    "0.005": [
+     101,
+     1.02
+    ],
+    "0.01": [
+     51,
+     1.04
+    ],
+    "0.02": [
+     26,
+     1.08
+    ],
+    "0.05": [
+     11,
+     1.2
+    ]
+   }
+  }
+ },
+ "D": {
+  "file": "experiments/final/d_remaining_points.py",
+  "what": "points of A1 (the criteria stage) still not computed in 40 digits after n1 [83 236], with the functions of n1",
+  "blocks": 5000,
+  "cache": "results/final/cache/n1_rest/block_<k>.json, resumable",
+  "start": "after parts B and C, separate process, all cores, IDLE_PRIORITY_CLASS; nothing waits for it [10-15 h]",
+  "commands": [
+   "python experiments/final/d_remaining_points.py --resume",
+   "python experiments/final/d_remaining_points.py --collect"
+  ],
+  "collect": "full table of the 600 000 points (double; 40 digits; not computed), S1-S4 violations and largest ratios",
+  "repro_seed": 20011,
+  "repro_points": 400
+ },
+ "figures": {
+  "file": "experiments/final/figures_final.py",
+  "dir": "results/figures",
+  "common": {
+   "width_mm": 160,
+   "width_mm_narrow": 84,
+   "narrow": [
+    "fig08",
+    "figD1"
+   ],
+   "font": "Arial",
+   "axis_label_pt": 9,
+   "text_pt": 8,
+   "caption_note_pt": 7.5,
+   "panel_letters": "(a), (b) top left",
+   "series": [
+    [
+     "#0072B2",
+     "-",
+     "o"
+    ],
+    [
+     "#D55E00",
+     "--",
+     "s"
+    ],
+    [
+     "#009E73",
+     ":",
+     "^"
+    ],
+    [
+     "#000000",
+     "-.",
+     "D"
+    ]
+   ],
+   "helper_lines": "grey",
+   "max_series_per_panel": 4,
+   "second_y_axis": false,
+   "dpi": 600,
+   "formats": [
+    "png",
+    "pdf"
+   ],
+   "languages": [
+    "en",
+    "uz"
+   ],
+   "sources": "*_sources.json next to every file",
+   "symbols": "specific yield mu (not S_y); time axis 't, d'",
+   "terms": {},
+   "forbidden": [
+    "cells (for sublayers)",
+    "graded"
+   ]
+  },
+  "list": {
+   "fig01_system": {
+    "base": "refresh system_scheme",
+    "changes": "S_y -> mu; delta_c -> delta_m; 2K'/delta_1 -> 2K'_1/delta_1; K'/delta -> gamma_(m+1/2); uniform/graded -> equal/refined"
+   },
+   "fig02_bounds": {
+    "base": "criteria bounds",
+    "changes": "series: equal sublayers, M = 1-32; unequal sublayers in layered aquitards; lines: proved, 0.352; 1/(6e) = 0.0613; y: largest |s_M - s| t/(eps U_ij)"
+   },
+   "fig03_time_steps": {
+    "base": "criteria time_steps",
+    "changes": "y: c_tau, %; (b) x: n_e"
+   },
+   "fig04_rules": {
+    "base": "criteria rules",
+    "changes": "(a) x: t/t_c, y: largest |L_eps| t/(eps U_ij); (b) y: number of sublayers M (tol = 1 %); series: required number of equal sublayers; rule (29), C = 0.0613; rule (29), proved C = 0.352; refined column (35)"
+   },
+   "fig05_verification": {
+    "base": "refresh verification_analytic",
+    "changes": "'previous steps' -> actual number of steps and factor ('20 steps, f = 1.2'), 'rule steps' likewise; plan grid -> grid in plan"
+   },
+   "fig06_ten_fields": {
+    "base": "example ten_fields",
+    "changes": "thin field lines grey, only the medians coloured; cells -> sublayers; seeds 1-10: trial set, 11-20: blind set"
+   },
+   "fig07_example": {
+    "base": "example example_curves",
+    "changes": "reference is E; (b): M = 3; M = 10; rules, 1 % + 1 %; two runs, extrapolated (s*, graded 1 % column, markers at the common output times only); caption: M = 3 and 10 with the reference steps (column error only)",
+    "E_curve": "E exactly at common times every 0.05 d up to 10 d and at the output times; between them s200 interpolated in ln t; interpolation error: every second point of s400 dropped and restored, largest difference in cm written; if larger than the smallest visible difference of the figure, (b) shows only the exact times"
+   },
+   "fig08_no_storage": {
+    "base": "criteria no_storage (a)",
+    "changes": "one panel; y: largest (s0 - s)/U_22; x: sum S'/S_2; line ln(1 + sum S'/S_2)"
+   },
+   "fig09_water_sources": {
+    "base": "refresh wide_drawdown_sources",
+    "changes": "S'_s = 4e-4 1/m written in the figure; points: in the window, well (1262.5, 512.5), well (762.5, 512.5), west; S'_s = 0 -> no storage; (d) 'previous steps' -> actual first step and factor [0.02 d; 1.12]"
+   },
+   "fig10_threshold": {
+    "base": "example threshold_delay",
+    "changes": "order: wide domain (10 km); base domain; boundaries 3 km farther; panel titles: in the window; well (762.5, 512.5)"
+   },
+   "figD1_beta": {
+    "base": "criteria no_storage (b)",
+    "changes": "one panel; x: r/B, y: beta_H; tol = 1, 2, 5, 10 %"
+   }
+  },
+  "checks": "16-question table per figure (fewer than 14 'yes' -> redrawn); every PNG opened and inspected (no overlapping or cut text, same places in both languages); drawn twice, PNG SHA-256 equal"
+ },
+ "reproducibility": {
+  "rule": "every script twice; all keys except time, date and worker keys agree to < 1e-12 (relative)",
+  "subsets": {
+   "B": "group1 seed 11 and group2 seed 12",
+   "D": "400 points chosen with seed 20011"
+  },
+  "skip_keys": [
+   "started",
+   "finished",
+   "wall_time_s",
+   "elapsed_s",
+   "seconds",
+   "workers",
+   "time_s",
+   "wall_s",
+   "date",
+   "timing",
+   "peak_mb",
+   "elapsed_here_s",
+   "workers_info"
+  ]
+ },
+ "outputs": {
+  "scripts_dir": "experiments/final",
+  "dir": "results/final",
+  "cache_dir": "results/final/cache (not in git)",
+  "fig_dir": "results/final/fig",
+  "log_dir": "results/log",
+  "files": [
+   "fcommon.py",
+   "a_corrected.py",
+   "b_blind_fields.py",
+   "c1_derived.py",
+   "c3_second_order.py",
+   "d_remaining_points.py",
+   "figures_final.py",
+   "report20.py",
+   "sha20.py",
+   "../../tools/rule.py",
+   "../../tests/test_rule.py"
+  ],
+  "results": [
+   "a_corrected.json",
+   "rates_group1.json",
+   "b_blind_fields.json",
+   "group1.csv",
+   "group2.csv",
+   "derived.json",
+   "c3_second_order.json",
+   "d_remaining_points.json",
+   "fig/"
+  ],
+  "reports": [
+   "results/final/summary_final.md",
+   "results/final/check_final.md",
+   "results/final/numbers_catalogue.csv"
+  ]
+ },
+ "commits": [
+  "20 config",
+  "20 rates",
+  "20 two runs, numbers, final figures"
+ ]
+}

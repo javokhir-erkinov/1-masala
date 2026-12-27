@@ -1,0 +1,257 @@
+{
+  "name": "r11_h1_contours",
+  "work_stage": "pilot (part A)",
+  "description": "Storage criterion of the three-aquifer Laplace reference in S'/S2 and beta with a general leakage factor; contours of max |s - s0|/s in the pumped aquifer 2.",
+  "model": {
+    "T_m2_d": [
+      200.0,
+      100.0,
+      300.0
+    ],
+    "S": [
+      0.0002,
+      0.0001,
+      0.0003
+    ],
+    "Q_m3_d": 500.0,
+    "pumped_aquifer_index": 1,
+    "pumped_aquifer_name": "aquifer 2 (middle)",
+    "cases": {
+      "a": {
+        "Kv_m_d": [
+          0.001,
+          0.001
+        ],
+        "bq_m": [
+          5.0,
+          5.0
+        ],
+        "Ss2_over_Ss1": 1.0,
+        "note": "two equal aquitards (paper ratios)"
+      },
+      "e1": {
+        "Kv_m_d": [
+          0.001,
+          0.0002
+        ],
+        "bq_m": [
+          5.0,
+          10.0
+        ],
+        "Ss2_over_Ss1": 0.5,
+        "note": "R1 variant e; values as in results/revision/r1_classical_criterion.json, parameters.variants.e_two_aquitards"
+      },
+      "e2": {
+        "Kv_m_d": [
+          0.0002,
+          0.001
+        ],
+        "bq_m": [
+          10.0,
+          5.0
+        ],
+        "Ss2_over_Ss1": 2.0,
+        "note": "e1 with aquitards 1 and 2 swapped (reverse contrast); S'_s ratio inverted so that S'_1 = S'_2 as in e1"
+      }
+    }
+  },
+  "definitions": {
+    "general_leakage_factor": "1/B^2 = sum_j K'_j / (b'_j T2), j = 1, 2; main coordinate r/B",
+    "r_over_B1": "1/B1^2 = K'_1 / (b'_1 T2) (aquitard 1 only, as in R1); equal aquitards: r/B = sqrt(2) r/B1",
+    "S_prime_j": "S'_j = S'_s,j b'_j, stored separately as S'_1/S2 and S'_2/S2",
+    "beta": "beta = sum_j (r / 4 B_j) sqrt(S'_j / S2), 1/B_j^2 = K'_j / (b'_j T2)",
+    "comparison": "cases are compared with each other by beta only",
+    "quantity": "max over the time window of |s - s0| / s in the pumped aquifer 2; s: model with the elastic yield of the aquitards, s0: model without it; only times with s >= drawdown limit",
+    "error_sign": "signed value (s - s0)/s is stored with the maximum; '+' means s > s0",
+    "window": "t from 1e-3 min(t_c) to 1e3 max(t_c), 10 points per decade; t_c,j = b'_j^2 S'_s,j / K'_j",
+    "t_over_tc": "t / max(t_c) (equal aquitards: t / t_c)",
+    "scan_parameter": "S'_s of both aquitards multiplied by one factor; S'_1/S2 is the scan coordinate"
+  },
+  "grid": {
+    "S1_over_S2_min": 0.001,
+    "S1_over_S2_max": 100.0,
+    "points_per_decade": 6,
+    "time_points_per_decade": 10,
+    "window_decades_below_min_tc": 3,
+    "window_decades_above_max_tc": 3,
+    "drawdown_limits_m": {
+      "1mm": 0.001,
+      "1cm": 0.01
+    },
+    "levels": [
+      0.05,
+      0.01
+    ]
+  },
+  "part1": {
+    "case": "a",
+    "r_over_B_general": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "r_over_B1_check": [
+      0.01,
+      0.03,
+      0.1,
+      0.3
+    ]
+  },
+  "part2": {
+    "cases": [
+      "e1",
+      "e2"
+    ],
+    "comparison_case": "a",
+    "r_over_B_general": [
+      0.01,
+      0.03,
+      0.1,
+      0.3
+    ],
+    "r_over_B1_check_case_e1": [
+      0.1
+    ],
+    "rejection_test": {
+      "level": 0.05,
+      "max_abs_rel_beta_difference": 0.1,
+      "statement_if_failed": "unequal aquitards cannot be merged with the general beta"
+    }
+  },
+  "part3": {
+    "case": "a",
+    "r_over_B_general": [
+      0.1,
+      0.3
+    ],
+    "S1_over_S2": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "drawdown_limit": "1mm",
+    "thresholds": [
+      0.05,
+      0.01
+    ],
+    "beyond_window_text": "> 1000"
+  },
+  "epsilon_check": {
+    "parameters": {
+      "T_m2_d": [
+        200.0,
+        100.0,
+        300.0
+      ],
+      "S": [
+        0.002,
+        0.001,
+        0.003
+      ],
+      "Kv_m_d": [
+        0.001,
+        0.001
+      ],
+      "bq_m": [
+        5.0,
+        5.0
+      ],
+      "Ss_1_m": [
+        0.0001,
+        0.0001
+      ],
+      "Q_m3_d": 500.0,
+      "r_m": 30.0,
+      "times": "t_c 10^[-3,3], 61 points",
+      "drawdown_limit": "none (as in t2 / r10)"
+    },
+    "reference_file": "results/revision/r10_t2_table4.json",
+    "reference_key": "results.t2_tc_criterion.cases[S_multiplier = 10].summary",
+    "tolerance_rel": 1e-09
+  },
+  "inversion": {
+    "scan": "Stehfest 12 terms (multiaquifer.analytical.multi_aquifer)",
+    "reference": "mpmath invertlaplace talbot, dps = 30 (rcommon.invert_mp)",
+    "check": "mpmath invertlaplace dehoog, dps = 30, at >= 4 contour points per part (part 1, part 2, part 3)",
+    "talbot_points": "for every contour: the two bracketing grid nodes, then the bisection points"
+  },
+  "contour_accuracy": {
+    "time_maximum": "at each S' the time maximum is refined between the two neighbours of the largest window node by golden-section search in ln t (Talbot); if the largest node is the first node with s >= limit, the left end is the time where s = limit (bisection in ln t)",
+    "golden_iterations": 12,
+    "limit_bisection_iterations": 30,
+    "contour_method": "bisection in ln S' starting from the bracketing grid nodes (Talbot values)",
+    "contour_tolerance_abs": 0.0001,
+    "contour_tolerance_note": "|max_rel(Talbot) - level| <= 0.01 percentage points",
+    "bisection_max_iterations": 40,
+    "recorded": "last passing S' (max_rel < level) and first violating S' (max_rel >= level)",
+    "grid_end_rule": "if no crossing on the grid: max_rel (Talbot) at the smallest grid S' (or at the largest if never reached)"
+  },
+  "expected_values": {
+    "note": "comparison only, never copied into results; R1 values are given by r/B1, limit 1 mm",
+    "r1_case_a_5pct_by_r_over_B1": {
+      "0.01": 0.939,
+      "0.03": 0.543,
+      "0.1": 0.199,
+      "0.3": 0.035
+    },
+    "r1_case_a_1pct_by_r_over_B1": {
+      "0.01": 0.106,
+      "0.03": 0.057,
+      "0.1": 0.011,
+      "0.3": "< 0.01"
+    },
+    "r1_case_e_5pct_r_over_B1_0.1": {
+      "S_prime_over_S2": 0.35,
+      "beta": 0.019
+    },
+    "r1_case_a_5pct_r_over_B1_0.1_beta": 0.022,
+    "other_thread_e_vs_a_beta_rel_by_general_r_over_B_0.03_to_0.3": [
+      0.006,
+      0.039
+    ],
+    "epsilon_0.083": {
+      "max_rel": 0.055,
+      "t_over_tc_at_max": 0.1,
+      "last_t_over_tc_above_5pct": 0.25,
+      "last_t_over_tc_above_1pct": 3.16
+    },
+    "self_check_tolerance_rel_r_over_B1_5pct": 0.01,
+    "report_reason_if_rel_difference_above": 0.02
+  },
+  "runtime": {
+    "workers_rule": "number of free logical cores at start (8 minus busy processes), at least 2, at most 6; recorded in the JSON",
+    "cache_dir": "results/revision/r11_cache",
+    "cache_key": "sha256 of (config, script hash, point)",
+    "log_dir": "results/log",
+    "first_chunk_timing": "one contour point is timed before the main run and the total estimate is written to the log"
+  },
+  "reproducibility": {
+    "rule": "run longer than 30 min: second run on a seed-selected subset of contours, recomputed without the cache; difference < 1e-12 except time/date keys",
+    "seed": 20261224,
+    "subset_size": 6,
+    "output": "results/revision/r11_h1_contours_repro.json"
+  },
+  "figure": {
+    "file": "results/revision/fig/r11_contours.png",
+    "style": "tools/q1_style.py fonts and sizes, Okabe-Ito colour + line style + marker per series, <= 3 series per panel",
+    "data_csv": "results_csv/r11_contours.csv",
+    "source_json": "results/revision/fig/r11_contours_sources.json"
+  },
+  "outputs": [
+    "results/revision/r11_h1_contours.json",
+    "results/revision/r11_h1_contours.csv",
+    "results/revision/r11_h1_contours_repro.json",
+    "results/revision/fig/r11_contours.png",
+    "results/revision/fig/r11_contours.pdf",
+    "results/revision/fig/r11_contours_sources.json",
+    "results_csv/r11_contours.csv",
+    "results/revision/summary_R11.md",
+    "results/revision/check_R11.md"
+  ]
+}

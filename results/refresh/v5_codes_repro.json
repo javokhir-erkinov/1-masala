@@ -1,0 +1,1724 @@
+{
+ "script": "experiments/refresh/v5_codes.py",
+ "name": "v5_codes",
+ "config_file": "configs/refresh.json",
+ "config_sha256": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41",
+ "config": {
+  "work_stage": "recomputation: every experiment and figure checked, recomputed and redrawn",
+  "written": "before any computation of the recomputation stage; not changed afterwards (its SHA-256 is stored in every JSON and in the reports)",
+  "language": "code, file names, JSON keys and figure labels in English; reports in Uzbek",
+  "excluded": [
+   "time and memory measurements (r9, t17 timings)",
+   "closed formula for the late-time drift",
+   "new random-field 2D example"
+  ],
+  "general": {
+   "C_rule": {
+    "value": 0.0613132402,
+    "definition": "1/(6e)",
+    "source": "the bounds stage, B7; largest value found 0.061280 (results/bounds/b3_confirm40.json cases.a_prime.task1|M=1|pumped.max_40_all) and 0.061255 (b5.json part1.pumped.c), both below 0.0613, so 1/(6e) is kept"
+   },
+   "rule_M": "M_j = ceil(sqrt(C * t_c_j / (tol * t_min))), t_c_j = max over the plan of b'_j^2 S's_j / K'_j (computed from the arrays and asserted against the expected M)",
+   "rule_steps": {
+    "tol_0.01": {
+     "n0": 51,
+     "f": 1.04
+    },
+    "tol_0.005": {
+     "n0": 101,
+     "f": 1.02
+    }
+   },
+   "steps": "steps(t_min, t_end, n0, f, marks, tau_max): n0 equal steps t_min/n0 up to t_min; afterwards the nominal step h grows by f per step and is capped by tau_max; with R the residual to the next output time: h >= R -> R; h(1+f) > R -> R/2 (never above tau_max); otherwise h. A shortened step does not advance h: after an output time the stepping continues from the unshortened h. At every output time n_e = t^2 / sum(tau_j^2) and ln n_e - psi(n_e) are stored.",
+   "legacy_steps": "Solver.simulate stepping (tau0, growth f, tau_max, last step cut at t_end), used for the settings 'old' and for the plan-grid study; values at output times by linear interpolation in time, as in the old scripts; n_e at an output time uses the last step ending at or before it",
+   "error_measures": {
+    "e": "computed minus reference, with sign",
+    "i": "max|e| / max s at the same point (over the stated time window)",
+    "ii": "pointwise |e|/s where s exceeds 1 %, 5 % and 20 % of its own maximum",
+    "iii": "|e| / U_ij, U_ij = Q / (4 pi sqrt(T_i T_j)), j = pumped aquifer",
+    "fractions_ii": [
+     0.01,
+     0.05,
+     0.2
+    ]
+   },
+   "u_num": {
+    "definition": "u_num = u_ct + u_xy (added, not combined in quadrature)",
+    "u_ct": "|rule05 - rule1|; the printed value is taken from rule05",
+    "u_xy": "|s1 - s2| / (1 - 2^-p), s1, s2 on the 25 m and 12.5 m plan grids; p from three grids (25, 12.5, 6.25 m); p = 1.4 for quantities with two grids only; if the three values are not monotone or p is outside [1, 2.5]: u_xy = 3 x largest difference, with sign",
+    "laplace": "difference between the 24- and 28-node Talbot values",
+    "print_value": "last printed digit at the position of the first significant digit of u_num, followed by +- u_num",
+    "note_en": "+- estimated numerical error from the aquitard columns, the time step and the plan grid; parameter uncertainty not included"
+   },
+   "plan_grid": {
+    "blocks": "K and K' are given as constant in 25 m x 25 m blocks (the 80 x 40 arrays of t5 k_fields evaluated at the 25 m cell centres)",
+    "refined_n": "refined(n), n = 1, 2, 4: K and K' by np.repeat in both directions; the two fixed-head columns are not split in x (25 m wide, heads stay at x = 12.5 and 1987.5 m), they are split in y; a well rate is divided equally over the n^2 sub-cells of its 25 m cell; a point value is the mean of the n^2 sub-cells",
+    "not_used": "rcommon.Case(refine=2) is not used: it re-evaluates the fields at the new centres and moves the fixed-head line by 18.75 m",
+    "B_domain": "in e2 domain B every cell (added cells and the old edge columns too) is split by n; only the two new outer fixed-head columns stay whole in x",
+    "cheap_setting_365": {
+     "M": 16,
+     "legacy_steps": {
+      "tau0": 0.5,
+      "f": 1.25,
+      "tau_max": 25.0
+     },
+     "n_steps_expected": 29,
+     "n": [
+      1,
+      2,
+      4
+     ]
+    },
+    "cheap_setting_times_shares": {
+     "M": 16,
+     "steps": "old",
+     "n": [
+      1,
+      2
+     ]
+    }
+   },
+   "drawdown": "always run without wells minus run with wells; where the no-well run is shown to be stationary (max change <= 1e-8 m over the year) the drawdown is H0 - H",
+   "repeat": {
+    "rule": "every script is run twice; for scripts longer than 30 min the second run covers the subset below; all keys except time and date keys must agree to < 1e-12 (relative)",
+    "skip_keys": [
+     "started",
+     "finished",
+     "wall_time_s",
+     "elapsed_s",
+     "seconds",
+     "workers",
+     "time_s",
+     "wall_s",
+     "date"
+    ],
+    "subsets": {
+     "v3_convergence": [
+      "dx n = 20, 40, 80",
+      "delta M = 2, 4, 8",
+      "tau 0.5, 0.25, 0.125",
+      "together smooth stages 1-3"
+     ],
+     "v6_horizontal_flow": [
+      "base, K'h/K' = 10"
+     ],
+     "v8_solver": [
+      "(a) M = 8",
+      "(b) t16 base and t21 base"
+     ],
+     "v9_well_cell": [
+      "well cell 10 m and 5 m"
+     ],
+     "e1_thick": [
+      "rule1 both models",
+      "old both models",
+      "grid study n = 1, 2"
+     ],
+     "e2_domains": [
+      "B 3 km rule1 both models",
+      "A 1 km rule1 both models"
+     ],
+     "e3_thin": [
+      "heterogeneous rule1 both models"
+     ],
+     "e4_no_window": [
+      "rule1 both models"
+     ]
+    }
+   },
+   "workers": "free logical cores minus one (experiments/bounds/core.py workers()), each with OMP_NUM_THREADS=1; processes of the problem 3 project are not touched",
+   "picard": {
+    "maxit": 50,
+    "tol_m": 1e-08
+   },
+   "run_metadata": "each JSON: config copy and SHA-256, git commit, SHA-256 of the script, refresh/common.py and multiaquifer/*.py at start and end (unequal -> run invalid), versions, start time, wall time, seed; per run the largest relative balance residual and the Picard flag"
+  },
+  "examples": {
+   "heterogeneous": {
+    "source": "experiments/t5_heterogeneous.py (parameter part executed as in t6, t12, t15 via rcommon.t5_namespace)",
+    "Lx_m": 2000.0,
+    "Ly_m": 1000.0,
+    "nx": 80,
+    "ny": 40,
+    "dx_m": 25.0,
+    "N": 3,
+    "b": [
+     0.0,
+     15.0,
+     25.0
+    ],
+    "S": [
+     0.1,
+     0.0003,
+     0.0004
+    ],
+    "unconfined_top": true,
+    "z_bottom_m": 0.0,
+    "z_ground_m": 20.0,
+    "E0_m_d": 0.0015,
+    "Delta_m": 3.0,
+    "nE": 1.5,
+    "K_fields": "t5 k_fields(True): K1 = 8 (x0.25 ellipse (800,600,300,150), 20 on the band |y-(350+100 sin(2 pi x/2000))|<60), K2 = 12(1+0.4 sin(2 pi x/L)cos(pi y/H)) with 3.6 in ellipse (1300,400,250,180), K3 = 16 / 30 (x > 1100)",
+    "fixed_heads_m": {
+     "west_column_i0": [
+      18.0,
+      17.0,
+      16.5
+     ],
+     "east_column_i79": [
+      16.0,
+      15.5,
+      15.0
+     ],
+     "source": "t5 hd"
+    },
+    "wells": {
+     "list_k_j_i_Q": [
+      [
+       1,
+       20,
+       30,
+       800.0
+      ],
+      [
+       1,
+       20,
+       50,
+       800.0
+      ],
+      [
+       1,
+       12,
+       40,
+       600.0
+      ],
+      [
+       2,
+       28,
+       40,
+       1000.0
+      ]
+     ],
+     "source": "t5 well_positions"
+    },
+    "initial_guess_m": [
+     17.0,
+     16.5,
+     16.0
+    ],
+    "points_j_i": {
+     "window": [
+      26,
+      56
+     ],
+     "well_762": [
+      20,
+      30
+     ],
+     "well_1262": [
+      20,
+      50
+     ],
+     "west": [
+      32,
+      10
+     ],
+     "mid": [
+      20,
+      40
+     ]
+    },
+    "points_xy_m": {
+     "window": [
+      1412.5,
+      662.5
+     ],
+     "well_762": [
+      762.5,
+      512.5
+     ],
+     "well_1262": [
+      1262.5,
+      512.5
+     ],
+     "west": [
+      262.5,
+      812.5
+     ],
+     "mid": [
+      1012.5,
+      512.5
+     ]
+    }
+   },
+   "thick": {
+    "source": "experiments/t6_thick_aquitard.py, t12_water_table_delay.py",
+    "Kv": "t5 K'1 / 1e-3 * 1e-4 and K'2 / 5e-4 * 5e-5 (window x20 in aquitard 1)",
+    "bq_m": [
+     15.0,
+     20.0
+    ],
+    "Ss_1_m": [
+     0.0004,
+     0.0004
+    ],
+    "W_m_d": 0.0006,
+    "t_c_max_d_expected": [
+     900.0,
+     6395.0
+    ],
+    "initial_state": "steady_state() of the storage-free model without wells (as t6/t12); e2 uses its own spin-up"
+   },
+   "thin": {
+    "source": "experiments/t5_heterogeneous.py",
+    "Kv": "t5 k_fields: K'1 = 1e-3 (x20 window), K'2 = 5e-4(1+0.5 cos(2 pi x/L)); homogeneous K = 8, 12, 20, K' = 1e-3, 5e-4",
+    "bq_m": [
+     6.0,
+     8.0
+    ],
+    "Ss_1_m": [
+     0.0003,
+     0.0002
+    ],
+    "W": "6e-4 (1 + cos(2 pi (t - 60)/365)) m/d"
+   },
+   "three_aquifer_t1": {
+    "source": "experiments/t1 (three aquifers against the analytical solution), t3_modflow.py, t11_ttim.py, r5_fv_analytic.py",
+    "T": [
+     200.0,
+     100.0,
+     300.0
+    ],
+    "S": [
+     0.0002,
+     0.0001,
+     0.0003
+    ],
+    "b_m": 10.0,
+    "Kv": [
+     0.002,
+     0.001
+    ],
+    "bq_m": [
+     5.0,
+     8.0
+    ],
+    "Ss_1_m": [
+     0.0001,
+     0.0001
+    ],
+    "Q_m3_d": 500.0,
+    "pumped_aquifer": 2,
+    "grid": {
+     "L_m": 20000.0,
+     "d0_m": 2.0,
+     "growth": 1.15
+    },
+    "grid_fine": {
+     "L_m": 20000.0,
+     "d0_m": 1.0,
+     "growth": "sqrt(1.15)"
+    },
+    "radii_m": [
+     10.0,
+     30.0,
+     100.0
+    ],
+    "times_d": [
+     0.01,
+     0.03,
+     0.1,
+     0.3,
+     1.0,
+     3.0,
+     10.0
+    ]
+   },
+   "theis": {
+    "source": "r5_fv_analytic.py run_theis",
+    "T": 100.0,
+    "S": 0.0001,
+    "Q": 500.0
+   },
+   "hantush_jacob": {
+    "source": "r5_fv_analytic.py run_hj",
+    "T": 100.0,
+    "S": 0.0001,
+    "Q": 500.0,
+    "c_d": 2000.0
+   }
+  },
+  "settings_2d": {
+   "output_times_d": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    30,
+    60,
+    120,
+    200,
+    365
+   ],
+   "rule1": {
+    "t_min_d": 1.0,
+    "tol": 0.01,
+    "M_thick": [
+     75,
+     199
+    ],
+    "n_steps_expected": 334,
+    "tau_max_d": 2.0
+   },
+   "rule05": {
+    "t_min_d": 1.0,
+    "tol": 0.005,
+    "M_thick": [
+     106,
+     281
+    ],
+    "n_steps_expected": 656,
+    "tau_max_d": 1.0
+   },
+   "old": {
+    "M": 16,
+    "legacy_steps": {
+     "tau0": 0.02,
+     "f": 1.12,
+     "tau_max": 2.0
+    },
+    "n_steps_expected": 215,
+    "n_e_1d_expected": 13
+   },
+   "none": "storage-free aquitards (M = 0), same steps as the setting it accompanies",
+   "mixed": "rule05 columns (106, 281) with rule1 steps (e1 only)"
+  },
+  "runs": {
+   "inventory": {
+    "script": "inventory.py",
+    "outputs": [
+     "inventory.json",
+     "inventory.csv",
+     "inventory.md"
+    ]
+   },
+   "v1_analytic": {
+    "replaces": [
+     "t1",
+     "r5"
+    ],
+    "reference": "Talbot of experiments/bounds/core.py (columns.talbot_fixed), 24 and 28 nodes; Stehfest 12 of multiaquifer/analytical.py beside it",
+    "points": "cell centres nearest to r = 10, 30, 100 m; reference at the true r of each centre on each grid",
+    "settings": {
+     "old": {
+      "M": [
+       20,
+       20
+      ],
+      "legacy_steps": {
+       "tau0": 0.0001,
+       "f": 1.05,
+       "tau_max": null
+      },
+      "window_t_min_d": 0.001
+     },
+     "rule": {
+      "t_min_d": 0.01,
+      "tol": 0.005,
+      "M": [
+       40,
+       89
+      ],
+      "steps": {
+       "n0": 101,
+       "f": 1.02,
+       "tau_max": null
+      },
+      "n_steps_expected": 494
+     },
+     "rule_fine": {
+      "as": "rule",
+      "grid": "grid_fine"
+     },
+     "rule_1pct": {
+      "t_min_d": 0.01,
+      "tol": 0.01,
+      "M": [
+       28,
+       63
+      ],
+      "steps": {
+       "n0": 51,
+       "f": 1.04,
+       "tau_max": null
+      },
+      "n_steps_expected": 255
+     }
+    },
+    "theis_hj_settings": [
+     "old",
+     "rule"
+    ],
+    "P1b": "e_xy = 4/3 (e(rule) - e(rule_fine)) with each error at its own r; e_ct = e(rule) - e_xy; for rule_1pct the same e_xy is subtracted at the output times",
+    "expected": {
+     "rule_i_pct": [
+      0.13,
+      0.375,
+      0.07
+     ],
+     "rule_iii_pct_U_pumped": [
+      3.05,
+      1.71,
+      0.92
+     ],
+     "rule_r_m": 10.7,
+     "e_ct_rule_pct_U_max": 0.29,
+     "e_ct_rule_1pct_pct_U_max": 0.56
+    }
+   },
+   "v2_column": {
+    "replaces": [
+     "t0"
+    ],
+    "source": "t0 (one aquitard column)",
+    "Kv": 0.01,
+    "bq": 2.0,
+    "Ss": 0.01,
+    "t_d": 0.5,
+    "M": [
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "tau_d": [
+     0.0001,
+     1e-05
+    ],
+    "faces": [
+     "top",
+     "bottom"
+    ],
+    "expected_order_tau_1e-5": {
+     "top": [
+      2.21,
+      2.03,
+      1.99,
+      1.94
+     ],
+     "bottom": [
+      1.68,
+      1.93,
+      1.97,
+      1.93
+     ]
+    }
+   },
+   "v3_convergence": {
+    "replaces": [
+     "t8",
+     "t9",
+     "t14",
+     "t20"
+    ],
+    "problem": "t8 solution (smooth K') and t20 discontinuous solution (K'1 x20 on the square 400-600 m)",
+    "dx": {
+     "n": [
+      20,
+      40,
+      80,
+      160
+     ],
+     "M": 16,
+     "tau": 0.125,
+     "reference_old": "n = 160"
+    },
+    "delta": {
+     "M": [
+      2,
+      4,
+      8,
+      16
+     ],
+     "n": 40,
+     "tau": 0.125,
+     "reference_old": "M = 128"
+    },
+    "tau": {
+     "tau": [
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+     ],
+     "n": 40,
+     "M": 16,
+     "reference_old": "tau = 1/256"
+    },
+    "together": {
+     "stages_n_M_tau": [
+      [
+       20,
+       4,
+       0.5
+      ],
+      [
+       40,
+       8,
+       0.125
+      ],
+      [
+       80,
+       16,
+       0.03125
+      ],
+      [
+       160,
+       32,
+       0.0078125
+      ]
+     ],
+     "fields": [
+      "smooth",
+      "jump"
+     ]
+    },
+    "orders": "(1) against the finest-grid reference of the old scripts; (2) without reference: p = log2(||u_4h - u_2h|| / ||u_2h - u_h||), all fields averaged to the coarsest grid of the triple; (2) goes into the paper",
+    "gci": "Roache, Fs = 1.25, three finest stages, at the points of t20 (475,575), (275,275), (725,725), aquifers 1-3"
+   },
+   "v4_manufactured": {
+    "new": true,
+    "L_m": 1000.0,
+    "H_m": 10.0,
+    "lambda_1_d": 0.2,
+    "t_end_d": 5.0,
+    "g": [
+     "1.5 cos(pi x/L) cos(pi y/L)",
+     "cos(2 pi x/L) cos(pi y/L)",
+     "0.8 cos(pi x/L) cos(2 pi y/L)"
+    ],
+    "K1": "10 exp[0.5 sin(2 pi x/L) cos(pi y/L)], unconfined, bottom 0",
+    "T2": "50 exp[0.4 cos(2 pi x/L) sin(pi y/L)]",
+    "T3": 100.0,
+    "Sy": 0.1,
+    "S2": 0.0003,
+    "S3": 0.0004,
+    "z_ground_m": 13.0,
+    "Delta_m": 6.0,
+    "E0": 0.005,
+    "nE": 1.5,
+    "bq_m": [
+     4.0,
+     6.0
+    ],
+    "Ss": [
+     0.002,
+     0.001
+    ],
+    "Kv1": "2e-3 [1 + 0.5 sin(pi x/L)]",
+    "Kv2": "3e-3 [1 + 0.5 cos(pi y/L)]",
+    "stages_n_M_tau": [
+     [
+      10,
+      2,
+      1.0
+     ],
+     [
+      20,
+      4,
+      0.25
+     ],
+     [
+      40,
+      8,
+      0.0625
+     ],
+     [
+      80,
+      16,
+      0.015625
+     ]
+    ],
+    "derivative_check": "20 random points, mpmath numerical derivatives, relative difference <= 1e-8",
+    "R": "R = (4 ebar_fine - e_coarse)/3 per aquifer, rms; ebar = 2x2 average of the fine-grid signed error",
+    "deliberate_errors": {
+     "x1.01": [
+      "E0",
+      "Sy",
+      "K1",
+      "T2",
+      "T3",
+      "Kv1",
+      "Kv2",
+      "nE",
+      "Delta",
+      "bq1"
+     ],
+     "x1.05": [
+      "Ss1",
+      "Ss2"
+     ],
+     "x1.1": [
+      "S2",
+      "S3"
+     ],
+     "edge_conductance": "K'/delta instead of 2K'/delta (subclass of Solver with the edge term halved)",
+     "stages": "(20; 40)"
+    },
+    "expected": {
+     "head_rms": [
+      0.02645,
+      0.00697,
+      0.001767,
+      0.0004433
+     ],
+     "orders": [
+      1.92,
+      1.98,
+      1.99
+     ],
+     "aquitard_flux_order_last": [
+      2.0,
+      1.99
+     ],
+     "R_20_40_m": [
+      2.8e-05,
+      5.6e-05,
+      1.8e-05
+     ],
+     "R_40_80_m": [
+      1.8e-06,
+      3.5e-06,
+      1.1e-06
+     ],
+     "deliberate_R_max_m": [
+      0.00025,
+      0.0042
+     ],
+     "power": "with the P2b limit 1e-4 m: S2, S3 tested to about 2.5 and 4 %, the other coefficients better than 1 %"
+    }
+   },
+   "v4b_dirichlet": {
+    "g_added": [
+     "0.6 (2x/L - 1)",
+     "0.5 (2x/L - 1)",
+     "0.4 (2x/L - 1)"
+    ],
+    "boundary": "the two edge columns in all three aquifers are fixed-head cells; before every step y.hfix = exact solution at the column CENTRE at the end of the step",
+    "deliberate_error": "boundary value from x = 0 and x = L instead of the centre",
+    "expected": {
+     "head_rms": [
+      0.01896,
+      0.005644,
+      0.0015,
+      0.0003842
+     ],
+     "orders": [
+      1.75,
+      1.91,
+      1.97
+     ],
+     "deliberate_stage3": 0.00326,
+     "deliberate_order": 1.4
+    }
+   },
+   "v5_codes": {
+    "replaces": [
+     "t3",
+     "t11"
+    ],
+    "modflow": "43 layers (3 + 2 x 20), t3 steps (175, multiplier 1.05, 10 d), IMS complex BiCGSTAB, outer_dvclose 1e-10",
+    "ttim": "ModelMaq as t11, tmin 1e-4, tmax 20, M = 20, rw = 0.1",
+    "deliberate_error": "the two aquitards' K' swapped in MODFLOW: difference > 1e-3 m"
+   },
+   "v6_horizontal_flow": {
+    "replaces": [
+     "t19"
+    ],
+    "cases": "t19 _case_run: a0 (K'h = 1e-12), base a = 1, 10, 100; b' = 20, 30 m with a = 1, 10; window x20 with a = 1, 10",
+    "first": "no window and K'h ~ 0 against the code (must be <= 1e-8 m as in t19), then compare with t19 JSON"
+   },
+   "v7_published": {
+    "replaces": [
+     "t7",
+     "r10(c)"
+    ],
+    "maas": "Olsthoorn (2003) Stromingen 9(3) p. 49-50, 18 times x 2 aquifers, columns N = 8, 10, 12 (r10_housekeeping.MAAS)",
+    "methods": [
+     "Stehfest 10",
+     "Stehfest 12",
+     "mpmath Talbot dps 30",
+     "finite-volume code (t7 grid, M = 20)"
+    ],
+    "mlu": "Hemker and Randall two-aquifer example as t7",
+    "expected": {
+     "fv_at_t_1e-4_rel_pct": 16
+    }
+   },
+   "v8_solver": {
+    "replaces": [
+     "t16",
+     "t17",
+     "t18",
+     "t21"
+    ],
+    "a": "condensed scheme against the full system with every sublayer as a layer (r9_timing.full_layers), t3 setting, M = 8; no timing",
+    "b": "all cases of t16 (variants list) and t21 (cases list): iterations, the three residuals (dh_inf, normalised nonlinear residual, balance), cells that switch evaporation mode, picard_converged",
+    "c": "annual balance in m3, both models, from e1 rule1",
+    "d": "largest relative balance residual of every run of the recomputation stage"
+   },
+   "v9_well_cell": {
+    "replaces": [
+     "t22"
+    ],
+    "well_cell_m": [
+     40.0,
+     20.0,
+     10.0,
+     5.0,
+     2.5
+    ],
+    "steps": {
+     "tau0": 1e-05,
+     "f": 1.05,
+     "tau_max": 2.0
+    },
+    "peaceman_factor": 0.198
+   },
+   "v10_dalem": {
+    "replaces": [
+     "t4",
+     "r6"
+    ],
+    "data": "data/dalem.csv (Kruseman and de Ridder 1990, Table 4.2, p. 84), Q = 761 m3/d, 4 piezometers (r = 30, 60, 90, 120 m)",
+    "inversion": "Talbot 24 nodes, double; one point checked with mpmath dps 30",
+    "starts": 8,
+    "profile_log10_Sp": [
+     -5.0,
+     -4.5,
+     -4.0,
+     -3.75,
+     -3.5,
+     -3.25,
+     -3.0,
+     -2.75,
+     -2.5,
+     -2.25,
+     -2.0,
+     -1.5,
+     -1.0
+    ],
+    "leave_one_out": "each piezometer removed in turn and both models refitted",
+    "offset_model": "one free constant per piezometer added to both models, F(1; 43)",
+    "expected": {
+     "RMSE_mm": [
+      1.299,
+      1.275
+     ],
+     "F": 1.69,
+     "p": 0.2,
+     "no_storage": {
+      "T": 1875,
+      "S": 0.00041,
+      "c": 2922
+     },
+     "storage": {
+      "T": 1814,
+      "S": 0.00031,
+      "c": 2782,
+      "Sp": 0.00011
+     }
+    }
+   },
+   "e1_thick": {
+    "replaces": [
+     "t6",
+     "t10",
+     "t12",
+     "t18",
+     "r2"
+    ],
+    "grid_80x40": [
+     "rule1",
+     "rule1_none",
+     "rule05",
+     "rule05_none",
+     "old",
+     "old_none",
+     "mixed"
+    ],
+    "refined_2": [
+     "rule1",
+     "rule1_none",
+     "old",
+     "old_none"
+    ],
+    "grid_study": "refined(1, 2, 4), M = 16 and none, 29 legacy steps (0.5 d, x1.25, <= 25 d)",
+    "no_well_check": "one run without wells per grid (80x40 rule1 steps; refined grids 29 steps): max change <= 1e-8 m, then s = H0 - H",
+    "outputs": [
+     "(1) max |s - s0|/s in aquifer 2 where s > 5 % of its maximum, at mid first; well_762 = pumped 25 m cell value, no +-",
+     "(2) sources (aquitards, aquifers, boundaries, evaporation reduction) per step, share at 1 d, sums 0-1, 0-30, 0-365 d",
+     "(3) times to 1, 2, 5 mm, 1, 2, 3, 5 cm of water-table drawdown, s at 365 d, largest difference between the models and its place",
+     "(4) aquitard head drawdown in the well_762 and window columns at 1, 5, 30, 120, 365 d and both face fluxes",
+     "(5) fields of the three aquifers at 30 and 365 d (.npz)"
+    ],
+    "no_peak_flux": true,
+    "expected": {
+     "old_to_rule1_mid_pct": [
+      29.54,
+      41.4
+     ],
+     "t_1cm_rule1_d": {
+      "window": 11.85,
+      "well_762": 135.8,
+      "well_1262": 34.3,
+      "west": 288.1
+     },
+     "t_1cm_none_d": {
+      "window": 3.24,
+      "well_762": 34.8,
+      "well_1262": 13.35,
+      "west": 148.4
+     },
+     "s365_rule1_cm": {
+      "window": 9.17,
+      "well_762": 3.75,
+      "well_1262": 6.67,
+      "west": 1.24
+     },
+     "s365_none_cm": {
+      "window": 9.9,
+      "well_762": 4.46,
+      "well_1262": 7.46,
+      "west": 1.52
+     },
+     "u_xy_window_cm": 0.033,
+     "u_xy_relative_times_shares_annual_max": 0.006,
+     "boundary_share_annual_pct": 95.9,
+     "t_1mm_none_window_d": 0.62,
+     "max_difference_time_d": [
+      1.34,
+      1.06
+     ],
+     "refined_window_365_cm": [
+      9.044,
+      9.02,
+      9.014
+     ],
+     "refined_order": 1.85,
+     "Case_refine_window_365_cm": [
+      9.044,
+      8.739
+     ]
+    },
+    "report_conditions": [
+     "(a) beside every e1 number: in this domain [95.9] % of the pumped water comes from the fixed-head boundaries",
+     "(b) 1 % U is 3.5-4 mm per well here, larger than 1 and 2 mm: the rule does not promise such times, they rest on P8 (b) only; the 1 mm time at window in the storage-free model is before t_min = 1 d",
+     "(c) the largest model difference lies near t_min; rule05 (M = 106, 281, 101 steps per day = the 1 % rule for t_min = 0.5 d) must show no larger value between 0.5 and 1 d (P8 e)"
+    ]
+   },
+   "e2_domains": {
+    "replaces": [
+     "t15",
+     "r3"
+    ],
+    "A_x_only_km": [
+     0,
+     1,
+     3
+    ],
+    "B_all_sides_km": [
+     3,
+     10,
+     20,
+     40
+    ],
+    "growth": 1.2,
+    "first_added_cell_m": 30.0,
+    "properties": "continued with the edge values; fixed heads 18/17/16.5 and 16/15.5/15 at the new outer columns",
+    "settings": {
+     "rule1": "all domains, both models",
+     "rule05": "A 0 km and B 10 km",
+     "old": "B 10 km",
+     "u_ct_other": "2 x the relative rule05 - rule1 difference found at B 10 km",
+     "u_xy": "365 d and annual quantities: B 10 km refined(1, 2), M = 16, 29 steps, p = 1.4, relative value used for all domains; times and 1, 30 d shares: relative u_xy of e1"
+    },
+    "spin_up": "uniform heads (17, 16.5, 16 m); 100 years without wells in the storage-free model (legacy steps tau0 = 1 d, f = 1.2, tau_max = 200 d as t15), continued with steps growing by 1.2 without cap until 1e6 years; check year (365 d, legacy steps 1 d, 1.2, 10 d): max change <= 1e-9 m; steady_state() not used",
+    "no_well_run": "only at B 3 km (difference <= 1e-8 m); elsewhere s = initial minus current head",
+    "corridor_note": "in A the 1-3 km extension is a 1 km wide corridor, which itself raises the drawdown; stated in tables and captions",
+    "table": "five points: times to 1, 2, 5 mm, 1, 2, 3, 5 cm (or 'not reached in 365 d'), ratio and difference in days; s at 365 d; annual evaporation reduction; sources 0-1, 0-30, 0-365 d",
+    "B10_full": "all e1 outputs (1)-(5), also with old",
+    "placement_before_results": "main example = 0 km domain, A and B = sensitivity table; B 10 km given in full as a second example (order chosen by the author after the results, both stay); abstract and conclusions: a quantity enters only if in B there is a smallest domain after which it changes by less than 2 % in every larger domain (for times at all five points); value from that domain; otherwise text only, with the domain size",
+    "expected": {
+     "M16_aquitard_share_pct": {
+      "main": [
+       19.6,
+       11.7,
+       2.9
+      ],
+      "B10": [
+       26.3,
+       76.9,
+       72.6
+      ]
+     },
+     "boundary_share_year_pct": {
+      "main": 95.9,
+      "B10": 12.5
+     },
+     "window_365_cm": {
+      "A3": 36.45,
+      "B3": 9.16,
+      "B10": 9.26
+     },
+     "B10_t1cm_d": {
+      "window": 13.49,
+      "well_762": 148.0,
+      "well_1262": 38.6,
+      "west": 219.6
+     },
+     "B10_t1cm_none_d": {
+      "window": 4.03,
+      "well_762": 33.3,
+      "well_1262": 13.8,
+      "west": 56.1
+     },
+     "evaporation_reduction_m3": {
+      "B3": [
+       32024,
+       96965
+      ],
+      "B10": [
+       44021,
+       282701
+      ]
+     }
+    }
+   },
+   "e3_thin": {
+    "replaces": [
+     "t5",
+     "r4"
+    ],
+    "fields": [
+     "heterogeneous",
+     "homogeneous"
+    ],
+    "initial_state": "years without wells repeated (same model, same steps) from steady_state(t_recharge = 60 + 365/4) until max |H(365) - H(0)| and max |u(365) - u(0)| <= 1e-6 m, at most 40 years; closure error and number of years stored",
+    "rule1": {
+     "M_het": [
+      9,
+      18
+     ],
+     "M_hom": [
+      9,
+      13
+     ],
+     "tau_max": 2.0
+    },
+    "rule05": {
+     "M_het": [
+      12,
+      26
+     ],
+     "M_hom": [
+      12,
+      18
+     ],
+     "tau_max": 1.0
+    },
+    "u_xy": "refined(1, 2), rule1, p = 1.4",
+    "old": {
+     "M": 12,
+     "legacy_steps": {
+      "tau0": 0.05,
+      "f": 1.15,
+      "tau_max": 5.0
+     }
+    },
+    "outputs": "well effect at 365 d (water table and aquifer 2), fields stored"
+   },
+   "e4_no_window": {
+    "replaces": [
+     "r7"
+    ],
+    "K1_aquitard": "1e-4 everywhere",
+    "settings": [
+     "rule1",
+     "rule05",
+     "old on refined(1, 2)"
+    ],
+    "models": "both",
+    "outputs": "s at 365 d, maximum and place, 1 cm times at the five points"
+   },
+   "c1_ratio": {
+    "replaces": [
+     "r1 (criterion part)",
+     "t2",
+     "t23",
+     "r8"
+    ],
+    "method": "r11_contours_fast.time_max: continuous search in time, s >= 1 mm, t = t_c 10^[-3, 3]",
+    "base": {
+     "T": [
+      200.0,
+      100.0,
+      300.0
+     ],
+     "Kv": 0.001,
+     "bq": 5.0,
+     "r_over_B1": 0.1,
+     "Q": 500.0
+    },
+    "items": {
+     "1": "sum S = 6e-4, S'/sum S = 0.03, S2/sum S = 2/3, 1/6, 1/30, 1/120, 1/300; rest split S1:S3 = 1:1 and 2:3",
+     "2": "S2 = 1e-4, S'/S2 = 0.18, S1 = 2e-4, S3 = 3e-4 multiplied together by 0.1-1000",
+     "3": "324 combinations as r1 rejection test (S1/S2, S3/S2 = 0.01-1000; T1/T2, T3/T2 = 0.1, 1, 10)",
+     "4": "early time Hantush H(u, beta) with S'/S2 and with S'/sum S at 0.056 t_c",
+     "5": "homogeneous thick variant: T = 136, 180, 500; S = 0.10, 3e-4, 4e-4; K' = 1e-4, 5e-5; b' = 15, 20; S's = 4e-4; r/B1 = 0.01, 0.03, 0.1",
+     "6": "12 random r11 contours (seed 16) recomputed, difference <= 1e-6"
+    },
+    "expected": {
+     "1": [
+      2.14,
+      4.7,
+      12.8,
+      28.37,
+      45.54
+     ],
+     "2": [
+      4.71,
+      4.7
+     ],
+     "3": [
+      4.7,
+      5.37
+     ],
+     "4": {
+      "exact": 0.39526,
+      "H_Sp_S2": 0.39526,
+      "H_Sp_sumS": 0.40845
+     },
+     "5": [
+      21.3,
+      31.0,
+      60.1
+     ]
+    }
+   }
+  },
+  "thresholds": {
+   "chosen": "after the preliminary test computations of these examples (stated in the reports)",
+   "P1": {
+    "what": "v1 rule, t >= 0.01 d, measure (i), all points",
+    "limit_pct": 0.5
+   },
+   "P1b": {
+    "what": "v1, |e_ct| / U, all three aquifers, t >= 0.01 d",
+    "rule_pct": 1.0,
+    "rule_1pct_pct": 2.0
+   },
+   "P2": {
+    "what": "v2 (tau = 1e-5, from M >= 8), v3 (dx, delta, together; without reference), v4 and v4b last pair",
+    "order_range": [
+     1.8,
+     2.2
+    ]
+   },
+   "P2b": {
+    "what": "v4 R in each aquifer",
+    "min_decrease_per_stage": 8.0,
+    "max_at_20_40_m": 0.0001
+   },
+   "P3": {
+    "what": "v3 order in tau, without reference",
+    "order_range": [
+     0.95,
+     1.1
+    ]
+   },
+   "P4": {
+    "what": "v5: MODFLOW 6 vs code; TTim vs reference",
+    "modflow_m": 1e-07,
+    "ttim_rel": 0.0002
+   },
+   "P5": {
+    "what": "v8 (a)",
+    "limit_m": 1e-10
+   },
+   "P6": {
+    "what": "every run of our code: relative balance; Picard",
+    "balance": 1e-10,
+    "picard": "converged in every step"
+   },
+   "P7": {
+    "what": "c1 items 1-5: difference from expected",
+    "limit_pct": 1.0
+   },
+   "P8": {
+    "what": "e1 rule1 vs rule05, t >= 1 d",
+    "a_water_table_mm": 0.2,
+    "b_times_pct": 1.5,
+    "c_aquifer2_pct": 0.3,
+    "d_difference_and_shares_pp": 0.5,
+    "e": "in rule05 the model difference between 0.5 and 1 d does not exceed the largest value at t >= 1 d",
+    "control": "old must FAIL (d)"
+   },
+   "P9": {
+    "what": "deliberate errors (15 in v4, 1 in v4b, v5, figures)",
+    "limit": "all detected"
+   },
+   "stop_rule": "a failing threshold is reported with value, place and reason, never changed; with correct code a failure of P2b, P4-P6 or P9 stops the work (code error)"
+  },
+  "figures": {
+   "rules": "only from JSON/NPZ via tools/q1_style.py; _en and _uz; 600 dpi PNG and PDF; width 85 or 160 mm; *_sources.json (file, SHA-256, commit); no internal names; symbols as symbols.md; every series its own colour, line style and marker; at most 4 series per panel; maps of one quantity on one scale; grey-scale check; first five for the main text",
+   "list": {
+    "system_scheme": "(a) three aquifers, two aquitards, well, recharge, evaporation, h1-h3, zeta, face fluxes; (b) one aquitard column: uniform and two-sided graded sublayers, nodes, delta_c, 2K'/delta",
+    "verification_analytic": "(a) r = 30 m drawdown of three aquifers, reference line and code markers; (b) pumped aquifer error / U vs time: total, fine plan grid, columns and time step only, promised 1 % line; (c) Theis and Hantush-Jacob: old and rule steps",
+    "convergence_orders": "(a) column: both face flux errors vs M; (b) dx, delta, tau separately; (c) together: smooth K', jump K', manufactured solution closed and fixed-head; slopes 1 and 2",
+    "thick_drawdown_sources": "(a) window and well_762, (b) well_1262 and west: water-table drawdown, two models; (c) sources of pumped water (rule); (d) aquitard share: rule and M = 16",
+    "threshold_delay": "delay ratio (a) window, (b) well_762, days (c), (d) vs drawdown threshold: main domain, A 3 km, B 10 km",
+    "wide_drawdown_sources": "panels of thick_drawdown_sources for B 10 km",
+    "conductivity_fields": "K1, K2, K3, K'1, K'2, wells, window",
+    "thick_maps": "drawdown of three aquifers at 365 d (top row) and model difference (bottom row)",
+    "aquitard_profile": "(a) drawdown inside the aquitard at 1, 5, 30, 365 d; (b) both face fluxes, t >= 1 d",
+    "dalem_fit": "four panels, one piezometer each: observation and two models",
+    "dalem_profile": "(a) residuals per piezometer, two models; (b) RMSE and (c) c vs S'",
+    "thin_well_effect": "water table and aquifer 2: heterogeneous and homogeneous field",
+    "window_control": "water-table drawdown at 365 d with and without window",
+    "storage_ratio": "largest difference: S'/sum S fixed and S'/S2 fixed",
+    "picard_residuals": "the three residuals vs iteration in the hardest step"
+   },
+   "not_redrawn": "r11 contour figure and the figures of the bounds stage: only their source hashes are checked",
+   "files": [
+    "captions_refresh.md",
+    "figures_checklist.md",
+    "symbols.md"
+   ],
+   "checks": [
+    "second drawing from JSON gives identical PNG",
+    "one JSON value changed deliberately -> source hash mismatch detected"
+   ]
+  },
+  "criticism_matrix": {
+   "files": [
+    "criticism_matrix.md",
+    "criticism_matrix.csv"
+   ],
+   "states": [
+    "closed",
+    "partial",
+    "text",
+    "not_here"
+   ]
+  },
+  "numbers_catalogue": {
+   "file": "numbers_catalogue.csv",
+   "columns": [
+    "name",
+    "value",
+    "print_value",
+    "unit",
+    "u_num",
+    "measure",
+    "denominator",
+    "condition",
+    "json_file",
+    "json_key",
+    "commit",
+    "sha256"
+   ]
+  },
+  "outputs": {
+   "scripts_dir": "experiments/refresh",
+   "results_dir": "results/refresh",
+   "fig_dir": "results/refresh/fig",
+   "csv_dir": "results_csv",
+   "log_dir": "results/log",
+   "files": [
+    "common.py",
+    "inventory.py",
+    "v1_analytic.py",
+    "v2_column.py",
+    "v3_convergence.py",
+    "v4_manufactured.py",
+    "v5_codes.py",
+    "v6_horizontal_flow.py",
+    "v7_published.py",
+    "v8_solver.py",
+    "v9_well_cell.py",
+    "v10_dalem.py",
+    "e1_thick.py",
+    "e2_domains.py",
+    "e3_thin.py",
+    "e4_no_window.py",
+    "c1_ratio.py",
+    "figures_refresh.py",
+    "old_new.csv",
+    "criticism_matrix.md",
+    "criticism_matrix.csv",
+    "numbers_catalogue.csv",
+    "summary_16.md",
+    "check_16.md"
+   ],
+   "tests": "tests/test_refresh.py"
+  }
+ },
+ "git": {
+  "commit": "72a0573e89c26ad97061f2e9219252af86f70d27",
+  "tracked_code_clean": false
+ },
+ "hashes_start": {
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_end": {
+  "configs/refresh.json": "4629784addc7c669822fa2ab008d26c8102d6a4879e3aff7f00d3cc663a3cb41"
+ },
+ "hashes_equal": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mpmath": "1.4.1",
+  "flopy": "3.12.0",
+  "ttim": "0.8.0",
+  "matplotlib": "3.11.2"
+ },
+ "started": "2026-12-25 00:49:39",
+ "wall_time_s": 504.52,
+ "seed": null,
+ "balance": {
+  "max_relative": 4.599067607978632e-13,
+  "picard_all_converged": true,
+  "mf6_percent_discrepancy": 0.0
+ },
+ "results": {
+  "mf6": {
+   "n_steps": 175,
+   "outer_iterations": 376,
+   "inner_iterations": 9331,
+   "iterations": 9331,
+   "unknowns_global": 474075,
+   "unknowns_total": 474075,
+   "balance_percent_difference_last_step": 0.0,
+   "heads_obs_end": [
+    -0.353308441113,
+    -0.352274461285,
+    -0.343662844092,
+    -3.24693860321,
+    -2.43969716885,
+    -1.47086608407,
+    -0.133860645715,
+    -0.133630660411,
+    -0.131653247589
+   ],
+   "times": [
+    0.0,
+    9.793269861968e-05,
+    0.0002007620321703,
+    0.0003087328323985,
+    0.0004221021726381,
+    0.0005411399798897,
+    0.0006661296775039,
+    0.0007973688599988,
+    0.0009351700016184,
+    0.001079861200319,
+    0.001231786958955,
+    0.001391309005522,
+    0.001558807154418,
+    0.001734680210758,
+    0.001919346919916,
+    0.002113246964531,
+    0.002316842011378,
+    0.002530616810566,
+    0.002755080349714,
+    0.00299076706582,
+    0.00323823811773,
+    0.003498082722237,
+    0.003770919556968,
+    0.004057398233436,
+    0.004358200843728,
+    0.004674043584534,
+    0.00500567846238,
+    0.005353895084119,
+    0.005719522536944,
+    0.006103431362411,
+    0.006506535629151,
+    0.006929795109229,
+    0.00737421756331,
+    0.007840861140095,
+    0.008330836895719,
+    0.008845311439125,
+    0.009385509709701,
+    0.009952717893806,
+    0.01054828648712,
+    0.01117363351009,
+    0.01183024788422,
+    0.01251969297705,
+    0.01324361032452,
+    0.01400372353936,
+    0.01480184241495,
+    0.01563986723432,
+    0.01651979329465,
+    0.01744371565801,
+    0.01841383413953,
+    0.01943245854512,
+    0.020502014171,
+    0.02162504757817,
+    0.0228042326557,
+    0.0240423769871,
+    0.02534242853508,
+    0.02670748266045,
+    0.02814078949209,
+    0.02964576166532,
+    0.0312259824472,
+    0.03288521426818,
+    0.03462740768021,
+    0.03645671076284,
+    0.0383774789996,
+    0.0403942856482,
+    0.04251193262923,
+    0.04473546195931,
+    0.0470701677559,
+    0.04952160884231,
+    0.05209562198305,
+    0.05479833578082,
+    0.05763618526848,
+    0.06061592723052,
+    0.06374465629067,
+    0.06702982180382,
+    0.07047924559263,
+    0.07410114057088,
+    0.07790413029805,
+    0.08189726951157,
+    0.08609006568577,
+    0.09049250166868,
+    0.09511505945073,
+    0.09996874512189,
+    0.1050651150766,
+    0.110416303529,
+    0.1160350514041,
+    0.1219347366729,
+    0.1281294062052,
+    0.1346338092141,
+    0.1414634323734,
+    0.1486345366907,
+    0.1561641962239,
+    0.1640703387337,
+    0.172371788369,
+    0.181088310486,
+    0.190240658709,
+    0.199850624343,
+    0.2099410882588,
+    0.2205360753704,
+    0.2316608118375,
+    0.243341785128,
+    0.255606807083,
+    0.2684850801358,
+    0.2820072668412,
+    0.2962055628819,
+    0.3111137737246,
+    0.3267673951094,
+    0.3432036975635,
+    0.3604618151403,
+    0.378582838596,
+    0.3976099132244,
+    0.4175883415842,
+    0.4385656913621,
+    0.4605919086288,
+    0.4837194367588,
+    0.5080033412954,
+    0.5335014410588,
+    0.5602744458104,
+    0.5883861007995,
+    0.6179033385381,
+    0.6488964381636,
+    0.6814391927704,
+    0.7156090851076,
+    0.7514874720616,
+    0.7891597783632,
+    0.82871569998,
+    0.8702494176777,
+    0.9138598212602,
+    0.9596507450218,
+    1.007731214971,
+    1.058215708419,
+    1.111224426538,
+    1.166883580564,
+    1.225325692291,
+    1.286689909604,
+    1.351122337783,
+    1.41877638737,
+    1.489813139437,
+    1.564401729108,
+    1.642719748262,
+    1.724953668374,
+    1.811299284491,
+    1.901962181414,
+    1.997158223183,
+    2.097114067041,
+    2.202067703092,
+    2.312269020945,
+    2.427980404691,
+    2.549477357624,
+    2.677049158204,
+    2.810999548813,
+    2.951647458952,
+    3.099327764598,
+    3.254392085527,
+    3.417209622502,
+    3.588168036325,
+    3.76767437084,
+    3.956156022081,
+    4.154061755884,
+    4.361862776377,
+    4.580053847894,
+    4.809154472987,
+    5.049710129335,
+    5.302293568501,
+    5.567506179624,
+    5.845979421304,
+    6.138376325068,
+    6.44539307402,
+    6.76776066042,
+    7.106246626139,
+    7.461656890145,
+    7.834837667351,
+    8.226677483417,
+    8.638109290286,
+    9.070112687499,
+    9.523716254573,
+    10.0
+   ]
+  },
+  "code": {
+   "n_steps": 175,
+   "iterations": 175,
+   "unknowns_global": 33075,
+   "unknowns_total": 474075,
+   "balance_max_relative": 4.599067607978632e-13,
+   "heads_obs_end": [
+    -0.35330844147448376,
+    -0.35227446164631054,
+    -0.34366284443687806,
+    -3.2469386021881106,
+    -2.4396971677159898,
+    -1.4708660830610225,
+    -0.13386064584378596,
+    -0.1336306605345988,
+    -0.1316532476931516
+   ],
+   "times": [
+    0.0,
+    9.793269861968026e-05,
+    0.00020076203217034454,
+    0.00030873283239854206,
+    0.00042210217263814943,
+    0.0005411399798897372,
+    0.0006661296775039043,
+    0.0007973688599987798,
+    0.000935170001618399,
+    0.0010798612003189993,
+    0.0012317869589546296,
+    0.0013913090055220415,
+    0.0015588071544178237,
+    0.0017346802107583953,
+    0.0019193469199159953,
+    0.0021132469645314756,
+    0.00231684201137773,
+    0.0025306168105662967,
+    0.002755080349714292,
+    0.0029907670658196866,
+    0.003238238117730351,
+    0.0034980827222365492,
+    0.003770919556968057,
+    0.0040573982334361405,
+    0.004358200843727628,
+    0.00467404358453369,
+    0.005005678462380055,
+    0.005353895084118738,
+    0.005719522536944356,
+    0.006103431362411254,
+    0.006506535629151497,
+    0.006929795109228753,
+    0.007374217563309871,
+    0.007840861140095044,
+    0.008330836895719477,
+    0.008845311439125132,
+    0.009385509709701069,
+    0.009952717893805803,
+    0.010548286487115774,
+    0.011173633510091242,
+    0.011830247884215484,
+    0.01251969297704594,
+    0.013243610324517917,
+    0.014003723539363494,
+    0.01480184241495135,
+    0.015639867234318598,
+    0.01651979329465421,
+    0.0174437156580066,
+    0.01841383413952661,
+    0.01943245854512262,
+    0.020502014170998433,
+    0.021625047578168036,
+    0.02280423265569612,
+    0.024042376987100607,
+    0.025342428535075318,
+    0.026707482660448763,
+    0.02814078949209088,
+    0.029645761665315108,
+    0.031225982447200543,
+    0.03288521426818025,
+    0.034627407680208944,
+    0.03645671076283907,
+    0.03837747899960071,
+    0.040394285648200426,
+    0.04251193262923013,
+    0.044735461959311315,
+    0.047070167755896564,
+    0.04952160884231108,
+    0.05209562198304631,
+    0.05479833578081831,
+    0.057636185268478905,
+    0.06061592723052253,
+    0.06374465629066833,
+    0.06702982180382143,
+    0.07047924559263219,
+    0.07410114057088348,
+    0.07790413029804734,
+    0.08189726951156939,
+    0.08609006568576755,
+    0.0904925016686756,
+    0.09511505945072907,
+    0.09996874512188521,
+    0.10506511507659916,
+    0.1104163035290488,
+    0.11603505140412092,
+    0.12193473667294664,
+    0.12812940620521365,
+    0.134633809214094,
+    0.1414634323734184,
+    0.14863453669070903,
+    0.15616419622386418,
+    0.16407033873367707,
+    0.17237178836898062,
+    0.18108831048604934,
+    0.1902406587089715,
+    0.19985062434303977,
+    0.20994108825881144,
+    0.2205360753703717,
+    0.23166081183750997,
+    0.24334178512800517,
+    0.25560680708302513,
+    0.2684850801357961,
+    0.2820072668412056,
+    0.29620556288188554,
+    0.31111377372459953,
+    0.3267673951094492,
+    0.34320369756354135,
+    0.3604618151403381,
+    0.3785828385959747,
+    0.3976099132243931,
+    0.41758834158423247,
+    0.4385656913620638,
+    0.4605919086287867,
+    0.4837194367588457,
+    0.5080033412954077,
+    0.5335014410587978,
+    0.5602744458103575,
+    0.588386100799495,
+    0.6179033385380895,
+    0.6488964381636138,
+    0.6814391927704141,
+    0.7156090851075545,
+    0.751487472061552,
+    0.7891597783632492,
+    0.8287156999800314,
+    0.8702494176776526,
+    0.913859821260155,
+    0.9596507450217824,
+    1.0077312149714912,
+    1.0582157084186854,
+    1.1112244265382394,
+    1.1668835805637712,
+    1.2253256922905795,
+    1.2866899096037283,
+    1.3511223377825345,
+    1.418776387370281,
+    1.4898131394374148,
+    1.5644017291079053,
+    1.6427197482619202,
+    1.724953668373636,
+    1.8112992844909375,
+    1.9019621814141041,
+    1.997158223183429,
+    2.09711406704122,
+    2.2020677030919007,
+    2.3122690209451155,
+    2.427980404690991,
+    2.5494773576241605,
+    2.6770491582039884,
+    2.8109995488128074,
+    2.951647458952068,
+    3.099327764598291,
+    3.2543920855268254,
+    3.4172096225017863,
+    3.5881680363254955,
+    3.76767437084039,
+    3.9561560220810295,
+    4.154061755883701,
+    4.361862776376506,
+    4.580053847893951,
+    4.809154472987268,
+    5.049710129335252,
+    5.302293568500635,
+    5.567506179624286,
+    5.84597942130412,
+    6.138376325067946,
+    6.445393074019963,
+    6.767760660419581,
+    7.10624662613918,
+    7.461656890144759,
+    7.834837667350617,
+    8.226677483416768,
+    8.638109290286227,
+    9.070112687499158,
+    9.523716254572737,
+    9.999999999999993
+   ],
+   "picard": {
+    "n_steps": 175,
+    "max_rel": 4.599067607978632e-13,
+    "picard_all": true,
+    "iter_max": 1
+   }
+  },
+  "mf6_vs_code_max_abs_m": 3.6124070401655217e-09,
+  "mf6_vs_code_per_point_m": [
+   4.5153819572263387e-10,
+   4.4620954153806736e-10,
+   4.144800891392464e-10,
+   3.6124070401655217e-09,
+   3.383124891342959e-09,
+   2.1063013000421904e-09,
+   2.7607109653882134e-10,
+   2.662468717717914e-10,
+   2.239197577358354e-10
+  ]
+ },
+ "comparison_with_main_run": {
+  "max_rel_difference": 0.0,
+  "where": null,
+  "n_numbers": 395,
+  "keys_compared": [
+   "code",
+   "mf6",
+   "mf6_vs_code_max_abs_m",
+   "mf6_vs_code_per_point_m"
+  ],
+  "passed": true
+ }
+}

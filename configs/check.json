@@ -1,0 +1,283 @@
+{
+ "name": "check",
+ "work_stage": 22,
+ "written_before_work": "2026-12-26; written and committed ('22 config') before any script of the check stage was run; not changed afterwards",
+ "article": {
+  "text": "article/article_text.md",
+  "text_md5": "7a0f5e5d4c9fc61306eabcdf95dfc447",
+  "in_git": false,
+  "note": "article_sources.md is a guide to the sources only; its values are not evidence, every comparison is made against the JSON files"
+ },
+ "unchanged": [
+  "article/",
+  "multiaquifer/",
+  "experiments/revision",
+  "experiments/aplus",
+  "experiments/bounds",
+  "experiments/refresh",
+  "experiments/criteria",
+  "experiments/example",
+  "experiments/numbers",
+  "experiments/final",
+  "experiments/closing",
+  "results/revision",
+  "results/aplus",
+  "results/bounds",
+  "results/refresh",
+  "results/criteria",
+  "results/example",
+  "results/numbers",
+  "results/final",
+  "results/closing"
+ ],
+ "sha_dirs": [
+  "multiaquifer",
+  "experiments/revision",
+  "experiments/aplus",
+  "experiments/bounds",
+  "experiments/refresh",
+  "experiments/criteria",
+  "experiments/example",
+  "experiments/numbers",
+  "experiments/final",
+  "experiments/closing",
+  "results/for_article",
+  "results/revision",
+  "results/aplus",
+  "results/bounds",
+  "results/refresh",
+  "results/criteria",
+  "results/example",
+  "results/numbers",
+  "results/final",
+  "results/closing",
+  "article"
+ ],
+ "sha_exclude": [
+  "results/final/cache/n1_rest",
+  "results/final/d_remaining_points"
+ ],
+ "stop_rules": [
+  "L51 not passed: STOP (the checking program is wrong)"
+ ],
+ "thresholds": {
+  "L51": {
+   "what": "self-test of the checker (section 3.4): eight planted errors (a)-(h), each alone and all together, on temporary copies",
+   "required": "all eight detected alone, all detected together, and 0 errors on the unchanged copy"
+  },
+  "L52": {
+   "what": "rows of article_numbers.csv with kind computed, derived or proved",
+   "required": "all equal by their rule; the rows that are not equal are listed"
+  },
+  "L53": {
+   "what": "every number in the text is a row of the table or falls under an exception type",
+   "required": "0 uncovered numbers"
+  },
+  "L54": {
+   "what": "rows with basis = value_only",
+   "required": "0; if not 0, they are listed"
+  },
+  "L55": {
+   "what": "figures",
+   "required": "in none of the 11 figures (panel or legend) do two series have the same colour (exception: figD1, the line and the open marker of the same tol); fig06 and fig07 drawn twice give identical PNG files"
+  },
+  "L56": {
+   "what": "clean copy of the code in a new environment (section 6.3)",
+   "required": "tests pass; recomputed numbers equal the original JSON to relative 1e-9"
+  },
+  "L57": {
+   "what": "traces in the clean copy (section 6.4)",
+   "required": "0"
+  }
+ },
+ "group_reference": {
+  "analysis_after_results": true,
+  "what": "section 1.1: rows of groups A, B, C of the extrapolation table (51, 101 and 200 steps) against E' = 2 s800 - s400 where s800 exists (g1_s11, g1_s20, g2_s19, g3_s22), E = 2 s400 - s200 elsewhere; computed from saved arrays only, no new run",
+  "groups": {
+   "A": {
+    "group": 1,
+    "seeds": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "wells_aquifer": 1
+   },
+   "B": {
+    "group": 2,
+    "seeds": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "wells_aquifer": 2
+   },
+   "C": {
+    "group": 3,
+    "seeds": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "wells_aquifer": 1
+   }
+  },
+  "arrays": {
+   "A_B": "results/final/cache/b (s800 of g1_s20: results/closing/cache/g1s20)",
+   "C": "results/closing/cache/b3"
+  },
+  "rows": [
+   "kappa",
+   "rule_1_1 (graded 1 %, 51 steps)",
+   "rule_1_05 (graded 1 %, 101 steps)",
+   "steps_only_51",
+   "steps_only_101",
+   "s_star_total (graded, 51 and 101)",
+   "s_star_steps_only (51 and 101)",
+   "s_star_2_steps_only (101 and 200)",
+   "day of 2 cm in aquifer 3, 101 steps",
+   "day of 2 cm in aquifer 3, two runs"
+  ],
+  "estimate_ratio": "e/(s'' - Eref) of (34) for the runs with 51 and 101 equal steps (reference column): at the place of the largest |s'' - Eref| and, over the places with |s'' - Eref| > 0.1 % U_k, the smallest and the largest (fcommon.ratios)",
+  "acceleration_B": {
+   "definition_3_1": "configs/closing.json acceleration (ccommon.accel_day) on the series of the run with 101 steps at the well; the saved series at the wells are in aquifer 1 (s_obs w*_l1), the series in aquifer 2 is not saved per step",
+   "mean_rate": "mean rate (s(t_k) - s(t_{k-1}))/(t_k - t_{k-1}) of the reference drawdown at the well cell between the output times 0, 10, 20, 30, 60, 100, 200, 365 d, in aquifer 2 and in aquifer 1; acceleration if a mean rate is larger than the preceding one"
+  },
+  "ne_times_error": "12 accelerating wells (2 of A, 10 of C): at 365 d in the well cell, aquifer 1, n_e * |s_n - Eref| for the runs with 51, 101 and 200 equal steps (reference column), and the decrease 100 * (1 - n_e'' |e''| / (n_e' |e'|)) in per cent",
+  "unchanged": "the verdicts and numbers of the extrapolation and closing stages stay as they are; the new values stand beside them"
+ },
+ "rounding_rules": {
+  "digits": "the position of the last printed digit: decimals of a plain number; for a x 10^k the decimals of a at that power; integers with thin or plain spaces as thousands separators are read without the spaces",
+  "round": "value rounded half away from zero to the last printed digit equals the printed number; if the value lies within 1e-9 (relative) of a half, both neighbours are accepted",
+  "ceil": "printed - unit < value <= printed (value rounded up to the last printed digit)",
+  "floor": "printed <= value < printed + unit",
+  "atmost": "printed - unit <= value <= printed (the value does not exceed the printed number and is not more than one unit of the last digit below it)",
+  "atleast": "printed <= value <= printed + unit",
+  "exact": "|value - printed| <= 1e-12 * max(1, |printed|)",
+  "words": "'at most', 'below', 'up to', 'less than', 'within' are assigned to one of the six rules from their meaning in the sentence (an upper limit of a computed maximum printed as a round number: atmost or ceil)",
+  "proved_upper_bound": "a row with kind proved and condition containing 'bound=upper' must use ceil, atleast or exact; 'bound=lower' must use floor, atmost or exact",
+  "sign": "a printed magnitude of a signed value is compared through abs() in transform; a printed sign is compared with the sign",
+  "units": "unit of the row = unit printed next to the number in the text ('%', 'm', 'cm', 'mm', 'd', 'km', 'km²', 'm³/d', 'm²/d', '1/m', 'm/d', 'yr', '% U', '-' for none); the unit of the source is converted by the transform, never silently"
+ },
+ "exception_types": {
+  "formula_ref": "numbers of equations: \\tag{..}, (12), (A.46), Eq. (4), Eqs. (33) and (34)",
+  "theorem_ref": "numbers of Theorem, Corollary, Proposition, Lemma, Definition, Remark",
+  "section_ref": "numbers of headings, Section 6.4, Sections 3 and 4, Appendix A, A.12",
+  "table_ref": "Table 10, Table C.1, Table D.4",
+  "figure_ref": "Fig. 6, Fig. 5c, Figs. 2 and 3",
+  "citation": "years, year letters and page, volume, issue, equation and section numbers inside citations (Author, 2019, p. 5; 2021a, b) and in the reference list; DOI",
+  "reference_list": "every number in the section 'References'",
+  "exponent_index": "exponents and indices in LaTeX (^{2}, _{1}, s_{200}, n_e'') and in Unicode (², ³, ₁)",
+  "formula_coefficient": "integers inside LaTeX math that multiply, divide or are exponents of a symbol (4\\pi, 2n_e, t^2/2, \\frac{1}{2}), not those after a relation sign (=, \\le, \\ge, <, >)",
+  "label": "labels and identifiers that contain digits: (C1), (a), row numbers '1.' at the start of a table cell or list item, case names B1, C2b, g1_s20, D83, field numbers in names",
+  "time_of_writing": "none expected; every other number is a row of article_numbers.csv"
+ },
+ "kinds": {
+  "computed": "from a JSON of the computations (source a=results/.../file.json::results.key)",
+  "derived": "from a formula of the article, computed in experiments/check/derived.py; the formula number is written",
+  "proved": "from a closed formula of a proof",
+  "input": "compared with a config file",
+  "source": "from a published work: not checked, listed",
+  "count": "a number written as a word (nineteen, seven of twenty)"
+ },
+ "basis": {
+  "condition": "the key is found from the condition, place and meaning of the key; the value is compared afterwards",
+  "value_only": "only the value is equal; listed under L54",
+  "rule": "a key may never be chosen because its value is equal"
+ },
+ "checker": {
+  "program": "tools/check_numbers.py <text.md> <table.csv> [--compare <previous check_numbers.json>] [--out <dir>]",
+  "transform": "evaluated with ast: + - * / ** unary -, sqrt, log, log10, exp, max, min, abs, median, round; no eval",
+  "condition_check": "condition is a list 'k=v; k=v'; every v of the keys problem, case, field, aquifer, well, run, variant, group, t_d, M, tol, steps must occur in the source key path or in the source JSON next to the key (resolved by the checker); place must locate the printed number in the text: for tables 'Table N | row label | column header', for prose 'section | anchor text before the number'",
+  "unit_check": "the unit printed after the number in the text equals the unit of the row",
+  "same_quantity": "rows with the same quantity id (column id before '#') must have the same source; printed values of one quantity that contradict each other are listed",
+  "outputs": [
+   "check_numbers.json",
+   "check_numbers.csv (id; place; printed; value; rule; ok; reason)",
+   "uncovered numbers",
+   "rows of the table not found in the text"
+  ]
+ },
+ "self_test": {
+  "file": "tests/test_check_numbers.py",
+  "planted": {
+   "a": "last digit of one number in the text changed",
+   "b": "printed number in the CSV changed",
+   "c": "key replaced by another existing key",
+   "d": "number added to the text that is not in the table",
+   "e": "two neighbouring cells of an article table swapped",
+   "f": "value in the source JSON changed",
+   "g": "unit changed (cm instead of m)",
+   "h": "condition replaced by that of another row"
+  },
+  "on_copies": true
+ },
+ "figures": {
+  "redrawn": [
+   "fig06_ten_fields",
+   "fig07_example"
+  ],
+  "fig07": "ST7: rule_1_1 gets an Okabe-Ito colour that is not used in fig07; line style and marker stay",
+  "fig06": "panels (c) and (d) get the same y range",
+  "colour_check": "series colours compared pairwise in every panel and every legend of all 11 figures; figD1 exception: the line and the open marker of the same tol",
+  "out": "results/check/fig"
+ },
+ "lean": {
+  "build": "lake build in a temporary copy; use an existing Mathlib cache, otherwise download nothing and write 'not run'",
+  "checks": [
+   "sorry",
+   "admit",
+   "new axiom",
+   "#print axioms of the main theorems"
+  ],
+  "table": [
+   "(B.2)",
+   "(B.5)",
+   "maximum principle of the system",
+   "(B.9)",
+   "(B.10)"
+  ]
+ },
+ "clean_copy": {
+  "no_git": true,
+  "checklist_6_3": [
+   "rules tables of the article (constant C, sublayers per aquitard, time steps) recomputed",
+   "one case of the solution of Section 5.1 (Laplace-transform error of the sublayers)",
+   "table of the unconfined aquifer with evaporation, case 1, tol = 1 % + 1 %",
+   "one problem of the extrapolation table: runs with 51 and 101 steps (largest errors against the stored reference)",
+   "1000 points of the bounds of the theorem on neglected storage",
+   "figures fig02, fig07, fig08 redrawn"
+  ],
+  "relative": 1e-09
+ },
+ "outputs": {
+  "dir": "results/check",
+  "fig_dir": "results/check/fig",
+  "log_dir": "results/log"
+ },
+ "commits": [
+  "22 config",
+  "20 part D (only if D is complete)",
+  "22 numbers of the article, clean code"
+ ]
+}

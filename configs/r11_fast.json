@@ -1,0 +1,504 @@
+{
+  "name": "r11_contours_fast",
+  "work_stage": "fast contour (finishes part A of the pilot stage)",
+  "base_config": "configs/r11_h1_contours.json",
+  "read_from_base_config": [
+    "model",
+    "definitions",
+    "grid",
+    "part1",
+    "part2",
+    "part3",
+    "epsilon_check.parameters",
+    "figure",
+    "outputs"
+  ],
+  "base_config_unchanged": true,
+  "method_change": {
+    "old": "r11_h1_contours.py: every bisection and golden-section point inverted with mpmath invertlaplace talbot (dps 30, internal working precision about 51 digits), more than 130 inversions per contour point",
+    "new": "all searches in double precision: closed-form 3x3 Laplace image (numpy.linalg.eig, scipy.special.kv) and the fixed Talbot contour experiments/aplus/columns.talbot_fixed_multi, all times and contour nodes in one array; every contour confirmed with a 34-digit reference",
+    "reason": "run2 (started 2026-12-24 09:55:47, stopped 13:19:20) finished 16 of about 626 contour points; the rest would take about 10 days",
+    "unchanged": "problem, S'_1/S2 grid, cases, r/B values, levels, drawdown limits, time window",
+    "decided_before_new_results": true,
+    "deviation_from_pilot_stage": "the pilot stage: every contour point and its two neighbours searched with mp Talbot dps 30; the fast-contour stage: all searches in double precision, every contour confirmed in 34 digits"
+  },
+  "image": {
+    "aquitard": "C_j = K'_j/b'_j, t_cj = b'_j^2 S'_s,j / K'_j, w_j = sqrt(p t_cj), Re w_j >= 0",
+    "Y11": "w (1 + exp(-2w)) / (1 - exp(-2w)); 1 - exp(-2w) evaluated as -expm1(-2w) (same expression, no cancellation at small w)",
+    "Y12": "2 w exp(-w) / (1 - exp(-2w))",
+    "no_storage": "Y11 = Y12 = 1 (model s0)",
+    "H": "H11 = p S1 + C1 Y11(w1); H22 = p S2 + C1 Y11(w1) + C2 Y11(w2); H33 = p S3 + C2 Y11(w2); H12 = -C1 Y12(w1); H23 = -C2 Y12(w2); H13 = 0",
+    "A": "A = D H D, D = diag(T_i^(-1/2)), A = V Lambda V^-1 (numpy.linalg.eig, not eigh: p is complex)",
+    "s2": "s2(p) = Q / (2 pi p T2) sum_k V_2k K0(r sqrt(lambda_k)) (V^-1)_k2, K0 = scipy.special.kv(0, .)",
+    "parameters": "r, S'_s and beta from r11_h1_contours.setup and r11_h1_contours.CASES (imported)"
+  },
+  "inversion": {
+    "double": {
+      "function": "experiments/aplus/columns.talbot_fixed_multi",
+      "n": 28
+    },
+    "node_check_n": [
+      24,
+      28,
+      32
+    ],
+    "reference": {
+      "library": "mpmath",
+      "dps": 34,
+      "contour": "fixed Talbot contour, same formula as columns.talbot_fixed",
+      "n": 44,
+      "eig": "mp.eig",
+      "K0": "mp.besselk",
+      "image": "same image as the double code"
+    },
+    "dehoog": {
+      "method": "mpmath invertlaplace method dehoog, dps 34, same mp image",
+      "tolerance_abs": 1e-06,
+      "points": [
+        {
+          "case": "a",
+          "kind": "general",
+          "rb": 0.1,
+          "level": 0.05,
+          "limit": "1mm"
+        },
+        {
+          "case": "a",
+          "kind": "B1",
+          "rb": 0.1,
+          "level": 0.05,
+          "limit": "1mm"
+        },
+        {
+          "case": "e1",
+          "kind": "general",
+          "rb": 0.1,
+          "level": 0.05,
+          "limit": "1mm"
+        },
+        {
+          "case": "e2",
+          "kind": "general",
+          "rb": 0.1,
+          "level": 0.05,
+          "limit": "1mm"
+        }
+      ]
+    },
+    "stehfest_info": "multiaquifer.analytical.multi_aquifer, 12 terms, via r11_h1_contours.stehfest; difference recorded, information only",
+    "single_inversion_timing": "time of one reference inversion measured and logged before the checks"
+  },
+  "time_maximum": {
+    "nodes": "1e-3 min(t_c1, t_c2) to 1e3 max(t_c1, t_c2), 10 per decade (r11_h1_contours.times)",
+    "limit_time": "first time with s = limit: brentq in ln t between the last node below and the first node at or above the limit, xtol 1e-8 (relative 1e-8 in t); this time is added as the first node, earlier nodes are dropped",
+    "refinement": "bounded scalar maximisation of |s - s0|/s in ln t between the two neighbours of the largest node, xatol 1e-6 (relative 1e-6 in t)",
+    "max_at_limit_time": "true if the maximum is at the limit time itself",
+    "max_at_window_end": "true if the maximum is at the last window node"
+  },
+  "contour": {
+    "grid": "S'_1/S2 grid of the base config (1e-3 to 100, 6 per decade, 31 points)",
+    "crossings": "every grid interval where max - level changes sign is recorded (one expected)",
+    "root": "brentq in ln(S'_1/S2) on each crossing interval, xtol 1e-11; the first crossing is the contour",
+    "tolerance_abs": 1e-06,
+    "recorded": "last passing (max < level) and first violating (max >= level) S'_1/S2 among the evaluated points",
+    "grid_end_rule": "no crossing on the grid: max at the smallest grid point is recorded"
+  },
+  "numeric": {
+    "limit_time_xtol_ln_t": 1e-08,
+    "refine_xatol_ln_t": 1e-06,
+    "contour_xtol_ln_ratio": 1e-11,
+    "part3_xtol_ln_t": 1e-08,
+    "c3_decades_beyond_tc": 3,
+    "c4_log10_t_range_d": [
+      -4,
+      2
+    ],
+    "c4_times_per_decade": 4,
+    "c7_decades": 3,
+    "c7_n_nodes": 61,
+    "c7_tolerance_rel_max": 0.005
+  },
+  "row_fields": [
+    "S1p_over_S2",
+    "S2p_over_S2",
+    "r_over_B_general",
+    "r_over_B1",
+    "beta",
+    "t_over_tc1",
+    "t_over_tc_max",
+    "max_at_limit_time"
+  ],
+  "part3": {
+    "nodes_per_decade": 40,
+    "last_crossing": "brentq in ln t, xtol 1e-8",
+    "beyond_window_text": "> 1000",
+    "never_text": "—",
+    "window": "t_c 10^[-3, 3] (case a: t_c1 = t_c2)"
+  },
+  "checks": {
+    "c1_random_vs_reference": {
+      "n_points": 24,
+      "seed": 14001,
+      "cases_cycle": [
+        "a",
+        "e1",
+        "e2"
+      ],
+      "r_over_B_general": [
+        0.01,
+        1.0
+      ],
+      "S1_over_S2": [
+        0.001,
+        100.0
+      ],
+      "t_over_tc1": [
+        0.001,
+        1000.0
+      ],
+      "sampling": "log-uniform, numpy.random.default_rng(seed); a point with s < 1 mm is skipped and the next draw is used",
+      "quantity": "relative difference (double n = 28 - reference) / reference, for s and s0",
+      "tolerance_rel": 1e-08
+    },
+    "c2_node_count": {
+      "points": "c1 points",
+      "n": [
+        24,
+        28,
+        32
+      ],
+      "quantity": "largest pairwise relative difference of s and s0",
+      "tolerance_rel": 1e-08
+    },
+    "c3_analytical_laplace": {
+      "function": "multiaquifer.analytical.multi_aquifer_laplace",
+      "cases": [
+        "a",
+        "e1",
+        "e2"
+      ],
+      "setting": "general r/B = 0.1, S'_1/S2 = 1",
+      "n_p": 10,
+      "p": "real, log-spaced from 1e-3 / max(t_c) to 1e3 / min(t_c)",
+      "quantity": "relative difference of s2(p) with and without aquitard storage",
+      "tolerance_rel": 1e-09
+    },
+    "c4_theis": {
+      "case": "a",
+      "Kv_m_d": [
+        1e-30,
+        1e-30
+      ],
+      "S1_over_S2": 1.0,
+      "r_m": 50.0,
+      "times_d": "1e-4 to 1e2, 4 per decade, s >= 1 mm",
+      "reference": "multiaquifer.analytical.theis with T2, S2",
+      "tolerance_rel": 1e-08
+    },
+    "c5_run2_points": {
+      "source": "results/revision/r11_run2/r11_cache (entries with Talbot values)",
+      "quantity": "max |s - s0|/s for 1 mm and 1 cm",
+      "tolerance_abs": 1e-05,
+      "time": "relative difference of the time of the maximum recorded"
+    },
+    "c6_deliberate_error": {
+      "error": "Y11 and Y12 swapped in the double image",
+      "requirement": "check c1 must fail",
+      "if_passed": "the check did not detect the error; stop"
+    },
+    "c7_epsilon": {
+      "parameters": "base config epsilon_check.parameters",
+      "nodes": "t_c 10^[-3, 3], 61 nodes (as r10)",
+      "drawdown_limit": "none (as r10): all 61 nodes",
+      "reference_file": "results/revision/r10_t2_table4.json",
+      "reference_key": "results.t2_tc_criterion.cases[S_multiplier = 10].summary",
+      "pass": "max_rel within 0.5% of 0.0550 and the three node times equal to the r10 node values (relative 1e-12; r10: 0.1, 0.2512, 3.162; expected as rounded: 0.10, 0.25, 3.16); difference to the r10 values recorded"
+    }
+  },
+  "confirmation": {
+    "all_contours": "at the contour S'_1/S2 and its time of maximum |s - s0|/s recomputed with the 34-digit reference",
+    "tolerance_abs": 1e-06,
+    "stehfest": "difference recorded at every contour, information only"
+  },
+  "r1_difference_diagnosis": {
+    "purpose": "explain differences to R1 (r/B1, 1 mm, 5% and 1%)",
+    "steps": [
+      "r1_classical_criterion.crossing (log interpolation) applied to the refined maxima on the R1 S' nodes (subset of the grid)",
+      "same with the maximum over the window nodes only (no limit-time node, no refinement), double Talbot",
+      "R1 stored values from results/revision/r1_classical_criterion.json"
+    ]
+  },
+  "reproducibility": {
+    "rule": "full computation run twice; difference < 1e-12 except time and date keys; the second run does not repeat the 34-digit confirmations and checks",
+    "output": "results/revision/r11_h1_contours_repro.json"
+  },
+  "expected": {
+    "note": "comparison only (cloud check), tolerance 0.5%; never copied into results",
+    "tolerance_rel": 0.005,
+    "c1": [
+      3e-12,
+      9e-12
+    ],
+    "c2": 1e-11,
+    "c4": 2e-11,
+    "c5": "all printed digits of 11 points agree",
+    "c7": {
+      "max_rel": 0.055,
+      "t_over_tc_at_max": 0.1,
+      "last_above_5pct": 0.25,
+      "last_above_1pct": 3.16
+    },
+    "part1_a_general_1mm": {
+      "0.01": {
+        "0.05": [
+          1.0815,
+          0.00368
+        ],
+        "0.01": [
+          0.1207,
+          0.00123
+        ]
+      },
+      "0.03": {
+        "0.05": [
+          0.6571,
+          0.0086
+        ],
+        "0.01": [
+          0.07289,
+          0.00286
+        ]
+      },
+      "0.1": {
+        "0.05": [
+          0.2886,
+          0.01899
+        ],
+        "0.01": [
+          0.01995,
+          0.00499
+        ]
+      },
+      "0.3": {
+        "0.05": [
+          0.05784,
+          0.02551
+        ],
+        "0.01": [
+          0.0042,
+          0.00687
+        ]
+      },
+      "1.0": {
+        "0.05": [
+          0.01677,
+          0.04579
+        ],
+        "0.01": [
+          0.002996,
+          0.01935
+        ]
+      }
+    },
+    "part1_a_general_1cm_differences_only": {
+      "0.1": {
+        "0.01": 0.02012
+      },
+      "0.3": {
+        "0.05": 0.06112,
+        "0.01": 0.005589
+      },
+      "1.0": {
+        "0.05": 0.02517,
+        "0.01": 0.004763
+      }
+    },
+    "part1_note": "1 cm values equal to the 1 mm values except the listed ones; values are S'_1/S2 then beta",
+    "r1_check_a_B1_1mm": {
+      "0.05": {
+        "0.01": 0.9371,
+        "0.03": 0.5417,
+        "0.1": 0.199,
+        "0.3": 0.03399
+      },
+      "0.01": {
+        "0.01": 0.1057,
+        "0.03": 0.05748,
+        "0.1": 0.01094,
+        "0.3": 0.003446
+      }
+    },
+    "r1_stored": {
+      "0.05": {
+        "0.01": 0.939,
+        "0.03": 0.543,
+        "0.1": 0.199,
+        "0.3": 0.035
+      },
+      "0.01": {
+        "0.01": 0.106,
+        "0.03": 0.057,
+        "0.1": 0.011,
+        "0.3": "< 0.01"
+      }
+    },
+    "r1_note": "the 3% difference at r/B1 = 0.3 (5%) is expected to come from the R1 interpolation on its sparse grid; to be checked",
+    "part2_general_1mm": {
+      "e1": {
+        "0.05": {
+          "0.01": 1.3593,
+          "0.03": 0.8289,
+          "0.1": 0.3659,
+          "0.3": 0.07344
+        },
+        "0.01": {
+          "0.01": 0.1511,
+          "0.03": 0.09225,
+          "0.1": 0.02533,
+          "0.3": 0.005306
+        }
+      },
+      "e2": {
+        "0.05": {
+          "0.01": 1.3683,
+          "0.03": 0.8323,
+          "0.1": 0.3663,
+          "0.3": 0.07344
+        },
+        "0.01": {
+          "0.01": 0.1514,
+          "0.03": 0.0923,
+          "0.1": 0.02533,
+          "0.3": 0.005307
+        }
+      }
+    },
+    "part2_beta_rel_difference_max": {
+      "1mm": 0.007,
+      "1cm": 0.012
+    },
+    "part2_e1_B1_0.1_1mm": {
+      "0.05": [
+        0.3498,
+        0.01946
+      ],
+      "0.01": [
+        0.02324,
+        0.00502
+      ]
+    },
+    "part3_a_1mm": {
+      "note": "max percent; t/t_c at max; last t/t_c above 5%; last t/t_c above 1%",
+      "0.1": {
+        "0.01": [
+          0.693,
+          0.0289,
+          "—",
+          "—"
+        ],
+        "0.03": [
+          1.24,
+          0.0175,
+          "—",
+          0.338
+        ],
+        "0.1": [
+          2.512,
+          0.0704,
+          "—",
+          2.54
+        ],
+        "0.3": [
+          5.129,
+          0.0882,
+          0.16,
+          3.76
+        ],
+        "1.0": [
+          11.11,
+          0.0657,
+          0.702,
+          18.4
+        ],
+        "3.0": [
+          20.9,
+          0.0324,
+          0.937,
+          "> 1000"
+        ],
+        "10.0": [
+          38.13,
+          0.0099,
+          5.02,
+          "> 1000"
+        ]
+      },
+      "0.3": {
+        "0.01": [
+          1.789,
+          0.26,
+          "—",
+          1.22
+        ],
+        "0.03": [
+          3.451,
+          0.0871,
+          "—",
+          2.99
+        ],
+        "0.1": [
+          6.77,
+          0.0263,
+          0.344,
+          6.05
+        ],
+        "0.3": [
+          12.35,
+          0.00885,
+          1.03,
+          7.85
+        ],
+        "1.0": [
+          24.58,
+          0.0198,
+          1.39,
+          "> 1000"
+        ],
+        "3.0": [
+          46.97,
+          0.00999,
+          3.01,
+          "> 1000"
+        ],
+        "10.0": [
+          97.29,
+          0.00121,
+          "> 1000",
+          "> 1000"
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "json": "results/revision/r11_h1_contours.json",
+    "csv": "results/revision/r11_h1_contours.csv",
+    "repro": "results/revision/r11_h1_contours_repro.json",
+    "figure_png": "results/revision/fig/r11_contours.png",
+    "figure_pdf": "results/revision/fig/r11_contours.pdf",
+    "figure_sources": "results/revision/fig/r11_contours_sources.json",
+    "figure_csv": "results_csv/r11_contours.csv",
+    "log": "results/log/r11_contours_fast.log",
+    "reports": [
+      "results/revision/summary_R11.md",
+      "results/revision/check_R11.md"
+    ]
+  },
+  "figure": {
+    "panels": [
+      "(a) S'_1/S2 contour against general r/B",
+      "(b) beta against general r/B"
+    ],
+    "series": "cases a, e1, e2: colour + marker; 5% solid, 1% dashed; 1 mm limit; log-log",
+    "overlap": "in (b) one case hollow markers, one filled, all three visible"
+  }
+}
