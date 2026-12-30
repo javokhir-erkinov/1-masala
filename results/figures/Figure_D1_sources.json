@@ -1,0 +1,106 @@
+{
+ "figure": "Figure_D1",
+ "png": "fig05_verification_en.png",
+ "pdf": "fig05_verification_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "script_sha256": "f47a5708c3c6b1e3c557d7ecb2082c8640f2285ab4d8f0c7a97287ee27287146",
+ "config": "configs/closing.json",
+ "config_sha256": "e16bb1a5475bac45d2b7ef9461fae5116caad143e7754c1ff91a2acef66dfd2e",
+ "base_figure": "results/final/fig/fig05_verification_en.png",
+ "changes": [
+  "(b) legend: total error; total error, cells of half the size; sublayers and time steps alone",
+  "(b), (c) y: error, % of U_ij",
+  "the final-check stage: legend lines 3 font sizes long; a dash-dot line keeps its dash-dot pattern in the legend (pattern shifted so that a dot shows on both sides of the marker)",
+  "(b), (c) y label '|error|, % of $U$', logarithmic axis"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/refresh/v1_analytic.npz",
+   "sha256": "a047addc70e404536e656804c18f2725351fe5bb1188271460b990285ed29aff",
+   "commit": "72a0573e89c26ad97061f2e9219252af86f70d27"
+  },
+  {
+   "file": "configs/refresh.json",
+   "sha256": "bf62afed83ca51f40f3a2918fe3f80e6e624a07dbef933c4629ee8c03c5f6503",
+   "commit": null
+  }
+ ],
+ "data_csv": "fig05_verification_data.csv",
+ "note": {
+  "steps": {
+   "theis_old": {
+    "n_steps": 175,
+    "f": 1.05,
+    "first_step_d": 0.0001
+   },
+   "theis_rule": {
+    "n_steps": 494,
+    "f": 1.02,
+    "first_step_d": 9.900990099009902e-05
+   },
+   "hj_old": {
+    "n_steps": 175,
+    "f": 1.05,
+    "first_step_d": 0.0001
+   },
+   "hj_rule": {
+    "n_steps": 494,
+    "f": 1.02,
+    "first_step_d": 9.900990099009902e-05
+   }
+  }
+ },
+ "layout": [
+  [
+   11.88,
+   67.78,
+   67.06,
+   41.98
+  ],
+  [
+   91.88,
+   67.78,
+   67.06,
+   41.98
+  ],
+  [
+   11.88,
+   10.63,
+   147.06,
+   41.98
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py",
+   "sha256": "6447f2a71f34dd2430ea9a64812c20322c29c7ed75c98d743d9dc480fd56514b"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py",
+   "sha256": "f974fe08fd2c631778fd7d824ad2b5fc154aea3ecaf83812b565b810d37b299a"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py",
+   "sha256": "f974fe08fd2c631778fd7d824ad2b5fc154aea3ecaf83812b565b810d37b299a"
+  },
+  {
+   "file": "experiments/check/figures_check.py",
+   "sha256": "10991121f1d7e993bca7432e04af0f903b914d9c772da4efbffad7aae39191d1"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py",
+   "sha256": "f47a5708c3c6b1e3c557d7ecb2082c8640f2285ab4d8f0c7a97287ee27287146"
+  }
+ ],
+ "config_check_final": "configs/check_final.json",
+ "config_check_final_sha256": "b5d9bb89ea7313cdec26067682abfc4fc04c620effde174ab4ab1e862f93f2ca",
+ "drawing": "fig05_verification",
+ "png_dpi": 1000,
+ "pdf_fonttype": 42,
+ "script_v7": "scripts/figures_v7.py",
+ "script_v7_sha256": "b6e0f95ec000e6b24666af6fc22f6bd3f259a6275579f1836936c97b4b603b0d"
+}

@@ -1,0 +1,117 @@
+{
+ "figure": "Figure_D2",
+ "png": "fig07_example_en.png",
+ "pdf": "fig07_example_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "script_sha256": "f47a5708c3c6b1e3c557d7ecb2082c8640f2285ab4d8f0c7a97287ee27287146",
+ "config": "configs/closing.json",
+ "config_sha256": "e16bb1a5475bac45d2b7ef9461fae5116caad143e7754c1ff91a2acef66dfd2e",
+ "base_figure": "results/final/fig/fig07_example_en.png",
+ "changes": [
+  "(a) 'reference'",
+  "(b) y 'difference from the reference, cm'",
+  "(c) y 'aquitard water, % of the withdrawn water'",
+  "one legend under the three panels",
+  "x ticks 0.1, 1, 10, 100",
+  "series styles fixed per series in all three panels",
+  "the check stage: 'rules, 1 % + 1 %' in #E69F00 (was #000000, the colour of the reference); line style and marker unchanged"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/example/c2_example.json",
+   "sha256": "1fed8b6bba4cb807bc4c66b0c290f140da867068e8c77d06393566e014eaffed",
+   "commit": "7c00b50290c930f72d1c27fc8274b6e9115d063a"
+  },
+  {
+   "file": "results/numbers/cache/c/C2_s400.pkl",
+   "sha256": "9fb5d6049a0403299debf9b65df8dd7cad5f6d5307b90c04f1e7d83f78bdb884",
+   "commit": null
+  },
+  {
+   "file": "results/numbers/cache/c/C2_s200.pkl",
+   "sha256": "e36364af8c4ce4d53373e259e8b1fcd9d3556ba8a6faab4df3c1af1957bd190f",
+   "commit": null
+  },
+  {
+   "file": "results/numbers/cache/c/C2_rule_1_1.pkl",
+   "sha256": "bce5ea586c7df7415c88b0f24503faf8a8c49679327de1e516d42e1b271c6d32",
+   "commit": null
+  },
+  {
+   "file": "results/numbers/cache/c/C2_rule_1_05.pkl",
+   "sha256": "4d71acf3db2fb1183b827da99b05d78eeddd215900d6723dc3f7aa59c268e7da",
+   "commit": null
+  }
+ ],
+ "data_csv": "fig07_example_data.csv",
+ "note": {
+  "reference": "2 s400 - s200 (C2, field 4, reference column); exact at the common times (206: every 0.05 d up to 10 d and the output times), between them s200 interpolated in ln t",
+  "interpolation_error_cm": 0.00016891434062582533,
+  "smallest_visible_difference_cm": 0.021612091844524662,
+  "panel_b_exact_times_only": false,
+  "s_star_at_output_times_cm_minus_reference": {
+   "10": 0.019103346196530473,
+   "20": 0.027439445946093877,
+   "30": 0.03279811626884094,
+   "60": 0.049273484470738205,
+   "100": 0.06011957987708261,
+   "200": 0.049014324593754655,
+   "365": 0.019579756919285707
+  },
+  "share_reference_interpolation_error_pct": 0.37144353419763243,
+  "legend": "one legend under the three panels, 7 entries in 3 columns (3 rows): one row of 7 entries does not fit into 160 mm at 8 pt (Uzbek labels are the longest)"
+ },
+ "layout": [
+  [
+   12.56,
+   25.77,
+   39.61,
+   55.77
+  ],
+  [
+   66.11,
+   25.77,
+   39.61,
+   55.77
+  ],
+  [
+   119.34,
+   25.77,
+   39.61,
+   55.77
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py",
+   "sha256": "6447f2a71f34dd2430ea9a64812c20322c29c7ed75c98d743d9dc480fd56514b"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py",
+   "sha256": "f974fe08fd2c631778fd7d824ad2b5fc154aea3ecaf83812b565b810d37b299a"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py",
+   "sha256": "f974fe08fd2c631778fd7d824ad2b5fc154aea3ecaf83812b565b810d37b299a"
+  },
+  {
+   "file": "experiments/check/figures_check.py",
+   "sha256": "10991121f1d7e993bca7432e04af0f903b914d9c772da4efbffad7aae39191d1"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py",
+   "sha256": "f47a5708c3c6b1e3c557d7ecb2082c8640f2285ab4d8f0c7a97287ee27287146"
+  }
+ ],
+ "config_check_final": "configs/check_final.json",
+ "config_check_final_sha256": "b5d9bb89ea7313cdec26067682abfc4fc04c620effde174ab4ab1e862f93f2ca",
+ "drawing": "fig07_example",
+ "png_dpi": 1000,
+ "pdf_fonttype": 42,
+ "script_v7": "scripts/figures_v7.py",
+ "script_v7_sha256": "b6e0f95ec000e6b24666af6fc22f6bd3f259a6275579f1836936c97b4b603b0d"
+}

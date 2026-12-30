@@ -1,0 +1,1292 @@
+{
+ "script": "experiments/bounds30/a_step_bound.py",
+ "name": "a_step_bound",
+ "work_stage": 30,
+ "config_file": "configs/bounds30.json",
+ "config_sha256": "60c33c0d6469580bdc07af1413c3e2aafe7642d771c9b7b8752a2fe27905a2c3",
+ "copy_note": "computed in the working folder of the authors; for this copy the paths and words were made English and the numbers were not changed; 'config' is configs/bounds30.json of this copy (its parts on the text, the Word files and the copy itself left out) and 'config_sha256' its SHA-256; in 'hashes_start' and 'hashes_end' only the files that are in this copy with the stored SHA-256 are kept (no new hash)",
+ "config": {
+  "name": "bounds30",
+  "work_stage": 30,
+  "title": "error bound for the time steps from the run itself (eq. 25), sublayer extrapolation, the worked example of Section 4.4, figures",
+  "written_before_work": "2026-12-30, before any computation of A-C; the scripts of A-C were fixed before they were run; afterwards neither the limits nor the scripts were changed",
+  "notation": {
+   "n_e": "n_e = t_n^2 / sum_j tau_j^2",
+   "U_sigma": "U^Sigma_ij = Q_sum/(4 pi sqrt(T_i T_j)), Q_sum = sum of the discharges of the wells that pump, T_i the medians 120, 250, 450 m2/d; every table says which unit it uses",
+   "U_m": "U^m: one well of 2500 m3/d (the example to closing stages); not mixed with U^Sigma",
+   "pair": "(51; 1.04): 51 equal steps up to t_min, then every step 1.04 times longer (experiments/refresh/common.steps, output times hit exactly)"
+  },
+  "thresholds": {
+   "S1": {
+    "part": "A",
+    "what": "single well, every run, every output time: -d <= error <= bound + d (bound: right-hand side of (25) with the best k)",
+    "limit": "all",
+    "unit": "m"
+   },
+   "S2": {
+    "part": "A",
+    "what": "several wells, every o: -(sqrt(R_q R_o) + d) <= error <= sqrt(R_q R_o) + d",
+    "limit": "all",
+    "unit": "m"
+   },
+   "S3": {
+    "part": "A",
+    "what": "deliberately broken bounds (3.4): number of violations is written",
+    "limit": "reported; if none is violated the test is written as weak"
+   },
+   "S4": {
+    "part": "B",
+    "what": "accuracy of the corrected reference: (a) change of the column correction with the 4R column plus (b) |E' - E|, E' = 2 s800 - s400; seed 31 and the new field with the largest error of s**",
+    "limit_pct_U_sigma": 0.01
+   },
+   "S5": {
+    "part": "B",
+    "what": "ten new fields (seeds 31-40), total error of s**, all cells, three aquifers, all output times",
+    "limit_pct_U_sigma": 0.05
+   },
+   "S6": {
+    "part": "C",
+    "what": "error of 25, 60 and 16 sublayers; error of 219 and 202 steps; each, largest over r and t, both outer conditions",
+    "limit_mm": 4.0
+   },
+   "S7": {
+    "part": "C",
+    "what": "largest sum of the moduli of the two errors (sublayers + steps), both outer conditions",
+    "limit_mm": 8.0
+   }
+  },
+  "on_failure": "S1 or S2 not passed: every violation is written in full (field, well, time, k, error, bound, d) - it means an error in the proof or in the code. Any other limit not passed: written 'failed' with value and place.",
+  "A": {
+   "script": "experiments/bounds30/a_step_bound.py",
+   "bound": "(25): 0 <= s(t_n) - s^n <= t_n^2/(2 n_e) Lambda_{k,n} (s^k - s^{k-1})/tau_k, Lambda_{k,n} = sup_{lambda>0} lambda prod_{l=k+1..n} 1/(1 + lambda tau_l), 1 <= k < n; s^0 = 0",
+   "lambda": {
+    "q_ge_2": "maximum at the only root of sum_{l>k} lambda tau_l/(1 + lambda tau_l) = 1, bisection in lambda to relative 1e-14",
+    "q_eq_1": "1/tau_n",
+    "tests": {
+     "equal_steps": "Lambda = (q-1)^(q-1)/(q^q tau) for q equal steps (q = 2, 3, 10, 100, 1000)",
+     "simple_bound": "Lambda <= 1/(t_n - t_k) for every k of the sequences used",
+     "single_cell_ratio": {
+      "n": [
+       100,
+       1000,
+       100000
+      ],
+      "k": 1,
+      "lambda_tau": "1/(n - 2)",
+      "expected": [
+       0.9907,
+       0.9991,
+       0.99999
+      ],
+      "note": "expected values, for comparison only"
+     }
+    }
+   },
+   "single_well": {
+    "fields": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "wells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "Q_m3_d": 2500.0,
+    "aquifer": 2,
+    "variant": "linear variant of the example stage (T1 = 20 K1, evaporation linear in the head)",
+    "column": "graded 1 % (c1_ten_fields: tol 0.01, t_min 10 d, smallest delta1/b' over the plan)",
+    "steps": {
+     "51_104": [
+      51,
+      1.04
+     ],
+     "101_102": [
+      101,
+      1.02
+     ]
+    },
+    "n_runs": 160,
+    "stored": "drawdown in the well cell after every step",
+    "output_times_d": [
+     10,
+     20,
+     60,
+     365
+    ],
+    "t_min_d": 10,
+    "t_end_d": 365,
+    "reference": "s(t_n): same grid and SAME column, exact in time: experiments/example/exact.py Exact.solve (Laplace, fixed Talbot) with 16 nodes",
+    "d": "d = max(1e-8 m, 3 |s16 - s20|), s20: the same with 20 nodes"
+   },
+   "table": {
+    "file": "results/bounds30/step_bound.csv",
+    "row": "field, well, steps, output time",
+    "columns": "error and bound in m and % U^Sigma (single well: Q_sum = 2500, U^Sigma_22 = 0.796 m, equal to U^m), ratio error/bound, best k and t_k/t_n, bound at the k with t_k closest to t_n/2, d",
+    "summary": "largest and median ratio; number of runs with bound > 1 % U^Sigma and error < 1 % U^Sigma (warnings without need)",
+    "not_written": "'the bound found N large errors' (a proved bound finds all of them; this is not a test)"
+   },
+   "broken": {
+    "a": "n in place of n_e",
+    "b": "several wells: each well's own drawdown only (right-hand side of (25) with the drawdown computed in the well cell a while all wells pump, in place of sum_a Q_a s_a and sqrt(R_q R_o))",
+    "b_example": "two strongly coupled cells, explicit 2 x 2 system solved in closed form (eigenvalues): D = diag(1, 1), L = g [[1, -1], [-1, 1]] + diag(1e-3, 1e-3), wells Q = (q1, 1), cell 1 judged, steps (51; 1.04) with t_min = 1 up to t = 10 (output times 1, 2, 5, 10); grid g in {10, 100, 1000}, q1 in {0, 0.01, 0.1}; (b) is violated if 0 <= error <= right-hand side of (25) formed with the own drawdown of cell 1 fails for some k (the lower bound 0 included); every combination is written; a demonstration that (b) can fail, not a test",
+    "counted_in": [
+     "single wells (a)",
+     "fields 11-20 with four wells (a) and (b)",
+     "two-cell example (b)"
+    ]
+   },
+   "multi_well": {
+    "fields": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "wells": "all four together, 2500 m3/d each (Q_sum = 10000, U^Sigma)",
+    "steps": "51_104",
+    "o": [
+     {
+      "name": "well1_aq2",
+      "aquifer": 2,
+      "xy_m": [
+       2375.0,
+       2125.0
+      ]
+     },
+     {
+      "name": "p5_aq1",
+      "aquifer": 1,
+      "xy_m": [
+       3875.0,
+       3875.0
+      ]
+     },
+     {
+      "name": "p5_aq2",
+      "aquifer": 2,
+      "xy_m": [
+       3875.0,
+       3875.0
+      ]
+     },
+     {
+      "name": "p5_aq3",
+      "aquifer": 3,
+      "xy_m": [
+       3875.0,
+       3875.0
+      ]
+     }
+    ],
+    "R_q": "right-hand side of (25) with sum_a Q_a s_a in place of s; s_a: drawdown in the cell of well a while all wells pump",
+    "R_o": "right-hand side of (25) for a well of discharge 1 m3/d in the cell o alone, separate run with the same steps",
+    "k": "chosen separately (smallest) in R_q and in R_o",
+    "n_runs": 50
+   },
+   "unconfined": {
+    "problems": "the 29 problems of Table 5: A = group 1 of the extrapolation stage (fields 11-20, wells in aquifer 1), B = group 2 (fields 12-20, wells in aquifer 2), C = group 3 of the closing stage (fields 21-30, wells in aquifer 1)",
+    "rule": "(25) is not proved here; where the drawdown in the well cells was stored after every step (runs with the reference column and (51; 1.04), cache of the extrapolation and closing stages) the ratio error/R_q of sum_a Q_a s_a is written as description, not as a test; where it was not stored (group B: only aquifer 1 was stored) the (51; 1.04) runs are repeated with the well cells of aquifer 2 stored",
+    "reference": "E = 2 s400 - s200 of the same problem (reference column)"
+   },
+   "repro": "field 1: the eight single-well runs and its reference again without cache; difference < 1e-12"
+  },
+  "B": {
+   "script": "experiments/bounds30/b_sublayer_extrapolation.py",
+   "method": "s* = (33) from (51; 1.04) and (101; 1.02) with the graded 1 % column M; s** = s* + (4/3)(s_2M - s_M), both with (51; 1.04); the 2M column halves EVERY sublayer of M (the graded column is not rebuilt); an estimate, not a bound",
+   "problems": "four wells in aquifer 2 together, rates and every setting of group 2 of b_blind_fields.py (C2: 2500 m3/d each, Q_sum = 10000, U^Sigma = 4.6, 3.2, 2.4 cm per 1 %)",
+   "old_fields": {
+    "seeds": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "status": "they suggested the correction: analysis after the result only, not a test",
+    "arrays": "g51, g101, r101, s200, s400 from results/final/cache/b (the extrapolation stage); new runs: g2M51, r2R101, r51"
+   },
+   "new_fields": {
+    "seeds": [
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ],
+    "status": "TEST: computed once, not replaced; a failed field is written as it is"
+   },
+   "runs_per_new_field": {
+    "g51": [
+     "graded 1 %",
+     "(51; 1.04)"
+    ],
+    "g101": [
+     "graded 1 %",
+     "(101; 1.02)"
+    ],
+    "g2M51": [
+     "graded 1 %, every sublayer halved",
+     "(51; 1.04)"
+    ],
+    "r51": [
+     "reference column R",
+     "(51; 1.04)"
+    ],
+    "r101": [
+     "R",
+     "(101; 1.02)"
+    ],
+    "r2R101": [
+     "R, every sublayer halved",
+     "(101; 1.02)"
+    ],
+    "s200": [
+     "R",
+     "(200; 1.01)"
+    ],
+    "s400": [
+     "R",
+     "(400; 1.005)"
+    ]
+   },
+   "reference": "E = 2 s400 - s200 on R, plus (4/3)(s_2R - s_R) with s_R = r101 and s_2R = r2R101 (both (101; 1.02)); reason: the own error of R is about 0.025 % U^Sigma",
+   "S4_runs": {
+    "r4R101": "R with every sublayer divided into four, (101; 1.02)",
+    "s800": "R, (800; 1.0025)",
+    "a": "change of the correction with 4R: (1/3)(s_4R - 2 s_2R + s_R) (Richardson from 2R and 4R minus that from R and 2R)",
+    "b": "|E' - E|, E' = 2 s800 - s400",
+    "fields": "seed 31 and the new field with the largest error of s** (one field if they coincide)"
+   },
+   "table": {
+    "file": "results/bounds30/sublayer_extrapolation.csv",
+    "row": "one per problem",
+    "columns": "% U^Sigma with sign, place and time: s' (rules 1 % + 1 %, g51), s*, s**; error of the column alone before and after: g51 - (r51 + c_R) and g51 + (4/3)(g2M51 - g51) - (r51 + c_R), c_R = (4/3)(r2R101 - r101)",
+    "times": "output times of C2: 10, 20, 30, 60, 100, 200, 365 d (all >= t_min = 10 d)"
+   },
+   "expected": {
+    "s_star_pct_U_sigma": [
+     0.06,
+     0.15
+    ],
+    "s_star_star_pct_U_sigma": "about 0.01",
+    "reference_own_error_pct_U_sigma": "about 0.025",
+    "note": "for comparison only"
+   },
+   "repro": "seed 31: its eight runs again without cache; difference < 1e-12"
+  },
+  "C": {
+   "script": "experiments/bounds30/c_worked_example.py",
+   "problem": {
+    "Q_m3_d": 2000.0,
+    "T_m2_d": 400.0,
+    "S": 0.0005,
+    "aquitard": {
+     "b_m": 10.0,
+     "K_m_d": 0.0001,
+     "Ss_1_m": 0.0001,
+     "position": "above the aquifer"
+    },
+    "U_m": "Q/(4 pi T) = 0.398 m",
+    "t_c_d": 100.0,
+    "t_min_d": 1.0,
+    "t_end_d": 365.0
+   },
+   "outer_face": [
+    "constant head",
+    "closed"
+   ],
+   "method": "experiments/bounds/core.py (Laplace, fixed Talbot, no grid in plan); one aquifer with an aquitard on top",
+   "r_m": {
+    "from": 0.1,
+    "to": 10000.0,
+    "n_log": 61,
+    "plus": "r -> 0 (core r0: the time-independent singular part cancels)"
+   },
+   "t_d": {
+    "from": 1.0,
+    "to": 365.0,
+    "n_log": 61,
+    "plus": "every step end of both sequences in [1, 365]"
+   },
+   "sublayers": {
+    "M25": "25 equal",
+    "M60": "60 equal",
+    "G16": "16 refined: delta1 = 0.25 m, rho = 1.30 by (29), (30)",
+    "error": "s_M - s, both exact in time"
+   },
+   "steps": {
+    "S219": "51 equal steps up to 1 d, then every step 1.04 times the one before (refresh steps, output time 365 d)",
+    "S202": "51 equal steps up to 1 d, then tau_k = 0.04 t_{k-1}, the last step shortened to end at 365 d",
+    "error": "s^tau - s with the exact aquitard, at every step end with t >= 1 d; s^tau(t_n) = E[s(X)], X = sum tau_k Z_k: (1/2 pi i) int R_n(-p) s_bar(p) dp on the line Re p = 1/t_n, Gauss-Legendre in omega t_n, checked with twice the nodes and against ln n - psi(n) for a Theis kernel with equal steps",
+    "count": "numbers of steps of both sequences are counted"
+   },
+   "inversion": {
+    "talbot_nodes": 28,
+    "check_nodes": 24
+   },
+   "result": "mm and % U: each error, its largest value with r and t; largest sum of the two moduli (each sublayer variant with each step sequence)",
+   "expected_mm": {
+    "M25": 3.9,
+    "M60": 0.68,
+    "steps": 3.91,
+    "note": "upper values from the formulas (C = 0.0613 for the sublayers, ln n_e - psi(n_e) for the steps), for comparison only"
+   },
+   "expected_counts": {
+    "M_equal_computed_C": 25,
+    "M_equal_proved_C": 60,
+    "M_refined": 16,
+    "steps_219": 219,
+    "steps_202": 202
+   },
+   "repro": "complete script twice; difference < 1e-12"
+  },
+  "E": {
+   "out": "results/figures",
+   "order": {
+    "Figure_1": "fig01_system",
+    "Figure_2": "fig02_bounds",
+    "Figure_3": "fig03_time_steps",
+    "Figure_4": "fig04_rules",
+    "Figure_5": "fig06_ten_fields",
+    "Figure_6": "fig08_no_storage",
+    "Figure_7": "fig10_threshold",
+    "Figure_D1": "fig05_verification",
+    "Figure_D2": "fig07_example",
+    "Figure_D3": "fig09_water_sources"
+   },
+   "files": "Figure_N.pdf (vector, fonts embedded, no Type 3), Figure_N.png (1000 dpi), Figure_N_sources.json, Figure_N_data.csv; width 160 or 84 mm; smallest text 6 pt",
+   "script": "scripts/figures_v7.py (drawing functions of scripts/figures.py)"
+  },
+  "workers": "fcommon.workers_all: free logical cores (logical - busy over 2 s, not minus one), limited by 70 % of the free memory / memory of one process",
+  "outputs": {
+   "scripts_dir": "experiments/bounds30",
+   "dir": "results/bounds30",
+   "cache_dir": "results/bounds30/cache (not included)",
+   "fig_dir": "results/figures",
+   "log_dir": "results/log"
+  },
+  "reproducibility": {
+   "rule": "A field 1, B seed 31 and C completely run twice; all keys except time, date and worker keys agree to < 1e-12 (relative)",
+   "skip_keys": [
+    "started",
+    "finished",
+    "wall_time_s",
+    "elapsed_s",
+    "seconds",
+    "workers",
+    "time_s",
+    "wall_s",
+    "date",
+    "timing",
+    "elapsed_here_s",
+    "peak_mb"
+   ]
+  }
+ },
+ "git": {
+  "commit": "302c6a14015642fbd3a7782bb774d59133749c64",
+  "tracked_code_clean": false
+ },
+ "hashes_start": {},
+ "hashes_end": {},
+ "hashes_equal": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mpmath": "1.4.1"
+ },
+ "started": "2026-12-30 07:07:45",
+ "wall_time_s": 131.22,
+ "seeds": {
+  "single": [
+   1
+  ],
+  "multi": []
+ },
+ "workers": 6,
+ "results": {
+  "lambda_tests": {
+   "equal_steps": [
+    {
+     "q": 2,
+     "table": 0.6756756756756758,
+     "single": 0.6756756756756758,
+     "formula": 0.6756756756756757,
+     "rel_difference": 1.6431300764452317e-16
+    },
+    {
+     "q": 3,
+     "table": 0.4004004004004004,
+     "single": 0.4004004004004003,
+     "formula": 0.40040040040040037,
+     "rel_difference": 1.3863910020006643e-16
+    },
+    {
+     "q": 10,
+     "table": 0.10470824027027027,
+     "single": 0.10470824027027026,
+     "formula": 0.1047082402702699,
+     "rel_difference": 3.578517505822128e-15
+    },
+    {
+     "q": 100,
+     "table": 0.009992692909452074,
+     "single": 0.009992692909452075,
+     "formula": 0.009992692909451994,
+     "rel_difference": 7.985563112767494e-15
+    },
+    {
+     "q": 1000,
+     "table": 0.0009947661844843872,
+     "single": 0.000994766184484387,
+     "formula": 0.0009947661844856533,
+     "rel_difference": 1.2727928600460307e-12
+    }
+   ],
+   "simple_bound_violations": 0,
+   "simple_bound_checked": 1203,
+   "equal_steps_max_rel_difference": 1.2727928600460307e-12,
+   "table_vs_single_max_rel": 2.8128549150241725e-16,
+   "single_cell": [
+    {
+     "n": 100,
+     "lambda_tau": 0.01020408163265306,
+     "error": 0.18313348122526343,
+     "bound": 0.18485535591322333,
+     "ratio": 0.9906852864530028,
+     "expected": 0.9907,
+     "difference": -1.4713546997224825e-05
+    },
+    {
+     "n": 1000,
+     "lambda_tau": 0.001002004008016032,
+     "error": 0.18386268743593373,
+     "bound": 0.18403165189857396,
+     "ratio": 0.9990818728142844,
+     "expected": 0.9991,
+     "difference": -1.8127185715588467e-05
+    },
+    {
+     "n": 100000,
+     "lambda_tau": 1.000020000400008e-05,
+     "error": 0.18393895413503172,
+     "bound": 0.18394064029429064,
+     "ratio": 0.9999908331336881,
+     "expected": 0.99999,
+     "difference": 8.33133688038501e-07
+    }
+   ]
+  },
+  "U_sigma_single_m": [
+   1.1486018654620669,
+   0.7957747154594768,
+   0.5931354528476475
+  ],
+  "U_sigma_multi_m": [
+   4.5944074618482675,
+   3.183098861837907,
+   2.37254181139059
+  ],
+  "single": {
+   "f1": {
+    "rows": [
+     {
+      "field": 1,
+      "well": 1,
+      "steps": "51_104",
+      "t_d": 10.0,
+      "n": 51,
+      "n_e": 50.999999999999986,
+      "error_m": 0.00481080099426201,
+      "bound_m": 0.007222968281011396,
+      "d_m": 1e-08,
+      "error_pct_U": 0.6045430824582401,
+      "bound_pct_U": 0.9076649635494999,
+      "ratio": 0.6660421044502188,
+      "best_k": 26,
+      "best_tk_over_tn": 0.5098039215686277,
+      "bound_half_m": 0.007242617116287319,
+      "half_tk_over_tn": 0.49019607843137286,
+      "bound_half_pct_U": 0.9101341090116772,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.007222968281011394,
+      "broken_a_violated": false,
+      "rate_min": 0.04726746858701976
+     },
+     {
+      "field": 1,
+      "well": 1,
+      "steps": "51_104",
+      "t_d": 20.0,
+      "n": 79,
+      "n_e": 68.57705494823806,
+      "error_m": 0.003599936663942316,
+      "bound_m": 0.005054730643347439,
+      "d_m": 1e-08,
+      "error_pct_U": 0.45238138307318904,
+      "bound_pct_U": 0.6351961862006209,
+      "ratio": 0.712191591985265,
+      "best_k": 53,
+      "best_tk_over_tn": 0.5207999999999998,
+      "bound_half_m": 0.005060214970750093,
+      "half_tk_over_tn": 0.4999999999999999,
+      "bound_half_pct_U": 0.6358853671077432,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.004387829633890887,
+      "broken_a_violated": false,
+      "rate_min": 0.02165988432468248
+     },
+     {
+      "field": 1,
+      "well": 1,
+      "steps": "51_104",
+      "t_d": 60.0,
+      "n": 114,
+      "n_e": 62.771054509850615,
+      "error_m": 0.0034016730897397096,
+      "bound_m": 0.00451886800461765,
+      "d_m": 1e-08,
+      "error_pct_U": 0.4274668475456146,
+      "bound_pct_U": 0.5678577010339511,
+      "ratio": 0.752771067060086,
+      "best_k": 96,
+      "best_tk_over_tn": 0.5566296161921142,
+      "bound_half_m": 0.004576083138682989,
+      "half_tk_over_tn": 0.5056938624932455,
+      "bound_half_pct_U": 0.575047566828104,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0024881939459708274,
+      "broken_a_violated": true,
+      "rate_min": 0.0050078764604259965
+     },
+     {
+      "field": 1,
+      "well": 1,
+      "steps": "51_104",
+      "t_d": 365.0,
+      "n": 164,
+      "n_e": 55.196681559450525,
+      "error_m": 0.001262848444671505,
+      "bound_m": 0.001602632222227673,
+      "d_m": 1e-08,
+      "error_pct_U": 0.15869421585509183,
+      "bound_pct_U": 0.20139270463026968,
+      "ratio": 0.7879839349018793,
+      "best_k": 152,
+      "best_tk_over_tn": 0.650215366960155,
+      "bound_half_m": 0.001844483656989006,
+      "half_tk_over_tn": 0.49965725580595044,
+      "bound_half_pct_U": 0.23178465225852388,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0005393901245561915,
+      "broken_a_violated": true,
+      "rate_min": 0.00018565939483670816
+     },
+     {
+      "field": 1,
+      "well": 1,
+      "steps": "101_102",
+      "t_d": 10.0,
+      "n": 101,
+      "n_e": 100.99999999999994,
+      "error_m": 0.0024252655564307446,
+      "bound_m": 0.0035355715881029213,
+      "d_m": 1e-08,
+      "error_pct_U": 0.30476785820348756,
+      "bound_pct_U": 0.4442930290969974,
+      "ratio": 0.6859613773885052,
+      "best_k": 52,
+      "best_tk_over_tn": 0.5148514851485151,
+      "bound_half_m": 0.0035405271326581444,
+      "half_tk_over_tn": 0.4950495049504953,
+      "bound_half_pct_U": 0.44491576119176646,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.003535571588102919,
+      "broken_a_violated": false,
+      "rate_min": 0.04626354367384362
+     },
+     {
+      "field": 1,
+      "well": 1,
+      "steps": "101_102",
+      "t_d": 20.0,
+      "n": 157,
+      "n_e": 136.16445572658947,
+      "error_m": 0.0018139680667133007,
+      "bound_m": 0.002493808467423003,
+      "d_m": 1e-08,
+      "error_pct_U": 0.2279499500893194,
+      "bound_pct_U": 0.3133812144286451,
+      "ratio": 0.7273886869859653,
+      "best_k": 105,
+      "best_tk_over_tn": 0.5208120800000002,
+      "bound_half_m": 0.0024972068161905766,
+      "half_tk_over_tn": 0.5000000000000003,
+      "bound_half_pct_U": 0.3138082635295469,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0021628539659427613,
+      "broken_a_violated": false,
+      "rate_min": 0.021069157446936826
+     },
+     {
+      "field": 1,
+      "well": 1,
+      "steps": "101_102",
+      "t_d": 60.0,
+      "n": 224,
+      "n_e": 120.31618376478012,
+      "error_m": 0.0017783473336541178,
+      "bound_m": 0.0023006140443668447,
+      "d_m": 1e-08,
+      "error_pct_U": 0.2234737167575509,
+      "bound_pct_U": 0.2891036872211352,
+      "ratio": 0.772988123761341,
+      "best_k": 191,
+      "best_tk_over_tn": 0.5688836989437245,
+      "bound_half_m": 0.0023449480922025363,
+      "half_tk_over_tn": 0.4984502694880554,
+      "bound_half_pct_U": 0.2946748679805155,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0012357192059548004,
+      "broken_a_violated": true,
+      "rate_min": 0.004870066723315728
+     },
+     {
+      "field": 1,
+      "well": 1,
+      "steps": "101_102",
+      "t_d": 365.0,
+      "n": 321,
+      "n_e": 106.62039404060917,
+      "error_m": 0.0006527903395880941,
+      "bound_m": 0.0007912681426411647,
+      "d_m": 1e-08,
+      "error_pct_U": 0.0820320534073737,
+      "bound_pct_U": 0.09943368735764493,
+      "ratio": 0.8249925713035189,
+      "best_k": 299,
+      "best_tk_over_tn": 0.6631225494704494,
+      "bound_half_m": 0.0009251010016561962,
+      "half_tk_over_tn": 0.49743209443628783,
+      "bound_half_pct_U": 0.1162516204252666,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.00026282031514075364,
+      "broken_a_violated": true,
+      "rate_min": 0.00017500609731211446
+     },
+     {
+      "field": 1,
+      "well": 2,
+      "steps": "51_104",
+      "t_d": 10.0,
+      "n": 51,
+      "n_e": 50.999999999999986,
+      "error_m": 0.00488567310283905,
+      "bound_m": 0.006796933648618752,
+      "d_m": 1e-08,
+      "error_pct_U": 0.6139517891088163,
+      "bound_pct_U": 0.8541278726975176,
+      "ratio": 0.7188054724988964,
+      "best_k": 29,
+      "best_tk_over_tn": 0.5686274509803926,
+      "bound_half_m": 0.006940365461065562,
+      "half_tk_over_tn": 0.49019607843137286,
+      "bound_half_pct_U": 0.8721520458284762,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.00679693364861875,
+      "broken_a_violated": false,
+      "rate_min": 0.03808414243537293
+     },
+     {
+      "field": 1,
+      "well": 2,
+      "steps": "51_104",
+      "t_d": 20.0,
+      "n": 79,
+      "n_e": 68.57705494823806,
+      "error_m": 0.002897984991380831,
+      "bound_m": 0.003935210965397286,
+      "d_m": 1e-08,
+      "error_pct_U": 0.3641715343654199,
+      "bound_pct_U": 0.49451319436872443,
+      "ratio": 0.7364243027535525,
+      "best_k": 58,
+      "best_tk_over_tn": 0.5805316300012924,
+      "bound_half_m": 0.004052788012463633,
+      "half_tk_over_tn": 0.4999999999999999,
+      "bound_half_pct_U": 0.5092883618605012,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0034160149190754258,
+      "broken_a_violated": false,
+      "rate_min": 0.014097782171340544
+     },
+     {
+      "field": 1,
+      "well": 2,
+      "steps": "51_104",
+      "t_d": 60.0,
+      "n": 114,
+      "n_e": 62.771054509850615,
+      "error_m": 0.0018361845378587205,
+      "bound_m": 0.002499960625135667,
+      "d_m": 1e-08,
+      "error_pct_U": 0.23074175419088502,
+      "bound_pct_U": 0.3141543173675983,
+      "ratio": 0.7344853832484162,
+      "best_k": 98,
+      "best_tk_over_tn": 0.594073050047636,
+      "bound_half_m": 0.002623505746705459,
+      "half_tk_over_tn": 0.5056938624932455,
+      "bound_half_pct_U": 0.32967945522001896,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0013765365322181682,
+      "broken_a_violated": true,
+      "rate_min": 0.0024989069708575007
+     },
+     {
+      "field": 1,
+      "well": 2,
+      "steps": "51_104",
+      "t_d": 365.0,
+      "n": 164,
+      "n_e": 55.196681559450525,
+      "error_m": 0.0006006597238839007,
+      "bound_m": 0.0007473654267540636,
+      "d_m": 1e-08,
+      "error_pct_U": 0.07548112703443743,
+      "bound_pct_U": 0.09391670936950267,
+      "ratio": 0.8037028505488527,
+      "best_k": 153,
+      "best_tk_over_tn": 0.6752997954489577,
+      "bound_half_m": 0.0008702453576894764,
+      "half_tk_over_tn": 0.49965725580595044,
+      "bound_half_pct_U": 0.10935825690151522,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.00025153714310418836,
+      "broken_a_violated": true,
+      "rate_min": 8.259744021172162e-05
+     },
+     {
+      "field": 1,
+      "well": 2,
+      "steps": "101_102",
+      "t_d": 10.0,
+      "n": 101,
+      "n_e": 100.99999999999994,
+      "error_m": 0.0024610025155915594,
+      "bound_m": 0.0033137586756171763,
+      "d_m": 1e-08,
+      "error_pct_U": 0.3092586969379377,
+      "bound_pct_U": 0.4164191964435345,
+      "ratio": 0.7426619607818019,
+      "best_k": 56,
+      "best_tk_over_tn": 0.5544554455445547,
+      "bound_half_m": 0.003371446796963294,
+      "half_tk_over_tn": 0.4950495049504953,
+      "bound_half_pct_U": 0.423668499572349,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.003313758675617174,
+      "broken_a_violated": false,
+      "rate_min": 0.03699318406519847
+     },
+     {
+      "field": 1,
+      "well": 2,
+      "steps": "101_102",
+      "t_d": 20.0,
+      "n": 157,
+      "n_e": 136.16445572658947,
+      "error_m": 0.0014581033913509955,
+      "bound_m": 0.0019300071211674691,
+      "d_m": 1e-08,
+      "error_pct_U": 0.18323067609770602,
+      "bound_pct_U": 0.24253184772942826,
+      "ratio": 0.7554911976018943,
+      "best_k": 115,
+      "best_tk_over_tn": 0.5806604797832006,
+      "bound_half_m": 0.0019908389226208326,
+      "half_tk_over_tn": 0.5000000000000003,
+      "bound_half_pct_U": 0.250176197351449,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0016738749630714031,
+      "broken_a_violated": false,
+      "rate_min": 0.013588908456430689
+     },
+     {
+      "field": 1,
+      "well": 2,
+      "steps": "101_102",
+      "t_d": 60.0,
+      "n": 224,
+      "n_e": 120.31618376478012,
+      "error_m": 0.0009582560214935754,
+      "bound_m": 0.0012640015423928317,
+      "d_m": 1e-08,
+      "error_pct_U": 0.12041800309529596,
+      "bound_pct_U": 0.15883911838829948,
+      "ratio": 0.7581130159695364,
+      "best_k": 195,
+      "best_tk_over_tn": 0.6085123552538999,
+      "bound_half_m": 0.0013439241382973287,
+      "half_tk_over_tn": 0.4984502694880554,
+      "bound_half_pct_U": 0.16888248799427524,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0006789278654174172,
+      "broken_a_violated": true,
+      "rate_min": 0.00241910786908757
+     },
+     {
+      "field": 1,
+      "well": 2,
+      "steps": "101_102",
+      "t_d": 365.0,
+      "n": 321,
+      "n_e": 106.62039404060917,
+      "error_m": 0.0003104947673326919,
+      "bound_m": 0.00036834424163293387,
+      "d_m": 1e-08,
+      "error_pct_U": 0.039017923201218274,
+      "bound_pct_U": 0.04628750254024515,
+      "ratio": 0.8429472548728189,
+      "best_k": 300,
+      "best_tk_over_tn": 0.6760174873808407,
+      "bound_half_m": 0.0004365783049980527,
+      "half_tk_over_tn": 0.49743209443628783,
+      "bound_half_pct_U": 0.05486204782794265,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.00012234581989250084,
+      "broken_a_violated": true,
+      "rate_min": 7.741464950501448e-05
+     },
+     {
+      "field": 1,
+      "well": 3,
+      "steps": "51_104",
+      "t_d": 10.0,
+      "n": 51,
+      "n_e": 50.999999999999986,
+      "error_m": 0.012060882630299474,
+      "bound_m": 0.017369980327854254,
+      "d_m": 1e-08,
+      "error_pct_U": 1.5156152106863028,
+      "bound_pct_U": 2.182776103639446,
+      "ratio": 0.694352118002046,
+      "best_k": 27,
+      "best_tk_over_tn": 0.5294117647058827,
+      "bound_half_m": 0.017507618586221643,
+      "half_tk_over_tn": 0.49019607843137286,
+      "bound_half_pct_U": 2.2000722372930412,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.017369980327854254,
+      "broken_a_violated": false,
+      "rate_min": 0.10687008125546171
+     },
+     {
+      "field": 1,
+      "well": 3,
+      "steps": "51_104",
+      "t_d": 20.0,
+      "n": 79,
+      "n_e": 68.57705494823806,
+      "error_m": 0.008476791441244913,
+      "bound_m": 0.011313765844097913,
+      "d_m": 1e-08,
+      "error_pct_U": 1.065225028713114,
+      "bound_pct_U": 1.421729746410125,
+      "ratio": 0.7492457911940105,
+      "best_k": 55,
+      "best_tk_over_tn": 0.5432972799999998,
+      "bound_half_m": 0.011413035779203539,
+      "half_tk_over_tn": 0.4999999999999999,
+      "bound_half_pct_U": 1.434204374364132,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.009821072683065842,
+      "broken_a_violated": false,
+      "rate_min": 0.04395543804636117
+     },
+     {
+      "field": 1,
+      "well": 3,
+      "steps": "51_104",
+      "t_d": 60.0,
+      "n": 114,
+      "n_e": 62.771054509850615,
+      "error_m": 0.006099950620052752,
+      "bound_m": 0.008002703160276143,
+      "d_m": 1e-08,
+      "error_pct_U": 0.7665424022087292,
+      "bound_pct_U": 1.0056493382873342,
+      "ratio": 0.7622362716552723,
+      "best_k": 99,
+      "best_tk_over_tn": 0.6139254118408382,
+      "bound_half_m": 0.008409131765337646,
+      "half_tk_over_tn": 0.5056938624932455,
+      "bound_half_pct_U": 1.0567226630821327,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0044064747043846275,
+      "broken_a_violated": true,
+      "rate_min": 0.007695363602926508
+     },
+     {
+      "field": 1,
+      "well": 3,
+      "steps": "51_104",
+      "t_d": 365.0,
+      "n": 164,
+      "n_e": 55.196681559450525,
+      "error_m": 0.0012922861062953928,
+      "bound_m": 0.001634243190085292,
+      "d_m": 1e-08,
+      "error_pct_U": 0.16239346151495057,
+      "bound_pct_U": 0.20536505600604402,
+      "ratio": 0.7907550810892152,
+      "best_k": 154,
+      "best_tk_over_tn": 0.7013876010773124,
+      "bound_half_m": 0.002090471090175191,
+      "half_tk_over_tn": 0.49965725580595044,
+      "bound_half_pct_U": 0.262696344777449,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0005500292741087709,
+      "broken_a_violated": true,
+      "rate_min": 0.00016249878085922249
+     },
+     {
+      "field": 1,
+      "well": 3,
+      "steps": "101_102",
+      "t_d": 10.0,
+      "n": 101,
+      "n_e": 100.99999999999994,
+      "error_m": 0.006079152397173715,
+      "bound_m": 0.008492393248508591,
+      "d_m": 1e-08,
+      "error_pct_U": 0.7639288204405489,
+      "bound_pct_U": 1.0671856096364059,
+      "ratio": 0.7158350089642066,
+      "best_k": 54,
+      "best_tk_over_tn": 0.5346534653465349,
+      "bound_half_m": 0.008538278855309328,
+      "half_tk_over_tn": 0.4950495049504953,
+      "bound_half_pct_U": 1.0729517650456342,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.008492393248508586,
+      "broken_a_violated": false,
+      "rate_min": 0.10431304594738523
+     },
+     {
+      "field": 1,
+      "well": 3,
+      "steps": "101_102",
+      "t_d": 20.0,
+      "n": 157,
+      "n_e": 136.16445572658947,
+      "error_m": 0.004270530166712305,
+      "bound_m": 0.005570452849033622,
+      "d_m": 1e-08,
+      "error_pct_U": 0.5366506479470788,
+      "bound_pct_U": 0.7000037499076944,
+      "ratio": 0.7666396758843707,
+      "best_k": 110,
+      "best_tk_over_tn": 0.5492560445531579,
+      "bound_half_m": 0.005623673933162562,
+      "half_tk_over_tn": 0.5000000000000003,
+      "bound_half_pct_U": 0.7066917085843168,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.004831195416173839,
+      "broken_a_violated": false,
+      "rate_min": 0.04253135824940168
+     },
+     {
+      "field": 1,
+      "well": 3,
+      "steps": "101_102",
+      "t_d": 60.0,
+      "n": 224,
+      "n_e": 120.31618376478012,
+      "error_m": 0.003184380903022088,
+      "bound_m": 0.004047787553994778,
+      "d_m": 1e-08,
+      "error_pct_U": 0.4001611060466329,
+      "bound_pct_U": 0.5086599857168876,
+      "ratio": 0.7866966486122549,
+      "best_k": 195,
+      "best_tk_over_tn": 0.6085123552538999,
+      "bound_half_m": 0.004311393134837571,
+      "half_tk_over_tn": 0.4984502694880554,
+      "bound_half_pct_U": 0.5417856399657273,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0021741712106572563,
+      "broken_a_violated": true,
+      "rate_min": 0.0074282924489743685
+     },
+     {
+      "field": 1,
+      "well": 3,
+      "steps": "101_102",
+      "t_d": 365.0,
+      "n": 321,
+      "n_e": 106.62039404060917,
+      "error_m": 0.0006657501686344602,
+      "bound_m": 0.0007966893373458761,
+      "d_m": 1e-08,
+      "error_pct_U": 0.08366063355632744,
+      "bound_pct_U": 0.10011493477596499,
+      "ratio": 0.8356458878342315,
+      "best_k": 302,
+      "best_tk_over_tn": 0.7025862174514111,
+      "bound_half_m": 0.0010435180081719215,
+      "half_tk_over_tn": 0.49743209443628783,
+      "bound_half_pct_U": 0.13113234033446247,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0002646209690833929,
+      "broken_a_violated": true,
+      "rate_min": 0.00015050007783761607
+     },
+     {
+      "field": 1,
+      "well": 4,
+      "steps": "51_104",
+      "t_d": 10.0,
+      "n": 51,
+      "n_e": 50.999999999999986,
+      "error_m": 0.006005854765851026,
+      "bound_m": 0.007888396415679006,
+      "d_m": 1e-08,
+      "error_pct_U": 0.7547179684369932,
+      "bound_pct_U": 0.9912851291240488,
+      "ratio": 0.7613530620638901,
+      "best_k": 28,
+      "best_tk_over_tn": 0.5490196078431376,
+      "bound_half_m": 0.007986398665901204,
+      "half_tk_over_tn": 0.49019607843137286,
+      "bound_half_pct_U": 1.0036004550973818,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.007888396415679006,
+      "broken_a_violated": false,
+      "rate_min": 0.04507278373689409
+     },
+     {
+      "field": 1,
+      "well": 4,
+      "steps": "51_104",
+      "t_d": 20.0,
+      "n": 79,
+      "n_e": 68.57705494823806,
+      "error_m": 0.0036344817215079317,
+      "bound_m": 0.004595065876433165,
+      "d_m": 1e-08,
+      "error_pct_U": 0.4567224430358281,
+      "bound_pct_U": 0.5774330080065431,
+      "ratio": 0.790953126515159,
+      "best_k": 59,
+      "best_tk_over_tn": 0.5939489736327166,
+      "bound_half_m": 0.004792529296750294,
+      "half_tk_over_tn": 0.4999999999999999,
+      "bound_half_pct_U": 0.6022469932313832,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.003988811203783936,
+      "broken_a_violated": false,
+      "rate_min": 0.014733106664080082
+     },
+     {
+      "field": 1,
+      "well": 4,
+      "steps": "51_104",
+      "t_d": 60.0,
+      "n": 114,
+      "n_e": 62.771054509850615,
+      "error_m": 0.0014545484861612223,
+      "bound_m": 0.0021346526427772007,
+      "d_m": 1e-08,
+      "error_pct_U": 0.18278395353657004,
+      "bound_pct_U": 0.26824836242059563,
+      "ratio": 0.6813982083140434,
+      "best_k": 100,
+      "best_tk_over_tn": 0.6345718681057685,
+      "bound_half_m": 0.0023712757016734684,
+      "half_tk_over_tn": 0.5056938624932455,
+      "bound_half_pct_U": 0.297983292960534,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0011753894508716172,
+      "broken_a_violated": true,
+      "rate_min": 0.0020198071831235478
+     },
+     {
+      "field": 1,
+      "well": 4,
+      "steps": "51_104",
+      "t_d": 365.0,
+      "n": 164,
+      "n_e": 55.196681559450525,
+      "error_m": 0.0005352673959277965,
+      "bound_m": 0.000657165406566375,
+      "d_m": 1e-08,
+      "error_pct_U": 0.06726368475011618,
+      "bound_pct_U": 0.08258184053849092,
+      "ratio": 0.8145093922769251,
+      "best_k": 153,
+      "best_tk_over_tn": 0.6752997954489577,
+      "bound_half_m": 0.0007856142238425811,
+      "half_tk_over_tn": 0.49965725580595044,
+      "bound_half_pct_U": 0.09872319496717999,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.00022117896145201852,
+      "broken_a_violated": true,
+      "rate_min": 6.715815010663185e-05
+     },
+     {
+      "field": 1,
+      "well": 4,
+      "steps": "101_102",
+      "t_d": 10.0,
+      "n": 101,
+      "n_e": 100.99999999999994,
+      "error_m": 0.0030305334356999225,
+      "bound_m": 0.0038559919466532046,
+      "d_m": 1e-08,
+      "error_pct_U": 0.38082806312212447,
+      "bound_pct_U": 0.48455823887628446,
+      "ratio": 0.7859283623064265,
+      "best_k": 55,
+      "best_tk_over_tn": 0.5445544554455448,
+      "bound_half_m": 0.0038923078730653923,
+      "half_tk_over_tn": 0.4950495049504953,
+      "bound_half_pct_U": 0.48912183278127797,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.003855991946653203,
+      "broken_a_violated": false,
+      "rate_min": 0.04380699048812211
+     },
+     {
+      "field": 1,
+      "well": 4,
+      "steps": "101_102",
+      "t_d": 20.0,
+      "n": 157,
+      "n_e": 136.16445572658947,
+      "error_m": 0.0018291559865799556,
+      "bound_m": 0.0022514231778165833,
+      "d_m": 1e-08,
+      "error_pct_U": 0.22985852038837515,
+      "bound_pct_U": 0.2829221806220146,
+      "ratio": 0.8124443261501199,
+      "best_k": 118,
+      "best_tk_over_tn": 0.6010510513802658,
+      "bound_half_m": 0.0023563795990637253,
+      "half_tk_over_tn": 0.5000000000000003,
+      "bound_half_pct_U": 0.29611139349949844,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0019526357427874109,
+      "broken_a_violated": false,
+      "rate_min": 0.014072746790463646
+     },
+     {
+      "field": 1,
+      "well": 4,
+      "steps": "101_102",
+      "t_d": 60.0,
+      "n": 224,
+      "n_e": 120.31618376478012,
+      "error_m": 0.0007566963602902987,
+      "bound_m": 0.001071651366485362,
+      "d_m": 1e-08,
+      "error_pct_U": 0.09508926905944551,
+      "bound_pct_U": 0.13466768240639504,
+      "ratio": 0.7061031077410889,
+      "best_k": 198,
+      "best_tk_over_tn": 0.6403632431109801,
+      "bound_half_m": 0.0012129654295269842,
+      "half_tk_over_tn": 0.4984502694880554,
+      "bound_half_pct_U": 0.15242573129841444,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.0005756116193831722,
+      "broken_a_violated": true,
+      "rate_min": 0.0019518603632423033
+     },
+     {
+      "field": 1,
+      "well": 4,
+      "steps": "101_102",
+      "t_d": 365.0,
+      "n": 321,
+      "n_e": 106.62039404060917,
+      "error_m": 0.0002763566978059018,
+      "bound_m": 0.0003226301225676514,
+      "d_m": 1e-08,
+      "error_pct_U": 0.03472800686389422,
+      "bound_pct_U": 0.04054289691541233,
+      "ratio": 0.8565743818541101,
+      "best_k": 301,
+      "best_tk_over_tn": 0.68917032404944,
+      "bound_half_m": 0.00039473717572312847,
+      "half_tk_over_tn": 0.49743209443628783,
+      "bound_half_pct_U": 0.04960413645402254,
+      "S1_passed": true,
+      "broken_a_bound_m": 0.00010716184049075708,
+      "broken_a_violated": true,
+      "rate_min": 6.231529504617506e-05
+     }
+    ],
+    "depth_range_m": [
+     1.4999999999989058,
+     1.8218836708349961
+    ],
+    "balance_max": 2.555127545224743e-13,
+    "picard_all": true,
+    "n_steps": {
+     "51_104": 164,
+     "101_102": 321
+    }
+   }
+  }
+ },
+ "comparison_with_main_run": {
+  "max_rel_difference": 0.0,
+  "where": null,
+  "n_numbers": 637,
+  "keys_compared": [
+   "U_sigma_multi_m",
+   "U_sigma_single_m",
+   "lambda_tests",
+   "single"
+  ],
+  "passed": true
+ }
+}

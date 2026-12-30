@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Explicit bounds for the discretization error of drawdown in multi-aquifer flow with aquitard storage"
+authors:
+  - family-names: Ravshanov
+    given-names: "N."
+  - family-names: Erkinov
+    given-names: "J.D."
+license: MIT

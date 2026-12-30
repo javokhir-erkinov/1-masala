@@ -1,0 +1,79 @@
+{
+ "figure": "Figure_2",
+ "png": "fig02_bounds_en.png",
+ "pdf": "fig02_bounds_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "script_sha256": "f47a5708c3c6b1e3c557d7ecb2082c8640f2285ab4d8f0c7a97287ee27287146",
+ "config": "configs/closing.json",
+ "config_sha256": "e16bb1a5475bac45d2b7ef9461fae5116caad143e7754c1ff91a2acef66dfd2e",
+ "base_figure": "results/final/fig/fig02_bounds_en.png",
+ "changes": [
+  "(b) title 'aquifers without a well'"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/bounds/b3.json",
+   "sha256": "bebeece2c34e6370a80057f58a1c7134ae4c6567c76b49822408af3f75f773d6",
+   "commit": "b3a9bbccb53f24dd72dcca93ddfe1358b0c71034"
+  },
+  {
+   "file": "results/bounds/b3_confirm40.json",
+   "sha256": "d3b50966b41f723df3b6d8a9057cf6839537dcf0374497958933174aa07a2e39",
+   "commit": "b3a9bbccb53f24dd72dcca93ddfe1358b0c71034"
+  },
+  {
+   "file": "configs/bounds.json",
+   "sha256": "1a83affef3e5afa3c7ad407d5a64aa80d78423f5e42c57aa3e8b2aebeb4e656c",
+   "commit": null
+  }
+ ],
+ "data_csv": "fig02_bounds_data.csv",
+ "note": null,
+ "layout": [
+  [
+   15.44,
+   18.39,
+   61.22,
+   50.04
+  ],
+  [
+   95.44,
+   18.39,
+   61.22,
+   50.04
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py",
+   "sha256": "6447f2a71f34dd2430ea9a64812c20322c29c7ed75c98d743d9dc480fd56514b"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py",
+   "sha256": "f974fe08fd2c631778fd7d824ad2b5fc154aea3ecaf83812b565b810d37b299a"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py",
+   "sha256": "f974fe08fd2c631778fd7d824ad2b5fc154aea3ecaf83812b565b810d37b299a"
+  },
+  {
+   "file": "experiments/check/figures_check.py",
+   "sha256": "10991121f1d7e993bca7432e04af0f903b914d9c772da4efbffad7aae39191d1"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py",
+   "sha256": "f47a5708c3c6b1e3c557d7ecb2082c8640f2285ab4d8f0c7a97287ee27287146"
+  }
+ ],
+ "config_check_final": "configs/check_final.json",
+ "config_check_final_sha256": "b5d9bb89ea7313cdec26067682abfc4fc04c620effde174ab4ab1e862f93f2ca",
+ "drawing": "fig02_bounds",
+ "png_dpi": 1000,
+ "pdf_fonttype": 42,
+ "script_v7": "scripts/figures_v7.py",
+ "script_v7_sha256": "b6e0f95ec000e6b24666af6fc22f6bd3f259a6275579f1836936c97b4b603b0d"
+}

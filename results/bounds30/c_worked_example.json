@@ -1,0 +1,814 @@
+{
+ "script": "experiments/bounds30/c_worked_example.py",
+ "name": "c_worked_example",
+ "work_stage": 30,
+ "config_file": "configs/bounds30.json",
+ "config_sha256": "60c33c0d6469580bdc07af1413c3e2aafe7642d771c9b7b8752a2fe27905a2c3",
+ "copy_note": "computed in the working folder of the authors; for this copy the paths and words were made English and the numbers were not changed; 'config' is configs/bounds30.json of this copy (its parts on the text, the Word files and the copy itself left out) and 'config_sha256' its SHA-256; in 'hashes_start' and 'hashes_end' only the files that are in this copy with the stored SHA-256 are kept (no new hash)",
+ "config": {
+  "name": "bounds30",
+  "work_stage": 30,
+  "title": "error bound for the time steps from the run itself (eq. 25), sublayer extrapolation, the worked example of Section 4.4, figures",
+  "written_before_work": "2026-12-30, before any computation of A-C; the scripts of A-C were fixed before they were run; afterwards neither the limits nor the scripts were changed",
+  "notation": {
+   "n_e": "n_e = t_n^2 / sum_j tau_j^2",
+   "U_sigma": "U^Sigma_ij = Q_sum/(4 pi sqrt(T_i T_j)), Q_sum = sum of the discharges of the wells that pump, T_i the medians 120, 250, 450 m2/d; every table says which unit it uses",
+   "U_m": "U^m: one well of 2500 m3/d (the example to closing stages); not mixed with U^Sigma",
+   "pair": "(51; 1.04): 51 equal steps up to t_min, then every step 1.04 times longer (experiments/refresh/common.steps, output times hit exactly)"
+  },
+  "thresholds": {
+   "S1": {
+    "part": "A",
+    "what": "single well, every run, every output time: -d <= error <= bound + d (bound: right-hand side of (25) with the best k)",
+    "limit": "all",
+    "unit": "m"
+   },
+   "S2": {
+    "part": "A",
+    "what": "several wells, every o: -(sqrt(R_q R_o) + d) <= error <= sqrt(R_q R_o) + d",
+    "limit": "all",
+    "unit": "m"
+   },
+   "S3": {
+    "part": "A",
+    "what": "deliberately broken bounds (3.4): number of violations is written",
+    "limit": "reported; if none is violated the test is written as weak"
+   },
+   "S4": {
+    "part": "B",
+    "what": "accuracy of the corrected reference: (a) change of the column correction with the 4R column plus (b) |E' - E|, E' = 2 s800 - s400; seed 31 and the new field with the largest error of s**",
+    "limit_pct_U_sigma": 0.01
+   },
+   "S5": {
+    "part": "B",
+    "what": "ten new fields (seeds 31-40), total error of s**, all cells, three aquifers, all output times",
+    "limit_pct_U_sigma": 0.05
+   },
+   "S6": {
+    "part": "C",
+    "what": "error of 25, 60 and 16 sublayers; error of 219 and 202 steps; each, largest over r and t, both outer conditions",
+    "limit_mm": 4.0
+   },
+   "S7": {
+    "part": "C",
+    "what": "largest sum of the moduli of the two errors (sublayers + steps), both outer conditions",
+    "limit_mm": 8.0
+   }
+  },
+  "on_failure": "S1 or S2 not passed: every violation is written in full (field, well, time, k, error, bound, d) - it means an error in the proof or in the code. Any other limit not passed: written 'failed' with value and place.",
+  "A": {
+   "script": "experiments/bounds30/a_step_bound.py",
+   "bound": "(25): 0 <= s(t_n) - s^n <= t_n^2/(2 n_e) Lambda_{k,n} (s^k - s^{k-1})/tau_k, Lambda_{k,n} = sup_{lambda>0} lambda prod_{l=k+1..n} 1/(1 + lambda tau_l), 1 <= k < n; s^0 = 0",
+   "lambda": {
+    "q_ge_2": "maximum at the only root of sum_{l>k} lambda tau_l/(1 + lambda tau_l) = 1, bisection in lambda to relative 1e-14",
+    "q_eq_1": "1/tau_n",
+    "tests": {
+     "equal_steps": "Lambda = (q-1)^(q-1)/(q^q tau) for q equal steps (q = 2, 3, 10, 100, 1000)",
+     "simple_bound": "Lambda <= 1/(t_n - t_k) for every k of the sequences used",
+     "single_cell_ratio": {
+      "n": [
+       100,
+       1000,
+       100000
+      ],
+      "k": 1,
+      "lambda_tau": "1/(n - 2)",
+      "expected": [
+       0.9907,
+       0.9991,
+       0.99999
+      ],
+      "note": "expected values, for comparison only"
+     }
+    }
+   },
+   "single_well": {
+    "fields": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "wells": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "Q_m3_d": 2500.0,
+    "aquifer": 2,
+    "variant": "linear variant of the example stage (T1 = 20 K1, evaporation linear in the head)",
+    "column": "graded 1 % (c1_ten_fields: tol 0.01, t_min 10 d, smallest delta1/b' over the plan)",
+    "steps": {
+     "51_104": [
+      51,
+      1.04
+     ],
+     "101_102": [
+      101,
+      1.02
+     ]
+    },
+    "n_runs": 160,
+    "stored": "drawdown in the well cell after every step",
+    "output_times_d": [
+     10,
+     20,
+     60,
+     365
+    ],
+    "t_min_d": 10,
+    "t_end_d": 365,
+    "reference": "s(t_n): same grid and SAME column, exact in time: experiments/example/exact.py Exact.solve (Laplace, fixed Talbot) with 16 nodes",
+    "d": "d = max(1e-8 m, 3 |s16 - s20|), s20: the same with 20 nodes"
+   },
+   "table": {
+    "file": "results/bounds30/step_bound.csv",
+    "row": "field, well, steps, output time",
+    "columns": "error and bound in m and % U^Sigma (single well: Q_sum = 2500, U^Sigma_22 = 0.796 m, equal to U^m), ratio error/bound, best k and t_k/t_n, bound at the k with t_k closest to t_n/2, d",
+    "summary": "largest and median ratio; number of runs with bound > 1 % U^Sigma and error < 1 % U^Sigma (warnings without need)",
+    "not_written": "'the bound found N large errors' (a proved bound finds all of them; this is not a test)"
+   },
+   "broken": {
+    "a": "n in place of n_e",
+    "b": "several wells: each well's own drawdown only (right-hand side of (25) with the drawdown computed in the well cell a while all wells pump, in place of sum_a Q_a s_a and sqrt(R_q R_o))",
+    "b_example": "two strongly coupled cells, explicit 2 x 2 system solved in closed form (eigenvalues): D = diag(1, 1), L = g [[1, -1], [-1, 1]] + diag(1e-3, 1e-3), wells Q = (q1, 1), cell 1 judged, steps (51; 1.04) with t_min = 1 up to t = 10 (output times 1, 2, 5, 10); grid g in {10, 100, 1000}, q1 in {0, 0.01, 0.1}; (b) is violated if 0 <= error <= right-hand side of (25) formed with the own drawdown of cell 1 fails for some k (the lower bound 0 included); every combination is written; a demonstration that (b) can fail, not a test",
+    "counted_in": [
+     "single wells (a)",
+     "fields 11-20 with four wells (a) and (b)",
+     "two-cell example (b)"
+    ]
+   },
+   "multi_well": {
+    "fields": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "wells": "all four together, 2500 m3/d each (Q_sum = 10000, U^Sigma)",
+    "steps": "51_104",
+    "o": [
+     {
+      "name": "well1_aq2",
+      "aquifer": 2,
+      "xy_m": [
+       2375.0,
+       2125.0
+      ]
+     },
+     {
+      "name": "p5_aq1",
+      "aquifer": 1,
+      "xy_m": [
+       3875.0,
+       3875.0
+      ]
+     },
+     {
+      "name": "p5_aq2",
+      "aquifer": 2,
+      "xy_m": [
+       3875.0,
+       3875.0
+      ]
+     },
+     {
+      "name": "p5_aq3",
+      "aquifer": 3,
+      "xy_m": [
+       3875.0,
+       3875.0
+      ]
+     }
+    ],
+    "R_q": "right-hand side of (25) with sum_a Q_a s_a in place of s; s_a: drawdown in the cell of well a while all wells pump",
+    "R_o": "right-hand side of (25) for a well of discharge 1 m3/d in the cell o alone, separate run with the same steps",
+    "k": "chosen separately (smallest) in R_q and in R_o",
+    "n_runs": 50
+   },
+   "unconfined": {
+    "problems": "the 29 problems of Table 5: A = group 1 of the extrapolation stage (fields 11-20, wells in aquifer 1), B = group 2 (fields 12-20, wells in aquifer 2), C = group 3 of the closing stage (fields 21-30, wells in aquifer 1)",
+    "rule": "(25) is not proved here; where the drawdown in the well cells was stored after every step (runs with the reference column and (51; 1.04), cache of the extrapolation and closing stages) the ratio error/R_q of sum_a Q_a s_a is written as description, not as a test; where it was not stored (group B: only aquifer 1 was stored) the (51; 1.04) runs are repeated with the well cells of aquifer 2 stored",
+    "reference": "E = 2 s400 - s200 of the same problem (reference column)"
+   },
+   "repro": "field 1: the eight single-well runs and its reference again without cache; difference < 1e-12"
+  },
+  "B": {
+   "script": "experiments/bounds30/b_sublayer_extrapolation.py",
+   "method": "s* = (33) from (51; 1.04) and (101; 1.02) with the graded 1 % column M; s** = s* + (4/3)(s_2M - s_M), both with (51; 1.04); the 2M column halves EVERY sublayer of M (the graded column is not rebuilt); an estimate, not a bound",
+   "problems": "four wells in aquifer 2 together, rates and every setting of group 2 of b_blind_fields.py (C2: 2500 m3/d each, Q_sum = 10000, U^Sigma = 4.6, 3.2, 2.4 cm per 1 %)",
+   "old_fields": {
+    "seeds": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "status": "they suggested the correction: analysis after the result only, not a test",
+    "arrays": "g51, g101, r101, s200, s400 from results/final/cache/b (the extrapolation stage); new runs: g2M51, r2R101, r51"
+   },
+   "new_fields": {
+    "seeds": [
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ],
+    "status": "TEST: computed once, not replaced; a failed field is written as it is"
+   },
+   "runs_per_new_field": {
+    "g51": [
+     "graded 1 %",
+     "(51; 1.04)"
+    ],
+    "g101": [
+     "graded 1 %",
+     "(101; 1.02)"
+    ],
+    "g2M51": [
+     "graded 1 %, every sublayer halved",
+     "(51; 1.04)"
+    ],
+    "r51": [
+     "reference column R",
+     "(51; 1.04)"
+    ],
+    "r101": [
+     "R",
+     "(101; 1.02)"
+    ],
+    "r2R101": [
+     "R, every sublayer halved",
+     "(101; 1.02)"
+    ],
+    "s200": [
+     "R",
+     "(200; 1.01)"
+    ],
+    "s400": [
+     "R",
+     "(400; 1.005)"
+    ]
+   },
+   "reference": "E = 2 s400 - s200 on R, plus (4/3)(s_2R - s_R) with s_R = r101 and s_2R = r2R101 (both (101; 1.02)); reason: the own error of R is about 0.025 % U^Sigma",
+   "S4_runs": {
+    "r4R101": "R with every sublayer divided into four, (101; 1.02)",
+    "s800": "R, (800; 1.0025)",
+    "a": "change of the correction with 4R: (1/3)(s_4R - 2 s_2R + s_R) (Richardson from 2R and 4R minus that from R and 2R)",
+    "b": "|E' - E|, E' = 2 s800 - s400",
+    "fields": "seed 31 and the new field with the largest error of s** (one field if they coincide)"
+   },
+   "table": {
+    "file": "results/bounds30/sublayer_extrapolation.csv",
+    "row": "one per problem",
+    "columns": "% U^Sigma with sign, place and time: s' (rules 1 % + 1 %, g51), s*, s**; error of the column alone before and after: g51 - (r51 + c_R) and g51 + (4/3)(g2M51 - g51) - (r51 + c_R), c_R = (4/3)(r2R101 - r101)",
+    "times": "output times of C2: 10, 20, 30, 60, 100, 200, 365 d (all >= t_min = 10 d)"
+   },
+   "expected": {
+    "s_star_pct_U_sigma": [
+     0.06,
+     0.15
+    ],
+    "s_star_star_pct_U_sigma": "about 0.01",
+    "reference_own_error_pct_U_sigma": "about 0.025",
+    "note": "for comparison only"
+   },
+   "repro": "seed 31: its eight runs again without cache; difference < 1e-12"
+  },
+  "C": {
+   "script": "experiments/bounds30/c_worked_example.py",
+   "problem": {
+    "Q_m3_d": 2000.0,
+    "T_m2_d": 400.0,
+    "S": 0.0005,
+    "aquitard": {
+     "b_m": 10.0,
+     "K_m_d": 0.0001,
+     "Ss_1_m": 0.0001,
+     "position": "above the aquifer"
+    },
+    "U_m": "Q/(4 pi T) = 0.398 m",
+    "t_c_d": 100.0,
+    "t_min_d": 1.0,
+    "t_end_d": 365.0
+   },
+   "outer_face": [
+    "constant head",
+    "closed"
+   ],
+   "method": "experiments/bounds/core.py (Laplace, fixed Talbot, no grid in plan); one aquifer with an aquitard on top",
+   "r_m": {
+    "from": 0.1,
+    "to": 10000.0,
+    "n_log": 61,
+    "plus": "r -> 0 (core r0: the time-independent singular part cancels)"
+   },
+   "t_d": {
+    "from": 1.0,
+    "to": 365.0,
+    "n_log": 61,
+    "plus": "every step end of both sequences in [1, 365]"
+   },
+   "sublayers": {
+    "M25": "25 equal",
+    "M60": "60 equal",
+    "G16": "16 refined: delta1 = 0.25 m, rho = 1.30 by (29), (30)",
+    "error": "s_M - s, both exact in time"
+   },
+   "steps": {
+    "S219": "51 equal steps up to 1 d, then every step 1.04 times the one before (refresh steps, output time 365 d)",
+    "S202": "51 equal steps up to 1 d, then tau_k = 0.04 t_{k-1}, the last step shortened to end at 365 d",
+    "error": "s^tau - s with the exact aquitard, at every step end with t >= 1 d; s^tau(t_n) = E[s(X)], X = sum tau_k Z_k: (1/2 pi i) int R_n(-p) s_bar(p) dp on the line Re p = 1/t_n, Gauss-Legendre in omega t_n, checked with twice the nodes and against ln n - psi(n) for a Theis kernel with equal steps",
+    "count": "numbers of steps of both sequences are counted"
+   },
+   "inversion": {
+    "talbot_nodes": 28,
+    "check_nodes": 24
+   },
+   "result": "mm and % U: each error, its largest value with r and t; largest sum of the two moduli (each sublayer variant with each step sequence)",
+   "expected_mm": {
+    "M25": 3.9,
+    "M60": 0.68,
+    "steps": 3.91,
+    "note": "upper values from the formulas (C = 0.0613 for the sublayers, ln n_e - psi(n_e) for the steps), for comparison only"
+   },
+   "expected_counts": {
+    "M_equal_computed_C": 25,
+    "M_equal_proved_C": 60,
+    "M_refined": 16,
+    "steps_219": 219,
+    "steps_202": 202
+   },
+   "repro": "complete script twice; difference < 1e-12"
+  },
+  "E": {
+   "out": "results/figures",
+   "order": {
+    "Figure_1": "fig01_system",
+    "Figure_2": "fig02_bounds",
+    "Figure_3": "fig03_time_steps",
+    "Figure_4": "fig04_rules",
+    "Figure_5": "fig06_ten_fields",
+    "Figure_6": "fig08_no_storage",
+    "Figure_7": "fig10_threshold",
+    "Figure_D1": "fig05_verification",
+    "Figure_D2": "fig07_example",
+    "Figure_D3": "fig09_water_sources"
+   },
+   "files": "Figure_N.pdf (vector, fonts embedded, no Type 3), Figure_N.png (1000 dpi), Figure_N_sources.json, Figure_N_data.csv; width 160 or 84 mm; smallest text 6 pt",
+   "script": "scripts/figures_v7.py (drawing functions of scripts/figures.py)"
+  },
+  "workers": "fcommon.workers_all: free logical cores (logical - busy over 2 s, not minus one), limited by 70 % of the free memory / memory of one process",
+  "outputs": {
+   "scripts_dir": "experiments/bounds30",
+   "dir": "results/bounds30",
+   "cache_dir": "results/bounds30/cache (not included)",
+   "fig_dir": "results/figures",
+   "log_dir": "results/log"
+  },
+  "reproducibility": {
+   "rule": "A field 1, B seed 31 and C completely run twice; all keys except time, date and worker keys agree to < 1e-12 (relative)",
+   "skip_keys": [
+    "started",
+    "finished",
+    "wall_time_s",
+    "elapsed_s",
+    "seconds",
+    "workers",
+    "time_s",
+    "wall_s",
+    "date",
+    "timing",
+    "elapsed_here_s",
+    "peak_mb"
+   ]
+  }
+ },
+ "git": {
+  "commit": "302c6a14015642fbd3a7782bb774d59133749c64",
+  "tracked_code_clean": false
+ },
+ "hashes_start": {},
+ "hashes_end": {},
+ "hashes_equal": true,
+ "versions": {
+  "python": "3.13.17",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mpmath": "1.4.1"
+ },
+ "started": "2026-12-30 07:07:29",
+ "wall_time_s": 517.9,
+ "seeds": null,
+ "workers": 1,
+ "results": {
+  "U_m": 0.3978873577297383,
+  "t_c_d": 100.0,
+  "G_1_d": 1e-05,
+  "counts": {
+   "M_equal_computed_C": 25,
+   "M_equal_proved_C": 60,
+   "M_refined": 16,
+   "M_refined_unrounded_factors_graded_fracs": 16,
+   "refined_thicknesses_m": [
+    0.20957602572993364,
+    0.27244883344891374,
+    0.35418348348358786,
+    0.4604385285286643,
+    0.5985700870872636,
+    0.7781411132134426,
+    1.0115834471774756,
+    1.3150584813307185,
+    1.3150584813307185,
+    1.0115834471774756,
+    0.7781411132134426,
+    0.5985700870872636,
+    0.4604385285286643,
+    0.35418348348358786,
+    0.27244883344891374,
+    0.20957602572993364
+   ],
+   "refined_first_m": 0.20957602572993364,
+   "steps_219": 219,
+   "steps_202": 202
+  },
+  "expected_counts": {
+   "M_equal_computed_C": 25,
+   "M_equal_proved_C": 60,
+   "M_refined": 16,
+   "steps_219": 219,
+   "steps_202": 202
+  },
+  "counts_equal_expected": {
+   "M_equal_computed_C": true,
+   "M_equal_proved_C": true,
+   "M_refined": true,
+   "steps_219": true,
+   "steps_202": true
+  },
+  "quadrature": {
+   "panels": 100,
+   "nodes_per_panel": 16,
+   "u_max": 400.0
+  },
+  "theis_check": {
+   "rows": [
+    {
+     "n": 5,
+     "computed": -0.10332024386192973,
+     "psi_n_minus_ln_n": -0.1033202440023,
+     "difference": 1.4037027096236443e-10
+    },
+    {
+     "n": 10,
+     "computed": -0.050832503908319504,
+     "psi_n_minus_ln_n": -0.050832503927324524,
+     "difference": 1.9005019780138355e-11
+    },
+    {
+     "n": 51,
+     "computed": -0.009835959277417872,
+     "psi_n_minus_ln_n": -0.00983595929643366,
+     "difference": 1.901578894347722e-11
+    },
+    {
+     "n": 101,
+     "computed": -0.004958664084156905,
+     "psi_n_minus_ln_n": -0.004958664103171806,
+     "difference": 1.901490076505752e-11
+    },
+    {
+     "n": 219,
+     "computed": -0.002284842523025188,
+     "psi_n_minus_ln_n": -0.002284842542056076,
+     "difference": 1.903088797661212e-11
+    }
+   ],
+   "largest_abs_difference": 1.4037027096236443e-10
+  },
+  "theis_check_twice_nodes": {
+   "rows": [
+    {
+     "n": 5,
+     "computed": -0.10332024388091893,
+     "psi_n_minus_ln_n": -0.1033202440023,
+     "difference": 1.2138107186032698e-10
+    },
+    {
+     "n": 10,
+     "computed": -0.05083250392731997,
+     "psi_n_minus_ln_n": -0.050832503927324524,
+     "difference": 4.551914400963142e-15
+    },
+    {
+     "n": 51,
+     "computed": -0.009835959296427554,
+     "psi_n_minus_ln_n": -0.00983595929643366,
+     "difference": 6.106226635438361e-15
+    },
+    {
+     "n": 101,
+     "computed": -0.0049586641031648115,
+     "psi_n_minus_ln_n": -0.004958664103171806,
+     "difference": 6.994405055138486e-15
+    },
+    {
+     "n": 219,
+     "computed": -0.002284842542046417,
+     "psi_n_minus_ln_n": -0.002284842542056076,
+     "difference": 9.658940314238862e-15
+    }
+   ],
+   "largest_abs_difference": 1.2138107186032698e-10
+  },
+  "faces": {
+   "const": {
+    "sublayers": {
+     "M25": {
+      "mm": 0.7574370146018323,
+      "abs_mm": 0.7574370146018323,
+      "pct_U": 0.1903646848504081,
+      "r_m": 825.4041852680182,
+      "t_d": 1.0
+     },
+     "M60": {
+      "mm": 0.1293997638355129,
+      "abs_mm": 0.1293997638355129,
+      "pct_U": 0.03252170779535213,
+      "r_m": 825.4041852680182,
+      "t_d": 1.0
+     },
+     "G16": {
+      "mm": 0.9444594004447819,
+      "abs_mm": 0.9444594004447819,
+      "pct_U": 0.2373685371240918,
+      "r_m": 0.1,
+      "t_d": 6.06766127674
+     }
+    },
+    "steps": {
+     "S219": {
+      "mm": -3.6983322612995515,
+      "abs_mm": 3.6983322612995515,
+      "pct_U": -0.929492277010624,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "n_steps": 219
+     },
+     "S202": {
+      "mm": -3.6983322612995515,
+      "abs_mm": 3.6983322612995515,
+      "pct_U": -0.929492277010624,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "n_steps": 202
+     }
+    },
+    "sums": {
+     "M25+S219": {
+      "mm": 4.351720043449599,
+      "pct_U": 1.0937065375184574,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.6533877821500473,
+      "steps_mm": -3.6983322612995515
+     },
+     "M60+S219": {
+      "mm": 3.809888944254647,
+      "pct_U": 0.9575295294610698,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.1115566829550949,
+      "steps_mm": -3.6983322612995515
+     },
+     "G16+S219": {
+      "mm": 4.542212363597815,
+      "pct_U": 1.1415824794018903,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.8438801022982636,
+      "steps_mm": -3.6983322612995515
+     },
+     "M25+S202": {
+      "mm": 4.351720043449599,
+      "pct_U": 1.0937065375184574,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.6533877821500473,
+      "steps_mm": -3.6983322612995515
+     },
+     "M60+S202": {
+      "mm": 3.809888944254647,
+      "pct_U": 0.9575295294610698,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.1115566829550949,
+      "steps_mm": -3.6983322612995515
+     },
+     "G16+S202": {
+      "mm": 4.542212363597815,
+      "pct_U": 1.1415824794018903,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.8438801022982636,
+      "steps_mm": -3.6983322612995515
+     }
+    },
+    "checks": {
+     "sublayers_talbot_24_over_U": {
+      "M25": 2.5009710882123448e-11,
+      "M60": 2.3820328137926328e-11,
+      "G16": 2.3122337933765592e-11
+     },
+     "steps_S219": {
+      "max_abs_diff_twice_nodes_over_U": 3.7274716646606976e-10,
+      "max_abs_diff_talbot_24_over_U": 1.8694024106480356e-10
+     },
+     "steps_S202": {
+      "max_abs_diff_twice_nodes_over_U": 3.7270808661560295e-10,
+      "max_abs_diff_talbot_24_over_U": 1.4708589901601954e-10
+     }
+    },
+    "S6": {
+     "largest_mm": 3.6983322612995515,
+     "limit_mm": 4.0,
+     "passed": true
+    },
+    "S7": {
+     "largest_mm": 4.542212363597815,
+     "limit_mm": 8.0,
+     "passed": true
+    }
+   },
+   "closed": {
+    "sublayers": {
+     "M25": {
+      "mm": 0.7574370146018323,
+      "abs_mm": 0.7574370146018323,
+      "pct_U": 0.1903646848504081,
+      "r_m": 825.4041852680182,
+      "t_d": 1.0
+     },
+     "M60": {
+      "mm": 0.1293997638355129,
+      "abs_mm": 0.1293997638355129,
+      "pct_U": 0.03252170779535213,
+      "r_m": 825.4041852680182,
+      "t_d": 1.0
+     },
+     "G16": {
+      "mm": 0.9444697251840843,
+      "abs_mm": 0.9444697251840843,
+      "pct_U": 0.23737113201410323,
+      "r_m": "r->0",
+      "t_d": 6.06766127674
+     }
+    },
+    "steps": {
+     "S219": {
+      "mm": -3.8587723072740534,
+      "abs_mm": 3.8587723072740534,
+      "pct_U": -0.9698152585926323,
+      "r_m": "r->0",
+      "t_d": 343.20865434997205,
+      "n_steps": 219
+     },
+     "S202": {
+      "mm": -3.8726994162790835,
+      "abs_mm": 3.8726994162790835,
+      "pct_U": -0.9733155228595081,
+      "r_m": "r->0",
+      "t_d": 358.92267416579597,
+      "n_steps": 202
+     }
+    },
+    "sums": {
+     "M25+S219": {
+      "mm": 4.351720043437584,
+      "pct_U": 1.0937065375154376,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.6533877821500473,
+      "steps_mm": -3.6983322612875362
+     },
+     "M60+S219": {
+      "mm": 3.8587770833373143,
+      "pct_U": 0.9698164589482525,
+      "r_m": "r->0",
+      "t_d": 343.20865434997205,
+      "sublayer_mm": 4.776063260891174e-06,
+      "steps_mm": -3.8587723072740534
+     },
+     "G16+S219": {
+      "mm": 4.5422123635858,
+      "pct_U": 1.1415824793988705,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.8438801022982636,
+      "steps_mm": -3.6983322612875362
+     },
+     "M25+S202": {
+      "mm": 4.351720043437584,
+      "pct_U": 1.0937065375154376,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.6533877821500473,
+      "steps_mm": -3.6983322612875362
+     },
+     "M60+S202": {
+      "mm": 3.872702657652764,
+      "pct_U": 0.9733163375055673,
+      "r_m": "r->0",
+      "t_d": 358.92267416579597,
+      "sublayer_mm": 3.241373680251834e-06,
+      "steps_mm": -3.8726994162790835
+     },
+     "G16+S202": {
+      "mm": 4.5422123635858,
+      "pct_U": 1.1415824793988705,
+      "r_m": "r->0",
+      "t_d": 1.0000000000000007,
+      "sublayer_mm": 0.8438801022982636,
+      "steps_mm": -3.6983322612875362
+     }
+    },
+    "checks": {
+     "sublayers_talbot_24_over_U": {
+      "M25": 2.6202338062675853e-11,
+      "M60": 2.629704575163273e-11,
+      "G16": 2.5140900429196367e-11
+     },
+     "steps_S219": {
+      "max_abs_diff_twice_nodes_over_U": 4.064055758590257e-10,
+      "max_abs_diff_talbot_24_over_U": 1.8195578377344646e-10
+     },
+     "steps_S202": {
+      "max_abs_diff_twice_nodes_over_U": 4.063913650043105e-10,
+      "max_abs_diff_talbot_24_over_U": 1.4354029076457664e-10
+     }
+    },
+    "S6": {
+     "largest_mm": 3.8726994162790835,
+     "limit_mm": 4.0,
+     "passed": true
+    },
+    "S7": {
+     "largest_mm": 4.5422123635858,
+     "limit_mm": 8.0,
+     "passed": true
+    }
+   }
+  },
+  "S6": {
+   "largest_mm": 3.8726994162790835,
+   "limit_mm": 4.0,
+   "passed": true
+  },
+  "S7": {
+   "largest_mm": 4.542212363597815,
+   "limit_mm": 8.0,
+   "passed": true
+  },
+  "expected_mm": {
+   "M25": 3.9,
+   "M60": 0.68,
+   "steps": 3.91,
+   "note": "upper values from the formulas (C = 0.0613 for the sublayers, ln n_e - psi(n_e) for the steps), for comparison only"
+  }
+ }
+}

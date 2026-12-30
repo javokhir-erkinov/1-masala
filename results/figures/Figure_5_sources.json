@@ -1,0 +1,111 @@
+{
+ "figure": "Figure_5",
+ "png": "fig06_ten_fields_en.png",
+ "pdf": "fig06_ten_fields_en.pdf",
+ "script": "experiments/closing/figures_closing.py",
+ "script_sha256": "f47a5708c3c6b1e3c557d7ecb2082c8640f2285ab4d8f0c7a97287ee27287146",
+ "config": "configs/closing.json",
+ "config_sha256": "e16bb1a5475bac45d2b7ef9461fae5116caad143e7754c1ff91a2acef66dfd2e",
+ "base_figure": "results/final/fig/fig06_ten_fields_en.png",
+ "changes": [
+  "(a) axes and legend, grey single fields in the legend",
+  "(b) x 'field', legend, 'trial' and 'blind' at the line between 10 and 11",
+  "(c), (d) y and legend",
+  "the check stage: panels (c) and (d) with the same y range",
+  "the final-check stage: legend lines 3 font sizes long; a dash-dot line keeps its dash-dot pattern in the legend (pattern shifted so that a dot shows on both sides of the marker)",
+  "the final-check stage: (b) 'local numbers' and 'refined column' in the colour and marker of the same series in (a); (b) 'rule with the largest t_c' in #CC79A7 (used in neither (a) nor (b))",
+  "(a) y from 0.1; legends of (a), (b) above the panels, height 6.4 in, (b) y 8-400; (b)-(d) every field a marker, no line, overlapping markers shifted sideways by 1.25 marker sizes, markers counted; (b) rule marker 'v'"
+ ],
+ "helpers": [
+  "experiments/final/figures_final.py",
+  "experiments/refresh/figures_refresh.py"
+ ],
+ "sources": [
+  {
+   "file": "results/example/c1_ten_fields_trial.json",
+   "sha256": "f1c704b98c28e7bf75b7b1cb7a483bf5f0372a482b85e08db446a48d26fcaf63",
+   "commit": "381adf00a381a54090c77111b41d40d83509a0cf"
+  },
+  {
+   "file": "results/example/c1_ten_fields_blind.json",
+   "sha256": "c3b03e2ad530d468e40e17d17debcd732c24e1fbf5fccd6ac729a7a1c1c19c5e",
+   "commit": "7c00b50290c930f72d1c27fc8274b6e9115d063a"
+  }
+ ],
+ "data_csv": "fig06_ten_fields_data.csv",
+ "note": {
+  "a_values_below_ymin": [],
+  "a_ymin": 0.1,
+  "markers_counted": {
+   "b": 80,
+   "c": 30,
+   "d": 30
+  },
+  "markers_expected": {
+   "b": 80,
+   "c": 30,
+   "d": 30
+  },
+  "markers_shifted": {
+   "b": 14,
+   "c": 0,
+   "d": 0
+  },
+  "shift_marker_sizes": 1.25
+ },
+ "layout": [
+  [
+   13.41,
+   81.5,
+   65.54,
+   55.01
+  ],
+  [
+   93.41,
+   81.5,
+   65.54,
+   55.01
+  ],
+  [
+   13.41,
+   10.63,
+   65.54,
+   55.01
+  ],
+  [
+   93.41,
+   10.63,
+   65.54,
+   55.01
+  ]
+ ],
+ "script_chain": [
+  {
+   "file": "scripts/figures.py",
+   "sha256": "6447f2a71f34dd2430ea9a64812c20322c29c7ed75c98d743d9dc480fd56514b"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py",
+   "sha256": "f974fe08fd2c631778fd7d824ad2b5fc154aea3ecaf83812b565b810d37b299a"
+  },
+  {
+   "file": "experiments/check/figures_check_colours.py",
+   "sha256": "f974fe08fd2c631778fd7d824ad2b5fc154aea3ecaf83812b565b810d37b299a"
+  },
+  {
+   "file": "experiments/check/figures_check.py",
+   "sha256": "10991121f1d7e993bca7432e04af0f903b914d9c772da4efbffad7aae39191d1"
+  },
+  {
+   "file": "experiments/closing/figures_closing.py",
+   "sha256": "f47a5708c3c6b1e3c557d7ecb2082c8640f2285ab4d8f0c7a97287ee27287146"
+  }
+ ],
+ "config_check_final": "configs/check_final.json",
+ "config_check_final_sha256": "b5d9bb89ea7313cdec26067682abfc4fc04c620effde174ab4ab1e862f93f2ca",
+ "drawing": "fig06_ten_fields",
+ "png_dpi": 1000,
+ "pdf_fonttype": 42,
+ "script_v7": "scripts/figures_v7.py",
+ "script_v7_sha256": "b6e0f95ec000e6b24666af6fc22f6bd3f259a6275579f1836936c97b4b603b0d"
+}
