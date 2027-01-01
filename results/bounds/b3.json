@@ -879,7 +879,7 @@
    "form": "Y11 = 1 + P A0 + P sum A_m alpha_m/(P + alpha_m), Y12 = 1 + P sum B_m beta_m/(P + beta_m)",
    "kernels": {
     "cooley1992": {
-     "source": "TLK1 report (Leake et al. 1994) Table 1, p. 9, 'from Cooley, 1992'; Cooley 1992 itself not found on the PC (searched D:\\ for *Cooley*)",
+     "source": "TLK1 report (Leake et al. 1994) Table 1, p. 9, 'from Cooley, 1992'; the constants are taken from this table",
      "A0": 0.0,
      "A": [
       0.26484,
